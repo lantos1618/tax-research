@@ -94,7 +94,7 @@ Founders → US C-Corp (TopCo)
 
 ---
 
-## EVE'S ASSESSMENT OF GEMINI'S CRITIQUE
+## AUTHOR'S ASSESSMENT OF GEMINI'S CRITIQUE
 
 **Valid points (must address)**:
 - Section 245A individual vs corporate distinction is correct and critical
