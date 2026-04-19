@@ -130,12 +130,10 @@ personal:
     notes: >
       AHV/IV/EO: 10.6% total (5.3% each), no income ceiling.
       ALV: 2.2% total (1.1% each) on salary up to CHF 148,200/year.
-      ALV solidarity contribution: additional 1.0% total (0.5% each
-      employer/employee) on salary ABOVE CHF 148,200 — this base solidarity
-      surcharge still applies. NOTE: The temporary debt-relief surcharge
-      (Schuldenbremse, additional 0.5% each) was abolished 1 Jan 2023, but
-      the base ALV solidarity contribution of 0.5% each above CHF 148,200
-      remains in force.
+      No ALV contribution applies on salary ABOVE CHF 148,200. The
+      solidarity surcharge (1% total, 0.5% each above the CHF 148,200
+      cap) was abolished as of 1 January 2023, when the unemployment
+      insurance fund's debt-relief target was met.
       Additionally: BVG/2nd pillar occupational pension (age-dependent,
       employer must contribute ≥50%); UVG accident insurance (employer pays
       occupational, employee typically pays non-occupational); FAK family
@@ -541,7 +539,8 @@ meta:
   confidence: "medium"
   research_status: "partial"
   corrections: >
-    2026-03-26: Fixed ALV solidarity contribution notes. The base 0.5% each
-    (employer/employee) solidarity contribution on income above CHF 148,200
-    is NOT abolished — only the temporary debt-relief surcharge was abolished
-    1 Jan 2023.
+    2026-04-19: Corrected ALV solidarity contribution. Earlier note claimed
+    a base 0.5%-each surcharge above CHF 148,200 still applied; this was
+    wrong. The entire solidarity surcharge (1% total above the cap) was
+    abolished as of 1 Jan 2023. No ALV applies above CHF 148,200. Verified
+    against admin.ch and kmu.admin.ch.
