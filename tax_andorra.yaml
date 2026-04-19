@@ -1,0 +1,672 @@
+# =============================================================================
+# Tax Reference — Andorra
+# =============================================================================
+# Principality of Andorra. Micro-state in the Pyrenees between France and Spain.
+# Not an EU member but has a customs union with the EU for industrial goods.
+# 10% CIT, 10% max PIT, no inheritance/gift/wealth tax, 4.5% IGI (VAT equiv).
+# Crypto-friendly under Digital Assets Act (Law 24/2022). Growing treaty network.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Andorra"
+  iso: "AD"
+  type: country
+  parent: ""
+  currency: "EUR"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31
+  residency_rule: >
+    Tax residency is established if an individual spends more than 183 days
+    (cumulative, not necessarily consecutive) in Andorra during a calendar year.
+    Alternatively, residency is triggered if the individual's centre of vital
+    interests (economic or personal) is in Andorra. A third test applies where
+    the individual's principal base or centre of activities is in Andorra.
+    Residency permits come in several forms: active (self-employed or employed),
+    passive (investment-based, minimum 90 days/year), and digital nomad (minimum
+    90 days/year). All can trigger tax residency if the 183-day or centre-of-
+    interests test is met.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide"  # residents taxed on worldwide income
+  notes: >
+    Andorra is a parliamentary co-principality (heads of state: President of
+    France and Bishop of Urgell). Not an EU member state, but has a customs union
+    with the EU for industrial goods (since 1991) and is negotiating an Association
+    Agreement for broader internal market access. Uses the euro by monetary
+    agreement (no ECB membership). Population ~80,000. Official language: Catalan.
+    Removed from the OECD uncooperative tax havens blacklist in 2009. Since then,
+    has implemented a modern tax system: CIT (2012), PIT (2015), IGI/VAT (2013).
+    No inheritance, gift, or wealth tax.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 10
+    brackets:
+      - { from: 0, to: 24000, rate: 0, label: "Exempt band" }
+      - { from: 24001, to: 40000, rate: 5, label: "Lower rate (with bonification up to EUR 800)" }
+      - { from: 40001, to: null, rate: 10, label: "Top rate" }
+    exempt_threshold: 24000               # EUR — first EUR 24,000 fully exempt
+    special_regimes:
+      - name: "Digital Nomad Residency (Llei 42/2022)"
+        description: >
+          Residence permit for remote workers introduced by the Digital Economy,
+          Entrepreneurship and Innovation Law (Llei 42/2022, 1 Dec 2022). Requires
+          minimum 90 days/year presence in Andorra. Must demonstrate income of at
+          least 3x the Andorran minimum wage (~EUR 3,900–4,100/month). Subject to
+          standard IRPF rates (0/5/10%) if tax residency is established. Initial
+          permit valid 2 years, renewable (2yr, then 3yr, then 10yr). Application
+          fee EUR 2,500 plus EUR 500 for the permit card. Must have private health
+          insurance valid in Andorra. No requirement to set up a local company.
+      - name: "Passive Residency (Without Gainful Activity)"
+        description: >
+          Investment-based residency for individuals who do not work in Andorra.
+          Requires minimum investment of EUR 600,000 in Andorran assets (real estate,
+          Andorran company shares, Andorran government bonds, or deposit with AFA
+          financial authority). Additionally, a non-refundable payment of EUR 50,000
+          to the Andorran government is required (changed from refundable deposit to
+          non-refundable payment by Llei de continuitat, Jan 2026). Plus EUR 47,500
+          refundable deposit with AFA. Minimum 90 days/year physical presence. Must
+          have private health insurance. Annual income threshold of ~EUR 54,900.
+          Subject to standard IRPF if tax residency is established. Renewal cycle:
+          2yr, then 3yr, then 10yr. Path to citizenship after 20 years.
+      - name: "Active Residency (Self-Employed / Employed)"
+        description: >
+          Standard residency for individuals working in Andorra (employed or self-
+          employed). Must own or manage an Andorran company, or be employed by one.
+          Self-employed: must hold ≥34% of the Andorran company. Requires EUR 50,000
+          non-refundable payment to government plus EUR 47,500 refundable AFA deposit.
+          Must spend >183 days/year in Andorra. Full access to CASS social security.
+    notes: >
+      Maximum effective PIT rate is 10%. The bonification mechanism for the
+      EUR 24,001–40,000 bracket reduces the effective rate to approximately 5%.
+      Savings income (interest, foreign dividends, capital gains from financial
+      assets) is also taxed at 10% but with a EUR 3,000 annual exemption.
+      Non-residents pay 10% flat (IRNR) on Andorran-source income. Andorra has
+      one of the lowest personal income tax burdens in Europe.
+
+  capital_gains_tax:
+    short_term_rate: 10                   # Standard rate on savings income
+    long_term_rate: 0                     # Real estate held >10 years: fully exempt
+    holding_period_months: 120            # 10 years for full exemption on real estate
+    crypto_treatment: "property"          # Taxed as capital gains under IRPF savings income
+    real_estate: >
+      Real estate capital gains are subject to a tiered regime based on holding
+      period: (1) Sale within 2 years of acquisition: 15% (10% CGT + 5%
+      speculative surcharge); (2) Sale between 2–5 years: 10%; (3) Sale after
+      5 years: progressive reduction coefficients apply; (4) Sale after 10 years:
+      fully exempt (0%). Since Llei 5/2023 (effective 1 Jan 2024), shares in
+      companies whose assets are ≥50% Andorran real estate do not benefit from
+      the standard participation exemption — they are taxed under the real estate
+      capital gains rules instead. Foreign real estate held >10 years is also
+      exempt under Article 5.m of the IRPF law.
+    exemptions:
+      - "First EUR 3,000 of savings income (interest, dividends, capital gains) per year is exempt"
+      - "Real estate held >10 years: fully exempt from capital gains tax"
+      - "Foreign real estate held >10 years: exempt under Art. 5.m IRPF"
+      - "Participation exemption on qualifying shareholdings (>5%, held >1 year, subject not in tax haven)"
+    loss_offset: >
+      Capital losses can offset capital gains within the same tax year. Losses
+      from savings income can be carried forward for up to 10 years to offset
+      future savings income gains. Losses cannot offset general income.
+    notes: >
+      Crypto disposals (including crypto-to-crypto swaps) are treated as capital
+      gains under savings income. Each exchange is a taxable event. The gain/loss
+      is calculated as the difference between acquisition value and transfer value,
+      both expressed in EUR. The first EUR 3,000 of savings income annually is
+      exempt. No specific long-term holding exemption for crypto (the 10-year
+      exemption applies to real estate only). Maximum rate on crypto gains: 10%.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Andorra does not levy any wealth tax or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Andorra has no inheritance tax, estate tax, or succession duty. Assets
+      pass to heirs free of any transfer tax. This applies regardless of the
+      relationship between the deceased and the heir (spouse, children, siblings,
+      or unrelated parties). One of the most attractive features for wealth
+      planning and intergenerational transfer.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      Andorra has no gift tax. Inter vivos transfers are not subject to taxation.
+      Distributions from private foundations to beneficiaries are treated as gifts
+      and are therefore also tax-free. No annual or lifetime gift exemption is
+      needed because no gift tax exists.
+
+  social_security:
+    employee_rate: 6.5                    # 3% general branch + 3.5% retirement branch
+    self_employed_rate: 22                # Self-employed pay the full 22% (both portions)
+    cap: null                             # No formal income ceiling published; contributions on gross salary
+    notes: >
+      CASS (Caixa Andorrana de Seguretat Social) is the mandatory social security
+      system. Total contribution: 22% of gross salary. Employer pays 15.5% (7%
+      general + 8.5% retirement). Employee pays 6.5% (3% general + 3.5% retirement).
+      Self-employed pay the full 22% themselves. CASS covers healthcare, disability,
+      retirement pension, maternity/paternity, and occupational accident. Passive
+      residents (without gainful activity) are not covered by CASS and must have
+      private health insurance. Digital nomads must also arrange private coverage.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      Andorra does not impose an exit tax on individuals or companies upon
+      emigration or transfer of tax residence. There is no deemed disposal of
+      assets upon departure. This is a significant advantage compared to EU
+      jurisdictions that have implemented ATAD exit tax provisions (Andorra is
+      not an EU member and is not bound by ATAD). Individuals can leave Andorra
+      without triggering unrealised gains taxation on any asset class.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 10
+    effective_rate_range: "2–10%"         # 2% for qualifying holding companies and IP; 10% standard
+    small_business_rate: 2                # First tax period of new companies; also holding co rate
+    brackets:
+      - { type: "Standard rate", rate: 10, notes: "Applies to all Andorran-resident companies on worldwide income" }
+      - { type: "Holding company regime (REHO)", rate: 2, notes: "For authorised holding companies on foreign dividends and gains" }
+      - { type: "International trading", rate: 2, notes: "Qualifying international trading income" }
+      - { type: "IP exploitation (patent box)", rate: 2, notes: "80% reduction on qualifying IP income; effective 2% (20% x 10%)" }
+      - { type: "New companies — first tax period", rate: 2, notes: "Reduced rate for the first tax year of a new company" }
+    notes: >
+      Standard CIT rate is 10% — one of the lowest in Europe. Reduced rate of
+      2% applies to: (1) authorised holding companies (REHO) on foreign dividends
+      and capital gains; (2) qualifying international trading income; (3) income
+      from exploitation of qualifying intellectual property (80% deduction from
+      taxable base); (4) new companies in their first fiscal year. Companies are
+      taxed on worldwide income. Tax losses can be carried forward for 10 years.
+      No loss carry-back. Minimum share capital for an SL: EUR 3,000.
+
+  ip_box:
+    applies: true
+    rate: 2                               # Effective rate: 80% reduction on IP income → 20% x 10% = 2%
+    qualifying_ip:
+      - "Patents"
+      - "Copyrighted software"
+      - "Industrial designs"
+      - "Know-how and trade secrets (certain types)"
+    notes: >
+      Andorra's IP regime provides an 80% reduction of the taxable base for
+      income derived from the development and exploitation of qualifying
+      intellectual property, resulting in an effective tax rate of 2% (20% of
+      income taxed at 10%). Requirements: the IP must be developed using human
+      and material resources located in Andorra (substance requirement). Brands
+      and trademarks are generally excluded. The regime must be applied for and
+      authorised by the Andorran tax administration. Combined with the low
+      headline rate, this makes Andorra competitive for IP-intensive businesses.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 5                    # 5% of shares for participation exemption
+    min_holding_period: "12 months"
+    notes: >
+      REHO (Regime Especial de Societats que Realitzen Activitats de Tinenca de
+      Participacions en Societats Estrangeres): authorised holding companies that
+      manage and hold participations exclusively in non-resident companies benefit
+      from a 2% CIT rate on foreign dividends and capital gains.
+
+      General participation exemption (available to all companies): dividends and
+      capital gains from qualifying participations are exempt from CIT if: (a)
+      holding ≥5% of the shares; (b) held for ≥12 months; (c) the subsidiary is
+      subject to a tax equivalent to at least 40% of the Andorran CIT rate (i.e.,
+      ≥4%) or is resident in a treaty country. Dividends paid by the holding
+      company to its shareholders are not subject to withholding tax regardless
+      of the shareholder's residence.
+
+      Since Llei 5/2023 (1 Jan 2024): shares in companies where ≥50% of assets
+      are Andorran real estate do not qualify for the participation exemption and
+      are instead taxed under real estate capital gains rules.
+
+  vat_gst:
+    standard_rate: 4.5                    # IGI — lowest standard rate in Europe
+    reduced_rates:
+      - { rate: 0, applies_to: "Healthcare/CASS services, education, gold investment, NGO services" }
+      - { rate: 1, applies_to: "Human consumption foodstuffs, books, magazines, newspapers" }
+      - { rate: 2.5, applies_to: "Public transport, artistic and cultural services" }
+      - { rate: 9.5, applies_to: "Banking and financial services" }
+    registration_threshold: null          # All businesses providing taxable supplies must register
+    digital_services: >
+      Digital services (SaaS, streaming, e-books) are subject to the standard
+      4.5% IGI rate. No special digital services regime or reverse charge
+      mechanism comparable to the EU system. Andorra is outside the EU VAT
+      system — it does not participate in the EU OSS scheme. Cross-border
+      digital service providers selling to Andorran consumers may need to
+      register for IGI in Andorra. Financial and banking services attract the
+      higher 9.5% rate.
+    notes: >
+      IGI (Impost General Indirecte) is Andorra's indirect tax, functionally
+      equivalent to VAT. Introduced in 2013. At 4.5%, it is the lowest standard
+      consumption tax rate in Europe (Switzerland is next at 8.1%). Not an EU
+      VAT system — Andorra is outside the EU VAT area. The customs union with
+      the EU covers industrial goods only (no agricultural products or services).
+      IGI is a significant cost advantage for consumer-facing businesses.
+
+  payroll_taxes:
+    employer_rate: 15.5                   # CASS employer contribution
+    notes: >
+      Employer CASS contribution: 15.5% of gross salary (7% general branch +
+      8.5% retirement branch). No separate payroll tax beyond CASS. No employer
+      health insurance levy — CASS covers healthcare. Total employer cost on
+      top of salary: 15.5%.
+
+  withholding_taxes:
+    dividends: 0                          # No WHT on dividends to residents or non-residents
+    interest: 0                           # No WHT on interest to non-residents; 10% on resident individuals
+    royalties: 5                          # 5% WHT on royalties regardless of recipient
+    treaty_rates: >
+      Limited treaty network (~20 DTAs in force or signed). Key treaties:
+      France, Spain, Luxembourg, Portugal, UAE, Malta, Cyprus, Liechtenstein,
+      Netherlands, Czech Republic, Hungary, Croatia, San Marino, Monaco,
+      Iceland, Lithuania, South Korea. UK treaty pending ratification. Belgium
+      initialled, pending signature. Latvia, Romania, Montenegro signed but
+      not yet in force. No treaty with the US, Germany, Switzerland, or Italy.
+      Treaty rates may reduce WHT on royalties from 5% to lower rates.
+    notes: >
+      No WHT on dividends paid to any shareholder (resident or non-resident).
+      No WHT on interest paid to non-residents. Interest paid to Andorran
+      resident individuals: 10% (included in savings income). Royalties: 5%
+      WHT applies to all payments regardless of recipient residence. Services
+      payments to non-residents: 10% IRNR withholding on technical services.
+      The zero WHT on dividends is a key feature for holding structures.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Andorra has not implemented a Digital Services Tax. As a non-EU member,
+      it is not subject to any EU-level DST proposals. Relies on the standard
+      CIT regime for taxing digital economy profits.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: false         # No formal documentation requirements
+    safe_harbors: []
+    notes: >
+      Andorra has transfer pricing rules based on the arm's length principle.
+      Related parties are defined broadly: entities and shareholders (≥15%
+      for unlisted, ≥3% for listed), entities with common board members,
+      entities owning ≥25% of another, group entities, and entities with
+      their PEs. Five OECD-standard methods accepted: CUP, Cost Plus, Resale
+      Price, Profit Split, TNMM. Alternative methods permitted if standard
+      methods cannot be applied. No formal documentation requirements are
+      mandated by the regulation, but taxpayers should maintain records
+      supporting arm's length pricing. Regime is relatively new and
+      enforcement practice is still developing.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: ""
+    notes: >
+      Andorra does not recognise trusts under domestic law. Andorra has not
+      signed the Hague Convention on the Law Applicable to Trusts and on their
+      Recognition. However, Andorran residents can act as grantors, settlors,
+      or beneficiaries of foreign trusts. Income distributed from foreign trusts
+      to Andorran-resident beneficiaries would be subject to standard IRPF rules.
+
+  foundations:
+    recognized: true
+    taxation: "opaque"                    # Taxed as a legal entity
+    notes: >
+      Private foundations are recognised under Act 11/2008 on foundations.
+      Foundations have separate legal personality. During the lifetime of the
+      foundation, founders and beneficiaries have no tax implications as long
+      as they do not receive income or distributions. Distributions to
+      beneficiaries are treated as gifts — and since Andorra has no gift tax,
+      distributions are tax-free to the recipient. This makes Andorran private
+      foundations a powerful succession planning and asset protection vehicle.
+      The foundation itself is subject to CIT (10%) on its income.
+
+  llc_equivalents:
+    name: "SL (Societat Limitada) / SLU (Societat Limitada Unipersonal)"
+    pass_through_available: false         # All Andorran companies are opaque for tax
+    notes: >
+      Most common vehicle: SL (Societat Limitada) — private limited liability
+      company. Minimum share capital EUR 3,000 (must be fully paid up at
+      incorporation and deposited in an Andorran bank). SLU for single-member
+      companies. SA (Societat Anonima) for larger enterprises: minimum share
+      capital EUR 60,000. All Andorran companies are opaque for CIT purposes
+      — no pass-through/transparent taxation available. Foreign ownership:
+      since 2012, 100% foreign ownership is permitted for most sectors (some
+      regulated sectors still require Andorran participation). Company formation
+      requires Andorran government authorisation (Govern d'Andorra).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 20                  # ~17 in force, 3 signed pending ratification, ~20 total
+  crs_participating: true                 # Law 19/2016, automatic exchange since 2018
+  fatca_iga: "none"                       # No government IGA; individual bank registrations with IRS
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC rules introduced by Act 5/2023 (effective 2024). Apply where an
+      Andorran resident (individual or company) controls a foreign entity that
+      is subject to taxation at less than 50% of the Andorran CIT rate (i.e.,
+      <5%), does not carry out substantial economic activity, and derives
+      certain categories of passive income (interest, royalties, dividends,
+      financial income). Undistributed profits of the CFC are attributed to
+      the Andorran shareholder's tax base.
+    notes: >
+      CFC rules are relatively new (2024). Prior to Act 5/2023, Andorra had
+      no CFC provisions. The rules align Andorra with OECD standards and
+      reduce the risk of blacklisting. The 50% threshold means subsidiaries
+      paying less than 5% CIT (effectively tax havens) trigger CFC
+      attribution. Substance defence available: if the CFC has genuine
+      economic activity (employees, premises, real decision-making), the
+      rules do not apply.
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty principles: a fixed place of business through
+      which business is wholly or partly carried on. Includes office, branch,
+      factory, workshop, mine or quarry. Dependent agent PE applies where an
+      agent habitually concludes or negotiates contracts on behalf of the
+      enterprise. Non-residents operating through a PE in Andorra are treated
+      as resident for tax purposes on PE-attributable income.
+    digital_pe: false
+    notes: >
+      No unilateral digital PE concept. Standard OECD PE definition applies.
+      Non-residents without a PE are subject to IRNR (10% flat) on Andorran-
+      source income. Non-residents with a PE are subject to standard CIT (10%)
+      on income attributable to the PE.
+  substance_requirements: >
+    Andorra requires genuine economic substance for companies, particularly
+    those claiming reduced tax rates (holding company regime, IP box).
+    Requirements include: at least one Andorran-resident employee, physical
+    office premises in Andorra, administrative staff, proper accounting
+    maintained locally, and board of directors with demonstrated decision-
+    making in Andorra. The REHO holding company regime requires authorisation
+    from the Andorran tax service and demonstration that the company has
+    substance (premises, staff, accounts, board). "Brass plate" companies
+    without genuine substance risk denial of reduced rates and potential
+    reclassification.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "regulated"               # Digital Assets Act (Law 24/2022)
+  mining_taxation: "income"               # Taxed as business income under CIT or IRPF Category B
+  staking_taxation: "income at receipt"   # Treated as income when received; taxed as savings income
+  defi_taxation: >
+    No specific DeFi guidance in current legislation. General principles apply:
+    token swaps are treated as disposals generating capital gains/losses. Yield
+    farming and LP returns likely treated as savings income (taxed at 10% with
+    EUR 3,000 annual exemption). The Digital Assets Act (Law 24/2022) provides
+    the regulatory framework but detailed DeFi tax guidance is still evolving.
+  nft_taxation: >
+    No specific NFT guidance. General principles: sale of NFTs treated as a
+    disposal subject to capital gains tax under savings income rules. Creation
+    and primary sale by artists may be treated as professional/business income.
+    The 10% maximum rate applies in either case.
+  reporting_requirements: >
+    CRS reporting applies — Andorran financial institutions report to the
+    Andorran Tax Administration (Departament de Tributs i Fronteres), which
+    exchanges information with partner jurisdictions. No FATCA IGA, but
+    Andorran banks have individual FATCA agreements with the IRS. Registered
+    Digital Intermediaries under Decree 478/2022 are subject to AML/KYC
+    requirements. Self-assessment: individuals must declare crypto income/
+    gains in their annual IRPF return.
+  travel_rule_implemented: false          # Not formally implemented; Andorra is not subject to EU TFR
+  notes: >
+    Andorra enacted the Digital Assets Act (Llei 24/2022, 30 June 2022),
+    providing a comprehensive legal framework for cryptocurrency and blockchain
+    activities. The law covers: classification of digital assets, regulatory
+    requirements for digital intermediaries, investor protections, and
+    sandbox provisions for innovation. Decree 478/2022 establishes requirements
+    for registered digital intermediaries (exchanges, custodians, etc.).
+
+    Tax treatment: crypto gains are taxed as savings income under IRPF at
+    10% (first EUR 3,000 of all savings income exempt). Each crypto-to-crypto
+    or crypto-to-fiat exchange is a taxable event. No specific long-term
+    holding exemption for crypto (the 10-year real estate exemption does not
+    apply). Maximum effective rate on crypto gains: 10%.
+
+    MiCA: Andorra is not an EU member and MiCA does not directly apply.
+    However, the ongoing EU Association Agreement negotiations may eventually
+    require transposition of MiCA into Andorran law. The existing Digital
+    Assets Act was designed to be broadly compatible with EU standards.
+
+    At a maximum 10% rate with a EUR 3,000 exemption, Andorra is one of the
+    most crypto-friendly jurisdictions in Europe — not zero-tax, but very low
+    and with regulatory clarity.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      No exit tax. Andorra is not an EU member and not bound by ATAD. Individuals
+      and companies can relocate out of Andorra without triggering deemed disposal
+      on unrealised gains. This is a major differentiator vs EU jurisdictions
+      (France, Germany, Netherlands, Portugal all have exit taxes).
+    impact: positive
+    relevance: >
+      Andorra can serve as a transitional residence — build up, benefit from
+      10% max rates, then move without penalty. Extremely useful for the entity
+      founders or team members who may relocate in future.
+
+  - description: >
+      No inheritance or gift tax. Assets pass freely between generations or
+      to any beneficiary without transfer tax. Combined with the private
+      foundation regime (distributions to beneficiaries are tax-free gifts),
+      this creates powerful succession planning opportunities.
+    impact: positive
+    relevance: >
+      Relevant for long-term wealth structuring. Andorran foundations can hold
+      assets and distribute to beneficiaries with zero transfer tax — a
+      significant advantage over most European jurisdictions.
+
+  - description: >
+      Limited treaty network (~20 treaties). No treaty with the US, Germany,
+      Switzerland, Italy, or most major economies. This creates potential for
+      double taxation on cross-border income if the source country imposes WHT.
+    impact: negative
+    relevance: >
+      the entity operates across multiple jurisdictions. The lack of treaties
+      with the US and Germany in particular could result in unrelieved WHT on
+      dividends, interest, or royalties from those countries. Treaty network
+      is growing but still narrow.
+
+  - description: >
+      4.5% IGI (VAT equivalent) is the lowest standard consumption tax rate
+      in Europe. For consumer-facing businesses, this creates a significant
+      price advantage. Financial services attract a higher 9.5% rate.
+    impact: positive
+    relevance: >
+      If the entity operates consumer-facing services from Andorra, the low
+      IGI rate is a competitive advantage. However, for financial/banking
+      services, the 9.5% rate is higher than the standard 4.5%.
+
+  - description: >
+      Citizenship requires 20 years of legal residency. Andorra does not
+      issue passports with EU free movement rights (not an EU member). This
+      limits the personal mobility advantage compared to Malta or Portugal
+      which offer EU citizenship pathways.
+    impact: negative
+    relevance: >
+      Andorra residency does not provide EU passport access. Team members
+      needing EU free movement should consider EU member states instead.
+      Andorra residency is useful for tax purposes but not for EU mobility.
+
+  - description: >
+      Small country (~80,000 people). Limited local talent pool. Banking
+      sector is large relative to the economy but heavily concentrated
+      (5 main banks). Professional services ecosystem is small but growing.
+      Physical infrastructure (office space, connectivity) adequate but limited.
+    impact: negative
+    relevance: >
+      Substance requirements demand at least one local employee and office
+      space. Hiring locally may be challenging for specialist roles. Remote
+      teams supplementing minimal local presence is the practical model.
+
+  - description: >
+      CFC rules introduced in 2024 (Act 5/2023) — Andorra is no longer a
+      jurisdiction where profits can be accumulated offshore without scrutiny.
+      The 50% threshold (i.e., subsidiaries paying <5% CIT) is relatively
+      tight and aligns with OECD standards.
+    impact: neutral
+    relevance: >
+      the entity structures using jurisdictions with 0% CIT (BVI, Cayman)
+      as subsidiaries of an Andorran parent would trigger CFC attribution
+      unless those entities have genuine economic substance.
+
+  - description: >
+      Holding company regime (REHO) at 2% effective CIT on foreign dividends
+      and gains, combined with zero WHT on outbound dividends, makes Andorra
+      a competitive holding jurisdiction despite the limited treaty network.
+    impact: positive
+    relevance: >
+      For the entity's holding structure, Andorra offers 2% CIT on foreign
+      dividends/gains with zero WHT on distributions — economically comparable
+      to IoM or BVI but with an established regulatory framework and OECD
+      cooperation.
+
+  - description: >
+      EUR 50,000 government payment for active/passive residency was changed
+      from a refundable deposit to a non-refundable payment in January 2026
+      (Llei de continuitat). This is a notable increase in the effective cost
+      of Andorran residency.
+    impact: negative
+    relevance: >
+      The EUR 50,000 non-refundable payment is a sunk cost for any team member
+      or founder establishing Andorran residency. Must be factored into the
+      cost-benefit analysis of Andorran vs alternative residencies.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Spain"
+    type: "treaty"
+    details: >
+      DTA in force. Spain is the primary neighbour and economic partner.
+      Most goods and many services flow through Spain. Spanish tax authorities
+      are attentive to Spanish residents claiming Andorran residency — the
+      183-day test is strictly enforced. Risk: Spanish residents who move to
+      Andorra may face scrutiny or deemed residency challenges from Spanish
+      Hacienda.
+
+  - with: "France"
+    type: "treaty"
+    details: >
+      DTA in force. France is the other neighbour (co-principality: President
+      of France is co-head of state). Historical monetary agreement (Andorra
+      uses EUR via French/EU arrangement). Cross-border workers and French
+      property holdings are common. French tax authorities also scrutinise
+      Andorran residency claims from French nationals.
+
+  - with: "European Union"
+    type: "info-exchange"
+    details: >
+      Customs union for industrial goods (since 1991). Association Agreement
+      under negotiation (final stages as of 2023–2026) — would extend internal
+      market access. Andorra participates in CRS automatic information exchange.
+      EU Parent-Subsidiary and Interest & Royalties Directives do NOT apply
+      (Andorra is not an EU member). No EU passporting for financial services.
+      MiCA does not directly apply but may be transposed under the Association
+      Agreement. EU VAT system does not apply — Andorra has its own IGI.
+
+  - with: "United States"
+    type: "info-exchange"
+    details: >
+      No DTA with the US. No FATCA IGA — individual Andorran banks have
+      separate agreements with the IRS. This means no automatic government-
+      to-government exchange under FATCA, though banks report individually.
+      US-source dividends and interest would face full statutory WHT rates
+      (30% dividends, 30% interest) with no treaty relief.
+
+  - with: "United Arab Emirates"
+    type: "treaty"
+    details: >
+      DTA in force. Both are low-tax jurisdictions. UAE treaty is relevant
+      for the entity given UAE operations and contacts. Treaty may reduce
+      WHT on cross-border payments.
+
+  - with: "Portugal"
+    type: "treaty"
+    details: >
+      DTA in force. Both compete as low-tax European destinations. Portugal
+      has IFICI (20% flat) and crypto 365-day exemption; Andorra has 10% max
+      PIT and no exit tax. Andorra lacks EU membership; Portugal provides EU
+      passporting. Complementary rather than substitutes.
+
+  - with: "Luxembourg"
+    type: "treaty"
+    details: >
+      DTA in force. Luxembourg is a key holding jurisdiction. Andorra-Luxembourg
+      structures possible: Andorra REHO (2% CIT) holding Luxembourg SPVs or
+      vice versa. Treaty reduces double taxation risk on cross-border flows.
+
+  - with: "Malta"
+    type: "treaty"
+    details: >
+      DTA in force. Both offer competitive corporate tax rates (Malta 5%
+      effective, Andorra 2% holding). Malta provides EU passporting and
+      financial services licensing. Andorra-Malta combinations possible for
+      different functions.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "Immigrantinvest — Andorra Tax Rates 2026 Guide (immigrantinvest.com/blog/andorra-taxes)"
+    - "AndorraInc — Full Guide to All Andorran Taxes, Updated 2026 (andorrainc.com/en/andorra-taxes)"
+    - "AndorraInc — Andorra Income Tax 2026 Guide (andorrainc.com/en/andorra-income-tax)"
+    - "AndorraInc — Andorra Corporate Tax 2026 Guide (andorrainc.com/en/andorra-corporate-tax)"
+    - "AndorraInc — Capital Gains Taxes in Andorra 2026 (andorrainc.com/en/capital-gains-andorra)"
+    - "AndorraInc — Andorra Digital Nomad Visa 2026 (andorrainc.com/en/digital-nomad-visa-andorra)"
+    - "AndorraInc — CFC Rules in Andorra (andorrainc.com/en/cfc-rules-in-andorra)"
+    - "AndorraInc — Passive Residency in Andorra 2026 (andorrainc.com/en/passive-residency-andorra)"
+    - "AndorraInc — Crypto Taxes Andorra 2026 (andorrainc.com/en/crypto-taxes-andorra)"
+    - "Elysium Consulting — Taxation of Digital Assets in Andorra (elysiumconsultingfirm.com)"
+    - "Elysium Consulting — VAT in Andorra / IGI (elysiumconsultingfirm.com)"
+    - "ICLG — Private Client Laws and Regulations 2026 Andorra (iclg.com)"
+    - "Global Legal Insights — Corporate Tax Laws Andorra 2024 (globallegalinsights.com)"
+    - "Mondaq — Andorra Corporate Tax Comparative Guide (mondaq.com)"
+    - "Wise — Andorra Corporate Tax 2026 (wise.com)"
+    - "TPC Group — Transfer Pricing Regulations in Andorra (tpcgroup-int.com)"
+    - "Andorra Banking Association — Double Taxation Treaties (andorranbanking.ad)"
+    - "Andorra Solutions — Double Taxation Treaties (andorra-solutions.com)"
+    - "FintaxAndorra — Andorra Tax System, Corporate Tax, Crypto (fintaxandorra.com)"
+    - "Axior Global — Guide to Social Security Contributions in Andorra (axiorglobal.com)"
+    - "Axior Global — Guide to Crypto Taxes in Andorra (axiorglobal.com)"
+    - "Remotepeople — Andorra Payroll Tax and Compliance 2026 (remotepeople.com)"
+    - "OECD — Andorra Tax Residency Information (oecd.org)"
+    - "Chambers and Partners — Blockchain 2024 Andorra (practiceguides.chambers.com)"
+    - "EU Taxation and Customs Union — Andorra Customs Union (taxation-customs.ec.europa.eu)"
+    - "Ruchelaw — Andorra: A Comprehensive Tax and Legal Analysis (publications.ruchelaw.com)"
+    - "AndorraFacts — Is Andorra a Tax Haven in 2026 (andorrafacts.com)"
+    - "GoldenHarbors — Andorra Taxes 2025 (goldenharbors.com)"
+    - "Alto.ad — Andorra CASS rebates 2026 (alto.ad)"
+  confidence: "medium"
+  research_status: "partial"

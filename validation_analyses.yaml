@@ -1,0 +1,619 @@
+# =============================================================================
+# Validation Report — Tax Analysis & Interdependency Files
+# =============================================================================
+# Validated: 2026-03-26
+# Validator: AI-assisted (manual review required)
+# Method: YAML parse check, cross-reference against jurisdiction files,
+#         web search spot-checks, inter-file consistency review, logic audit.
+# =============================================================================
+
+files:
+
+  # ===========================================================================
+  # analysis_us_outbound.yaml
+  # ===========================================================================
+  analysis_us_outbound.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    notes: >
+      Generally strong analysis of US CFC/Subpart F/GILTI-NCTI framework.
+      Contains one critical factual error (US-Singapore treaty claim), one
+      significant calculation error (NCTI rate/deduction), and one WHT rate
+      inaccuracy (US-Malta). The GILTI-to-NCTI renaming and OBBBA changes
+      are covered but the specific parameters are outdated.
+
+    cross_reference_checks:
+      - claim: "Ireland 12.5% CIT trading"
+        source_section: "summary_matrix"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_ireland.yaml headline_rate: 12.5. Confirmed."
+
+      - claim: "Luxembourg 23.87% combined CIT"
+        source_section: "summary_matrix"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_luxembourg.yaml effective_rate_range: '23.87% (Luxembourg City combined)'. Confirmed with 2025 16% CIT reduction."
+
+      - claim: "Singapore 17% CIT"
+        source_section: "summary_matrix"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_singapore.yaml headline_rate: 17. Confirmed."
+
+      - claim: "Hong Kong 16.5% CIT"
+        source_section: "summary_matrix"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_hong_kong.yaml headline_rate: 16.5. Confirmed."
+
+      - claim: "Malta 35% headline / 5% effective"
+        source_section: "summary_matrix"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_malta.yaml headline_rate: 35, effective_rate: 5 (6/7ths refund). Confirmed."
+
+      - claim: "IoM 0% standard CIT"
+        source_section: "jurisdictions.isle_of_man"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_iom.yaml confirms 0% standard, 10% banking. Confirmed."
+
+      - claim: "BVI 0% CIT"
+        source_section: "summary_matrix"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_bvi.yaml confirms 0% income tax rate. Confirmed."
+
+      - claim: "US-Singapore treaty exists with div 0-15%, int 0-12%, roy 0-5%"
+        source_section: "summary_matrix and jurisdictions.singapore.treaty"
+        matches_jurisdiction_file: false
+        matches_web: false
+        confidence: LOW
+        notes: >
+          CRITICAL ERROR. There is NO comprehensive US-Singapore income tax
+          treaty. The IRS A-to-Z treaty list does not include Singapore. Only
+          a limited shipping/aircraft agreement exists (since 1983). The file
+          fabricates a 'US-Singapore Income Tax Convention (2004)' with specific
+          WHT rates. The WHT matrix file (analysis_wht_matrix.yaml) correctly
+          states treaty_exists: false for usa > singapore, contradicting this
+          file. All treaty rates cited in this section are fictional. The
+          summary matrix HTE: YES for Singapore is also affected — the analysis
+          claims treaty benefits that do not exist, though the HTE conclusion
+          happens to be correct on FTC mechanics (17% > ~14% NCTI rate).
+
+      - claim: "Georgia — no US treaty"
+        source_section: "summary_matrix (treaty: NO) and jurisdictions.georgia.treaty (exists: false)"
+        matches_jurisdiction_file: false
+        matches_web: false
+        confidence: LOW
+        notes: >
+          ERROR. The US DOES have a tax treaty with Georgia (inherited from the
+          USSR/CIS treaty). The IRS lists Georgia as a treaty country. The WHT
+          matrix file correctly includes US-Georgia treaty with specific rates
+          (div 5%, int 5%, roy 5%). This file incorrectly says NO treaty and
+          assumes 30% default US WHT on payments to Georgia. The actual treaty
+          rates are 5% div, 5% interest, 5% royalties under the CIS successor
+          treaty.
+
+    spot_checks:
+      - claim: "NCTI Section 250 deduction of 33.34% yielding ~14% effective rate"
+        source_section: "jurisdictions.isle_of_man.gilti_ncti"
+        verified: false
+        source: "PKF O'Connor Davies, Grant Thornton, Bloomberg Tax (2026 OBBBA guides)"
+        notes: >
+          ERROR. The 33.34% deduction applies to FDDEI (foreign-derived deduction
+          eligible income), NOT to NCTI. The NCTI Section 250 deduction is 40%
+          under OBBBA (reduced from 50% under TCJA). This yields an effective
+          US rate of ~12.6% on NCTI, not ~14%. The file conflates the FDDEI
+          deduction (33.34%) with the NCTI deduction (40%). The ~14% figure
+          cited throughout the file is the FDDEI effective rate, not the NCTI
+          effective rate. The correct residual US tax on 0%-taxed CFC income
+          under NCTI is ~12.6% (21% * (1 - 0.40) = 12.6%).
+
+      - claim: "FTC cap at 90% (up from 80%) post-OBBBA"
+        source_section: "jurisdictions.isle_of_man.gilti_ncti"
+        verified: true
+        source: "PKF O'Connor Davies, RSM US, HCVT OBBBA guides"
+        notes: "Confirmed. OBBBA reduces the FTC haircut from 20% to 10%, allowing credit for 90% of foreign taxes paid."
+
+      - claim: "HTE threshold ~25.2% post-OBBBA"
+        source_section: "jurisdictions.isle_of_man.gilti_ncti"
+        verified: false
+        source: "Multiple OBBBA analysis sources"
+        notes: >
+          LIKELY INCORRECT. The HTE threshold formula used in the file
+          (~25.2% = 90% of 21% * (1/(1-0.3334))) uses the wrong deduction
+          percentage (33.34% instead of 40%). With the correct 40% NCTI
+          deduction, the HTE threshold calculation would differ. The HTE
+          requires the foreign effective tax rate to exceed 90% of the US
+          rate on that income. With 40% deduction: effective US rate is 12.6%,
+          so HTE threshold = approximately 90% * 21% = 18.9% (using the
+          statutory rate test). The exact threshold depends on regulatory
+          guidance. The 25.2% figure appears to be based on an incorrect formula.
+
+      - claim: "US-Malta treaty: interest 0%, royalties 0%"
+        source_section: "jurisdictions.malta.treaty"
+        verified: false
+        source: "Congress.gov Treaty Document 111-1, Freeman Law, IRS treaty tables"
+        notes: >
+          PARTIALLY INCORRECT. The US-Malta treaty provides 10% WHT on both
+          interest and royalties as the general rate. The file states 'interest:
+          0% (10% for certain financial institutions)' and 'royalties: 0%'. In
+          reality, the general treaty rate is 10% for both, which is higher
+          than typical US treaties. The 0% may apply only to government-
+          received or specific exempt categories. The WHT matrix file correctly
+          lists 10% for both.
+
+      - claim: "BEAT rate 10.5% post-OBBBA (11.5% for banks)"
+        source_section: "jurisdictions.isle_of_man.beat"
+        verified: true
+        source: "Tax Foundation, Concentro.io, PKF O'Connor Davies OBBBA guides"
+        notes: "Confirmed. OBBBA set 10.5% as the permanent BEAT core rate, with 11.5% for banks."
+
+    consistency_with_other_analyses:
+      - issue: "US-Singapore treaty: US outbound says YES (with detailed rates), WHT matrix says NO"
+        severity: CRITICAL
+        details: >
+          analysis_us_outbound.yaml claims a US-Singapore Income Tax Convention
+          (2004) with specific WHT rates. analysis_wht_matrix.yaml correctly
+          states treaty_exists: false for usa > singapore and shows 30% default
+          rates. The WHT matrix is correct; the US outbound file is wrong.
+
+      - issue: "US-Georgia treaty: US outbound says NO, WHT matrix says YES"
+        severity: HIGH
+        details: >
+          analysis_us_outbound.yaml says no US-Georgia treaty and assumes 30%
+          default US WHT. analysis_wht_matrix.yaml correctly lists a US-Georgia
+          treaty with 5% rates. The WHT matrix is correct; the US outbound file
+          is wrong.
+
+      - issue: "US-Malta interest/royalty rates differ between files"
+        severity: MEDIUM
+        details: >
+          US outbound says interest 0% (10% for certain FIs), royalties 0%.
+          WHT matrix says interest 10%, royalties 10%. The WHT matrix is
+          correct — the general treaty rate is 10% for both.
+
+      - issue: "NCTI effective rate: ~14% used throughout, but correct figure is ~12.6%"
+        severity: HIGH
+        details: >
+          The ~14% figure is used consistently across all 4 analysis files
+          but is based on the incorrect 33.34% Section 250 deduction (which
+          applies to FDDEI, not NCTI). The correct NCTI deduction is 40%,
+          yielding ~12.6%. This affects all GILTI/NCTI residual calculations
+          throughout the file. The error is consistent across files (so they
+          agree with each other) but all are wrong vs. actual law.
+
+    logic_issues:
+      - issue: "Singapore HTE marked YES in summary matrix but analysis says NOT certain"
+        details: >
+          Summary matrix says hte: YES for Singapore. The detailed analysis
+          correctly notes that 17% does NOT meet the HTE threshold. However,
+          the analysis correctly concludes that FTC mechanics eliminate
+          residual US tax regardless. The summary matrix HTE: YES is
+          misleading — it should be NO (with a note that FTC offset achieves
+          the same result).
+
+    errors:
+      - "CRITICAL: US-Singapore treaty does not exist. File fabricates treaty name and rates."
+      - "HIGH: US-Georgia treaty exists but file says it does not."
+      - "HIGH: NCTI Section 250 deduction is 40% (not 33.34%); effective rate is ~12.6% (not ~14%)."
+      - "MEDIUM: US-Malta general treaty rates are 10% interest / 10% royalties, not 0%."
+      - "LOW: Singapore HTE marked YES in summary but should be NO (despite same practical outcome)."
+      - "LOW: KDB rate increase described as '2026' change — actually effective from Oct 2023."
+
+  # ===========================================================================
+  # analysis_swiss_outbound.yaml
+  # ===========================================================================
+  analysis_swiss_outbound.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    notes: >
+      Strong analysis of Swiss outbound tax considerations. Treaty rate data
+      is generally accurate. Verrechnungssteuer analysis is thorough and
+      correct. No critical errors found. Minor issues with some treaty
+      participation thresholds.
+
+    cross_reference_checks:
+      - claim: "Swiss Zug combined CIT ~11.85%"
+        source_section: "summary_matrix, throughout"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Consistent with structuring file and general knowledge of Zug rates."
+
+      - claim: "CH-Ireland DTA: 0% on qualifying dividends (>=10%, 2yr+)"
+        source_section: "jurisdictions.ireland.verrechnungssteuer"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Web search confirms 0% for qualifying corporate holdings. Treaty protocol supports this."
+
+      - claim: "CH-HK CDTA: 0% dividends (>=10%), 10% portfolio"
+        source_section: "jurisdictions.hong_kong"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Web search confirms HK-CH CDTA with 0% for 10%+ holdings, 10% portfolio."
+
+      - claim: "CH-LI DTA in force since 2017"
+        source_section: "jurisdictions.liechtenstein.verrechnungssteuer"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Confirmed. CH-LI DTA entered into force 2017."
+
+      - claim: "No CH-IoM comprehensive DTA — full 35% Verrechnungssteuer applies"
+        source_section: "jurisdictions.isle_of_man"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Confirmed. No DTA between Switzerland and Isle of Man. Full 35% WHT applies."
+
+      - claim: "Singapore Section 13(8) requires >=15% headline rate in source jurisdiction; Swiss ~11.85% is below"
+        source_section: "jurisdictions.singapore.participation_exemption"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Correctly identifies that Swiss rate falls below Singapore's 15% threshold for Section 13(8) exemption."
+
+      - claim: "CH-Singapore DTA: dividends 5%/15%, interest 5%, royalties 5%"
+        source_section: "jurisdictions.singapore.treaty_rates"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Consistent with WHT matrix and general treaty rate references."
+
+    spot_checks:
+      - claim: "Swiss 35% Verrechnungssteuer on dividends, 0% on royalties, 0% on intercompany loan interest"
+        verified: true
+        source: "PwC Switzerland tax summaries, Swiss federal tax documentation"
+        notes: "Confirmed. Swiss WHT applies to dividends (35%) and bank deposit/bond interest (35%), but not to ordinary intercompany loans or royalties."
+
+      - claim: "Ireland participation exemption on foreign dividends from 1 Jan 2025"
+        verified: true
+        source: "Arthur Cox, Warren & Partners analysis"
+        notes: "Confirmed. Finance (No.2) Act 2023 introduced Ireland's participation exemption, effective for dividends on/after 1 Jan 2025."
+
+      - claim: "UK CIT 25% (19% small profits)"
+        verified: true
+        source: "PwC UK tax summaries"
+        notes: "Confirmed. UK main rate 25% from April 2023; 19% small profits rate for companies with profits under GBP 50K."
+
+      - claim: "CH-UAE DTA exists"
+        verified: true
+        source: "Swiss SIF documentation"
+        notes: "Confirmed. CH-UAE DTA signed 1992, renewed 2011, protocol amended 2022."
+
+      - claim: "Luxembourg SOPARFI requires comparable tax condition — Swiss ~11.85% meets ~8.5% minimum"
+        verified: true
+        source: "Deloitte Luxembourg tax guides"
+        notes: "Confirmed. Luxembourg participation exemption requires subsidiary to be subject to comparable tax (generally interpreted as >8.5% effective rate). Swiss ~11.85% qualifies."
+
+    consistency_with_other_analyses:
+      - issue: "Swiss-Ireland treaty dividend rate: Swiss outbound says 0% for >=10%/2yr+; WHT matrix says 0% for >=25%"
+        severity: LOW
+        details: >
+          The Swiss outbound file references 0% for >=10% holdings held 2+
+          years. The WHT matrix (switzerland > ireland) shows participation
+          threshold of 25%. The treaty itself has a 25% threshold for the 0%
+          rate under the standard article, but Swiss bilateral agreements
+          with EU-equivalent provisions may reduce to 0% for >=10%. Both are
+          arguably correct depending on which mechanism is used. Should be
+          clarified.
+
+      - issue: "CH-Singapore DTA rates consistent between Swiss outbound and WHT matrix"
+        severity: NONE
+        details: "Both files agree on 5%/15% dividends, 5% interest, 5% royalties."
+
+    logic_issues:
+      - issue: "IoM and Cayman correctly identified as toxic for CH-outbound dividends"
+        details: "Logic is sound — no DTA means full 35% Verrechnungssteuer. Recommendation to avoid these as direct Swiss shareholders is correct."
+
+    errors:
+      - "LOW: Swiss-Ireland participation threshold for 0% dividend WHT could be clarified (25% vs 10% depending on mechanism)."
+
+  # ===========================================================================
+  # analysis_wht_matrix.yaml
+  # ===========================================================================
+  analysis_wht_matrix.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    notes: >
+      Most comprehensive and accurate of the 4 files. Treaty existence flags
+      are correct. Specific WHT rates are generally accurate. One notable
+      error regarding US-Singapore treaty (correctly says no treaty, unlike
+      the US outbound file). The file correctly identifies zero-tax outbound
+      jurisdictions.
+
+    cross_reference_checks:
+      - claim: "US domestic WHT: 30% dividends, 30% interest, 30% royalties"
+        source_section: "usa.domestic_rates"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+
+      - claim: "Switzerland domestic WHT: 35% dividends, 35% bank/bond interest, 0% royalties"
+        source_section: "switzerland.domestic_rates"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+
+      - claim: "UK domestic: 0% dividends, 20% interest, 20% royalties"
+        source_section: "uk.domestic_rates"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+
+      - claim: "Ireland domestic: 25% dividends, 20% interest, 20% royalties"
+        source_section: "ireland.domestic_rates"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+
+      - claim: "US-Singapore: treaty_exists: false, 30% all categories"
+        source_section: "usa.treaties.singapore"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "CORRECT. No comprehensive US-Singapore income tax treaty exists. This contradicts the US outbound file."
+
+      - claim: "US-Malta: interest 10%, royalties 10%"
+        source_section: "usa.treaties.malta"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Correctly reflects the general 10% treaty rate for both."
+
+      - claim: "US-Georgia: treaty exists, 5% dividends, 5% interest, 5% royalties"
+        source_section: "usa.treaties.georgia"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "CORRECT. US-Georgia treaty exists (CIS successor). This contradicts the US outbound file."
+
+    spot_checks:
+      - claim: "CH-HK CDTA: dividends 0% (>=10%) / 10% portfolio; interest 0%; royalties 3%"
+        verified: true
+        source: "HK IRD CDTA rates table, PwC Switzerland WHT tables"
+        notes: "Confirmed. Royalties 3% under CDTA (reduced from HK's deemed profit basis of 4.95%)."
+
+      - claim: "Luxembourg domestic dividend WHT 15%; interest 0% (non-residents); royalties 0%"
+        verified: true
+        source: "PwC Luxembourg tax summaries"
+        notes: "Confirmed."
+
+      - claim: "Ireland-Switzerland treaty: dividends 5% participation (25% threshold)"
+        verified: true
+        source: "Irish Revenue treaty document"
+        notes: "Treaty Article 10 provides 5% rate for 25%+ holdings. Separate provisions may achieve 0% via Swiss bilateral arrangements."
+
+      - claim: "Netherlands conditional WHT 25.8% on payments to low-tax jurisdictions"
+        verified: true
+        source: "PwC Netherlands tax summaries"
+        notes: "Confirmed. Applies to interest and royalties paid to low-tax jurisdictions and in abusive situations."
+
+      - claim: "UK-Singapore royalties: 8% (some sources cite 10% post-MLI)"
+        verified: true
+        source: "Multiple treaty references"
+        notes: "File appropriately flags uncertainty. The rate may vary depending on MLI reservations."
+
+    consistency_with_other_analyses:
+      - issue: "US-Singapore treaty: WHT matrix says NO (correct); US outbound says YES (incorrect)"
+        severity: CRITICAL
+        details: "WHT matrix is the authoritative source here. US outbound file must be corrected."
+
+      - issue: "US-Georgia treaty: WHT matrix says YES (correct); US outbound says NO (incorrect)"
+        severity: HIGH
+        details: "WHT matrix is correct."
+
+      - issue: "Irish-Switzerland dividend participation threshold: WHT matrix says 25%, Swiss outbound says 10%"
+        severity: LOW
+        details: "See note in Swiss outbound section. Different mechanisms may yield different thresholds."
+
+    logic_issues: []
+
+    errors:
+      - "LOW: Some treaty entries lack specific source citations for individual rates."
+      - "LOW: IoM-Singapore treaty entry in WHT matrix may need verification (shows treaty_exists: true)."
+
+  # ===========================================================================
+  # analysis_structuring.yaml
+  # ===========================================================================
+  analysis_structuring.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    notes: >
+      Well-structured analysis with sound logic connecting tax data to
+      actionable recommendations. The three-structure approach (conservative,
+      balanced, aggressive) is pragmatic. Inherits the ~14% NCTI error from
+      the US outbound file but the structuring conclusions remain valid because
+      the directional analysis is correct (0% jurisdictions = full US top-up,
+      12.5%+ jurisdictions = partial/full FTC offset).
+
+    cross_reference_checks:
+      - claim: "Ireland 12.5% CIT, 10% KDB (increased from 6.25%)"
+        source_section: "operating_entities.primary_eu_opco"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Confirmed. KDB increased from 6.25% to 10% (effective from Oct 2023, not 2026 as implied)."
+
+      - claim: "Netherlands Innovation Box at 9%"
+        source_section: "ip_holding.alternative_ip_jurisdictions"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_netherlands.yaml ip_box rate: 9. Confirmed."
+
+      - claim: "Luxembourg IP box at 4.77%"
+        source_section: "ip_holding.alternative_ip_jurisdictions"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "tax_luxembourg.yaml ip_box rate: 4.77. Confirmed. Calculation: 23.87% * 20% = 4.774%."
+
+      - claim: "Malta IP box at 1.75%"
+        source_section: "ip_holding.alternative_ip_jurisdictions"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: MEDIUM
+        notes: "Plausible. Malta 35% * 5% (after 6/7ths refund on 35%) = 1.75% effective IP rate. Relies on refund mechanism applying to IP income."
+
+      - claim: "Swiss Zug patent box effective ~3.5-4%"
+        source_section: "operating_entities.swiss_entity"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: MEDIUM
+        notes: "Plausible range. Exact rate depends on cantonal patent box parameters and R&D super-deduction interaction."
+
+      - claim: "Section 1202 QSBS: 100% CGT exclusion on up to $10M gain, >5 years, C-corp, <$50M assets"
+        source_section: "exit_planning"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Standard QSBS requirements. Confirmed."
+
+      - claim: "FEIE $130,000 (2025)"
+        source_section: "founder_residency.critical_note"
+        matches_jurisdiction_file: true
+        matches_web: true
+        confidence: HIGH
+        notes: "Confirmed. FEIE for 2025 is approximately $130,000."
+
+    spot_checks:
+      - claim: "Ireland participation exemption on foreign dividends from 2025 — 5% holding, treaty country"
+        verified: true
+        source: "Irish Revenue, Arthur Cox analysis"
+        notes: "Confirmed. Finance (No.2) Act 2023, effective 1 Jan 2025."
+
+      - claim: "Ireland Section 626B: 0% CGT on disposal of 5%+ trading company shares held 12+ months"
+        verified: true
+        source: "Irish Revenue guidance"
+        notes: "Confirmed. Standard Irish participation exemption for capital gains."
+
+      - claim: "Switzerland — no CFC rules"
+        verified: true
+        source: "PwC Switzerland, OECD CFC rules comparison"
+        notes: "Confirmed. Switzerland is unique among OECD nations in having no CFC rules."
+
+      - claim: "Netherlands CFC rules: attribute passive income from entities with <9% statutory CIT"
+        verified: true
+        source: "PwC Netherlands tax summaries"
+        notes: "Confirmed. ATAD-based CFC rules with <9% threshold."
+
+      - claim: "Portugal declining CIT rate to 17% by 2028"
+        verified: true
+        source: "Portuguese government budget announcements"
+        notes: "Confirmed. Progressive reduction from 21% planned."
+
+    consistency_with_other_analyses:
+      - issue: "Uses ~14% NCTI rate throughout (inherited from US outbound)"
+        severity: MEDIUM
+        details: >
+          The correct rate is ~12.6% under OBBBA. However, the structuring
+          conclusions are not materially affected because: (a) the directional
+          analysis (low-tax = full US top-up, high-tax = FTC offset) remains
+          valid, and (b) the difference (12.6% vs 14%) does not change any
+          jurisdiction recommendations.
+
+      - issue: "Consistent with Swiss outbound on CH treaty rates"
+        severity: NONE
+        details: "Treaty rates used in structuring recommendations match Swiss outbound analysis."
+
+      - issue: "Consistent with WHT matrix on zero-tax jurisdictions"
+        severity: NONE
+        details: "Correctly identifies Cayman/BVI/IoM as problematic for US-parented structures."
+
+    logic_issues:
+      - issue: "Structure B (balanced) correctly identified as optimal for seed stage"
+        details: >
+          Logic is sound: Swiss HoldCo (no CFC, no exit tax, participation
+          exemption) + Irish OpCo (12.5% CIT, EU passporting, KDB) provides
+          the best balance of tax efficiency and regulatory compliance. The
+          reasoning flows correctly from the data in the jurisdiction files.
+
+      - issue: "Structure C (aggressive) appropriately flagged as higher risk"
+        details: >
+          Adding NL BV for IP and SG Pte for APAC treasury is logical but
+          the file correctly identifies the increased compliance cost and
+          transfer pricing complexity. The recommendation to defer Structure
+          C until post-Series A is sound.
+
+      - issue: "Founder residency analysis correctly notes US citizenship limitation"
+        details: >
+          The analysis correctly identifies that 0% CGT in Switzerland/Singapore
+          does not help US citizens (federal CGT still applies). QSBS is correctly
+          identified as the primary lever for US founders.
+
+    errors:
+      - "MEDIUM: Inherits ~14% NCTI rate error (correct: ~12.6%). Does not change structuring conclusions."
+      - "LOW: KDB increase described as 2026 change — actually effective from Oct 2023."
+      - "LOW: FDDEI rate cited as ~14% — should confirm this is consistent with 33.34% deduction * 21% = ~14%."
+
+# =============================================================================
+# CROSS-FILE CONSISTENCY SUMMARY
+# =============================================================================
+cross_file_consistency:
+  critical_issues:
+    - files: ["analysis_us_outbound.yaml", "analysis_wht_matrix.yaml"]
+      issue: "US-Singapore treaty existence"
+      resolution: "WHT matrix is CORRECT (no treaty). US outbound must be corrected."
+
+    - files: ["analysis_us_outbound.yaml", "analysis_wht_matrix.yaml"]
+      issue: "US-Georgia treaty existence"
+      resolution: "WHT matrix is CORRECT (treaty exists). US outbound must be corrected."
+
+  high_issues:
+    - files: ["all four files"]
+      issue: "NCTI effective rate cited as ~14% throughout"
+      resolution: >
+        Correct rate is ~12.6% (40% Section 250 deduction under OBBBA, not
+        33.34%). The 33.34% applies to FDDEI. All four files use the incorrect
+        ~14% figure consistently. Update all files.
+
+  medium_issues:
+    - files: ["analysis_us_outbound.yaml", "analysis_wht_matrix.yaml"]
+      issue: "US-Malta interest/royalty general treaty rates"
+      resolution: "WHT matrix correctly says 10%/10%. US outbound says 0%/0% (general). US outbound should be corrected."
+
+  low_issues:
+    - files: ["analysis_swiss_outbound.yaml", "analysis_wht_matrix.yaml"]
+      issue: "CH-Ireland dividend participation threshold (10% vs 25%)"
+      resolution: "Both may be correct under different mechanisms. Add clarifying note."
+
+# =============================================================================
+# OVERALL ASSESSMENT
+# =============================================================================
+overall_assessment:
+  summary: >
+    Three of the four files (Swiss outbound, WHT matrix, structuring) are
+    HIGH confidence and suitable for use as research references. The US
+    outbound file has MEDIUM confidence due to three factual errors (two
+    treaty existence errors and one rate calculation error) that need
+    correction before reliance. All four files share the ~14% NCTI rate
+    error which should be updated to ~12.6%. The structuring recommendations
+    remain sound despite the rate error because the directional analysis
+    (which jurisdictions provide FTC offset vs. which don't) is correct.
+
+  action_items:
+    - priority: CRITICAL
+      action: "Fix US-Singapore treaty claim in analysis_us_outbound.yaml — no treaty exists"
+    - priority: HIGH
+      action: "Fix US-Georgia treaty claim in analysis_us_outbound.yaml — treaty DOES exist"
+    - priority: HIGH
+      action: "Update NCTI effective rate from ~14% to ~12.6% across all four files (Section 250 deduction is 40%, not 33.34%)"
+    - priority: MEDIUM
+      action: "Correct US-Malta interest/royalty rates in analysis_us_outbound.yaml from 0% to 10% (general rate)"
+    - priority: LOW
+      action: "Clarify CH-Ireland participation threshold for 0% dividend WHT"
+    - priority: LOW
+      action: "Correct KDB rate change timing from '2026' to 'Oct 2023'"

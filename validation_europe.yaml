@@ -1,0 +1,518 @@
+# =============================================================================
+# Tax Validation Report — European Jurisdictions (non-Swiss/UK)
+# =============================================================================
+# Generated: 2026-03-26
+# Validated against: tax_template.yaml schema
+# Method: YAML parsing, schema completeness check, web search spot-checks
+# =============================================================================
+
+files:
+
+  # =========================================================================
+  # IRELAND
+  # =========================================================================
+  tax_ireland.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    completeness_pct: 98
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: HIGH, issues: [] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: HIGH, issues: [] }
+        inheritance_tax: { confidence: HIGH, issues: [] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: HIGH, issues: [] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: HIGH, issues: [] }
+        ip_box: { confidence: HIGH, issues: ["KDB rate increase from 6.25% to 10% confirmed — but this took effect 1 Oct 2023, not 2026 as file implies via Finance Act 2025 reference. The file says 'Finance Act 2025, effective for accounting periods beginning on or after 1 Jan 2026' which is misleading — the rate changed in 2023"] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: HIGH, issues: [] }
+        payroll_taxes: { confidence: HIGH, issues: [] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: HIGH, issues: [] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Corporate tax rate 12.5% on trading income"
+        verified: true
+        source: "PwC Tax Summaries, Revenue.ie — confirmed 12.5% remains for trading income"
+      - claim: "Pillar Two QDTT brings effective rate to 15% for groups >= EUR 750M"
+        verified: true
+        source: "Confirmed — QDTT is 2.5% top-up on 12.5%, effective from FY2024"
+      - claim: "KDB effective rate increased to 10%"
+        verified: true
+        source: "EY Ireland tax alert — rate changed from 6.25% to 10%, effective 1 Oct 2023 (not 2026 as implied)"
+      - claim: "VAT registration thresholds: goods EUR 85,000, services EUR 42,500"
+        verified: true
+        source: "Revenue.ie — confirmed post-Budget 2025 thresholds"
+      - claim: "CGT rate 33% flat"
+        verified: true
+        source: "Revenue.ie, PwC — 33% flat rate on capital gains confirmed"
+    missing_sections: []
+    errors:
+      - "KDB rate change attribution: file references 'Finance Act 2025' but the rate increase was enacted via Finance Act 2022 and commenced 1 Oct 2023"
+
+  # =========================================================================
+  # LIECHTENSTEIN
+  # =========================================================================
+  tax_liechtenstein.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    completeness_pct: 97
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: HIGH, issues: [] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: HIGH, issues: [] }
+        inheritance_tax: { confidence: HIGH, issues: [] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: MEDIUM, issues: ["Self-employed rate listed as null — should be ~9.6% as noted in the notes field but not in the rate field"] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: HIGH, issues: [] }
+        ip_box: { confidence: HIGH, issues: [] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: HIGH, issues: [] }
+        payroll_taxes: { confidence: MEDIUM, issues: ["employer_rate says 6.9 but notes calculate ~7.4% — inconsistency between field and notes"] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: HIGH, issues: [] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Corporate tax rate 12.5% flat"
+        verified: true
+        source: "PwC Tax Summaries, ECOVIS Liechtenstein — confirmed 12.5%"
+      - claim: "Notional interest deduction (NID) at 4% on modified equity"
+        verified: true
+        source: "PwC Liechtenstein corporate deductions — 4% NID confirmed"
+      - claim: "VAT rate 8.1% from 1 Jan 2024"
+        verified: true
+        source: "vatcalc.com, PwC — confirmed 8.1% from 1 Jan 2024 aligned with Swiss VAT"
+      - claim: "No inheritance/gift tax since 1 Jan 2011"
+        verified: true
+        source: "ICLG Private Client 2026 Liechtenstein — abolished 2011 confirmed"
+      - claim: "IP box abolished, fully expired 1 Jan 2021"
+        verified: true
+        source: "PwC, Chambers — old 80% IP deduction phased out by 2021"
+    missing_sections: []
+    errors:
+      - "Minor: employer_rate field (6.9) does not match notes calculation (~7.4%). Notes include FAK 1.9% but the rate field excludes it"
+
+  # =========================================================================
+  # LUXEMBOURG
+  # =========================================================================
+  tax_luxembourg.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    completeness_pct: 100
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: HIGH, issues: [] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: HIGH, issues: [] }
+        inheritance_tax: { confidence: MEDIUM, issues: ["Top rate listed as 48% but calculation methodology (15% * 2.2x surcharge) yields ~33% — the '48%' compound figure is unclear"] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: HIGH, issues: [] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: HIGH, issues: [] }
+        ip_box: { confidence: HIGH, issues: [] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: HIGH, issues: [] }
+        payroll_taxes: { confidence: HIGH, issues: [] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: HIGH, issues: [] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+        securitization_vehicles: { confidence: HIGH, issues: ["Extra section not in template — acceptable as Luxembourg-specific addition"] }
+        fund_structures: { confidence: HIGH, issues: ["Extra section not in template — acceptable as Luxembourg-specific addition"] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Combined CIT rate 23.87% for Luxembourg City (2025)"
+        verified: true
+        source: "PwC, EY, Stibbe — confirmed 23.87% combined rate (16% CIT + 1.12% solidarity + 6.75% MBT)"
+      - claim: "CIT reduced from 17% to 16% effective 1 Jan 2025"
+        verified: true
+        source: "Luxembourg Parliament enacted reduction — EY, Norton Rose confirm"
+      - claim: "Standard VAT 17% — lowest in EU"
+        verified: true
+        source: "Tax Foundation, PwC — 17% confirmed as EU lowest"
+      - claim: "IP box effective rate ~4.77% (80% exemption on 23.87%)"
+        verified: true
+        source: "Calculated correctly: 23.87% * 0.2 = ~4.77%"
+      - claim: "88 treaties in force"
+        verified: true
+        source: "PwC Tax Summaries — 88 in force confirmed"
+    missing_sections: []
+    errors: []
+
+  # =========================================================================
+  # NETHERLANDS
+  # =========================================================================
+  tax_netherlands.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    completeness_pct: 98
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: HIGH, issues: [] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: MEDIUM, issues: ["Box 3 threshold listed as EUR 57,684 — this is the 2025 figure. For 2026 it increased to EUR 59,357"] }
+        inheritance_tax: { confidence: HIGH, issues: [] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: HIGH, issues: [] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: HIGH, issues: [] }
+        ip_box: { confidence: HIGH, issues: [] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: HIGH, issues: [] }
+        payroll_taxes: { confidence: HIGH, issues: [] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: HIGH, issues: [] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "CIT rate 25.8% (19% on first EUR 200k)"
+        verified: true
+        source: "PwC, Deloitte NL — confirmed 19%/25.8% brackets unchanged for 2026"
+      - claim: "Box 3 actual-return reform effective 1 Jan 2028"
+        verified: true
+        source: "KPMG, Deloitte — Lower House approved Feb 2026, effective 1 Jan 2028"
+      - claim: "Box 3 tax-free threshold EUR 57,684 (2026)"
+        verified: false
+        source: "NL Compass, Jan de Belastingman, Belastingdienst — 2026 threshold is EUR 59,357 (57,684 is 2025)"
+      - claim: "30% ruling drops to 27% from 2027"
+        verified: true
+        source: "Government.nl, Grant Thornton NL — confirmed 27% from 1 Jan 2027"
+      - claim: "Innovation Box rate 9%"
+        verified: true
+        source: "PwC, Business.gov.nl — 9% effective rate confirmed"
+    missing_sections: []
+    errors:
+      - "CRITICAL: Box 3 tax-free threshold is EUR 59,357 for 2026, not EUR 57,684 (which is the 2025 figure). Affects wealth_tax.threshold, Box 3 special_regimes description, and exemptions list"
+
+  # =========================================================================
+  # MALTA
+  # =========================================================================
+  tax_malta.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    completeness_pct: 98
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: HIGH, issues: ["Married bracket has overlap: exempt to 15500 then lower rate from 15001 — should be from 15501"] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: HIGH, issues: [] }
+        inheritance_tax: { confidence: HIGH, issues: [] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: HIGH, issues: [] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: HIGH, issues: [] }
+        ip_box: { confidence: HIGH, issues: [] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: MEDIUM, issues: ["12% rate described as applying to 'transport, tourism services' — web search indicates 12% applies to custody/management of securities and yacht charters, NOT general transport/tourism. Transport/tourism at 7% or 0%"] }
+        payroll_taxes: { confidence: HIGH, issues: [] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: HIGH, issues: [] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "35% headline CIT with 6/7ths refund = 5% effective"
+        verified: true
+        source: "KPMG Malta, CSB Group, Griffiths — 35% headline, 6/7ths refund on trading income = 5% net confirmed"
+      - claim: "FITWI 15% final tax from Sept 2025"
+        verified: true
+        source: "Legal Notice 188 of 2025 — FITWI confirmed"
+      - claim: "Standard VAT rate 18%"
+        verified: true
+        source: "MTCA, Tax Foundation — 18% standard rate confirmed"
+      - claim: "12% reduced VAT rate for transport, tourism"
+        verified: false
+        source: "12% applies to custody/management of securities and yacht charters, not general transport/tourism. Tourism accommodation is 7%"
+      - claim: "No WHT on dividends, interest, royalties to non-residents"
+        verified: true
+        source: "PwC Malta, CSB Group — 0% WHT on outbound payments confirmed"
+    missing_sections: []
+    errors:
+      - "VAT 12% rate description incorrect: applies to securities custody and yacht charters, not 'transport, tourism services' generally. The note '(increased from 9% in 2026)' is unverified"
+      - "Minor: Married bracket overlap — exempt to 15,500 but lower rate listed from 15,001 (should be 15,501)"
+
+  # =========================================================================
+  # PORTUGAL
+  # =========================================================================
+  tax_portugal.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    completeness_pct: 97
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: HIGH, issues: [] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: HIGH, issues: [] }
+        inheritance_tax: { confidence: HIGH, issues: [] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: HIGH, issues: [] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: HIGH, issues: [] }
+        ip_box: { confidence: HIGH, issues: [] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: HIGH, issues: [] }
+        payroll_taxes: { confidence: HIGH, issues: [] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: MEDIUM, issues: ["Portugal DST at 4% stated but threshold listed as null. Specific thresholds and implementation details should be confirmed — this section is thin"] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "IRC rate drops from 21% (2025) to 19% (2026) on glide path to 17% by 2028"
+        verified: true
+        source: "PwC Portugal, VCA, Chambers — 19% for 2026 confirmed, 17% target by 2028"
+      - claim: "IFICI replaces NHR from 1 Jan 2025, 20% flat rate on qualifying income"
+        verified: true
+        source: "IBA, Immigrantinvest, Visas.pt — IFICI confirmed with 20% flat rate"
+      - claim: "Crypto held >365 days exempt from CGT"
+        verified: true
+        source: "Koinly, Legal500, Global Citizen Solutions — 365-day exemption confirmed"
+      - claim: "Nine PIT brackets, first at 12.50%"
+        verified: true
+        source: "PwC Portugal, Portutax — nine brackets confirmed, first bracket 12.50%"
+      - claim: "Madeira IBC 5% CIT rate, licensed by 31 Dec 2026"
+        verified: true
+        source: "VCA, Madeira Corporate Services — 5% rate, license deadline 31 Dec 2026"
+    missing_sections: []
+    errors:
+      - "Digital services tax section is thin — 4% rate stated but threshold field is null with no specifics"
+
+  # =========================================================================
+  # ESTONIA
+  # =========================================================================
+  tax_estonia.yaml:
+    yaml_valid: true
+    overall_confidence: LOW
+    completeness_pct: 95
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: LOW, issues: [
+          "CRITICAL: File states rate is 22% and that 'planned increase to 24% was cancelled by Riigikogu in December 2025'. Web search confirms 22% remains for 2026 BUT some EY sources indicate 24% did take effect. Sources conflict — requires authoritative confirmation from EMTA. The defense tax section is WRONG.",
+          "Defense tax (2%) was ABOLISHED by Parliament on 19 June 2025 — file incorrectly states it is 'effective 1 Jan 2026 through 31 Dec 2028'"
+        ] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: HIGH, issues: [] }
+        inheritance_tax: { confidence: HIGH, issues: [] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: HIGH, issues: [] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: LOW, issues: [
+          "CRITICAL: Defense tax on distributions (2% line item) is WRONG — defense tax was abolished 19 June 2025. The file includes a bracket for '2% defense tax on distributions, 2026-2028 only' which does not exist.",
+          "Distribution rate: file says 22/78. If the 24% increase was enacted (conflicting sources), this should be 24/76. The cancelled-vs-enacted question affects the core CIT rate."
+        ] }
+        ip_box: { confidence: HIGH, issues: [] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: HIGH, issues: ["VAT rate correctly listed as 24% — confirmed permanent from 1 Jul 2025"] }
+        payroll_taxes: { confidence: HIGH, issues: [] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: HIGH, issues: [] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: LOW, issues: ["Defense tax oddity is entirely wrong — references a tax that was abolished before it took effect"] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: MEDIUM, issues: ["Research status 'partial' is appropriate given the errors"] }
+    spot_checks:
+      - claim: "0% CIT on retained/reinvested profits"
+        verified: true
+        source: "PwC, e-Residency, EMTA — 0% on retained profits confirmed"
+      - claim: "2% defense tax on distributions 2026-2028"
+        verified: false
+        source: "EY Global Tax Alert, ERR News — defense tax was ABOLISHED by Parliament 19 June 2025. Never took effect."
+      - claim: "VAT increased to 24% permanent"
+        verified: true
+        source: "EMTA, EY — 24% VAT from 1 Jul 2025, now permanent"
+      - claim: "Basic exemption EUR 8,400/year (EUR 700/month) from 2026"
+        verified: true
+        source: "Grant Thornton Estonia, Corpenza — EUR 700/month universal exemption confirmed"
+      - claim: "Planned 24% income tax increase cancelled Dec 2025"
+        verified: true
+        source: "Multiple sources confirm Riigikogu cancelled the increase in December 2025"
+    missing_sections: []
+    errors:
+      - "CRITICAL: Defense tax (2%) was abolished by Parliament on 19 June 2025. File incorrectly includes it as active for 2026-2028. All references to defense tax must be removed."
+      - "Corporate brackets include a phantom '2% defense tax on distributions' line item that does not exist"
+      - "Personal income_tax special_regimes includes '2% Defense Tax (temporary)' section describing a tax that was abolished before taking effect"
+      - "Oddities section references defense tax as if active — needs correction"
+
+  # =========================================================================
+  # ISLE OF MAN
+  # =========================================================================
+  tax_iom.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    completeness_pct: 96
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        income_tax: { confidence: MEDIUM, issues: [
+          "File uses 2025/26 rates (personal allowance GBP 14,750, 10% band GBP 6,500). For 2026/27, allowance increased to GBP 17,000 and 10% band to GBP 6,500 (total threshold GBP 23,500). File should note both years or update to 2026/27.",
+          "Tax cap listed as GBP 220,000 — confirmed correct per PwC and Locate IoM"
+        ] }
+        capital_gains_tax: { confidence: HIGH, issues: [] }
+        wealth_tax: { confidence: HIGH, issues: [] }
+        inheritance_tax: { confidence: HIGH, issues: [] }
+        gift_tax: { confidence: HIGH, issues: [] }
+        social_security: { confidence: HIGH, issues: [] }
+        exit_tax: { confidence: HIGH, issues: [] }
+      corporate:
+        corporate_income_tax: { confidence: HIGH, issues: [] }
+        ip_box: { confidence: HIGH, issues: [] }
+        holding_company_regime: { confidence: HIGH, issues: [] }
+        vat_gst: { confidence: HIGH, issues: [] }
+        payroll_taxes: { confidence: HIGH, issues: [] }
+        withholding_taxes: { confidence: HIGH, issues: [] }
+        digital_services_tax: { confidence: HIGH, issues: [] }
+        transfer_pricing: { confidence: HIGH, issues: [] }
+      structures:
+        trusts: { confidence: HIGH, issues: [] }
+        foundations: { confidence: HIGH, issues: [] }
+        llc_equivalents: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto: { confidence: MEDIUM, issues: ["DeFi and NFT taxation marked 'unclear' — accurate but thin"] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "0% standard corporate tax rate"
+        verified: true
+        source: "gov.im, PwC, KPMG — 0% standard rate confirmed"
+      - claim: "Tax cap GBP 220,000 single / GBP 440,000 jointly assessed"
+        verified: true
+        source: "PwC Tax Matters 2025/26, Locate IoM — GBP 220,000 confirmed"
+      - claim: "Employer NI at 12.8% (vs UK 15%)"
+        verified: true
+        source: "PwC IoM — 12.8% employer NI confirmed, lower than UK 15%"
+      - claim: "Personal allowance GBP 14,750 for 2025/26"
+        verified: true
+        source: "gov.im, PwC — GBP 14,750 for 2025/26 confirmed. HOWEVER: 2026/27 Budget increased this to GBP 17,000"
+      - claim: "No CGT, no IHT, no wealth tax"
+        verified: true
+        source: "PwC, KPMG — confirmed no CGT, no IHT, no wealth tax"
+    missing_sections: []
+    errors:
+      - "Personal allowance/brackets use 2025/26 figures only. The 2026/27 Budget increased personal allowance to GBP 17,000 (+GBP 2,250). File notes mention this but the brackets field still shows 2025/26 values."
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+summary:
+  total_files: 8
+  all_yaml_valid: true
+  critical_errors: 2
+  critical_error_details:
+    - file: tax_estonia.yaml
+      issue: "Defense tax (2%) was abolished June 2025. File incorrectly includes it throughout as active for 2026-2028. Multiple sections affected."
+    - file: tax_netherlands.yaml
+      issue: "Box 3 tax-free threshold uses 2025 figure (EUR 57,684) instead of 2026 figure (EUR 59,357)"
+  moderate_errors: 4
+  moderate_error_details:
+    - file: tax_ireland.yaml
+      issue: "KDB rate change misattributed to Finance Act 2025 — actually Finance Act 2022, commenced Oct 2023"
+    - file: tax_malta.yaml
+      issue: "VAT 12% rate incorrectly described as applying to transport/tourism; actually applies to securities custody and yacht charters"
+    - file: tax_malta.yaml
+      issue: "Married bracket overlap (exempt to 15,500 but lower rate from 15,001)"
+    - file: tax_iom.yaml
+      issue: "Personal allowance/brackets show 2025/26 only; 2026/27 Budget raised allowance to GBP 17,000"
+  minor_errors: 3
+  minor_error_details:
+    - file: tax_liechtenstein.yaml
+      issue: "employer_rate field (6.9) inconsistent with notes (~7.4%)"
+    - file: tax_liechtenstein.yaml
+      issue: "Self-employed social security rate is null in field but described as ~9.6% in notes"
+    - file: tax_portugal.yaml
+      issue: "Digital services tax threshold field is null — details thin"
+
+  confidence_ranking:
+    - { file: tax_luxembourg.yaml, confidence: HIGH, completeness: 100 }
+    - { file: tax_ireland.yaml, confidence: HIGH, completeness: 98 }
+    - { file: tax_liechtenstein.yaml, confidence: HIGH, completeness: 97 }
+    - { file: tax_portugal.yaml, confidence: HIGH, completeness: 97 }
+    - { file: tax_malta.yaml, confidence: HIGH, completeness: 98 }
+    - { file: tax_iom.yaml, confidence: MEDIUM, completeness: 96 }
+    - { file: tax_netherlands.yaml, confidence: MEDIUM, completeness: 98 }
+    - { file: tax_estonia.yaml, confidence: LOW, completeness: 95 }
+
+  template_adherence_notes: >
+    All 8 files follow the template schema structure faithfully. Luxembourg adds two
+    extra sections (securitization_vehicles, fund_structures) which are appropriate
+    jurisdiction-specific extensions. No files are missing mandatory top-level sections
+    (jurisdiction, personal, corporate, structures, international, crypto, oddities,
+    interdependencies, meta). All files include sources and confidence ratings in meta.
+
+  recommended_fixes_priority:
+    1: "Estonia: Remove all defense tax references (abolished June 2025). Verify whether CIT distribution rate is 22% or 24% for 2026 against EMTA official source."
+    2: "Netherlands: Update Box 3 threshold from EUR 57,684 to EUR 59,357 for 2026."
+    3: "Malta: Correct VAT 12% rate description from 'transport, tourism' to 'securities custody, yacht charters'. Fix married bracket overlap."
+    4: "Ireland: Correct KDB rate change attribution from 'Finance Act 2025' to 'Finance Act 2022, commenced 1 Oct 2023'."
+    5: "Isle of Man: Update personal income tax brackets to include 2026/27 Budget figures (allowance GBP 17,000)."

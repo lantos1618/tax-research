@@ -1,0 +1,544 @@
+# =============================================================================
+# Tax Reference — South Dakota (State Level)
+# =============================================================================
+# Federal taxes (income, estate, gift, FATCA, CFC, etc.) are separate.
+# See tax_usa_federal.yaml for federal-level obligations.
+# South Dakota ranks #2 on the 2026 State Tax Competitiveness Index (Tax Foundation).
+# #1 trust jurisdiction in the US — $814B+ in trust assets (YE 2024).
+# =============================================================================
+
+jurisdiction:
+  name: "United States — South Dakota"
+  iso: "US-SD"
+  type: state
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: "Domicile-based; physical presence in state with intent to remain. No statutory day-count test at state level. For trust situs, requires at least one qualified trustee in SD."
+  residency_days_threshold: null  # no state-level day-count threshold
+  territorial_vs_worldwide: "n/a — no state income tax, so the question is moot"
+  notes: >
+    South Dakota is one of only two US states (alongside Wyoming) that impose no
+    individual income tax, no corporate income tax, and no gross receipts tax. State
+    revenue relies on sales tax (4.2%), property taxes, and the bank franchise tax
+    (6% on financial institution net income). South Dakota is the #1 trust
+    jurisdiction in the United States — $814B in trust assets at year-end 2024,
+    growing ~$100B+/yr. Abolished the rule against perpetuities in 1983, enabling
+    true perpetual dynasty trusts. Premier DAPT jurisdiction. Only state ranked
+    first-tier across all three DAPT comparison categories. Mandates automatic
+    perpetual sealing of trust court records.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []  # no state income tax
+    exempt_threshold: null
+    special_regimes: []
+    notes: "South Dakota imposes no state income tax on any form of income — wages, self-employment, retirement, Social Security, investment income, capital gains. All zero. Constitutional amendment would be required to impose one."
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null  # no state-level distinction
+    crypto_treatment: "no state tax — see usa_federal for federal treatment (property)"
+    real_estate: "no state capital gains tax; federal taxes still apply"
+    exemptions: []
+    loss_offset: "n/a — no state income tax"
+    notes: "Zero state-level capital gains tax. Federal capital gains taxes still apply."
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No state wealth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      South Dakota imposes no state inheritance tax and no state estate tax.
+      Federal estate tax still applies — see usa_federal. Combined with perpetual
+      dynasty trusts, assets can pass through generations indefinitely with no
+      state-level transfer tax at any point.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No state gift tax. Federal gift tax applies — see usa_federal."
+
+  social_security:
+    employee_rate: "see usa_federal"
+    self_employed_rate: "see usa_federal"
+    cap: "see usa_federal"
+    notes: "No state-level social security equivalent. Federal FICA/SE tax applies — see usa_federal."
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No state exit tax. Federal expatriation tax rules are separate — see usa_federal."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0
+    effective_rate_range: "0%"
+    small_business_rate: 0
+    brackets: []
+    notes: >
+      South Dakota imposes no corporate income tax, no franchise tax (except on
+      banks/financial institutions), and no gross receipts tax. LLCs pay only a
+      $50 annual report fee (online) or $65 (paper). LLC formation fee is $150
+      (online). Annual report due on the first day of the anniversary month of
+      formation. No entity-level business tax of any kind for non-financial
+      companies.
+
+  bank_franchise_tax:
+    # Not in template but critical for South Dakota — applies only to financial institutions
+    applies: true
+    rate: 6.0  # percent of net income
+    scope: "Banks, savings and loans, production credit associations organized under US or SD law and located/doing business in SD"
+    notes: >
+      Every financial institution regularly engaged in business in South Dakota
+      must file a bank franchise tax return. Rate is 6% of net income. This is
+      the ONLY business-level income-type tax in South Dakota and applies
+      exclusively to financial institutions. Relevant for the entity if seeking
+      a SD banking charter — the 6% franchise tax would apply.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "No IP box regime. Moot given zero corporate income tax."
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: "No specific holding company regime. Zero corporate tax makes SD attractive for holding structures regardless."
+
+  vat_gst:
+    standard_rate: 4.2
+    reduced_rates: []  # SD does NOT exempt groceries, clothing, or most categories
+    registration_threshold: 100000  # USD gross sales (economic nexus, South Dakota v. Wayfair threshold)
+    digital_services: >
+      SaaS is TAXABLE in South Dakota — classified as a product transferred
+      electronically. Full 4.2% state rate applies plus applicable municipal
+      tax (1-2%). Combined rate can reach 6.2%+. Destination sourcing: tax based
+      on where the customer receives the product/service. Economic nexus
+      threshold: $100,000 in gross revenue from SD sales in the previous or
+      current calendar year.
+    notes: >
+      State sales tax is 4.2% (reduced from 4.5% effective July 1, 2023 via
+      HB 1137; reduced rate effective through June 30, 2027). Municipalities may
+      impose additional sales tax of 1-2%, bringing combined rates to 4.2-6.2%.
+      Average combined state+local rate is 6.11%. SD has 290 local tax
+      jurisdictions. NOTE: South Dakota is the landmark Wayfair state — South
+      Dakota v. Wayfair (2018) established economic nexus for remote sellers
+      nationwide. SD does NOT exempt groceries, clothing, or most consumer
+      staples from sales tax (one of few states taxing groceries at the full rate).
+      A 1% municipal gross receipts tax (MGRT) also applies to specific
+      categories like alcohol and lodging within taxing cities.
+
+      PENDING LEGISLATION (March 2026): SD legislature considering a trade —
+      higher sales taxes in exchange for lower property taxes. Monitor outcomes.
+
+  payroll_taxes:
+    employer_rate: null  # no state employer payroll tax beyond unemployment
+    notes: >
+      No state income tax withholding. Employers must pay: (1) Reemployment
+      Assistance (unemployment insurance): 0% to 9.5% on the first $15,000 per
+      employee per calendar year; new employer rate is 1.2% (construction: 6%).
+      Specific rate depends on experience rating — employers receive an annual
+      Experience-Rating Notice. (2) Workers' compensation: not mandatory but
+      recommended; private insurance market. Federal payroll taxes (FICA) apply
+      separately — see usa_federal.
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: "see usa_federal"
+    notes: "No state-level withholding taxes on dividends, interest, or royalties. Federal withholding rules apply — see usa_federal."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No state digital services tax. SaaS is taxed under the general sales tax (see vat_gst above)."
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: "No state transfer pricing rules. Moot given zero corporate income tax. Federal TP rules apply — see usa_federal."
+
+# ---------------------------------------------------------------------------
+# PROPERTY TAX
+# ---------------------------------------------------------------------------
+property_tax:
+  applies: true
+  effective_rate_owner_occupied: 0.99  # percent of market value (Tax Foundation)
+  county_average: 1.28  # percent of assessed fair market value
+  median_annual: 1620  # USD, on median home value of $126,200
+  assessment_basis: "Full and true value (market value) for all classes of property"
+  notes: >
+    Property taxes are determined locally by county and municipality — rates vary
+    significantly by location (roughly 1-3% of market value, most around 2%).
+    Critically, South Dakota does NOT tax tangible personal property or business
+    inventory via property tax, and all classes of real property are taxed
+    uniformly (no split roll). This is a competitive advantage noted by Tax
+    Foundation. There is no state-level property tax; it is entirely local.
+
+    PENDING: 2026 legislative proposals to trade higher sales taxes for lower
+    property taxes. A ballot measure may also appear. Monitor.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent — no state income tax on trust income regardless of structure"
+    notes: >
+      South Dakota is the #1 trust jurisdiction in the United States. $814B in
+      trust assets at year-end 2024, growing ~16% annually over the past decade.
+      At current trajectory, will exceed $1 trillion by year-end 2026.
+
+      KEY TRUST FEATURES:
+
+      1. DYNASTY TRUSTS (PERPETUAL): Rule against perpetuities abolished in 1983.
+         Trusts can exist in perpetuity — no maximum duration. SD is one of only
+         three states (with Delaware and New Hampshire) whose statutory repeal is
+         fully aligned with the state constitution, satisfying IRS requirements.
+         Ranked #1 dynasty trust state for nine consecutive years.
+
+      2. DOMESTIC ASSET PROTECTION TRUSTS (DAPTs): Among the strongest in the US.
+         Codified in SDCL Chapter 55-16 ("Qualified Dispositions in Trust"). Must
+         be irrevocable, incorporate SD law, contain spendthrift clause, and have
+         at least one qualified SD trustee. 2-year creditor lookback period
+         (may be abbreviated to 6 months). Neither grantor nor trust property need
+         be physically in SD. No limit on transfer amount. Child support/alimony
+         are NOT exception creditors unless awarded prior to the transfer. SD courts
+         have exclusive jurisdiction over DAPT actions. Only state ranked first-tier
+         in all three DAPT comparison categories.
+
+      3. DIRECTED TRUSTS: One of the first and highest-rated directed trust
+         statutes. Allows appointment of investment advisors, distribution advisors,
+         and trust protectors who direct the administrative trustee. Provides maximum
+         flexibility and control while maintaining fiduciary framework.
+
+      4. TRUST DECANTING: Ranked #1 nationally. Very few limitations on moving
+         assets from one irrevocable trust to another. Can be done without notice
+         to beneficiaries. Trust protector can be empowered to facilitate decanting.
+
+      5. SILENT (QUIET) TRUSTS: Trustor can restrict and even conceal the existence
+         of a trust and all information about it from beneficiaries. Unique among
+         US states in the breadth of information that can be withheld.
+
+      6. PRIVACY: Only state with state-mandated, automatic perpetual sealing of
+         court records regarding trusts. Court filings and orders are sealed if
+         requested by a living trustor, fiduciary, or beneficiary, and remain
+         sealed in perpetuity.
+
+      7. SPECIAL PURPOSE ENTITIES (SPEs): SD LLC or corporation established to
+         direct an administrative trustee. Can serve as Protector, Investment
+         Advisor, or Distribution Advisor. Classified as unregulated entity —
+         excluded from SD Division of Banking regulatory requirements. Avoids
+         estate tax inclusion issues when properly structured.
+
+      No state income tax on trust income. No state capital gains tax on trust
+      assets. No state estate or inheritance tax on trust distributions.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: "South Dakota does not have a private foundation statute. Use LLC or trust structures instead. Federal private foundation rules apply to 501(c)(3) entities — see usa_federal."
+
+  llc_equivalents:
+    name: "LLC"
+    pass_through_available: true
+    notes: >
+      South Dakota LLC formation: $150 online ($165 paper). Annual report: $50
+      online ($65 paper), due on first day of anniversary month. No franchise tax,
+      no corporate income tax, no gross receipts tax. Pass-through by default
+      (income flows to members). Can elect S-corp or C-corp treatment for federal
+      purposes. Perpetual duration. Registered agent required in SD.
+
+# ---------------------------------------------------------------------------
+# BANKING CHARTER AVAILABILITY
+# ---------------------------------------------------------------------------
+banking_charter:
+  trust_company_charter:
+    available: true
+    types:
+      - type: "Public Trust Company"
+        description: "Solicits and accepts public accounts; resembles traditional bank trust department"
+        min_capital: 200000  # USD, or level deemed appropriate by Director
+        application_fee: 5000  # nonrefundable
+        requirements:
+          - "Fingerprint-based criminal background investigation for management"
+          - "Credit report and litigation report for management"
+          - "Must maintain office space in SD"
+          - "At least 2 quarterly board meetings with quorum physically in SD annually"
+          - "At least 1 trust officer or key employee providing services in SD"
+          - "$1M Directors & Officers insurance"
+          - "$1M financial institution bond"
+        timeline: "6-9 months from application submission"
+        ongoing_fee: "7 cents per $10,000 of total trust AUM/AUA/AUC (annual supervisory fee)"
+      - type: "Private Trust Company"
+        description: "Limited to management of private assets, usually for a single family lineage"
+        min_capital: 200000  # USD, or level deemed appropriate by Director
+        application_fee: 5000  # nonrefundable
+        requirements:
+          - "Name-based criminal background investigation for management"
+          - "Credit report and litigation report for management"
+          - "$1M Directors & Officers insurance"
+          - "$1M financial institution bond"
+          - "Less stringent physical presence requirements than public trust companies"
+        timeline: "6-9 months from application submission"
+    regulator: "South Dakota Division of Banking (dlr.sd.gov/banking)"
+    notes: >
+      SD has ~100 chartered trust companies. The trust company industry is a
+      major economic driver for the state — the legislature actively cultivates
+      trust-friendly laws. Private trust companies are excluded from certain
+      Division of Banking regulatory requirements. SPEs (Special Purpose Entities)
+      established to direct trust administration are also classified as
+      unregulated and excluded from Division of Banking oversight.
+
+  bank_charter:
+    available: true
+    notes: >
+      Traditional state-chartered banks regulated by SD Division of Banking.
+      Subject to 6% bank franchise tax on net income. SD does not have a
+      special-purpose depository institution (SPDI) charter like Wyoming.
+      For crypto/digital asset custody, a trust company charter is the
+      more typical path in SD.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: "see usa_federal"
+  crs_participating: "see usa_federal"
+  fatca_iga: "see usa_federal"
+  cfc_rules:
+    applies: "see usa_federal"
+    threshold: "see usa_federal"
+    notes: "CFC rules are federal. No state-level CFC regime. See usa_federal."
+  permanent_establishment:
+    definition: "see usa_federal"
+    digital_pe: false
+    notes: "PE concept operates at federal level. SD has economic nexus for sales tax ($100K — the Wayfair standard) but no income tax PE."
+  substance_requirements: >
+    No formal substance requirements at state level (no income tax to protect
+    against). SD LLC requires a registered agent with a SD address. No requirement
+    for in-state employees, office, or directors (except for trust companies which
+    have specific physical presence requirements). Federal substance requirements
+    may apply for treaty benefits — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Virtual currencies classified as 'monetary value' under SDCL Chapter 51A-17; money transmitter license required for transmission"
+  mining_taxation: "No state income tax on mining revenue. Federal rules apply — see usa_federal."
+  staking_taxation: "No state income tax on staking rewards. Federal rules apply — see usa_federal."
+  defi_taxation: "No state income tax. Federal treatment applies — see usa_federal."
+  nft_taxation: "No state income tax. Potential sales tax if classified as product transferred electronically."
+  reporting_requirements: "No state-level crypto reporting. Federal Form 8949 and broker reporting rules apply — see usa_federal."
+  travel_rule_implemented: "see usa_federal"
+  notes: >
+    South Dakota is not as crypto-forward as Wyoming legislatively, but the
+    zero income tax and trust infrastructure make it attractive for digital asset
+    wealth planning. Key developments:
+
+    - SDCL 51A-17: Virtual currencies are "monetary value" — transmission
+      requires money transmitter license
+    - SB 58 (2024): Licensees transmitting virtual currency must hold like-kind
+      virtual currencies in the same amount owed to consumers (not just USD
+      deposits)
+    - 172 crypto kiosks across SD operated by 10 licensed operators
+    - 2026 legislation pending: Bills to authorize seizure of digital currency
+      in criminal investigations (AG-proposed), and additional virtual currency
+      regulation advancing through legislature
+    - HB 1155 (2026, proposed): Would allow State Investment Council to allocate
+      up to 10% of public funds into Bitcoin
+
+    No SPDI-equivalent charter. Trust company charter is the path for digital
+    asset custody in SD. Bank franchise tax (6%) would apply to any SD-chartered
+    financial institution handling crypto.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "No state income tax — individual or corporate — and no gross receipts tax"
+    impact: positive
+    relevance: "Pass-through LLC/trust income bears zero state tax. Only federal taxes apply. One of only two states (with Wyoming) in this position."
+
+  - description: "#1 trust jurisdiction in the US — $814B+ in trust assets, growing toward $1T"
+    impact: positive
+    relevance: >
+      SD's trust industry is a legislative priority. Laws are continually
+      strengthened. Political risk of trust-hostile legislation is near zero —
+      the trust industry is a major employer and revenue source for the state.
+      the entity wealth structuring and client offerings benefit from SD situs.
+
+  - description: "Perpetual dynasty trusts — no rule against perpetuities (abolished 1983)"
+    impact: positive
+    relevance: >
+      Assets can remain in trust indefinitely, compounding without state income
+      tax, without estate/inheritance tax at each generation, and with perpetual
+      court record sealing. Combined with DAPT provisions, this is the most
+      powerful trust jurisdiction in the US.
+
+  - description: "DAPT with 2-year lookback (or 6 months) — strongest creditor protection"
+    impact: positive
+    relevance: >
+      Self-settled asset protection with one of the shortest lookback periods
+      in the US. the entity principals and clients can protect assets from
+      future creditors while retaining discretionary benefit.
+
+  - description: "South Dakota v. Wayfair (2018) — landmark sales tax case originated here"
+    impact: neutral
+    relevance: >
+      SD established the economic nexus standard ($100K) now used nationwide.
+      Any business selling $100K+ into SD must collect and remit sales tax.
+      SaaS is taxable in SD — relevant for the entity platform fees.
+
+  - description: "Sales tax applies to groceries at full rate — politically contentious"
+    impact: neutral
+    relevance: >
+      SD is one of few states taxing groceries at the full rate. This is a
+      recurring political issue. The 2026 legislature is considering swapping
+      higher sales tax for lower property tax. Monitor for rate changes.
+
+  - description: "Sales tax reduced from 4.5% to 4.2% (July 2023 – June 2027)"
+    impact: positive
+    relevance: "Temporary reduction via HB 1137. Rate reverts to 4.5% on July 1, 2027 unless extended. Plan accordingly for any SD-sourced consumer sales."
+
+  - description: "Bank franchise tax of 6% on net income — only applies to financial institutions"
+    impact: negative
+    relevance: >
+      If the entity obtains a SD banking or trust company charter, the 6%
+      franchise tax on net income applies. This is the only business-level
+      income-type tax in SD. Compare with Wyoming (no bank franchise tax but
+      SPDI charter limitations) when choosing banking jurisdiction.
+
+  - description: "Special Purpose Entities (SPEs) for trust direction — unregulated"
+    impact: positive
+    relevance: >
+      SPEs can direct trust administration without Division of Banking
+      oversight. Useful for structuring the entity advisory/fiduciary
+      functions without triggering full trust company regulation.
+
+  - description: "Trust company charter: $200K min capital, 6-9 months, $5K application fee"
+    impact: positive
+    relevance: >
+      Relatively low barrier to entry for a trust company charter. SD actively
+      encourages new trust company formation. Private trust company option
+      available for single-family use with lighter regulatory requirements.
+
+  - description: "No SPDI charter equivalent — unlike Wyoming"
+    impact: neutral
+    relevance: >
+      SD does not have Wyoming's Special Purpose Depository Institution charter
+      for full-reserve digital asset banking. Trust company charter is the
+      alternative path for crypto custody in SD.
+
+  - description: "HB 1155 (2026) — proposed 10% Bitcoin allocation for state funds"
+    impact: positive
+    relevance: "Signals legislative openness to digital assets at the institutional level. Even if it fails, demonstrates the political environment."
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "usa_federal"
+    type: "tax-credit"
+    details: >
+      All federal taxes apply in full — income tax, capital gains, estate tax,
+      gift tax, FICA, FATCA, CFC rules, etc. South Dakota's zero state tax means
+      federal is the only tax layer for income. No state-federal tax interaction
+      (no state income tax to deduct on federal return — SALT deduction is
+      irrelevant for SD income tax).
+
+  - with: "usa_federal"
+    type: "info-exchange"
+    details: >
+      South Dakota complies with federal beneficial ownership reporting (CTA/BOI)
+      and IRS information sharing. No additional state-level reporting beyond
+      sales tax and annual reports. Trust companies report to SD Division of
+      Banking.
+
+  - with: "GENIUS Act (federal)"
+    type: "regulatory"
+    details: >
+      GENIUS Act (signed July 18, 2025) authorizes state participation in
+      stablecoin issuance. SD's trust company charter and bank charter frameworks
+      could support stablecoin custody/issuance activities. The 6% bank franchise
+      tax would apply to any chartered institution. Compare with Wyoming's SPDI
+      approach when evaluating stablecoin infrastructure jurisdiction.
+
+  - with: "usa_wyoming"
+    type: "regulatory"
+    details: >
+      Direct competitor for trust situs and business formation. Wyoming ranks #1
+      on Tax Competitiveness Index vs SD #2. Wyoming has SPDI charter, DAO LLC,
+      DUNA, and Frontier Stable Token. SD has superior trust laws (perpetual
+      dynasty, DAPT, directed, decanting, privacy). For trust-centric planning,
+      SD wins. For crypto-native entity formation, Wyoming wins. Both have zero
+      state income tax.
+
+  - with: "usa_delaware"
+    type: "regulatory"
+    details: >
+      Delaware abolished rule against perpetuities in 1995 (vs SD 1983). Both
+      permit dynasty trusts and DAPTs. SD advantages: no state income tax on
+      trusts (DE taxes trust income if DE-resident beneficiaries), mandatory
+      court record sealing, top-ranked DAPT. DE advantages: Court of Chancery,
+      LLC Act flexibility, broader corporate case law.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "Tax Foundation — South Dakota State Tax Profile and 2026 State Tax Competitiveness Index (taxfoundation.org/location/south-dakota)"
+    - "South Dakota Department of Revenue — Sales & Use Tax, Bank Franchise Tax (dor.sd.gov)"
+    - "South Dakota Division of Banking — Trust Companies (dlr.sd.gov/banking/trusts)"
+    - "South Dakota Division of Banking — Public and Private Trust Company Mandates"
+    - "South Dakota Secretary of State — Filing Fees (sdsos.gov)"
+    - "South Dakota Trust Company LLC — Dynasty Trusts, DAPTs, Unique Laws (sdtrustco.com)"
+    - "Bridgeford Trust Company — Best US Trust Jurisdiction, DAPT Rankings"
+    - "Wealth Advisors Trust Company — SD Trust Law Benefits"
+    - "Stuart Green Law — SD Trust Decanting, DAPT Comparison (stuartgreenlaw.com)"
+    - "SDPB — Assets in South Dakota Trusts Top $800 Billion (May 2025)"
+    - "Dakota Free Press — $814 Billion in SD Trusts (Dec 2025)"
+    - "Robins Kaplan LLP — South Dakota Dynasty Trusts 101"
+    - "Avalara — 2026 South Dakota Sales Tax Rates"
+    - "Numeral, Anrok, TaxCloud — SaaS Sales Tax by State 2026"
+    - "South Dakota Searchlight — Digital Currency Regulation Bills (March 2026)"
+    - "South Dakota Searchlight — Higher Sales Taxes for Lower Property Taxes (March 2026)"
+    - "Casson Estate Law — South Dakota Asset Protection Trusts"
+    - "Wealth.com — Top Trust Jurisdictions 2026"
+    - "FNBO — Why a South Dakota Trust Might Be Right for You (2026)"
+    - "OnPay — South Dakota Payroll Calculator 2026"
+    - "SmartAsset, Kiplinger — South Dakota Tax Guides"
+  confidence: "medium"
+  research_status: "partial"

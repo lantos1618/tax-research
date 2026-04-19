@@ -1,0 +1,542 @@
+# =============================================================================
+# Tax Reference — United Arab Emirates (incl. Dubai/ADGM Free Zones)
+# =============================================================================
+# Federation of 7 emirates. No personal income tax. 9% CIT from June 2023.
+# Free zones offer 0% CIT on qualifying income. VARA/DIFC/ADGM crypto regulation.
+# Key jurisdiction for the entity: AI + crypto + zero personal tax + free zones.
+# =============================================================================
+
+jurisdiction:
+  name: "United Arab Emirates"
+  iso: "AE"
+  type: "country"
+  parent: ""
+  currency: "AED"                      # UAE Dirham, pegged 1 USD = 3.6725 AED
+  fiscal_year: "calendar"              # Default is calendar year; companies may elect a different FY
+  residency_rule: >
+    Three routes to individual tax residency (Cabinet Decision No. 85 of 2022):
+    (1) Physical presence of 183+ days in a 12-month period (no consecutive requirement).
+    (2) 90+ days in a 12-month period AND holds a valid UAE residence visa / is UAE or GCC citizen,
+        AND has a permanent place of residence or employment/business in the UAE.
+    (3) Centre of vital interests — primary/usual place of residence and centre of financial and
+        personal interests, even if spending less than 90 days.
+    Corporate: juridical persons incorporated/managed in the UAE, or foreign entities effectively
+    managed and controlled in the UAE, are tax resident.
+  residency_days_threshold: 183        # Primary route; 90-day route exists with additional conditions
+  territorial_vs_worldwide: "worldwide" # Corporate tax applies on worldwide income for resident persons; territorial for non-residents (UAE-sourced income only)
+  notes: >
+    Federation of 7 emirates: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah,
+    Fujairah. ~47 free zones across all emirates, each with its own authority, licensing, and
+    regulatory framework. Two financial free zones with independent common law courts and
+    regulators: DIFC (Dubai) and ADGM (Abu Dhabi). Corporate tax introduced June 1, 2023 via
+    Federal Decree-Law No. 47 of 2022. No personal income tax.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []                       # No brackets — 0% on all personal income
+    exempt_threshold: null             # Not applicable — no personal income tax
+    special_regimes: []
+    notes: >
+      No personal income tax on salaries, wages, freelance income, dividends, interest, rental
+      income, pensions, or any other form of personal income. Applies to UAE nationals, GCC
+      nationals, and expatriates alike. This is constitutionally and legislatively entrenched —
+      no federal personal income tax exists or is contemplated as of March 2026.
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null        # No distinction — all personal gains untaxed
+    crypto_treatment: "exempt"         # No personal CGT on crypto disposals; VAT exemption on virtual asset transfers
+    real_estate: "No capital gains tax on property sales for individuals. Transfer fees apply: Dubai charges 4% on property transfers (split buyer/seller). Abu Dhabi charges 2%. No annual property tax — only municipality fees (typically 5% of annual rental value in Dubai for tenants, 2% for hotel)."
+    exemptions: []                     # Not applicable — blanket 0% rate for individuals
+    loss_offset: "n/a"                 # No personal gains tax
+    notes: "No capital gains tax for individuals on any asset class. Corporate capital gains are subject to CIT at 9% (or 0% in free zones on qualifying income). Participation exemption available for qualifying shareholdings (5%+ held 12+ months)."
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      No inheritance tax, estate duty, or succession tax under UAE federal law. However, default
+      succession for Muslims follows Sharia principles unless a registered will exists. Non-Muslims
+      may register wills at DIFC Wills Service Centre (est. 2015), ADGM Courts, or RAK ICC to
+      ensure common law succession applies. DIFC and ADGM wills are now widely used for UAE-sited
+      asset succession planning by expats.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No gift tax. Transfers between related parties may have corporate tax implications if not at arm's length."
+
+  social_security:
+    employee_rate: 5.0                 # UAE nationals only (pre-Oct 2023 registrants via GPSSA)
+    self_employed_rate: null            # No mandatory self-employed social security
+    cap: null                          # No explicit cap; contributions based on "contribution account salary"
+    notes: >
+      Social security (GPSSA) applies ONLY to UAE nationals (and GCC nationals under reciprocal
+      agreements). No social security for expatriate employees.
+
+      PRE-OCT 2023 REGISTRANTS: 20% total — 5% employee + 15% employer. Government pays additional
+      2.5% of employer share for private sector employees.
+
+      POST-OCT 2023 REGISTRANTS: 26% total — 11% employee + 15% employer. Government contributes
+      2.5% of employer share for private sector employees with salary < AED 20,000.
+
+      Abu Dhabi has a separate pension fund (ADPF) with similar rates for Abu Dhabi government
+      employees. Expatriates receive end-of-service gratuity (21 days basic salary per year for
+      first 5 years, 30 days per year thereafter, capped at 2 years' salary).
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No exit tax. No tax on departure, relinquishment of residency, or emigration of assets."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 9.0
+    effective_rate_range: "0-9%"       # 0% on first AED 375k; 0% for QFZPs on qualifying income
+    small_business_rate: 0             # Small Business Relief: 0% if revenue <= AED 3M (temporary through Dec 2026)
+    brackets:
+      - { from: 0, to: 375000, rate: 0 }
+      - { from: 375001, to: null, rate: 9 }
+    notes: >
+      Federal Decree-Law No. 47 of 2022, effective for financial years starting on or after
+      1 June 2023. Two-tier rate: 0% on taxable income up to AED 375,000 (~USD 102,000),
+      9% on income exceeding that threshold.
+
+      SMALL BUSINESS RELIEF: Temporary relief (through 31 December 2026) for resident persons
+      with revenue not exceeding AED 3 million in the current and all prior tax periods. Elect
+      to be treated as having zero taxable income. Not available to QFZPs or members of MNE
+      groups.
+
+      FREE ZONE REGIME: Qualifying Free Zone Persons (QFZPs) pay 0% CIT on qualifying income
+      and 9% on non-qualifying income. To maintain QFZP status: (a) maintain adequate substance
+      in a free zone, (b) derive qualifying income, (c) non-qualifying revenue must not exceed
+      the lower of 5% of total revenue or AED 5 million, (d) prepare audited financial
+      statements, (e) not have elected into the standard regime.
+
+      QUALIFYING ACTIVITIES (per Ministerial Decision No. 229 of 2025, retroactive to 1 June 2023):
+      - Manufacturing of goods or materials
+      - Processing of goods or materials
+      - Trading of qualifying commodities (physical + derivatives, incl. industrial chemicals,
+        carbon credits, renewable energy certificates)
+      - Holding of shares and other securities
+      - Ownership, management, and exploitation of qualifying IP (patents, copyrighted software)
+      - Reinsurance services
+      - Fund management services
+      - Wealth and investment management services
+      - Headquarter services to related parties
+      - Treasury and financing services (to related parties and for own account)
+      - Financing and leasing of aircraft (including engines and rotable components)
+      - Distribution of goods or materials in/from a Designated Zone
+      - Logistics services
+      - Shipping services
+
+      EXCLUDED ACTIVITIES (taxed at 9% even for QFZPs):
+      - Transactions with natural persons (except for qualifying activities listed above)
+      - Banking, insurance, and finance regulated under UAE Central Bank
+      - Ownership or exploitation of UAE immovable property (except commercial property in
+        free zones leased to other free zone persons)
+
+      ~47 FREE ZONES across all 7 emirates. Key ones: DIFC, ADGM, DMCC, JAFZA, DAFZA, DIC,
+      DMC, SAIF Zone, RAKEZ, KIZAD, Masdar City, twofour54, and others.
+
+  ip_box:
+    applies: true
+    rate: 0                            # 0% for QFZPs on qualifying IP income
+    qualifying_ip:
+      - "Patents"
+      - "Copyrighted software"
+      - "Rights functionally equivalent to patents"
+    notes: >
+      No formal standalone IP box regime, but the free zone QFZP rules function as an effective
+      IP box. Qualifying IP income (royalties from patents, copyrighted software, functionally
+      equivalent rights) earned by a QFZP is taxed at 0%. Trademarks, brand names, and image
+      rights are explicitly EXCLUDED from qualifying IP. IP must be developed or managed in the UAE.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 5                 # 5% ownership threshold
+    min_holding_period: "12 months"
+    notes: >
+      Participation exemption under the CT Law: dividends and capital gains from qualifying
+      participations are exempt from CIT. Requirements: (a) 5%+ ownership interest, (b) held
+      for 12+ months (or intention to hold 12+ months), (c) underlying company subject to
+      headline tax rate of at least 9% (or meets other conditions). Income from UAE resident
+      companies and from foreign participations meeting the conditions is exempt. Free zone
+      holding companies can also benefit from QFZP 0% rate on qualifying income from shares
+      and securities.
+
+  vat_gst:
+    standard_rate: 5.0
+    reduced_rates:
+      - { category: "First sale/lease of residential property", rate: 0 }
+      - { category: "International transport", rate: 0 }
+      - { category: "Precious metals (99%+ purity for investment)", rate: 0 }
+      - { category: "Crude oil and natural gas", rate: 0 }
+      - { category: "Exports of goods and services", rate: 0 }
+      - { category: "Financial services (interest, margin-based)", rate: "exempt" }
+      - { category: "Local passenger transport", rate: "exempt" }
+      - { category: "Bare land", rate: "exempt" }
+      - { category: "Virtual asset transfers", rate: "exempt" }
+      - { category: "Life insurance", rate: "exempt" }
+    registration_threshold: 375000     # AED 375,000 mandatory; AED 187,500 voluntary
+    digital_services: >
+      5% VAT applies to digital/electronic services supplied to UAE consumers. Non-resident
+      providers of electronic and digital services (including marketplaces) must register for
+      VAT immediately — no registration threshold applies. Mandatory e-invoicing for B2B and
+      B2G begins July 2026, phased by business size.
+    notes: >
+      VAT introduced 1 January 2018 at 5% under Federal Decree-Law No. 8 of 2017. Mandatory
+      registration threshold: AED 375,000 (~USD 102,000) taxable supplies in 12 months.
+      Voluntary registration: AED 187,500. No threshold for non-resident digital service
+      providers. Designated Zones (certain free zones) are treated as outside the UAE for
+      VAT purposes on goods — transfers between Designated Zones are outside VAT scope, but
+      services in Designated Zones are still subject to VAT. From 1 January 2026, a five-year
+      time limitation applies for excess input VAT refunds.
+
+  payroll_taxes:
+    employer_rate: null                # No payroll tax for expats. GPSSA (15% employer) for UAE nationals only.
+    notes: >
+      No payroll tax for expatriate employees. For UAE national employees, employer contributes
+      15% to GPSSA (or 12.5% net if government subsidy applies in private sector). End-of-service
+      gratuity is an employer liability for expats, not a tax.
+
+  withholding_taxes:
+    dividends: 0
+    interest: 0
+    royalties: 0
+    treaty_rates: "140+ DTAs. WHT rate is 0% domestically, so treaties mainly benefit UAE residents claiming reduced WHT in treaty partner countries. Key treaty partners include UK, France, Germany, India, China, Singapore, Netherlands, Luxembourg, Switzerland, and most major economies. No DTA with the United States."
+    notes: >
+      WHT rate is currently 0% on all payments — dividends, interest, royalties, management fees,
+      and other outbound/inbound payments. The CT Law (Article 45) provides for WHT on
+      UAE-sourced income paid to non-residents, but the applicable rate has been set at 0% by
+      Cabinet decision. The rate may be changed in the future by Cabinet decision without
+      amending the law.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No digital services tax. Digital services subject to standard 5% VAT."
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Comprehensive TP rules under the CT Law, aligned with OECD Transfer Pricing Guidelines.
+      Arm's Length Principle applies to all transactions between Related Parties and Connected
+      Persons — including cross-border, domestic, and free zone entity transactions. Even
+      entities claiming Small Business Relief must comply with ALP.
+
+      DOCUMENTATION THRESHOLDS:
+      - Master File + Local File required if: (a) group revenue >= AED 3.15 billion (~EUR 750M),
+        OR (b) entity revenue >= AED 200 million.
+      - Related party disclosure in tax return if total related-party transactions exceed
+        AED 40 million; individual category disclosure (goods, services, interest) if > AED 4M each.
+      - TP documentation must be prepared contemporaneously and provided to FTA within 30 days
+        of request.
+      - Country-by-Country Reporting (CbCR) required for MNE groups with consolidated revenue
+        >= AED 3.15 billion.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"            # Unincorporated trusts are fiscally transparent by default
+    notes: >
+      Trusts are recognized primarily in the two financial free zones with common law frameworks:
+
+      DIFC: Governed by the DIFC Trust Law (Law No. 4 of 2018). Comprehensive common law trust
+      regime. Trusts are unincorporated and fiscally transparent for UAE CT purposes by default.
+      DIFC Wills Service Centre allows non-Muslims to register wills for UAE-sited asset succession.
+
+      ADGM: Governed by ADGM Trusts Regulations. Similar common law framework. Trusts can hold
+      assets globally and are used for wealth planning, succession, and holding structures.
+
+      Onshore UAE: Trusts are not as well-developed under federal civil law (based on civil/Sharia
+      principles). However, the UAE enacted Federal Decree-Law No. 31 of 2023 on Trusts, providing
+      a federal framework for the first time. Still nascent relative to DIFC/ADGM.
+
+      Tax treatment: Unincorporated trusts under DIFC/ADGM are fiscally transparent for CT purposes.
+      Incorporated trusts or trust-like vehicles with separate legal personality may be treated as
+      taxable persons.
+
+  foundations:
+    recognized: true
+    taxation: "hybrid"                 # Depends on structure; can be transparent or opaque
+    notes: >
+      Foundations are available in three UAE jurisdictions:
+
+      DIFC: Foundation Law (No. 3 of 2018). Body corporate with separate legal personality.
+      Foundation property is NOT held on trust. Governed by charter and by-laws, with a council
+      (equivalent to board of directors) and optional guardian. Used for estate planning, holding
+      structures, charitable purposes, and DAO governance.
+
+      ADGM: Foundations Regulations 2017. Legal person upon registration. Must maintain registered
+      office in ADGM. Used for similar purposes as DIFC foundations.
+
+      RAK ICC (Ras Al Khaimah International Corporate Centre): Also offers foundation structures,
+      popular as a lower-cost alternative.
+
+      Registrations surging: ~128/year (2020) to ~700/year (2025). Primarily used by UHNW families
+      for cross-border succession planning. Tax treatment depends on structure — may be treated as
+      taxable juridical persons for CIT purposes or as transparent depending on characterisation.
+
+  llc_equivalents:
+    name: "LLC (Limited Liability Company), Free Zone Company (FZCo/FZE), Branch"
+    pass_through_available: false      # UAE LLCs are not tax-transparent (all taxable at CIT rates)
+    notes: >
+      Key entity types:
+
+      1. LLC (Limited Liability Company) — Most common onshore vehicle. Governed by Federal
+         Decree-Law No. 32 of 2021 (Commercial Companies Law). 100% foreign ownership permitted
+         since June 2021 (previously 51% local ownership required for most activities). Minimum
+         2 shareholders, maximum 50. Subject to 9% CIT on taxable income above AED 375k.
+
+      2. FREE ZONE COMPANY (FZCo/FZE) — Established in one of the ~47 free zones. 100% foreign
+         ownership. Can be single-shareholder (FZE) or multi-shareholder (FZCo). Subject to
+         0% CIT on qualifying income if QFZP conditions met, otherwise 9%.
+
+      3. BRANCH — Foreign company branch. No separate legal personality. Subject to CIT on
+         UAE-attributable income. Can be established in free zones and qualify as QFZP.
+
+      4. PUBLIC/PRIVATE JOINT STOCK COMPANY (PJSC/PrJSC) — For larger enterprises and IPOs.
+         Subject to standard CIT.
+
+      5. CIVIL COMPANY — For professionals (lawyers, accountants, consultants). Subject to CIT.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 140              # 140+ Double Taxation Agreements (DTAs) as of 2026
+  crs_participating: true              # CRS active since 1 January 2017. CRS 2.0 implementation by 2027.
+  fatca_iga: "Model 1B"               # Non-reciprocal Model 1 IGA, signed 17 June 2015, effective 1 July 2014
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      No domestic CFC rules under the UAE CT Law. UAE does not tax its residents on the
+      undistributed income of foreign subsidiaries. However, the participation exemption
+      has conditions (9%+ headline rate in subsidiary jurisdiction, or substance-based tests),
+      which indirectly discourages parking income in zero-tax jurisdictions. UAE entities may
+      be caught by CFC rules of OTHER jurisdictions (e.g., US Subpart F/GILTI, UK CFC rules,
+      EU ATAD). Pillar Two DMTT (see corporate.corporate_income_tax notes) also functions as
+      a backstop for MNE groups > EUR 750M revenue.
+  permanent_establishment:
+    definition: >
+      Defined in Article 14 of the CT Law. A PE exists if a non-resident person has a fixed
+      place of business in the UAE through which it wholly or partly conducts business, or
+      has a dependent agent who habitually exercises authority to conclude contracts on behalf
+      of the non-resident. Includes branches, offices, factories, workshops, and construction
+      projects exceeding 6 months.
+    digital_pe: false                  # No specific digital PE provision in the CT Law
+    notes: "PE definition is broadly aligned with OECD Model Tax Convention. UAE's 140+ DTAs may modify the domestic PE definition. No specific digital PE rules, but non-resident providers of digital services must register for VAT."
+  substance_requirements: >
+    Two overlapping substance regimes:
+
+    1. FREE ZONE SUBSTANCE (for QFZP status):
+    Qualifying Free Zone Persons must maintain "adequate substance" in a UAE free zone,
+    including: (a) adequate number of qualified employees, (b) adequate operating expenditure,
+    (c) adequate physical assets/premises in the free zone. The adequacy test is proportionate
+    to the activity — higher substance required for active businesses vs. pure holding.
+    Must prepare and maintain audited financial statements. Core income-generating activities
+    (CIGAs) must be conducted in the free zone.
+
+    2. PILLAR TWO DMTT (for MNE groups >= EUR 750M revenue):
+    Cabinet Decision No. 142 of 2024 introduced a Domestic Minimum Top-Up Tax (DMTT) effective
+    for fiscal years starting on or after 1 January 2025. Ensures a minimum 15% effective tax
+    rate. Substance-Based Income Exclusion (SBIE) allows deduction of 5% of tangible asset
+    carrying value + 5% of eligible payroll costs from the top-up tax base. This rewards
+    companies with real economic substance in the UAE. Transitional CbCR Safe Harbours
+    available for fiscal years starting before 1 January 2027 (ending before 1 July 2028).
+
+    Economic Substance Regulations (ESR) from 2019 (Cabinet Decision No. 57 of 2020) are
+    largely superseded by the CT Law's substance requirements for free zone entities but
+    remain relevant for entities not subject to CT (e.g., exempt government entities).
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Regulated activity"   # Regulated, not legal tender. Multiple regulators.
+  mining_taxation: "exempt"            # No personal income tax. Corporate mining income subject to 9% CIT if conducted by a taxable entity. VAT: mining does NOT qualify for VAT exemption on virtual assets.
+  staking_taxation: "exempt"           # No personal tax. Corporate staking rewards subject to CIT.
+  defi_taxation: "exempt"              # No specific DeFi tax rules. Personal: untaxed. Corporate: general CIT principles apply.
+  nft_taxation: "exempt"               # No specific NFT tax. VAT treatment depends on nature (digital service vs. virtual asset).
+  reporting_requirements: >
+    CARF (Crypto-Asset Reporting Framework): UAE signed the MCAA for CARF in July 2025.
+    Implementation expected 2027 (first reporting on 2026 data). Reporting Crypto-Asset
+    Service Providers (RCASPs) will need to identify reportable users, perform due diligence,
+    and file annual returns using OECD CARF XML schema.
+
+    VASP licensing is also a de facto reporting obligation — licensed VASPs must comply with
+    AML/CFT requirements, travel rule, and submit periodic reports to their regulator.
+  travel_rule_implemented: true        # FATF Travel Rule implemented via VARA, SCA, CBUAE requirements
+  notes: >
+    MULTI-REGULATOR FRAMEWORK — Unique globally:
+
+    1. VARA (Virtual Assets Regulatory Authority) — Dubai mainland. Established by Dubai Law
+       No. 4 of 2022. Regulates all virtual asset activities in Dubai (outside DIFC). Recognized
+       as competent authority for UAE CT purposes (Ministerial Decision No. 336 of 2025, announced
+       Feb 2026). Issues 7 activity-based licenses: advisory, broker-dealer, custody, exchange,
+       lending/borrowing, transfer/settlement, VA management and investment.
+
+    2. SCA (Securities and Commodities Authority) — Federal regulator. In August 2025, SCA and
+       VARA agreed on a shared framework for mutual recognition of VASP licenses across the UAE.
+       SCA regulates virtual assets in all emirates except DIFC and ADGM.
+
+    3. DFSA (Dubai Financial Services Authority) — DIFC regulator. Updated crypto token regime
+       effective 12 January 2026. Regulated firms assess token suitability. Enhanced governance,
+       custody, disclosure requirements.
+
+    4. FSRA (Financial Services Regulatory Authority) — ADGM regulator. Comprehensive framework
+       for virtual assets since 2018. First regulated crypto exchange in the region.
+
+    5. CBUAE (Central Bank of the UAE) — Sole regulator for Payment Tokens (stablecoins).
+       Dirham-backed tokens (e.g., AE Coin) permitted for local retail payments. Algorithmic
+       and privacy-centric tokens banned.
+
+    VAT TREATMENT: Cabinet Decision No. 100 of 2024 amended VAT Executive Regulations. Virtual
+    asset transfers are VAT-exempt (supply of virtual assets is an exempt financial service).
+    However, crypto mining does NOT qualify for this exemption. Services related to virtual
+    assets (advisory, custody, exchange fees) are subject to 5% VAT.
+
+    STABLECOIN: CBUAE Payment Token Services Regulation requires licensing for issuance and
+    custody of dirham-denominated payment tokens. Foreign-denominated stablecoins (USDT, USDC)
+    can be used but not for retail payments in the UAE.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Excise tax on tobacco, energy drinks, and sweetened beverages"
+    impact: "neutral"
+    relevance: "100% excise on tobacco and energy drinks. From 1 January 2026, tiered volumetric excise on sweetened beverages replaced the flat 50% rate (AED 1.09/L for 8g+/100mL sugar, AED 0.79/L for 5-8g/100mL, exempt below 5g). Not directly relevant to the entity operations but indicates expanding indirect tax base."
+
+  - description: "No DTA with the United States"
+    impact: "negative"
+    relevance: "The UAE has 140+ DTAs but notably NOT with the US. US persons holding UAE entities face full US tax on worldwide income with no treaty relief. FATCA IGA exists for information exchange. Critical gap for any US-connected investors or team members."
+
+  - description: "Pillar Two DMTT enacted — effective 1 January 2025"
+    impact: "neutral"
+    relevance: "Cabinet Decision No. 142 of 2024 introduced a 15% minimum top-up tax for MNE groups with consolidated revenue >= EUR 750M. Most UAE free zone entities and sub-threshold companies are unaffected. the entity is well below the threshold. However, if raising from or partnering with large MNE groups, their Pillar Two calculations may be affected by UAE operations."
+
+  - description: "Free zone QFZP regime is genuinely attractive but compliance-intensive"
+    impact: "positive"
+    relevance: "0% CIT on qualifying income in a QFZP structure is powerful for IP-heavy, internationally-trading businesses like the entity. But maintaining QFZP status requires: audited financials, adequate substance, non-qualifying revenue below 5%/AED 5M, and careful activity classification. Loss of QFZP status is retroactive to the start of the tax period."
+
+  - description: "WHT rate set at 0% by Cabinet decision, not by law"
+    impact: "neutral"
+    relevance: "Article 45 of the CT Law provides the legal framework for WHT, but the rate is set at 0% by Cabinet decision. The Cabinet can change this without amending the law. Risk of future WHT introduction, particularly on royalties and management fees to low-tax jurisdictions."
+
+  - description: "Sharia succession default for Muslims — will registration essential"
+    impact: "neutral"
+    relevance: "Without a registered will (DIFC Wills Service, ADGM Courts, or RAK ICC), Muslim decedents' estates follow Sharia rules (fixed shares to heirs, no full testamentary freedom). Non-Muslims should also register wills. Important for personal planning of any UAE-based team."
+
+  - description: "VAT exempt virtual asset transfers — but mining excluded"
+    impact: "positive"
+    relevance: "Virtual asset transfers (swaps, sales) are VAT-exempt since Cabinet Decision No. 100 of 2024. However, mining is explicitly excluded from the exemption. Exchange/custody service fees are subject to 5% VAT. Favorable for the entity's stablecoin operations — card-to-stablecoin conversions may benefit from the exemption."
+
+  - description: "Multi-regulator crypto landscape creates complexity"
+    impact: "negative"
+    relevance: "VARA (Dubai mainland), SCA (federal), DFSA (DIFC), FSRA (ADGM), CBUAE (payment tokens) — five different regulators depending on emirate and free zone. SCA-VARA mutual recognition (Aug 2025) helps but does not cover DIFC/ADGM. Licensing in one does not automatically cover others. the entity must carefully choose its licensing jurisdiction."
+
+  - description: "Small Business Relief expires 31 December 2026"
+    impact: "neutral"
+    relevance: "0% CIT for revenue <= AED 3M is temporary. If the entity's UAE entity is sub-threshold, this provides a window, but not a long-term strategy. QFZP status is the durable 0% route."
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "gb"
+    type: "treaty"
+    details: "UK-UAE DTA in force. Reduced WHT rates on dividends (0-5%), interest (0%), royalties (0%). UK CFC rules may apply to UK parent companies with UAE subsidiaries. Post-Brexit UK-UAE trade relationship strengthening."
+
+  - with: "ch"
+    type: "treaty"
+    details: "Switzerland-UAE DTA in force. Relevant for the entity's Swiss connections. 0% WHT on dividends (if 10%+ holding), interest, and royalties under the treaty."
+
+  - with: "us"
+    type: "info-exchange"
+    details: "FATCA IGA Model 1B (non-reciprocal, signed 2015). UAE FIs report US account holder information to Ministry of Finance, exchanged with IRS. No DTA — US persons in UAE face full US taxation on worldwide income with only Foreign Tax Credit for UAE CIT paid (limited at 9%). No FEIE benefit for self-employment income."
+
+  - with: "in"
+    type: "treaty"
+    details: "India-UAE DTAA with reduced WHT rates. Large Indian diaspora in UAE. Relevant for any India-connected operations. India's CRS exchange with UAE means Indian tax authorities receive UAE financial account information."
+
+  - with: "eu"
+    type: "info-exchange"
+    details: "CRS participating since 2017 — automatic exchange with all EU member states. UAE was on the EU's 'greylist' (Annex II) for tax cooperation for several years but has been making progress. Not currently on the EU blacklist (Annex I). Pillar Two DMTT implementation demonstrates alignment with OECD/EU standards."
+
+  - with: "global"
+    type: "info-exchange"
+    details: "CRS exchanges with 100+ jurisdictions. CRS 2.0 implementation by 2027. CARF (crypto reporting) from 2027. 140+ DTAs. 19+ TIEAs. UAE is positioning itself as a transparent, compliant jurisdiction while maintaining competitive tax rates."
+
+  - with: "sg"
+    type: "treaty"
+    details: "Singapore-UAE DTA in force. Both are competing financial hubs for crypto/fintech. 0% WHT on dividends, interest, royalties under treaty. Relevant for comparative jurisdiction analysis."
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — UAE Corporate (taxsummaries.pwc.com/united-arab-emirates)"
+    - "PwC Tax Summaries — UAE Individual (taxsummaries.pwc.com/united-arab-emirates/individual)"
+    - "Chambers Global Practice Guides — Corporate Tax 2025: UAE"
+    - "UAE Ministry of Finance — Corporate Tax (mof.gov.ae)"
+    - "UAE Ministry of Finance — Pillar Two / DMTT Guidance (mof.gov.ae)"
+    - "UAE Federal Tax Authority — Free Zone Persons CT Guide (CTGFZP1, May 2024)"
+    - "Ministerial Decision No. 265 of 2023 (Qualifying Activities and Excluded Activities)"
+    - "Ministerial Decision No. 229 of 2025 (Updated Qualifying Activities, retroactive to June 2023)"
+    - "Cabinet Decision No. 142 of 2024 (Domestic Minimum Top-Up Tax / Pillar Two)"
+    - "Cabinet Decision No. 100 of 2024 (VAT amendments — virtual asset exemption)"
+    - "Cabinet Decision No. 85 of 2022 (Individual Tax Residency determination)"
+    - "Deloitte Middle East — UAE Pillar Two Legislation Issued"
+    - "EY Global — UAE Issues Domestic Minimum Top-Up Tax Legislation"
+    - "PwC Middle East — UAE Implements Pillar Two"
+    - "KPMG — Updated Rules for Qualifying Free Zone Persons"
+    - "Alvarez & Marsal — UAE Transfer Pricing Rules Deep-Dive"
+    - "Deloitte Middle East — Transfer Pricing Documentation Requirements in the UAE"
+    - "VARA (vara.ae) — Virtual Assets Regulatory Authority"
+    - "Library of Congress — Recent Legal Developments in Cryptocurrency Regulation in UAE (March 2026)"
+    - "Ape.law — Crypto Tax Reporting Rules in UAE 2026: VARA, DIFC & CARF Compliance Guide"
+    - "Lexology — How the UAE Taxes and Regulates Cryptocurrencies"
+    - "ICLG Private Client — Foundations in the UAE (2026)"
+    - "10leaves — ADGM Foundations Regime"
+    - "UAE Ministry of Finance — FATCA and CRS (mof.gov.ae)"
+    - "PwC Middle East — UAE Ministry of Finance CRS 2.0 Amendments"
+    - "Chambers — The New UAE Tax Residency Rules for Individuals"
+    - "Taylor Wessing — Understanding Tax Residency in the UAE (Dec 2025)"
+    - "ClearTax AE — UAE VAT, Corporate Tax FAQs"
+    - "Federal Tax Authority — Excise Tax Tiered Volumetric Model (Jan 2026)"
+  confidence: "high"
+  research_status: "partial"

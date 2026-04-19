@@ -1,0 +1,646 @@
+# =============================================================================
+# Tax Reference — Portugal
+# =============================================================================
+# Comprehensive tax profile for the Portuguese Republic.
+# Rates are percentages unless noted. Thresholds in EUR + USD equiv where useful.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Portugal"
+  iso: "PT"
+  type: country
+  parent: ""
+  currency: "EUR"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31
+  residency_rule: >
+    183 days (consecutive or not) in any 12-month period starting or ending in
+    the fiscal year concerned. A day of presence is any day involving an overnight
+    stay. Alternatively, maintaining a habitual residence (habitual abode) in
+    Portugal on any day of that period with the intention to use it as a primary
+    dwelling also triggers tax residency, regardless of days spent. If a Portuguese
+    national moves to a blacklisted jurisdiction (clearly more favourable tax
+    regime), they may still be deemed resident for the year of change and the
+    following four years.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide"  # residents taxed on worldwide income
+  notes: >
+    Portugal taxes residents on worldwide income and non-residents only on
+    Portuguese-source income. EU/EEA member state. Joined the euro in 1999.
+    The NHR (Non-Habitual Resident) regime closed to new applicants on
+    31 Dec 2024 and was replaced by IFICI (NHR 2.0) from 1 Jan 2025.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 48                         # Plus solidarity surcharge up to 5%
+    brackets:                            # 2026 State Budget — nine escalões
+      - { from: 0, to: 8342, rate: 12.50, label: "1st bracket" }
+      - { from: 8342, to: 12587, rate: 15.70, label: "2nd bracket" }
+      - { from: 12587, to: 17838, rate: 21.20, label: "3rd bracket" }
+      - { from: 17838, to: 23089, rate: 24.10, label: "4th bracket" }
+      - { from: 23089, to: 29397, rate: 31.10, label: "5th bracket" }
+      - { from: 29397, to: 43090, rate: 34.90, label: "6th bracket" }
+      - { from: 43090, to: 46566, rate: 43.10, label: "7th bracket" }
+      - { from: 46566, to: 86634, rate: 44.60, label: "8th bracket" }
+      - { from: 86634, to: null, rate: 48.00, label: "9th bracket" }
+      # Solidarity surcharge on top:
+      # 2.5% on taxable income EUR 80,000–250,000
+      # 5.0% on taxable income above EUR 250,000
+      # Effective top marginal rate: 48% + 5% = 53%
+    exempt_threshold: 12880              # EUR — mínimo de existência for 2026
+    special_regimes:
+      - name: "IFICI (NHR 2.0) — Tax Incentive for Scientific Research and Innovation"
+        description: >
+          Replaced the NHR regime from 1 Jan 2025. Available to new tax residents
+          who have not been Portuguese tax resident in the prior 5 years. 20% flat
+          tax on qualifying Portuguese-source employment and self-employment income.
+          Foreign-source income (except pensions) exempt from Portuguese tax for up
+          to 10 consecutive years, provided it can be taxed in the source state under
+          an applicable DTA or, absent a DTA, is not deemed Portuguese-source. Eligible
+          activities: highly qualified professionals in science, technology, healthcare,
+          green energy, R&D; employees/directors of certified startups; academics and
+          researchers at qualifying institutions; roles listed in Annexes I and II of
+          Ordinance 352/2024/1 (23 Dec 2024). Applicants generally need EQF Level 6+
+          degree or PhD. Application deadline: 15 January of the year following
+          establishment of tax residency. Transitional deadline for 2024 residents:
+          15 March 2025.
+      - name: "Former NHR (Non-Habitual Resident) — closed"
+        description: >
+          Closed to new applicants from 1 Jan 2024 (grandfathered for those already
+          registered or who became resident by 31 Dec 2024). Provided a 20% flat rate
+          on Portuguese-source high-value-added employment/self-employment income and
+          exemptions on most foreign-source income for 10 years. Pension income from
+          foreign sources taxed at 10% flat. Existing NHR beneficiaries retain their
+          status until their 10-year period expires.
+      - name: "IRS Jovem (Young Worker Tax Relief)"
+        description: >
+          Partial income tax exemption for young workers (under 35) during the first
+          years of employment. Exemption of 100% in year 1, decreasing over subsequent
+          years. Extended and made more generous under the 2025 State Budget.
+    notes: >
+      Effective top marginal rate: 48% income tax + 5% solidarity surcharge = 53%.
+      Non-residents taxed at flat 25% on Portuguese-source employment/self-employment
+      income. All nine bracket thresholds were increased by 3.51% for 2026, and rates
+      on the 2nd to 5th brackets were reduced by 0.3 percentage points compared to 2025.
+
+  capital_gains_tax:
+    short_term_rate: 28                  # Flat rate for financial assets (can opt to aggregate)
+    long_term_rate: 28                   # No reduced rate for longer holding (except crypto)
+    holding_period_months: null          # No general holding period discount (crypto is exception)
+    crypto_treatment: "property"         # Taxed as capital gains under Category G
+    real_estate: >
+      Only 50% of real estate capital gains are taxable for residents — the 50% is
+      then added to total income and taxed at progressive rates (12.5–48%). Non-residents
+      also benefit from the 50% inclusion since 1 Jan 2023. Primary residence exemption
+      if proceeds are reinvested in another primary residence within 36 months (24 months
+      prior or 36 months after sale). Acquisition costs adjusted for inflation via
+      officially published coefficients. Improvements in the prior 12 years are deductible.
+    exemptions:
+      - "Crypto held >365 days: gains exempt from CGT (swap resets holding period)"
+      - "Primary residence reinvestment: full exemption if sale proceeds reinvested in new primary residence"
+      - "Residents can opt to aggregate (englobamento) — beneficial if marginal rate <28%"
+      - "Shares in micro and small enterprises held >365 days: partial exemption available"
+    loss_offset: >
+      Capital losses on financial assets can offset gains of the same category within
+      the same year. Losses can be carried forward for 5 years but only against gains
+      of the same category. Losses from real estate can offset real estate gains.
+      Losses cannot offset general income. If aggregation is elected, it must apply
+      to all Category E and G income.
+    notes: >
+      Financial capital gains (shares, bonds, derivatives, crypto <365 days) taxed
+      at 28% flat rate or, at the taxpayer's election, aggregated with other income
+      at progressive rates. Crypto gains on assets held >365 days are exempt, but
+      swapping one crypto for another resets the holding period. Gains from assets
+      in blacklisted jurisdictions are taxed at 35%. The 28% rate also applies to
+      dividends, interest, and other investment income (Category E). Since 2023,
+      crypto is explicitly brought into the tax code — short-term (<365 days) gains
+      at 28%, long-term (>365 days) exempt. Reporting still required for exempt gains.
+
+  wealth_tax:
+    applies: true                        # AIMI — targeted property wealth tax
+    rate: null                           # Progressive — see notes
+    threshold: 600000                    # EUR per individual (EUR 1.2M for couples)
+    notes: >
+      Portugal has no general wealth tax on worldwide assets. However, the AIMI
+      (Adicional ao Imposto Municipal sobre Imóveis), introduced in 2017, functions
+      as a narrow wealth tax on Portuguese residential property and building plots.
+      Rates: 0.7% on taxable value EUR 600,000–1,000,000; 1.0% on EUR 1M–2M.
+      Couples can jointly assess, doubling the exemption to EUR 1.2M. Commercial,
+      agricultural, and industrial properties are exempt from AIMI. Paid annually
+      by September.
+
+  inheritance_tax:
+    applies: true                        # Via Imposto do Selo (Stamp Duty)
+    top_rate: 10                         # Flat 10% stamp duty on gratuitous transfers
+    exempt_threshold: null               # No threshold — exemption is by relationship
+    spouse_exempt: true                  # Spouses, civil partners, descendants, ascendants all exempt
+    lineal_rates:
+      - { relationship: "spouse, civil partner, descendants, ascendants", rate: 0, notes: "Fully exempt from 10% stamp duty" }
+    non_lineal_rates:
+      - { relationship: "siblings, extended family, unrelated parties", rate: 10, notes: "Flat 10% on Portuguese-situs assets" }
+    notes: >
+      Portugal abolished traditional inheritance tax in 2004. Gratuitous transfers
+      (inheritances and gifts) are now subject to Imposto do Selo at 10% on
+      Portuguese-situs assets. Spouses, civil partners, descendants (children,
+      grandchildren), and ascendants (parents, grandparents) are fully exempt.
+      All other beneficiaries pay 10%. Real estate transfers attract an additional
+      0.8% property transfer stamp duty (total 10.8% for non-exempt beneficiaries).
+      Foreign-situs assets are not subject to Portuguese inheritance stamp duty,
+      which is a significant advantage for international estate planning.
+
+  gift_tax:
+    applies: true                        # Same Imposto do Selo regime as inheritance
+    top_rate: 10
+    annual_exemption: null               # No annual exemption — exemption is by relationship
+    lifetime_exemption: null             # No lifetime threshold
+    notes: >
+      Gift tax and inheritance tax are unified under Imposto do Selo. Same 10% rate
+      applies to gifts of Portuguese-situs assets to non-exempt beneficiaries. Gifts
+      to spouses, civil partners, descendants, and ascendants are exempt (0%). Real
+      estate gifts attract the additional 0.8% stamp duty regardless of relationship.
+      No annual small gift exemption comparable to Ireland's EUR 3,000.
+
+  social_security:
+    employee_rate: 11.0                  # Flat rate on gross wages
+    self_employed_rate: 21.4             # Standard rate (effective ~15% as only 70% of income is base from year 2)
+    cap: null                            # No income ceiling
+    notes: >
+      Employee contribution: 11% of gross wages (no upper ceiling). Employer
+      contribution: 23.75% of gross wages. Self-employed: standard 21.4%, but
+      from the 2nd year only 70% of income is the contribution base, making the
+      effective rate ~15%. First year of self-employment: reduced 25% rate on
+      the standard base. Covers pensions, healthcare, unemployment, and family
+      benefits. Minimum wage for 2026: EUR 920/month. No separate USC-style
+      charge (unlike Ireland). Non-profit employers: 22.3%.
+
+  exit_tax:
+    applies: true                        # Specific situations, not blanket
+    trigger: >
+      Portugal does not impose a general blanket exit tax on unrealised gains for
+      individuals upon emigration. However, exit-style taxes apply in specific
+      situations: (1) Crypto assets — 28% on unrealised gains at emigration (FIFO
+      method); (2) Startup stock options — loss of Portuguese tax residency is a
+      taxable event; (3) Tax-neutral corporate restructuring — reversal if residency
+      changes within prescribed periods; (4) Anti-avoidance: if a Portuguese national
+      moves to a blacklisted jurisdiction, deemed resident for year of move + 4 years.
+      Corporate exit tax under ATAD applies to companies transferring registered
+      office or effective management out of Portugal.
+    rate: 28                             # Individual rate on unrealised crypto gains
+    deferral_available: true             # EU/EEA deferral available under ATAD for corporates
+    notes: >
+      Corporate exit tax follows ATAD (Anti-Tax Avoidance Directive) transposition.
+      Companies transferring to EU/EEA may defer payment in instalments. The
+      individual exit tax is narrower than many EU peers — no general mark-to-market
+      on share portfolios upon emigration (unlike France or Germany). However, the
+      crypto exit tax and the startup equity trigger are notable.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 21                    # Standard IRC rate for 2025; dropping to 19% in 2026
+    effective_rate_range: "15–21%"       # 15% SME first EUR 50k, up to 21% standard (2025)
+    small_business_rate: 17              # Target rate by 2028; 2026 SME first EUR 50k at 15%
+    brackets:
+      - { type: "SME first EUR 50,000", rate: 15, notes: "2026 rate for SMEs and Small Mid-Caps (down from 16% in 2025)" }
+      - { type: "Standard rate (2025)", rate: 21, notes: "General IRC rate for 2025" }
+      - { type: "Standard rate (2026)", rate: 19, notes: "Reduced from 21% under gradual reform" }
+      - { type: "Standard rate (2027)", rate: 18, notes: "Further scheduled reduction" }
+      - { type: "Standard rate (2028+)", rate: 17, notes: "Target headline rate" }
+      - { type: "Madeira IBC", rate: 5, notes: "International Business Centre; companies licensed by 31 Dec 2026, benefits until 31 Dec 2033" }
+      - { type: "Municipal surcharge (derrama municipal)", rate: 1.5, notes: "Up to 1.5% levied by municipalities on taxable profit" }
+      - { type: "State surcharge (derrama estadual)", rate: "3–9%", notes: "3% on EUR 1.5M–7.5M; 5% on EUR 7.5M–35M; 9% above EUR 35M" }
+    notes: >
+      Portugal is on a glide path to reduce the headline IRC rate from 21% (2025) to
+      17% (2028). The reduction is gradual: 19% in 2026, 18% in 2027, 17% in 2028.
+      SMEs and Small Mid-Caps benefit from a 15% rate on the first EUR 50,000 of
+      taxable income from 2026 (down from 16% in 2025), provided they carry out
+      agricultural, commercial, or industrial activities. The Madeira International
+      Business Centre (IBC) offers a 5% rate for qualifying international services
+      companies licensed by 31 Dec 2026, with benefits running until 31 Dec 2033.
+      Substance requirements apply (job creation, investment in fixed assets).
+      State surcharge (derrama estadual) adds 3–9% for large corporates.
+
+  ip_box:
+    applies: true
+    rate: 3.15                           # Effective rate: 85% exemption on net IP income; 21% × 15% = 3.15% (2025)
+    qualifying_ip:
+      - "Patents (national and European)"
+      - "Copyrighted software"
+      - "Registered industrial designs and models"
+      - "Utility models"
+    notes: >
+      Portugal's Patent Box / Software Box provides an 85% CIT exemption on net
+      income from the transfer or temporary use of qualifying IP (patents, designs,
+      models, software copyrights). Increased from 50% to 85% exemption in 2022.
+      Effective tax rate on qualifying IP income: ~3.15% at 21% headline rate (2025),
+      dropping to ~2.85% at 19% (2026). Compliant with OECD modified nexus approach —
+      must have qualifying R&D expenditure. Combined with SIFIDE R&D tax credit
+      (32.5% base + 50% incremental), Portugal offers one of Europe's most
+      attractive IP+R&D combinations.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10                  # 10% of share capital or voting rights
+    min_holding_period: "12 months continuously"
+    notes: >
+      Participation exemption on dividends: 100% exemption on dividends received
+      from Portuguese, EU/EEA, and qualifying third-country subsidiaries where:
+      (a) holding of ≥10% of share capital or voting rights; (b) held for ≥12
+      consecutive months; (c) subsidiary subject to comparable CIT (≥50% of
+      Portuguese rate, i.e. ≥10.5% in 2025); (d) dividends not tax-deductible at
+      subsidiary level. Capital gains on disposal of shares also exempt if same
+      conditions met. SGPS (Sociedade Gestora de Participações Sociais) is the
+      traditional holding vehicle, but the participation exemption is available to
+      all Portuguese corporate entities. Note: Supreme Administrative Court ruling
+      (Jan 2024) held that SGPSs cannot benefit from the participation exemption
+      for pure holding companies due to lack of financial institution status —
+      this creates some uncertainty. Anti-avoidance: exemption does not apply if
+      subsidiary is in a blacklisted jurisdiction.
+
+  vat_gst:
+    standard_rate: 23
+    reduced_rates:
+      - { rate: 13, applies_to: "Certain food and drink, agricultural inputs, energy products" }
+      - { rate: 6, applies_to: "Essential foodstuffs, books, newspapers, medicines, public transport, hotel accommodation" }
+      - { rate: 0, applies_to: "Exports, intra-community supplies" }
+      # Azores: 16% / 9% / 4% — Madeira: 22% / 12% / 5%
+    registration_threshold: 15000        # EUR — domestic businesses; EUR 0 for non-residents
+    digital_services: >
+      Digital services (SaaS, streaming, e-books, online advertising) subject to
+      23% VAT. B2C: Portuguese VAT applies if customer is in Portugal. EU-wide
+      EUR 10,000 threshold for cross-border B2C digital services; above that,
+      destination country VAT applies. One-Stop Shop (OSS) scheme available.
+      B2B: reverse charge mechanism applies. VAT Grouping available from July 2026.
+    notes: >
+      Portugal operates the EU VAT system. Three rates: standard 23%, intermediate
+      13%, reduced 6%. Autonomous regions have lower rates (Azores: 16/9/4%;
+      Madeira: 22/12/5%). Registration threshold for domestic businesses: EUR
+      15,000 (from 2025). Businesses earning EUR 15,001–18,750 may remain exempt
+      until end of transitional period. Cash Accounting Scheme threshold raised
+      from EUR 500k to EUR 2M from July 2025. VAT Grouping for affiliated
+      companies available from July 2026.
+
+  payroll_taxes:
+    employer_rate: 23.75                 # Social security employer contribution
+    notes: >
+      Employer social security: 23.75% of gross wages (22.3% for non-profits).
+      No separate employer-side payroll tax beyond social security. Employers must
+      also purchase occupational accident insurance (premium varies by risk
+      classification). Meal allowance: EUR 6.00/day (tax-free if paid in cash);
+      EUR 10.20/day if paid via meal card.
+
+  withholding_taxes:
+    dividends: 25                        # Domestic WHT rate (28% for individuals)
+    interest: 25                         # Domestic WHT rate
+    royalties: 25                        # Domestic WHT rate
+    treaty_rates: >
+      Extensive treaty network (79 DTTs, 78 in force). Treaty rates typically:
+      Dividends 5–15% (often 5% for qualifying holdings, 10–15% portfolio);
+      Interest 0–15% (often 10%); Royalties 5–10%. EU Parent-Subsidiary Directive:
+      0% WHT on dividends to qualifying EU parent (≥10% holding, 2+ years). EU
+      Interest & Royalties Directive: 0% WHT between 25%+ associated EU companies.
+      Key treaties: US (dividends 5/15%, interest 10%, royalties 10%), UK (new
+      treaty signed 2024), Switzerland, Singapore, UAE.
+    notes: >
+      Standard WHT on payments to non-residents: 25% (dividends, interest,
+      royalties, service fees). 35% rate applies if beneficiary is in a blacklisted
+      jurisdiction or identity is undisclosed. Treaty network covers all EU member
+      states plus major economies (US, UK, China, India, Japan, Canada, UAE, etc.).
+      Madeira IBC entities: no WHT on dividends to non-resident shareholders,
+      no WHT on worldwide interest, royalties, and service payments.
+
+  digital_services_tax:
+    applies: true
+    rate: 4                              # 4% on qualifying digital services revenue
+    threshold: null                      # Details of specific thresholds not confirmed
+    notes: >
+      Portugal has implemented a Digital Services Tax (DST) at a rate of 4% on
+      qualifying revenue from certain digital services. Specific revenue thresholds
+      and scope details should be confirmed with Portuguese tax authorities
+      (Autoridade Tributária e Aduaneira). The DST targets large digital platforms.
+      Portugal follows the broader EU approach and supports the OECD Pillar One/Two
+      framework as the long-term solution.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Portuguese transfer pricing rules follow the arm's length principle aligned
+      with OECD Transfer Pricing Guidelines. Documentation requirements: taxpayers
+      must maintain transfer pricing documentation and report related-party
+      transactions in Annex H of the annual Simplified Business Information (IES)
+      filing. Advance Pricing Agreements (APAs) available. Portugal participates
+      in the Multilateral Competent Authority Agreement on country-by-country
+      reporting. BEPS-aligned anti-avoidance provisions apply.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: ""
+    notes: >
+      Portugal does not have domestic trust legislation. Foreign trusts may be
+      recognised to limited extent under private international law but are not
+      a feature of the Portuguese legal system. For tax purposes, income/gains
+      arising through foreign trusts are generally attributed to the settlor or
+      beneficiaries based on substance.
+
+  foundations:
+    recognized: true
+    taxation: "opaque"
+    notes: >
+      Portugal recognises private foundations (fundações) under the Framework Law
+      on Foundations (Law 24/2012). Portuguese foundations are subject to CIT.
+      They are primarily used for charitable, cultural, or social purposes rather
+      than as private wealth planning vehicles. No equivalent to the Liechtenstein
+      Stiftung for private asset protection.
+
+  llc_equivalents:
+    name: "Lda (Sociedade por Quotas de Responsabilidade Limitada)"
+    pass_through_available: false         # All Portuguese companies are opaque for tax
+    notes: >
+      Most common vehicle: Lda (Sociedade por Quotas) — private limited company.
+      No minimum share capital beyond EUR 1 per quota. SA (Sociedade Anónima) for
+      larger enterprises: minimum EUR 50,000 share capital. SGPS (Sociedade Gestora
+      de Participações Sociais) for holding structures. Sociedade Unipessoal por
+      Quotas for single-member LLCs. No pass-through/transparent taxation for
+      any corporate form — all are opaque for Portuguese CIT. Five company types:
+      SA, Lda, partnership (SNC), limited partnership (SCS), and limited partnership
+      with share capital (SCA).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 79                 # 79 signed, 78 in force as of early 2026
+  crs_participating: true                # Since 2014; Multilateral MCAA signatory
+  fatca_iga: "Model 1"                   # IGA with the US
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC rules apply where a Portuguese tax resident (individual or company) holds
+      ≥25% of a foreign company, or ≥10% where Portuguese shareholders collectively
+      hold ≥50%. The foreign company must be subject to tax at less than 50% of the
+      Portuguese CIT rate (i.e. <10.5% at 2025 rates). Income of the CFC is then
+      attributed to the Portuguese shareholder and taxed in Portugal.
+    notes: >
+      Aligned with EU ATAD. CFC rules do not apply if the CFC is resident in
+      another EU/EEA member state (bound to administrative cooperation on tax),
+      provided there are valid economic reasons for the company's incorporation
+      and it carries out genuine agricultural, commercial, industrial, or services
+      activities. Blacklisted jurisdiction holdings receive heightened scrutiny.
+      The threshold effectively catches tax haven subsidiaries paying <10.5% CIT.
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty definition, updated for BEPS Action 7. Fixed place
+      of business through which business is wholly or partly carried on. Includes
+      office, branch, factory, workshop. Agent PE where dependent agent habitually
+      concludes or intermediates binding contracts. Service PE: 183+ days aggregate
+      in any 12-month period for services (including consulting) rendered through
+      staff or subcontractors (since 2021 legislative update).
+    digital_pe: false
+    notes: >
+      Portugal adopted modernised PE rules in 2021 aligned with BEPS. Service PE
+      threshold of 183 days in 12 months is notably broad — covers consulting
+      services via subcontractors. No unilateral digital PE concept, but the
+      service PE provision could catch some digital service arrangements with
+      on-ground presence.
+  substance_requirements: >
+    Portugal requires genuine economic substance for companies claiming treaty
+    benefits, participation exemptions, or Madeira IBC rates. Key factors:
+    board meetings in Portugal, local qualified employees, physical office space,
+    real management and control exercised in Portugal. Madeira IBC companies
+    must create 1–5 jobs in first 6 months and invest minimum EUR 75,000 in
+    fixed assets (or 6+ jobs without investment requirement). Anti-avoidance
+    provisions allow tax authorities to look through structures lacking substance.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"               # Treated as assets for tax purposes since 2023
+  mining_taxation: "income"              # Taxed as business/professional income (Category B)
+  staking_taxation: "income at receipt"  # Treated as income when received; further guidance evolving
+  defi_taxation: >
+    Limited specific guidance. DeFi swaps likely constitute disposals for CGT
+    (resetting the 365-day holding period). Yield farming and lending returns
+    increasingly treated as business income or Category E investment income
+    rather than capital gains. Stablecoin yields may fall under corporate tax
+    for entities. Taxpayers should maintain detailed records of all DeFi
+    interactions.
+  nft_taxation: >
+    NFT transactions fall within the general crypto-asset framework. Disposals
+    subject to 28% CGT if held <365 days, exempt if held >365 days (same as
+    fungible tokens). Creation and sale by artists may be treated as professional
+    income (Category B). DAC8 reporting from 2026 covers certain NFT operations.
+  reporting_requirements: >
+    Since 2024, individuals must report crypto transactions in the annual IRS
+    (Modelo 3) tax return, including exempt long-term gains. DAC8 (Council
+    Directive 2023/2226) reporting obligations effective 1 Jan 2026 — crypto-asset
+    service providers must report transactions to Portuguese tax authorities.
+    First cross-border information exchange between EU tax authorities expected
+    2027. OECD CARF also applicable. MiCA: Portugal ~80% complete in national
+    implementation; NCA designation expected. CASPs must be authorised under MiCA
+    for EU passporting.
+  travel_rule_implemented: true          # EU Transfer of Funds Regulation applies
+  notes: >
+    Portugal was once a crypto tax haven (zero tax pre-2023). Since 2023, crypto
+    is explicitly in the tax code: 28% on gains from assets held <365 days, exempt
+    if held >365 days. Swapping one crypto for another resets the holding period.
+    Gains from assets linked to blacklisted jurisdictions taxed at 35%. Tokenised
+    securities may be treated differently (as financial instruments rather than
+    crypto-assets). The 365-day exemption is one of the most generous crypto tax
+    rules in Europe and a key differentiator for Portugal.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      IFICI (NHR 2.0) is much narrower than the original NHR — limited to specific
+      qualifying professions and startup employees rather than the broad "high
+      value-added activities" of the old NHR. This materially reduces the number
+      of people who can qualify for the 20% flat rate.
+    impact: negative
+    relevance: >
+      the entity team members relocating to Portugal would need to qualify under
+      the IFICI criteria (tech, R&D, certified startup employees). Not a general
+      tax benefit for all relocating professionals anymore.
+
+  - description: >
+      Crypto 365-day exemption is one of the most generous in Europe. Combined
+      with IFICI foreign-source income exemption, a qualifying IFICI resident
+      could potentially hold crypto >365 days and realise gains tax-free while
+      also exempting foreign-source investment income.
+    impact: positive
+    relevance: >
+      Highly relevant for active crypto trading and any crypto-related treasury
+      management. The 365-day hold rule creates clear tax planning opportunities
+      for long-term positions.
+
+  - description: >
+      Madeira IBC offers 5% CIT rate — one of the lowest in the EU — with
+      no WHT on dividends to non-resident shareholders. Companies must be
+      licensed by 31 Dec 2026 for benefits running to 31 Dec 2033.
+    impact: positive
+    relevance: >
+      Potential vehicle for the entity international services operations.
+      However, substance requirements (job creation, fixed asset investment)
+      and the requirement that income derives from non-resident clients must
+      be carefully managed. EU state aid review risk exists.
+
+  - description: >
+      Portugal's IRC rate is dropping from 21% to 17% by 2028 — a deliberate
+      push to compete with Ireland (12.5%) and other low-tax EU jurisdictions.
+      Combined with the 85% patent box exemption (effective ~2.55% at 17%),
+      Portugal becomes very competitive for IP-intensive businesses.
+    impact: positive
+    relevance: >
+      As the entity develops proprietary technology, the patent box + declining
+      CIT rate makes Portugal increasingly attractive for IP domiciling. The
+      effective rate on qualifying IP income will be among Europe's lowest by 2028.
+
+  - description: >
+      Golden Visa real estate route was eliminated in 2023, but fund investment
+      (EUR 500k+), scientific research, and job creation routes remain. Citizenship
+      after 5 years of legal residency (attempts to extend to 10 years were
+      partially struck down by Constitutional Court in Dec 2025). EU passport
+      access is a draw.
+    impact: neutral
+    relevance: >
+      Golden Visa could facilitate residency for non-EU team members or investors,
+      but only through fund investment or business creation routes. The 5-year path
+      to EU citizenship (currently unchanged) is a strong selling point.
+
+  - description: >
+      No general individual exit tax on share portfolios upon emigration (unlike
+      France, Germany, Netherlands). Only specific triggers: crypto unrealised
+      gains, startup stock options, and anti-avoidance for moves to blacklisted
+      jurisdictions. This makes Portugal a relatively easy jurisdiction to leave.
+    impact: positive
+    relevance: >
+      Portugal could serve as a transitional residence — build up, benefit from
+      IFICI/crypto exemptions, then move without a punitive exit tax on most
+      asset classes.
+
+  - description: >
+      Anti-avoidance for blacklisted jurisdiction moves: Portuguese nationals who
+      relocate to a country with a "clearly more favourable tax regime" remain
+      deemed Portuguese tax residents for the year of move + 4 subsequent years.
+      This is aggressive by European standards.
+    impact: negative
+    relevance: >
+      If any Portuguese national on the the entity team later moves to a
+      low-tax jurisdiction (Dubai, etc.), they could face 5 years of continued
+      Portuguese worldwide taxation. Must be factored into long-term planning.
+
+  - description: >
+      SIFIDE R&D tax credit provides 32.5% base + 50% incremental deduction
+      (up to EUR 1.5M) against CIT. Combined with 85% patent box, this creates
+      one of Europe's most generous innovation tax stacks. However, indirect
+      SIFIDE (R&D fund investments) is being phased out from 2026.
+    impact: positive
+    relevance: >
+      the entity's R&D expenditure on AI/banking tech could qualify for SIFIDE,
+      significantly reducing effective tax burden. The direct SIFIDE remains; only
+      the indirect fund route is being wound down.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Ireland"
+    type: "treaty"
+    details: >
+      PT-IE DTA. Both competing for tech/fintech companies. Ireland has lower CIT
+      (12.5% vs Portugal's glide to 17%) but Portugal offers better patent box
+      (effective ~2.55% vs Ireland's 10%) and crypto-friendly rules. IFICI vs
+      Irish non-dom: IFICI is narrower but Ireland's non-dom has no time limit.
+
+  - with: "United States"
+    type: "treaty"
+    details: >
+      US-PT DTA: dividends 5/15%, interest 10%, royalties 10%. FATCA Model 1 IGA.
+      GENIUS Act stablecoin intersection: Portuguese-licensed entities could serve
+      as EU banking partners for US stablecoin issuers under MiCA framework.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      New UK-PT DTA signed in 2024 (replacing 1968 treaty). Post-Brexit, Portugal
+      competes with Ireland as English-friendly EU gateway. Large UK expat community
+      in Portugal (Algarve). Former NHR was a major draw for UK retirees.
+
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      PT-CH DTA. Relevant for the entity's Swiss connections. Portugal's IFICI
+      could complement Swiss holding structures. No WHT on dividends under certain
+      treaty conditions.
+
+  - with: "EU/EEA (general)"
+    type: "info-exchange"
+    details: >
+      CRS, DAC6 (mandatory disclosure), DAC7 (platform reporting), DAC8 (crypto
+      reporting from 2026). Full EU regulatory harmonisation. MiCA passporting
+      available once NCA designation is complete. PSD2/EMD2 licensing for payments.
+      EU Parent-Subsidiary and Interest & Royalties Directives reduce WHT to 0%
+      for qualifying intra-group flows.
+
+  - with: "Madeira (autonomous region)"
+    type: "tax-credit"
+    details: >
+      Madeira IBC regime is part of Portugal but operates as a de facto special
+      economic zone with 5% CIT. Companies incorporated there benefit from
+      Portugal's full treaty network and EU passporting while paying materially
+      lower tax. Substance requirements must be met locally in Madeira.
+
+  - with: "Blacklisted jurisdictions"
+    type: "CFC-risk"
+    details: >
+      Portugal maintains a blacklist of low-tax jurisdictions. Payments to
+      blacklisted entities: 35% WHT (vs 25% standard). CFC attribution rules
+      apply. Crypto gains from blacklisted jurisdictions: 35% (vs 28%). Portuguese
+      nationals moving to blacklisted jurisdictions: deemed resident for 5 years.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — taxsummaries.pwc.com/portugal (individual, corporate, WHT, other taxes)"
+    - "PwC Portugal — 2025 Tax Guide (PIT, CIT, VAT, Social Security sections)"
+    - "PwC Portugal — 2026 State Budget PIT and Social Security summary"
+    - "KPMG — Portugal CIT rate reduction flash alert (Nov 2025)"
+    - "Garrigues — Portugal 2025 State Budget Law changes"
+    - "Chambers and Partners — Corporate Tax 2025 Portugal"
+    - "IBA — Overview of Portugal's new IFICI regime"
+    - "Koinly — Portugal Crypto Tax Guide 2026"
+    - "Legal500 — Taxation of cryptoassets in Portugal (2025)"
+    - "Tax Foundation — Patent Box Regimes in Europe (2025)"
+    - "Tax Foundation — Digital Services Taxes in Europe (2025)"
+    - "Global Legal Insights — Blockchain & Cryptocurrency Laws Portugal (2026)"
+    - "Madeira Corporate Services — Portugal exit tax analysis"
+    - "Dixcart — Navigating Portugal's exit tax guide"
+    - "Global Citizen Solutions — Portugal Golden Visa 2026 guide"
+    - "Global Citizen Solutions — Portugal crypto tax guide"
+    - "Get Golden Visa — Portugal program updates March 2026"
+    - "Immigrantinvest — Portugal IFICI regime expert guide"
+    - "Immigrantinvest — Portugal tax rates for expats 2026"
+    - "VCA (Valadas Coriel) — Corporate tax decrease from 2026; Madeira IBC 5% extension"
+    - "Portutax — IRS expat guide 2026; capital gains tax guide 2026"
+    - "OECD — Portugal CRS/FATCA information; SIFIDE portal"
+    - "ANI (Agência Nacional de Inovação) — SIFIDE R&D incentive details"
+    - "Portugal government — gov.pt (IRC, IRS, Social Security official pages)"
+  confidence: "medium"
+  research_status: "partial"

@@ -1,0 +1,464 @@
+# =============================================================================
+# Tax Reference — Switzerland, Canton of Schwyz
+# =============================================================================
+# Schwyz is among the lowest-tax cantons in Switzerland, second only to Zug.
+# The Hoefe district (Wollerau, Freienbach, Feusisberg) is especially
+# attractive — combined income tax rates as low as ~17% at high incomes.
+#
+# 2026 reform: cantonal multiplier cut to 110% for natural persons (was 115%)
+# and 150% for legal entities (was 160%). Effective 1 Jan 2026.
+#
+# Federal-level items: see switzerland_federal
+# =============================================================================
+
+jurisdiction:
+  name: "Switzerland — Canton of Schwyz"
+  iso: "CH-SZ"
+  type: canton
+  parent: "switzerland"
+  currency: "CHF"
+  fiscal_year: "calendar"
+  residency_rule: "Cantonal tax residency follows domicile (Wohnsitz) or habitual abode (gewoehnlicher Aufenthalt) in a Schwyz commune. Assessed by commune of residence at Dec 31."
+  residency_days_threshold: null  # see switzerland_federal — 30 days gainful / 90 days non-gainful
+  territorial_vs_worldwide: "worldwide"  # see switzerland_federal
+  notes: >
+    Schwyz has 30 communes across 6 districts (Bezirke): Schwyz, Gersau,
+    Kuessnacht, March, Hoefe, and Einsiedeln. Tax = federal + cantonal +
+    district + communal (+ church if applicable). The cantonal multiplier
+    (Kantonssteuerfuss) was reduced to 110% for natural persons and 150%
+    for legal entities effective 1 Jan 2026 (Steuergesetzrevision 2026,
+    approved by Kantonsrat Dec 2025). Districts also levy their own multiplier.
+    Schwyz uses a three-layer multiplier system: cantonal x district x commune,
+    all applied to the simple cantonal tax (einfache Staatssteuer).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 22.2  # approximate max combined (federal ~11.5% + cantonal/communal ~10.7%) in Schwyz town at CHF 500k
+    brackets:
+      # The simple cantonal income tax (einfache Staatssteuer) is progressive.
+      # Progression stops at CHF 386,000 taxable income (single).
+      # The simple rate at the top of progression is approximately 6.5%.
+      # Effective rate = simple rate x cantonal multiplier (110%) x district multiplier x communal multiplier.
+      # Detailed bracket-by-bracket schedule not publicly available in English;
+      # below are illustrative combined effective rates from Reichlin Hess 2025.
+      #
+      # Combined rates (federal + cantonal + communal, married, no church tax):
+      # Municipality of Schwyz:
+      - { income: 150000, combined_rate: 13.6, note: "Schwyz town, married, 2025" }
+      - { income: 500000, combined_rate: 22.2, note: "Schwyz town, married, 2025" }
+      # Municipality of Freienbach (Hoefe district):
+      - { income: 150000, combined_rate: 9.3, note: "Freienbach, married, 2025" }
+      - { income: 500000, combined_rate: 17.2, note: "Freienbach, married, 2025" }
+    exempt_threshold: null  # standard deductions reduce taxable base; no blanket cantonal exemption like Zug
+    special_regimes:
+      - name: "Lump-sum taxation (Pauschalbesteuerung)"
+        description: >
+          Available to qualifying foreign nationals not gainfully employed in
+          Switzerland. Tax based on worldwide living expenditure. Federal minimum
+          taxable base CHF 434,700 (2025). Schwyz accepts lump-sum taxation
+          (unlike Zurich, Basel-Stadt, Schaffhausen which abolished it). The
+          Hoefe district is particularly popular for lump-sum taxpayers.
+    notes: >
+      Progression stops at CHF 386,000 taxable income for singles — above that
+      threshold the marginal cantonal rate is flat. Combined top marginal rate
+      in Schwyz town ~22-23% including federal; in Freienbach/Wollerau ~17-20%.
+      The 2026 cantonal multiplier reduction (115% to 110% for natural persons)
+      further lowers all rates. Schwyz applies partial income splitting for
+      married couples (Teilsplitting). The simple cantonal base rate is very
+      low and the progression is shallow, which makes Schwyz attractive even
+      at higher incomes.
+
+  capital_gains_tax:
+    short_term_rate: null  # private CGT generally exempt — see switzerland_federal
+    long_term_rate: null
+    holding_period_months: null
+    crypto_treatment: "exempt for private investors; income if professional trader"
+    real_estate: "cantonal real estate gains tax (Grundstueckgewinnsteuer) applies on property sales; progressive rates, reduced with longer holding period"
+    exemptions:
+      - "Private movable capital gains (stocks, crypto, etc.) exempt from income tax for private investors"
+      - "Professional securities dealer (gewerbsmaessiger Wertschriftenhaendler) classification triggers income tax — Schwyz follows federal safe-harbor criteria"
+    loss_offset: "Private capital losses on movable assets not deductible (gains are exempt). Real estate losses offset within same category."
+    notes: >
+      No general capital gains tax on private movable assets — same as all
+      Swiss cantons. This is a key attraction for crypto holders and investors.
+      The five-criteria professional trader test applies (frequency, leverage,
+      short holding period, volume relative to income, debt financing).
+      See switzerland_federal for the full test.
+
+  wealth_tax:
+    applies: true
+    rate: "~0.15% to ~0.24% (cantonal simple rates, progressive; before multipliers)"
+    threshold: 250000  # CHF exempt for single
+    brackets:
+      # Schwyz uses a progressive wealth tax tariff. Approximate simple rates:
+      - { wealth: 100000, rate_approx: 0.15, note: "after exempt threshold" }
+      - { wealth: 500000, rate_approx: 0.17 }
+      - { wealth: 1000000, rate_approx: 0.19 }
+      - { wealth: 2000000, rate_approx: 0.21 }
+      - { wealth: 3000000, rate_approx: 0.23 }
+      - { wealth: 5000000, rate_approx: 0.24, note: "approximate cap" }
+    effective_rates_2025:
+      # Combined effective wealth tax rates (Reichlin Hess 2025):
+      - { municipality: "Schwyz", wealth: 500000, rate: 0.19 }
+      - { municipality: "Schwyz", wealth: 5000000, rate: 0.19 }
+      - { municipality: "Freienbach", wealth: 500000, rate: 0.11 }
+      - { municipality: "Freienbach", wealth: 5000000, rate: 0.11 }
+    notes: >
+      Schwyz wealth tax is among the lowest in Switzerland. The flat effective
+      rate in Freienbach (0.11%) makes it extraordinarily attractive for large
+      portfolios — the flat-rate nature means the advantage scales linearly
+      with wealth. Crypto assets must be declared at year-end market value
+      (FTA publishes official valuations for major coins). CHF 250,000 exempt
+      threshold for single filers. Personal allowances and children's add-ons
+      reduce the taxable base further. Mortgages and enforceable loans net
+      against wealth.
+
+  inheritance_tax:
+    applies: false
+    top_rate: 0
+    exempt_threshold: null
+    spouse_exempt: true
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Schwyz does NOT levy inheritance tax — one of only two Swiss cantons
+      (with Obwalden) that have no inheritance or estate tax whatsoever.
+      This applies regardless of the relationship between the deceased and
+      the heir. Extremely attractive for wealth succession and dynasty planning.
+
+  gift_tax:
+    applies: false
+    top_rate: 0
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      Schwyz does NOT levy gift tax — mirroring the absence of inheritance tax.
+      One of only two cantons (with Obwalden) with zero gift tax. No limits on
+      tax-free inter-vivos transfers regardless of relationship or amount.
+
+  social_security:
+    employee_rate: 6.4  # AHV/IV/EO 5.30% + ALV 1.1% = 6.4% (federal, uniform across cantons)
+    self_employed_rate: 10.0  # AHV/IV/EO (sliding scale 5.371% to 10.0%)
+    cap: 148200  # CHF — ALV cap; AHV/IV/EO uncapped
+    notes: >
+      Social security rates are federal, not cantonal — see switzerland_federal.
+      AHV/IV/EO: 5.30% employee, 5.30% employer. ALV: 1.1% each up to CHF 148,200.
+      Additional ALV solidarity contribution of 0.5% each on salary above CHF 148,200.
+      Schwyz-specific: family allowance (Familienzulage) employer contribution rate
+      set by cantonal compensation office (Familienausgleichskasse Schwyz).
+
+  exit_tax:
+    applies: false
+    trigger: "see switzerland_federal"
+    rate: null
+    deferral_available: false
+    notes: "Switzerland has no exit tax. Moving abroad ends Swiss tax residency. Departure taxation on pillar 2/3a lump sums at reduced rate (federal)."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 12.0  # approximate combined effective rate (federal + cantonal + communal) in low-tax communes
+    simple_cantonal_rate: 1.95  # % of net profit — flat for all legal entities (since 1 Jan 2020)
+    effective_rate_range: "11.8% – 13.4%"  # varies by commune within Schwyz
+    small_business_rate: null  # flat cantonal rate, no separate SME rate
+    brackets: []  # proportional (flat) cantonal tax, not progressive for legal entities
+    rates_by_municipality_2025:
+      - { name: "Schwyz (town)", corporate_effective: 13.4, capital_tax: 0.01 }
+      - { name: "Wollerau / Feusisberg-Schindellegi", corporate_effective: 11.8, capital_tax: 0.01 }
+      - { name: "Freienbach (Pfaeffikon)", corporate_effective: 11.9, note: "estimate based on 2026 Steuerfuss" }
+    notes: >
+      Federal CIT is 8.5% of profit (effective ~7.83% of pre-tax profit). Simple cantonal
+      profit tax is 1.95% of net profit, multiplied by the cantonal (150%), district, and
+      communal Steuerfuesse. Combined effective rate in Wollerau/Feusisberg ~11.8% — competitive
+      with Zug. The 2026 reduction of the legal entities multiplier from 160% to 150% lowers
+      rates further. Capital-based minimum tax of 0.03 per mille of qualifying equity (min CHF 100
+      simple) — companies pay the higher of profit tax or minimum tax. Effective capital tax
+      after multipliers is approximately 0.01% of equity.
+
+  ip_box:
+    applies: true
+    rate: null  # effective rate depends on qualifying income and relief cap
+    qualifying_ip:
+      - "Patents (Swiss and foreign)"
+      - "Comparable rights (plant variety rights, topographies)"
+      - "Software (to extent protectable)"
+    notes: >
+      Schwyz implements the federal patent box per TRAF with up to 90% relief
+      on qualifying net patent income. Combined with 50% R&D super-deduction
+      on qualifying domestic R&D spend. Total relief cap: 70% — at least 30%
+      of relevant profit must remain taxable at ordinary rates. Effective
+      combined rate with full patent box utilization can be as low as ~3.5-4%.
+      Follows modified nexus approach per BEPS Action 5.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10  # or CHF 1M fair market value
+    min_holding_period: "1 year (for capital gains on participations)"
+    notes: >
+      Participation deduction reduces CIT proportionally for qualifying dividend
+      income and capital gains on participations (>= 10% or FMV >= CHF 1M).
+      Since TRAF 2020, the old holding company privilege was abolished and replaced
+      with the participation deduction available to all companies. Schwyz is
+      popular for holding structures due to low overall rates and efficient
+      administration.
+
+  vat_gst:
+    standard_rate: null  # see switzerland_federal — 8.1%
+    reduced_rates: []    # see switzerland_federal
+    registration_threshold: null  # see switzerland_federal — CHF 100,000
+    digital_services: "see switzerland_federal"
+    notes: "VAT is a federal tax, not cantonal. See switzerland_federal."
+
+  payroll_taxes:
+    employer_rate: 6.4  # AHV/IV/EO 5.30% + ALV 1.1% (federal rates, apply uniformly)
+    notes: >
+      Federal social security rates — see switzerland_federal. Additionally, Schwyz
+      employers pay cantonal family allowance contributions (Familienzulage) to the
+      cantonal compensation office. BVG (occupational pension) contributions vary by
+      plan. Total employer burden typically 12-18% including all pillars and insurances.
+
+  withholding_taxes:
+    dividends: null  # see switzerland_federal — 35% anticipatory tax (Verrechnungssteuer)
+    interest: null   # see switzerland_federal — 35%
+    royalties: null  # see switzerland_federal — 0% (no domestic WHT on royalties)
+    treaty_rates: "see switzerland_federal"
+    notes: "Withholding taxes are federal. See switzerland_federal. Switzerland has 100+ DTAs."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Switzerland does not levy a digital services tax."
+
+  transfer_pricing:
+    rules_exist: true  # federal rules apply
+    documentation_required: true  # arm's length principle enforced
+    safe_harbors: []
+    notes: "See switzerland_federal. Federal arm's-length principle applies. No specific cantonal TP rules."
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: "transparent"
+    notes: >
+      Switzerland does not have trust legislation but recognizes foreign trusts
+      under the Hague Trust Convention (ratified 2007). Taxation depends on
+      structure — typically transparent for revocable trusts, potentially opaque
+      for irrevocable discretionary trusts. See switzerland_federal.
+
+  foundations:
+    recognized: true
+    taxation: "opaque — taxed as separate legal entity"
+    notes: >
+      Swiss foundations (Stiftungen) are taxed as legal entities at corporate rates.
+      Tax-exempt status available for charitable/public-benefit foundations with
+      cantonal tax authority approval. Supervisory authority: federal (for
+      national/international) or cantonal.
+
+  llc_equivalents:
+    name: "GmbH (Gesellschaft mit beschraenkter Haftung)"
+    pass_through_available: false
+    notes: >
+      GmbH is the Swiss LLC equivalent. Taxed as a corporation (opaque). Minimum
+      capital CHF 20,000 (fully paid up). Also: AG (Aktiengesellschaft, CHF 100,000
+      minimum, CHF 50,000 paid up). No pass-through taxation in Switzerland.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: null  # see switzerland_federal — 100+ DTAs
+  crs_participating: true   # see switzerland_federal
+  fatca_iga: "Model 2"      # see switzerland_federal
+  cfc_rules:
+    applies: false  # see switzerland_federal — Switzerland has no CFC rules
+    threshold: ""
+    notes: "Switzerland does not have CFC legislation. See switzerland_federal."
+  permanent_establishment:
+    definition: "see switzerland_federal"
+    digital_pe: false
+    notes: "PE definition follows DTAs and domestic law. No digital PE concept. See switzerland_federal."
+  substance_requirements: >
+    Schwyz tax authority expects genuine substance for companies: office space,
+    employees, board meetings in Schwyz, real decision-making. Shell companies
+    with only a registered office risk recharacterization. The Hoefe district
+    communes are experienced with international holding structures and wealthy
+    individuals but still require real presence.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "legal property / asset (Vermoegenswert)"
+  mining_taxation: >
+    Hobby mining: generally not taxed as income (but mined coins are wealth).
+    Self-employment mining: income tax on fair market value at receipt.
+    Corporate mining: ordinary business income.
+  staking_taxation: >
+    Staking rewards for private individuals: generally treated as tax-free
+    capital gain if part of passive holding. If classified as self-employment
+    or business income: taxed at receipt at FMV. Guidance still evolving.
+    Declared as wealth regardless.
+  defi_taxation: >
+    Swaps: treated as disposals for professional traders (income), but generally
+    tax-free for private investors. LP provision / yield farming: may constitute
+    self-employment income depending on scale and frequency. No specific DeFi
+    guidance — follows federal practice circulars.
+  nft_taxation: >
+    No specific NFT guidance. Treated analogously to other digital assets:
+    private gains exempt, professional trading taxed as income. Must be
+    declared at fair market value for wealth tax.
+  reporting_requirements: >
+    All crypto holdings must be declared in annual tax return at year-end
+    market value. FTA publishes official year-end valuations for major coins.
+    For unlisted tokens, taxpayer must self-assess FMV. From Jan 2026, Swiss
+    financial institutions collect crypto data under AEOI (Automatic Exchange
+    of Crypto Asset Information) with 74 countries — first exchange in 2027.
+  travel_rule_implemented: true  # FINMA enforced since 2023 for Swiss VASPs
+  notes: >
+    Schwyz does not accept cryptocurrency for tax payments (unlike Zug).
+    However, the canton benefits from proximity to Crypto Valley and the
+    Hoefe district attracts crypto-wealthy individuals due to the combination
+    of zero private capital gains tax + very low wealth tax + zero inheritance/
+    gift tax. The zero inheritance tax is a particular draw for crypto
+    holders planning succession.
+
+# ---------------------------------------------------------------------------
+# COMMUNES — SCHWYZ CANTON (Steuerfuss / Tax Multipliers)
+# ---------------------------------------------------------------------------
+communes:
+  cantonal_multiplier_natural_persons: 110  # % of simple cantonal tax (2026; was 115% in 2025)
+  cantonal_multiplier_legal_entities: 150   # % of simple cantonal tax (2026; was 160% in 2025)
+  districts: 6  # Schwyz, Gersau, Kuessnacht, March, Hoefe, Einsiedeln
+  municipal_multipliers_2026:
+    # Total combined Steuerfuss (cantonal + district + communal) for natural persons (NP) and legal entities (JP).
+    # Values from official Steuerfusstabelle 2026 (sz.ch). "Without church" figures shown.
+    # Hoefe district (lowest tax):
+    - { name: "Wollerau", np_total: 182, jp_total: 237, note: "among lowest in Switzerland; Hoefe district" }
+    - { name: "Freienbach (Pfaeffikon)", np_total: 183, jp_total: 238, note: "Hoefe district; very popular with HNWIs" }
+    - { name: "Feusisberg", np_total: 194, jp_total: 242, note: "Hoefe district; Feusisberg-Schindellegi at 185/236" }
+    # March district:
+    - { name: "Altendorf", np_total: null, jp_total: null, note: "March district; verify" }
+    - { name: "Lachen", np_total: null, jp_total: null, note: "March district capital; verify" }
+    # Schwyz district (cantonal capital):
+    - { name: "Schwyz (town)", np_total: 265, jp_total: 310, note: "estimate; cantonal capital" }
+    # Kuessnacht district:
+    - { name: "Kuessnacht", np_total: 273, jp_total: 313, note: "on Lake Lucerne" }
+    # Einsiedeln district:
+    - { name: "Einsiedeln", np_total: null, jp_total: null, note: "pilgrimage town; verify" }
+    # Gersau district:
+    - { name: "Gersau", np_total: null, jp_total: null, note: "smallest district; verify" }
+  notes: >
+    Effective tax = simple cantonal tax x total combined Steuerfuss / 100.
+    The total Steuerfuss combines cantonal + district + communal multipliers.
+    Church tax (Kirchensteuer) adds further for church members. The Hoefe
+    district (Wollerau, Freienbach, Feusisberg) has by far the lowest
+    multipliers and is the main draw for tax-motivated relocation. Canton
+    Schwyz uniquely has different Steuerfuesse for natural vs. legal persons
+    in several communes (Altendorf, Feusisberg, Freienbach, Schubelbach,
+    Wollerau, and the March district). Commune multipliers can change annually
+    via communal assembly (Gemeindeversammlung).
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Zero inheritance AND zero gift tax — one of only two Swiss cantons (with Obwalden)"
+    impact: positive
+    relevance: "Exceptional for wealth succession. Crypto portfolios, company shares, real estate — all transfer tax-free to any heir or recipient regardless of relationship."
+
+  - description: "2026 tax reform: cantonal multiplier cut to 110% (natural persons) and 150% (legal entities)"
+    impact: positive
+    relevance: "Further lowers already-competitive rates. Legal entity cut (160% to 150%) is significant — brings Wollerau/Feusisberg corporate rates below 12%."
+
+  - description: "Hoefe district (Wollerau, Freienbach, Feusisberg) — combined income tax as low as ~17% at high incomes"
+    impact: positive
+    relevance: "Second lowest in Switzerland after Zug. But unlike Zug, no high cantonal lump-sum minimum — potentially more accessible."
+
+  - description: "Flat effective wealth tax of 0.11% in Freienbach — scales linearly, massive advantage at scale"
+    impact: positive
+    relevance: "For CHF 50M portfolio: CHF 55K/year wealth tax in Freienbach vs. much higher in most cantons. Combined with zero inheritance tax = powerful dynasty vehicle."
+
+  - description: "No CFC rules, no exit tax, no general CGT on movable assets"
+    impact: positive
+    relevance: "Clean exit optionality. Holding structures in Schwyz can distribute/sell without CGT traps."
+
+  - description: "Progression cap at CHF 386,000 taxable income (single) — flat marginal rate above"
+    impact: positive
+    relevance: "High earners benefit from capped progression. Effective rate compression at higher incomes."
+
+  - description: "Three-layer multiplier system (canton + district + commune) — more complex than most cantons"
+    impact: neutral
+    relevance: "Requires careful commune selection. The Hoefe district is the clear winner; Schwyz town and Kuessnacht are significantly more expensive."
+
+  - description: "Does NOT accept crypto for tax payments (unlike neighboring Zug)"
+    impact: neutral
+    relevance: "Minor inconvenience — does not affect the substantive tax advantages."
+
+  - description: "Lump-sum taxation available — attractive for foreign nationals in Hoefe district"
+    impact: positive
+    relevance: "Combined with zero inheritance/gift tax: a wealthy foreign national can live in Wollerau, pay lump-sum tax, and transfer wealth completely tax-free."
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "switzerland_federal"
+    type: "parent jurisdiction"
+    details: "All federal taxes (CIT 8.5%, WHT 35%, VAT 8.1%, social security) apply in addition to cantonal/communal taxes. Schwyz-specific rates layer on top."
+
+  - with: "switzerland_zug"
+    type: "tax competition"
+    details: >
+      Schwyz (Hoefe district) is Zug's primary competitor for tax-motivated relocation.
+      Zug has slightly lower income tax but Schwyz has zero inheritance/gift tax (Zug
+      taxes non-lineal heirs up to 20%). For wealth succession, Schwyz wins. Corporate
+      rates are comparable (~11.8% in both). Zug has Crypto Valley brand; Schwyz has
+      proximity and privacy.
+
+  - with: "liechtenstein"
+    type: "treaty / cross-border"
+    details: "Relatively close. Some structures combine Schwyz holding with Liechtenstein foundation. DTA in force."
+
+  - with: "european_union"
+    type: "info-exchange"
+    details: "CRS automatic exchange active. AEOI for crypto from 2026. Switzerland not EU member but has bilateral agreements."
+
+  - with: "united_states"
+    type: "FATCA / info-exchange"
+    details: "FATCA Model 2 IGA. US persons in Schwyz still file US returns. Swiss banks report US accounts."
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "Reichlin Hess — Corporate Tax Rates and Tax Rates for Individuals for 2025 in Zug, Lucerne, Zurich and Schwyz (reichlinhess.ch)"
+    - "Canton Schwyz — Steuerfusstabelle 2026 (sz.ch/public/upload/assets/90947/Steuerfusstabelle_2026.pdf)"
+    - "Canton Schwyz — Taxation of Local Authorities (sz.ch)"
+    - "Canton Schwyz — Steuergesetzrevision 2026 / Beschluss Nr. 170/2025"
+    - "SWI swissinfo.ch — Kantonsrat Schwyz will Eigenkapital mit Steuersenkungen abbauen"
+    - "TaxRep — Schwyz Corporate & Capital Tax Rates (taxrep.us)"
+    - "TaxRep — Schwyz Wealth Tax Rates (taxrep.us)"
+    - "RSM Switzerland — Gift & Inheritance Tax Implications"
+    - "Centrolaw — Swiss Inheritance Tax: Rules, Exemptions & Calculations"
+    - "PwC Tax Summaries — Switzerland Individual / Corporate (taxsummaries.pwc.com)"
+    - "Koinly — Crypto Tax Switzerland 2026 Guide"
+    - "Nomad Capitalist — Lowest Tax Cantons in Switzerland"
+    - "Grant Thornton — Lump-Sum Taxation Regime for Individuals in Switzerland"
+    - "HPT Group — Switzerland Lump-Sum Taxation: How Forfait Fiscal Works"
+    - "Schwiizerfranke — Taxes in Switzerland Table & Income Tax Rates 2026"
+    - "Fiduciaire Genevoise — Cantonal Tax Rates in Switzerland 2025"
+    - "Patent-box.ch — Swiss Patent Box and R&D Deductions"
+  confidence: "medium"
+  research_status: "partial"

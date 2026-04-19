@@ -1,0 +1,902 @@
+# =============================================================================
+# Strategic Tax Structuring Analysis
+# =============================================================================
+# Synthesizes research from 28 jurisdiction files into actionable structuring
+# recommendations for a fintech/payments company (ISV model) with:
+#   - Card payment processing requiring EMI/banking licences
+#   - IP-intensive software platform (AI agents, payment orchestration)
+#   - EU passporting needs
+#   - US founders/shareholders (citizenship-based taxation)
+#   - Swiss connections (current base)
+#   - Internal stablecoin/crypto treasury
+#   - Future fundraising and eventual exit/IPO
+#
+# Date: 2026-03-26
+# Confidence: medium — rates verified against source files; structuring
+#   logic is analytical, not legal advice. Engage tax counsel before acting.
+# =============================================================================
+
+# =============================================================================
+# 1. OPERATING ENTITY LOCATIONS
+# =============================================================================
+# Where to put the business that actually processes payments, holds the
+# licence, employs the team, and generates the revenue.
+operating_entities:
+
+  primary_eu_opco:
+    recommended: "Ireland"
+    effective_cit: 12.5
+    rationale:
+      - "12.5% CIT on trading income — lowest headline rate in the EU for operating companies"
+      - "EU passporting: single Central Bank of Ireland authorisation covers banking (CRD VI), payments (PSD2), e-money (EMD2), and crypto (MiCA) across 30 EEA states"
+      - "English-speaking, common-law jurisdiction — reduces legal friction for US-connected founders"
+      - "Deep fintech talent pool (Stripe, Mastercard, PayPal all have major EU ops here)"
+      - "78 DTAs including 0% royalty WHT with US, CH, LU, NL, SG"
+      - "Participation exemption on foreign dividends (since 2025): 5% holding, treaty country"
+      - "Section 626B: 0% CGT on disposal of 5%+ trading company shares held 12+ months"
+      - "SARP regime for relocating senior talent: 30% relief on income EUR 100K-1M"
+      - "Non-dom remittance basis available indefinitely for non-Irish-domiciled employees — no time limit, no annual charge (unlike UK which abolished non-dom April 2025)"
+    risks:
+      - "Pillar Two QDMTT brings effective rate to 15% for groups >EUR 750M revenue — irrelevant at current scale"
+      - "KDB (IP box) rate increased to 10% in 2026 (was 6.25%) — less competitive for IP"
+      - "Substance requirements: majority Irish-resident directors, real employees, real office"
+      - "25% CIT on passive/non-trading income — must ensure operating income classification"
+    alternatives_considered:
+      - jurisdiction: "Malta"
+        effective_cit: 5
+        why_not: "5% effective rate (via 6/7ths refund) is lower, but: (a) refund mechanism adds complexity and delay; (b) MFSA is less established than CBI for banking licences; (c) talent pool is thin; (d) Pillar Two FITWI at 15% may become mandatory for MNE groups; (e) reputational concerns for banking licence applicants"
+      - jurisdiction: "Luxembourg"
+        effective_cit: 23.87
+        why_not: "23.87% combined rate is nearly double Ireland's. Better for fund/holding structures than operating companies"
+      - jurisdiction: "Netherlands"
+        effective_cit: 25.8
+        why_not: "25.8% headline (19% on first EUR 200K). Innovation Box at 9% is competitive but only on IP income. Higher overall burden for non-IP operating income"
+      - jurisdiction: "Estonia"
+        effective_cit: "0/22"
+        why_not: "0% on retained earnings is attractive but: (a) 22% on distribution + 2% defence tax (2026-2028) = 24%; (b) reverse CFC risk — other countries may tax undistributed Estonian profits; (c) smaller regulator, post-Danske reputational overhang"
+
+  us_opco:
+    recommended: "Delaware C-Corp (incorporated) + Wyoming/no-income-tax state operations"
+    effective_cit: 21
+    rationale:
+      - "21% flat federal CIT — no state CIT if structured without DE operational nexus"
+      - "Delaware incorporation: Court of Chancery, institutional investor familiarity, blockchain stock ledger"
+      - "Section 1202 QSBS: 100% CGT exclusion on up to $10M gain if held >5 years, C-corp with <$50M gross assets at issuance — critical for founder exit"
+      - "Section 245A DRD: 100% dividends received deduction on 10%-owned foreign subsidiary dividends — quasi-territorial repatriation"
+      - "FDDEI (formerly FDII): ~12.6% effective rate on foreign-derived income after OBBBA (Section 250 provides 40% deduction)"
+      - "Wyoming LLC for any crypto/DAO components: DAO LLC law, SPDI charter potential, zero state income tax"
+      - "GENIUS Act compliance: US entity needed for US stablecoin regulatory framework"
+    risks:
+      - "US citizenship-based taxation: US founders owe tax on worldwide income regardless of residency"
+      - "GILTI/NCTI (post-OBBBA): ~12.6% minimum tax on CFC tested income (40% Section 250 deduction) — eliminates benefit of low-tax foreign subs for US shareholders"
+      - "BEAT at 10-10.5%: applies if gross receipts >$500M and base erosion >3% — monitor as company scales"
+      - "PFIC risk: any foreign entity that is >50% passive income/assets could be classified as PFIC — punitive for US individual investors"
+      - "Transfer pricing: IRS is aggressive; contemporaneous documentation mandatory"
+
+  swiss_entity:
+    recommended: "Zug GmbH/AG — holding or R&D centre"
+    effective_cit: 11.85
+    rationale:
+      - "11.85% combined CIT in Zug city — lowest in Switzerland"
+      - "Patent box: up to 90% relief on qualifying IP income at cantonal level (effective ~3.5-4%)"
+      - "R&D super-deduction: 50% additional deduction on qualifying Swiss R&D expenditure"
+      - "No CFC rules — unique among OECD nations; foreign sub income not attributed until distribution"
+      - "Participation exemption: dividends from 10%+ holdings virtually tax-free"
+      - "No exit tax for companies or individuals"
+      - "Crypto Valley ecosystem, crypto tax payments accepted up to CHF 1.5M"
+      - "100+ DTAs — one of the densest treaty networks globally"
+    risks:
+      - "35% Verrechnungssteuer (WHT) on dividends — refundable to treaty partners but creates cash flow friction"
+      - "OECD Pillar Two QDMTT from 2024 and IIR from 2025 for groups >EUR 750M"
+      - "Not in EU/EEA — no EU passporting for financial services; bilateral agreements only"
+
+# =============================================================================
+# 2. IP HOLDING
+# =============================================================================
+# Where to park the intellectual property (payment platform, AI agent
+# software, orchestration layer) to minimise tax on royalty/licence income.
+ip_holding:
+
+  recommended: "Ireland (primary) or Netherlands (alternative)"
+  structure: "Irish OpCo develops and owns IP; licences to group entities; IP income taxed at KDB 10%"
+
+  ireland:
+    ip_box_rate: 10
+    qualifying_ip: ["Patents", "Copyrighted software", "Supplementary protection certificates"]
+    nexus_requirement: "Must have qualifying R&D expenditure in Ireland (OECD modified nexus)"
+    r_and_d_credit: "30% on first EUR 50K, 25% thereafter — stackable with KDB"
+    wht_on_outbound_royalties: 20
+    wht_reduction: "0% under EU Interest & Royalties Directive (25%+ EU associated companies). 0% under most DTAs (US, CH, SG, NL, LU all 0%)"
+    notes: >
+      The KDB rate increased from 6.25% to 10% in 2026, reducing Ireland's competitiveness
+      vs Luxembourg (4.77%), Malta (1.75%), Portugal (3.15%), and Netherlands (9%). However,
+      Ireland's combination of 10% IP + 12.5% operating + strong substance ecosystem +
+      English-speaking + EU passporting makes it the pragmatic choice for a company that
+      needs both operating income and IP income in the same jurisdiction. Splitting IP into
+      a separate jurisdiction adds complexity and transfer pricing risk that may not be
+      worth the marginal rate saving.
+
+  alternative_ip_jurisdictions:
+    - jurisdiction: "Netherlands"
+      ip_box_rate: 9
+      pros: "9% Innovation Box, broad participation exemption, 100+ DTAs, 0% royalty WHT (absent conditional WHT)"
+      cons: "25.8% on non-qualifying income; conditional WHT (25.8%) on payments to low-tax jurisdictions; higher personal tax burden for relocating staff"
+    - jurisdiction: "Luxembourg"
+      ip_box_rate: 4.77
+      pros: "Lowest effective IP rate in EU at 4.77%; 88 DTAs; 0% WHT on royalties"
+      cons: "23.87% on non-qualifying income; must have genuine R&D substance in LU; smaller tech talent pool"
+    - jurisdiction: "Malta"
+      ip_box_rate: 1.75
+      pros: "Lowest in EU at 1.75%; 0% WHT on royalties; EU passporting"
+      cons: "Requires genuine R&D staff in Malta; talent pool very limited; higher reputational scrutiny; 5-year FITWI lock-in risk"
+    - jurisdiction: "Switzerland (Zug)"
+      ip_box_rate: "~3.5-4% (cantonal patent box + R&D deduction)"
+      pros: "Very low effective rate; Crypto Valley ecosystem; no CFC rules"
+      cons: "No EU passporting; 35% dividend WHT (refundable); patent box is cantonal only — federal 7.83% still applies; not in OECD nexus approach for EU clients"
+    - jurisdiction: "UAE (DIFC/ADGM free zone)"
+      ip_box_rate: 0
+      pros: "0% QFZP rate on qualifying IP income; 0% WHT on everything; 140+ DTAs"
+      cons: "No US DTA (critical gap for US founders); substance requirements; QFZP status loss is retroactive; reputational concerns for EU banking licence"
+
+  anti_avoidance_notes: >
+    Any IP holding structure must satisfy the OECD modified nexus approach: the
+    proportion of IP income eligible for the reduced rate is limited by the ratio of
+    qualifying R&D expenditure to total R&D expenditure. Outsourcing R&D to related
+    parties reduces the eligible proportion. The IP must be genuinely developed (or
+    significantly contributed to) in the jurisdiction claiming the benefit. Transfer
+    pricing on intercompany royalties must be at arm's length — documented with
+    benchmarking studies. The EU Anti-Tax Avoidance Directives (ATAD) and CFC rules
+    in parent jurisdictions will attribute passive IP income if the IP entity lacks
+    genuine substance.
+
+# =============================================================================
+# 3. TREASURY / CASH MANAGEMENT
+# =============================================================================
+# Where to park retained earnings, manage stablecoin reserves, and invest
+# idle cash.
+treasury:
+
+  recommended: "Swiss holding (Zug) or Singapore"
+  rationale:
+    - "Switzerland: no CFC rules means retained earnings in foreign subs are not taxed until distribution. Participation exemption on dividends from subs. No exit tax. 100+ DTAs."
+    - "Singapore: territorial system with broad foreign-income exemptions (Section 13(8)). No CGT. No CFC rules. No WHT on dividends. 17% CIT (but startup exemptions can bring effective near 0% on first S$200K). 98 DTAs. NOTE: No US-Singapore tax treaty — 30% US WHT on US-source passive income."
+    - "Both jurisdictions have strong banking infrastructure, political stability, and rule of law"
+
+  stablecoin_treasury:
+    recommended: "Irish OpCo or Swiss entity"
+    rationale:
+      - "Stablecoin is internal — treated as a treasury asset, not disclosed to acquiring partners"
+      - "Irish CBI-licensed entity can hold stablecoin reserves as part of regulated activity"
+      - "Swiss entity benefits from Zug's crypto-friendly administration and FINMA regulation"
+      - "UAE QFZP could be explored for 0% on treasury income but lacks US DTA"
+    risks:
+      - "Crypto-to-crypto swaps may trigger taxable events in some jurisdictions (Ireland: 33% CGT on each disposal)"
+      - "Switzerland: private capital gains exempt but corporate holdings taxed at CIT rates"
+      - "Stablecoin yield (if any) is taxable income in all jurisdictions"
+
+  alternatives_considered:
+    - jurisdiction: "Estonia"
+      why_attractive: "0% on retained earnings — perfect for reinvestment"
+      why_risky: "22% + 2% on ANY distribution; reverse CFC risk from parent jurisdictions; 33.8% employer social tax"
+    - jurisdiction: "Cayman Islands"
+      why_attractive: "0% on everything; CIMA-regulated; standard for fund treasury"
+      why_risky: "Economic substance requirements for financing/leasing activity; no DTA network (only UK); triggers CFC/GILTI for US shareholders; conditional WHT from Dutch parent (25.8%)"
+    - jurisdiction: "Luxembourg"
+      why_attractive: "Securitisation vehicles achieve near-zero taxation; 88 DTAs; 0% WHT on interest"
+      why_risky: "23.87% on non-qualifying income; ATAD interest deduction limits; substance requirements"
+
+# =============================================================================
+# 4. HOLDING COMPANY
+# =============================================================================
+# Optimal top-level holding structure considering participation exemption,
+# WHT, CFC safety, and investor preferences.
+holding_company:
+
+  recommended: "Swiss AG/GmbH in Zug (primary) or Dutch BV (alternative)"
+
+  swiss_holdco:
+    effective_cit: 11.85
+    participation_exemption: "Dividends and capital gains from 10%+ holdings (or CHF 1M FMV) virtually tax-free via proportional tax reduction"
+    dividend_wht: "35% but refundable to treaty partners; notification procedure available for qualifying intra-group dividends"
+    interest_wht: "0% on ordinary intercompany loans (WHT only on bank deposits and bonds)"
+    royalty_wht: "0%"
+    cfc_rules: "NONE — unique among OECD nations"
+    exit_tax: "NONE"
+    treaty_network: "100+ DTAs"
+    pillar_two: "QDMTT from 2024, IIR from 2025 (groups >EUR 750M only)"
+    substance: "Board meetings in Zug, qualified employees, real decision-making"
+    pros:
+      - "No CFC rules: foreign subsidiary profits not attributed to Swiss parent"
+      - "No exit tax: founders can relocate without triggering unrealised gain taxation"
+      - "11.85% CIT with patent box potential down to ~3.5%"
+      - "Political stability, rule of law, CHF currency (stable)"
+      - "Crypto Valley reputation aligns with the entity positioning"
+      - "Private capital gains exempt for individual Swiss-resident shareholders"
+    cons:
+      - "35% dividend WHT creates cash flow friction (refundable but slow for some treaty partners)"
+      - "Not in EU/EEA — no EU directive benefits (Parent-Sub, Interest-Royalties)"
+      - "US-Swiss DTA: 5% dividend WHT on 10%+ holdings (not 0%)"
+      - "Swiss social security costs ~12-15% on top of salary"
+      - "Bilaterals III package (2025) evolving — monitor implications"
+
+  dutch_holdco_alternative:
+    effective_cit: "19% on first EUR 200K, 25.8% above"
+    participation_exemption: "One of the world's broadest: 5%+ holding, no minimum period, dividends AND capital gains exempt"
+    dividend_wht: "15% (0% under EU Parent-Sub Directive or treaty; 0% via participation exemption for qualifying recipients)"
+    interest_wht: "0% (but 25.8% conditional WHT to low-tax jurisdictions)"
+    royalty_wht: "0% (but 25.8% conditional WHT to low-tax jurisdictions)"
+    cfc_rules: "Yes — ATAD CFC rules; passive income from entities with <9% statutory CIT attributed to NL parent"
+    exit_tax: "Yes — conserverende aanslag on Box 2 substantial interest; corporate exit tax at 25.8%"
+    treaty_network: "~100 DTAs"
+    pros:
+      - "Broadest participation exemption globally (no holding period, capital gains included)"
+      - "0% WHT on interest and royalties to non-low-tax jurisdictions"
+      - "EU member: Parent-Sub and Interest-Royalties Directives apply"
+      - "Innovation Box at 9% if IP held in NL"
+      - "Strong legal infrastructure (Amsterdam commercial court)"
+    cons:
+      - "25.8% headline CIT is high for operating income"
+      - "CFC rules attribute passive income from low-tax subs"
+      - "Conditional WHT (25.8%) blocks payments to low-tax jurisdictions"
+      - "Exit tax on substantial interest (Box 2) — problematic for founder mobility"
+      - "Box 3 wealth tax for NL-resident shareholders"
+
+  why_swiss_over_dutch:
+    - "No CFC rules vs. aggressive Dutch CFC rules — cleaner for multi-jurisdiction group"
+    - "No exit tax vs. Dutch conserverende aanslag — better founder mobility"
+    - "11.85% CIT vs. 25.8% — lower on operating income at holding level"
+    - "No wealth tax on corporate holdings (cantonal wealth tax is personal only)"
+    - "Swiss political stability and neutrality"
+    - "Closer alignment with the entity's existing Swiss connections"
+
+  why_not_other_holdcos:
+    - jurisdiction: "Luxembourg SOPARFI"
+      why_not: "23.87% CIT on non-exempt income; CFC rules; complex substance requirements; better for fund structures than operating holdcos"
+    - jurisdiction: "UK"
+      why_not: "25% CIT; aggressive CFC rules (TIOPA Part 9A); 40% IHT; no longer in EU"
+    - jurisdiction: "Liechtenstein"
+      why_not: "12.5% CIT; 0% WHT; EEA member; BUT: only 23 DTAs (thin network); no US DTA; 4% notional yield wealth tax; immigration quotas limit relocation"
+    - jurisdiction: "Isle of Man"
+      why_not: "0% CIT (standard); 0% WHT; BUT: only 11 DTAs (very thin); not EU/EEA — no passporting; banking business taxed at 10%; limited treaty protection for inbound dividends"
+    - jurisdiction: "Singapore"
+      why_not: "17% CIT; no CGT; 0% WHT on dividends; 98 DTAs; excellent for APAC — but not ideal as primary holdco for EU/US-focused business. Better as regional sub."
+
+# =============================================================================
+# 5. FOUNDER RESIDENCY
+# =============================================================================
+# Personal tax comparison for founders. Assumes US citizenship (worldwide
+# US tax obligation regardless) plus residence in one of the below.
+founder_residency:
+
+  critical_note: >
+    US citizens are taxed on worldwide income regardless of where they live.
+    FEIE excludes up to $130,000 of earned income (2025). Foreign tax credits
+    offset most double taxation on income taxed abroad at higher rates. The key
+    variables are: (a) capital gains treatment on eventual exit, (b) wealth tax,
+    (c) inheritance/gift tax, and (d) quality of life. For a US citizen, the
+    primary tax planning lever is QSBS (Section 1202) — $10M federal CGT
+    exclusion on C-corp stock held >5 years.
+
+  jurisdictions:
+
+    switzerland_zug:
+      income_tax_top_rate: "~22-23% combined (federal + cantonal + communal)"
+      capital_gains: "0% on private movable assets (shares, crypto) — EXEMPT"
+      wealth_tax: "~0.14-0.21% of net wealth in Zug (low by Swiss standards)"
+      inheritance_tax: "0% to spouse, children, grandchildren, parents in Zug"
+      exit_tax: "NONE"
+      social_security: "~6.4% employee + BVG pension contributions"
+      us_interaction: >
+        US citizens in Switzerland still file US returns. Swiss income tax is
+        creditable against US tax via Foreign Tax Credit. Swiss 0% CGT does NOT
+        help a US citizen — federal CGT still applies at 0%/15%/20% + 3.8% NIIT.
+        However, QSBS exclusion can eliminate federal CGT on qualifying startup
+        equity. Cantonal wealth tax is NOT creditable against US income tax (not
+        an income tax).
+      pros:
+        - "0% CGT on private assets — but only relevant for non-US income (Swiss cantonal benefit)"
+        - "Low wealth tax (~0.15-0.20%)"
+        - "Zero inheritance/gift tax to direct heirs in Zug"
+        - "No exit tax — complete mobility"
+        - "Crypto Valley network and lifestyle (Lake Zug, Alps)"
+        - "Political stability, personal safety, world-class infrastructure"
+        - "Lump-sum taxation available for qualifying non-Swiss nationals"
+      cons:
+        - "US citizens cannot fully benefit from 0% CGT (federal CGT still applies)"
+        - "Cantonal wealth tax is ongoing friction"
+        - "High cost of living"
+        - "Lump-sum minimum ~CHF 1M in Zug (high)"
+
+    switzerland_schwyz:
+      income_tax_top_rate: "~17-22% combined (Freienbach: ~17% at high incomes)"
+      capital_gains: "0% on private movable assets — EXEMPT"
+      wealth_tax: "~0.11% in Freienbach (flat, scales linearly — best in Switzerland at scale)"
+      inheritance_tax: "0% — Schwyz has NO inheritance or gift tax whatsoever"
+      exit_tax: "NONE"
+      pros:
+        - "Lowest wealth tax in Switzerland at scale (0.11% in Freienbach)"
+        - "ZERO inheritance AND gift tax to ANY recipient — one of only two Swiss cantons"
+        - "Income tax as low as ~17% in Hoefe district (Wollerau, Freienbach)"
+        - "Lump-sum taxation available (lower minimum than Zug)"
+        - "No exit tax"
+        - "30 minutes from Zurich airport"
+      cons:
+        - "US citizen cannot fully benefit from 0% CGT (federal CGT still applies)"
+        - "Slightly further from Zug's Crypto Valley epicenter"
+        - "Less cosmopolitan than Zug city"
+
+    isle_of_man:
+      income_tax_top_rate: "21% (10% / 21% brackets)"
+      capital_gains: "0% — NO CGT of any kind"
+      wealth_tax: "NONE"
+      inheritance_tax: "NONE"
+      exit_tax: "NONE"
+      tax_cap: "GBP 220,000 maximum annual income tax (irrevocable 5 or 10 year election)"
+      social_security: "11% employee NI on GBP 8,736-53,664; 1% above"
+      us_interaction: >
+        IoM income tax is creditable against US federal tax via FTC. No CGT
+        means no foreign CGT credit to offset US CGT — US CGT applies in full.
+        IoM FATCA Model 1 IGA in place. IoM income tax cap at GBP 220K
+        beneficial only if total income >~GBP 1M.
+      pros:
+        - "0% corporate tax (standard rate) — but 10% on banking business"
+        - "0% CGT, 0% IHT, 0% wealth tax, 0% stamp duty"
+        - "Tax cap at GBP 220K — very attractive for high earners"
+        - "English-speaking, common law, British citizenship"
+        - "Crown Dependency: not UK, not EU, own tax policy"
+        - "Lower employer NI than UK (12.8% vs 15%)"
+      cons:
+        - "Not EU/EEA — no EU passporting for financial services"
+        - "Only 11 comprehensive DTAs — thin treaty network limits inbound relief"
+        - "Banking business taxed at 10% — the entity licence entity cannot be at 0%"
+        - "Small island economy — limited talent pool, lifestyle trade-off"
+        - "US citizens get no CGT benefit (federal CGT applies regardless)"
+        - "Shared VAT regime with UK (20%)"
+
+    portugal_ifici:
+      income_tax_top_rate: "20% flat on qualifying Portuguese-source income (IFICI)"
+      capital_gains: "28% on financial assets held <365 days; EXEMPT if held >365 days"
+      wealth_tax: "AIMI on PT property only (0.7-1.0%); no general wealth tax"
+      inheritance_tax: "0% to spouse, descendants, ascendants; 10% to others (only PT-situs assets)"
+      exit_tax: "Limited — 28% on crypto unrealised gains; no general exit tax on share portfolios"
+      us_interaction: >
+        IFICI 20% rate is creditable against US tax. The 365-day crypto exemption
+        is irrelevant for US citizens (federal CGT still applies). Foreign-source
+        income exemption under IFICI is the key benefit — investment income from
+        non-PT sources can be exempt from PT tax for 10 years. But US citizens
+        must still report and pay US federal tax on worldwide income.
+      pros:
+        - "Foreign-source income exempt for up to 10 years (IFICI)"
+        - "20% flat rate on qualifying PT employment/self-employment income"
+        - "Crypto held >365 days: 0% PT CGT (irrelevant for US citizens though)"
+        - "Declining CIT rate (21% → 17% by 2028)"
+        - "Patent box: effective ~2.55% at 17% CIT"
+        - "EU membership — passporting, MiCA"
+        - "Low cost of living vs. Switzerland"
+        - "Golden Visa residency route available (fund investment)"
+        - "No general exit tax on share portfolios — easy to leave"
+        - "5-year path to EU citizenship"
+      cons:
+        - "IFICI is narrow — limited to specific qualifying professions (tech, R&D, startups)"
+        - "Top marginal rate of 53% (48% + 5% surcharge) for non-IFICI income"
+        - "US citizens cannot benefit from foreign-source income exemption (US taxes worldwide)"
+        - "Portuguese nationals face 5-year deemed residency if moving to blacklisted jurisdiction"
+        - "Bureaucracy can be slow"
+
+    uae_dubai:
+      income_tax_top_rate: "0%"
+      capital_gains: "0%"
+      wealth_tax: "NONE"
+      inheritance_tax: "NONE (but Sharia succession default for Muslims without registered will)"
+      exit_tax: "NONE"
+      us_interaction: >
+        CRITICAL: No US-UAE tax treaty. US citizens in UAE face full US
+        taxation on worldwide income with very limited credit offsets. The 9%
+        UAE CIT is the only creditable foreign tax (limited to 9% on corporate
+        income). FEIE excludes up to $130K of earned income. For investment
+        income and capital gains: no UAE tax to credit, so US rates apply in
+        full. The UAE's 0% personal tax is largely wasted on US citizens.
+      pros:
+        - "0% personal income tax, 0% CGT, 0% wealth tax, 0% inheritance tax"
+        - "Free zone QFZP: 0% CIT on qualifying income"
+        - "140+ DTAs (but NOT with the US)"
+        - "VARA/DFSA/ADGM crypto regulation"
+        - "Lifestyle, connectivity, growing fintech ecosystem"
+        - "5% VAT (lowest in major economies)"
+      cons:
+        - "NO US-UAE DTA — fatal for US citizens (no treaty relief, limited FTC)"
+        - "US citizens get almost no benefit from 0% personal tax"
+        - "Multi-regulator crypto landscape (VARA/SCA/DFSA/FSRA/CBUAE) is complex"
+        - "WHT set at 0% by Cabinet decision, not law — could change"
+        - "QFZP status loss is retroactive to start of tax period"
+        - "Cultural and legal differences (Sharia succession risk)"
+
+    singapore:
+      income_tax_top_rate: "24% (progressive; first S$20K exempt)"
+      capital_gains: "0% — NO CGT"
+      wealth_tax: "NONE"
+      inheritance_tax: "NONE (abolished 2008)"
+      exit_tax: "NONE"
+      social_security: "CPF 20% employee + 17% employer (citizens/PRs only; not for foreigners)"
+      us_interaction: >
+        NOTE: No US-Singapore income tax treaty exists. Singapore income tax
+        is still creditable via unilateral FTC (Section 901). No CGT in
+        Singapore means no foreign CGT credit — US CGT applies in full. CPF
+        does not apply to foreigners on Employment Pass (only SDL 0.25%).
+        FEIE available for earned income. For investment income: no Singapore
+        tax to credit, US rates apply. US-source passive income to Singapore
+        faces 30% default WHT (no treaty reduction).
+      pros:
+        - "0% CGT, 0% IHT, 0% wealth tax, 0% exit tax"
+        - "Territorial tax system with broad foreign-income exemptions"
+        - "17% CIT with startup exemptions (near 0% on first S$200K for 3 years)"
+        - "No CFC rules"
+        - "0% WHT on dividends (one-tier system)"
+        - "98 DTAs — one of the world's broadest networks"
+        - "MAS licensing (MPI) for payments and DPT services"
+        - "Section 13O/13U fund tax incentives"
+        - "World-class infrastructure, rule of law, English-speaking"
+        - "Gateway to ASEAN (680M people)"
+      cons:
+        - "US citizens cannot benefit from 0% CGT (federal CGT applies)"
+        - "CPF contributions for citizens/PRs are high (37% total)"
+        - "Cost of living comparable to Switzerland"
+        - "Stamp duty on share transfers: 0.2%"
+        - "ABSD on residential property: 60% for foreigners"
+
+  recommendation_for_us_founders: >
+    For US citizens, the personal tax jurisdiction is less impactful than for
+    non-US founders because US citizenship-based taxation applies regardless.
+    The key lever is QSBS (Section 1202): $10M federal CGT exclusion on
+    qualifying C-corp stock held >5 years. This dwarfs any residency-based
+    savings. Switzerland (Zug or Schwyz) is recommended for quality of life,
+    network effects (Crypto Valley), zero inheritance/gift tax (Schwyz), and
+    zero exit tax. The Swiss 0% private CGT does not help US citizens directly
+    but benefits any non-US co-founders or family members.
+
+    For NON-US founders/co-founders: Switzerland (Schwyz/Zug) is optimal.
+    0% CGT on shares + 0% inheritance tax (Schwyz) + 0% exit tax = the
+    cleanest possible exit structure. Singapore is the APAC alternative with
+    identical 0% CGT / 0% IHT / 0% exit tax profile.
+
+# =============================================================================
+# 6. EXIT PLANNING
+# =============================================================================
+# Where CGT on eventual sale, IPO, or secondary liquidity is minimised.
+exit_planning:
+
+  scenarios:
+
+    trade_sale:
+      us_founders:
+        strategy: "QSBS (Section 1202) — 100% exclusion on first $10M gain per founder"
+        requirements:
+          - "C-corp stock (not LLC interests or S-corp)"
+          - "Acquired at original issuance (not secondary)"
+          - "Held >5 years"
+          - "Corp had <$50M gross assets at time of stock issuance"
+          - "Active business requirement (80%+ of assets in active trade/business)"
+        effective_cgt: "0% on first $10M (or 10x adjusted basis, whichever is greater); 23.8% (20% LTCG + 3.8% NIIT) on excess"
+        risk: "IRS may challenge QSBS qualification if significant passive income or holding company activities"
+        state_cgt: "0% in WY, TX, NV, SD, FL — choose state of personal residence accordingly"
+
+      non_us_founders_swiss_resident:
+        strategy: "Switzerland — 0% private CGT on movable assets"
+        effective_cgt: "0% — gain on sale of shares is a private capital gain, exempt at federal and cantonal level"
+        conditions:
+          - "Must not be classified as a professional securities dealer (5 safe-harbour criteria)"
+          - "No exit tax in Switzerland — can relocate after sale without tax consequence"
+        wealth_tax: "Cantonal wealth tax applies on net assets including share value; ~0.11-0.21% annually"
+
+      non_us_founders_singapore_resident:
+        strategy: "Singapore — 0% CGT"
+        effective_cgt: "0% — no capital gains tax; but must ensure IRAS does not classify as trading profit"
+        conditions:
+          - "Section 13Z safe harbour: 0% if held 20%+ for 24+ months (extended to Dec 2027)"
+          - "Badges of trade analysis: document investment intent"
+
+    ipo:
+      structure: "US-listed (NYSE/NASDAQ) or dual-list"
+      holdco: "Swiss or Dutch holdco → Irish OpCo → US OpCo"
+      founder_cgt:
+        us_founders: "QSBS exclusion on qualifying stock; secondary market sales at 23.8% federal + state"
+        non_us_founders_swiss: "0% — shares in listed company remain exempt as private capital gain"
+        non_us_founders_singapore: "0% — no CGT"
+      investor_cgt: >
+        US investors: standard LTCG rates. Non-US investors: generally no US CGT
+        on listed stock sales (portfolio interest exemption analogy; no US PE).
+        Swiss WHT on dividends: 35% refundable under treaty. Consider dual
+        listing (Switzerland + US) for Swiss institutional investor access.
+
+    secondary_sale:
+      notes: >
+        Pre-IPO secondary sales: same CGT analysis as trade sale. For US
+        founders, ensure QSBS qualification is maintained (no redemptions
+        exceeding de minimis thresholds). For Swiss-resident founders, ensure
+        sale volume does not trigger professional dealer reclassification.
+
+  irish_subsidiary_exit:
+    section_626b: >
+      Irish participation exemption (Section 626B): 0% CGT on disposal of
+      shares in a trading company if: (a) holding was 5%+ of ordinary share
+      capital; (b) held continuously for 12+ months; (c) company was a trading
+      company or member of a trading group. This allows the Irish OpCo to be
+      sold by the Swiss/Dutch holdco without Irish CGT.
+
+# =============================================================================
+# 7. RED FLAGS
+# =============================================================================
+red_flags:
+
+  substance_requirements:
+    severity: HIGH
+    details: >
+      Every jurisdiction now requires genuine economic substance. Ireland:
+      majority Irish-resident directors, key decisions in Ireland, real employees.
+      Switzerland: place of effective management must be demonstrably in
+      Switzerland. Netherlands: strict substance rules with EUR 100K salary
+      minimum, 50%+ NL-resident directors. IoM/Cayman/BVI: economic substance
+      acts require CIGAs, management, employees for relevant activities.
+      Brass-plate companies are high-risk in all jurisdictions. Budget for
+      real offices, real people, real decisions in each entity's jurisdiction.
+
+  cfc_risks:
+    severity: HIGH
+    details: >
+      US CFC rules (Subpart F + GILTI/NCTI) are the binding constraint. Any
+      foreign entity >50% owned by US shareholders (10%+ each) is a CFC.
+      Post-OBBBA: NCTI effective rate ~12.6% on CFC tested income (Section 250
+      provides a 40% deduction, not 33.34%). QBAI
+      routine return eliminated — all CFC income is tested. The 0% CIT
+      in IoM, Estonia (retained), Cayman, BVI is irrelevant if US
+      shareholders must include the income currently under GILTI/NCTI.
+      Swiss holding is partially sheltered (Swiss CIT ~12% provides partial
+      credit, reducing GILTI top-up). Irish OpCo at 12.5% provides credit
+      that mostly offsets GILTI inclusion. Structure to ensure foreign taxes
+      paid exceed the GILTI minimum to minimise top-up.
+
+      Dutch CFC rules: attribute passive income from entities with <9%
+      statutory CIT. Irish CFC rules: ATAD-based, limited to non-genuine
+      arrangements. Swiss CFC rules: NONE.
+
+  pillar_two:
+    severity: LOW (currently)
+    details: >
+      OECD Pillar Two imposes 15% minimum effective tax rate on MNE groups
+      with consolidated revenue >EUR 750M. the entity is well below this
+      threshold. However, if acquired by an in-scope MNE, the acquirer's
+      Pillar Two calculations will capture the entity's low-taxed entities.
+      This could affect acquisition price or structuring. Monitor as
+      company scales.
+
+  eu_blacklist:
+    severity: MEDIUM
+    details: >
+      BVI is on the FATF grey list (since June 2025). Cayman was on the EU
+      blacklist Feb-Oct 2020 (now clear). Using Cayman/BVI entities as
+      intermediate holding or treasury vehicles creates reputational risk
+      with EU banking regulators (CBI, ECB) during licence applications.
+      Avoid Cayman/BVI in any structure visible to banking regulators.
+      IoM is a Crown Dependency — better reputation but still limited
+      treaty network.
+
+  us_pfic_risk:
+    severity: HIGH
+    details: >
+      Any foreign corporation that is ≥75% passive income OR ≥50% passive
+      assets is a Passive Foreign Investment Company (PFIC). US individual
+      shareholders of PFICs face punitive excess distribution taxation.
+      The Swiss holdco must be carefully structured to avoid PFIC
+      classification — ensure majority of income is active (not passive
+      investment income) or majority of assets are active business assets.
+      The Irish OpCo (clearly trading) should not be a PFIC risk.
+
+  wht_traps:
+    severity: MEDIUM
+    details: >
+      Swiss dividend WHT (35%): refundable but creates cash flow issues.
+      Use notification procedure for qualifying intra-group dividends.
+      Dutch conditional WHT (25.8%): applies to payments to entities in
+      jurisdictions with <9% CIT. Blocks payments from Dutch entities to
+      IoM (0%), Cayman (0%), BVI (0%), UAE free zones (0%).
+      Irish royalty WHT (20%): reduced to 0% under EU directives and most
+      DTAs, but must file for treaty relief. Irish dividend WHT (25%):
+      exemptions available for treaty/EU/EEA recipients.
+
+  transfer_pricing:
+    severity: HIGH
+    details: >
+      All intercompany flows (royalties, management fees, intercompany
+      loans, cost-sharing arrangements) must be at arm's length with
+      contemporaneous documentation. US IRS is the most aggressive
+      enforcer (20-40% penalties for valuation misstatements). Irish,
+      Dutch, and Swiss authorities all follow OECD TP Guidelines.
+      Budget for TP documentation from day one — it is cheaper to set
+      up properly than to defend under audit.
+
+  banking_licence_interaction:
+    severity: HIGH
+    details: >
+      Banking/EMI licence applications (CBI Ireland, FINMA Switzerland,
+      MAS Singapore) require full disclosure of group structure. Regulators
+      will scrutinise tax-motivated structuring. Avoid any structure that
+      appears to lack commercial rationale beyond tax savings. The business
+      case for each entity must be clear: Irish OpCo for EU market access,
+      Swiss HoldCo for group management, US OpCo for US market, etc.
+      Do not incorporate entities in jurisdictions where no business
+      activity will occur.
+
+# =============================================================================
+# 8. THREE RECOMMENDED STRUCTURES
+# =============================================================================
+recommended_structures:
+
+  # ---------------------------------------------------------------------------
+  # STRUCTURE A: CONSERVATIVE
+  # ---------------------------------------------------------------------------
+  structure_a:
+    name: "Conservative — Single-Jurisdiction OpCo"
+    description: "Minimal entity count. All operations through Irish OpCo."
+    diagram: |
+      Founders (US/CH residents)
+          |
+      [Irish Ltd] ← OpCo, licence holder, IP owner
+          |
+      [US LLC] ← US market operations (if needed)
+
+    entities:
+      - name: "Operating Ireland Ltd"
+        jurisdiction: Ireland
+        role: "Operating company, CBI licence holder, IP owner"
+        cit_rate: 12.5
+        ip_box_rate: 10
+      - name: "Operating US LLC"
+        jurisdiction: "Delaware / Wyoming"
+        role: "US market operations, GENIUS Act compliance"
+        cit_rate: 21
+
+    effective_rates:
+      operating_income: "12.5% (Ireland)"
+      ip_income: "10% (Ireland KDB)"
+      us_income: "21% (federal)"
+      dividend_extraction: "0% WHT under most DTAs"
+      exit_cgt: "0% under Section 626B (Irish participation exemption on trading company shares)"
+
+    trade_offs:
+      pros:
+        - "Simplest structure — lowest compliance cost"
+        - "Single licence application"
+        - "No transfer pricing complexity (no intercompany flows)"
+        - "Clearest commercial rationale — defensible to regulators"
+        - "12.5% is a competitive rate for all operating income"
+      cons:
+        - "No separation of IP for rate optimisation"
+        - "No holding company layer — less flexible for future investors"
+        - "Irish CGT at 33% on corporate asset sales (unless Section 626B applies)"
+        - "No Swiss nexus — misses Crypto Valley network benefits"
+        - "Full Irish substance required for all activities"
+
+    best_for: "Pre-seed / seed stage. Under EUR 3M revenue. Minimise complexity."
+
+  # ---------------------------------------------------------------------------
+  # STRUCTURE B: BALANCED
+  # ---------------------------------------------------------------------------
+  structure_b:
+    name: "Balanced — Swiss HoldCo + Irish OpCo"
+    description: "Swiss holding for group management and IP; Irish OpCo for EU licence."
+    diagram: |
+      Founders (US/CH residents)
+          |
+      [Swiss AG — Zug] ← HoldCo, group management, treasury, IP co-owner
+          |
+          ├── [Irish Ltd] ← EU OpCo, CBI licence, operating IP
+          |
+          └── [US LLC / C-Corp] ← US market, GENIUS Act, QSBS if C-Corp
+
+    entities:
+      - name: "Operating AG (Zug)"
+        jurisdiction: Switzerland
+        role: "Holding company, group management, treasury, R&D centre, IP co-development"
+        cit_rate: 11.85
+        ip_box_rate: "~3.5-4% (cantonal patent box)"
+      - name: "Operating Ireland Ltd"
+        jurisdiction: Ireland
+        role: "EU operating company, CBI licence holder, payment processing"
+        cit_rate: 12.5
+        ip_box_rate: 10
+      - name: "Operating Inc / LLC (US)"
+        jurisdiction: "Delaware C-Corp or Wyoming LLC"
+        role: "US market operations, GENIUS Act entity"
+        cit_rate: 21
+
+    intercompany_flows:
+      - flow: "Irish OpCo → Swiss AG"
+        type: "Dividends"
+        wht: "0% under IE-CH DTA (many cases)"
+        swiss_tax: "Virtually 0% via participation exemption"
+      - flow: "Swiss AG → Irish OpCo"
+        type: "IP licence / cost-sharing"
+        wht: "0% (Ireland does not WHT on payments to treaty partners for most qualifying payments)"
+        transfer_pricing: "Must be at arm's length; TP documentation required"
+      - flow: "US OpCo → Swiss AG"
+        type: "Dividends"
+        wht: "5% under US-CH DTA (10%+ holding)"
+        swiss_tax: "Virtually 0% via participation exemption"
+        us_tax: "Section 245A DRD: 0% US tax on 10%-owned foreign sub dividends"
+
+    effective_rates:
+      operating_income_eu: "12.5% (Ireland)"
+      operating_income_us: "21% (federal)"
+      ip_income_swiss: "~3.5-4% (Zug patent box)"
+      ip_income_irish: "10% (KDB)"
+      treasury_income: "11.85% (Zug) — but participation exemption on dividend income from subs"
+      dividend_to_founders: "35% Swiss WHT (refundable) or 0% if distributed by Irish sub directly"
+      exit_cgt_swiss_founders: "0% (private CGT exempt)"
+      exit_cgt_us_founders: "0% on first $10M via QSBS (if US C-Corp); 23.8% on remainder"
+
+    trade_offs:
+      pros:
+        - "Two-tier structure: Swiss strategic layer + Irish operational layer"
+        - "IP can be developed in Switzerland at ~3.5-4% effective rate"
+        - "Swiss HoldCo provides no-CFC, no-exit-tax, participation exemption shield"
+        - "Crypto Valley positioning for Swiss entity"
+        - "QSBS-eligible US entity for founder exit"
+        - "Irish OpCo maintains clean regulatory profile for banking licence"
+        - "Scalable — can add Singapore, UAE, or other entities as markets open"
+      cons:
+        - "Two operating jurisdictions = higher compliance costs (two sets of accounts, two audit cycles)"
+        - "Transfer pricing documentation required for intercompany IP flows"
+        - "Swiss 35% dividend WHT on distributions (refundable but slow)"
+        - "US GILTI/NCTI exposure on CFC income at ~12.6% (partially offset by foreign tax credits)"
+        - "Must maintain substance in both Switzerland and Ireland"
+
+    best_for: "Seed / Series A stage. EUR 3-18M raise. Multiple markets. IP + operations separation."
+
+  # ---------------------------------------------------------------------------
+  # STRUCTURE C: AGGRESSIVE
+  # ---------------------------------------------------------------------------
+  structure_c:
+    name: "Aggressive — Full Multi-Jurisdiction Optimization"
+    description: "Maximum tax efficiency across IP, operations, treasury, and personal."
+    diagram: |
+      US Founders ──── Non-US Founders (Schwyz resident)
+          |                    |
+          └────────┬───────────┘
+                   |
+      [Swiss AG — Zug/Schwyz] ← Top HoldCo, group management
+                   |
+          ┌────────┼────────────────┐
+          |        |                |
+      [Irish Ltd]  [NL BV]    [SG Pte Ltd]
+      EU OpCo/     IP HoldCo   APAC treasury
+      Licence      Innovation   Section 13(8)
+                   Box 9%       exemptions
+          |
+      [US C-Corp — Delaware]
+      US market, QSBS
+
+    entities:
+      - name: "Operating AG (Zug)"
+        jurisdiction: Switzerland
+        role: "Top holding, group management, treasury"
+        cit_rate: 11.85
+      - name: "Operating Ireland Ltd"
+        jurisdiction: Ireland
+        role: "EU OpCo, CBI licence, payment processing"
+        cit_rate: 12.5
+      - name: "Operating BV (Netherlands)"
+        jurisdiction: Netherlands
+        role: "IP holding company, Innovation Box, EU treaty hub"
+        cit_rate: "9% on qualifying IP income; 25.8% on other income"
+      - name: "Operating Pte Ltd (Singapore)"
+        jurisdiction: Singapore
+        role: "APAC operations, treasury, fund management, MAS licence"
+        cit_rate: 17
+      - name: "Operating Inc (Delaware)"
+        jurisdiction: USA
+        role: "US market, GENIUS Act compliance, QSBS-eligible"
+        cit_rate: 21
+
+    intercompany_flows:
+      - flow: "Irish OpCo → NL BV"
+        type: "Royalties for platform IP licence"
+        wht: "0% (EU Interest & Royalties Directive)"
+        nl_tax: "9% (Innovation Box)"
+      - flow: "NL BV → Swiss AG"
+        type: "Dividends"
+        wht: "0% (participation exemption / NL-CH DTA)"
+        swiss_tax: "Virtually 0% (participation exemption)"
+      - flow: "SG Pte Ltd → Swiss AG"
+        type: "Dividends"
+        wht: "0% (Singapore one-tier system)"
+        swiss_tax: "Virtually 0% (participation exemption)"
+      - flow: "US Corp → Swiss AG"
+        type: "Dividends"
+        wht: "5% (US-CH DTA, 10%+ holding)"
+        us_tax: "Section 245A: 0%"
+        swiss_tax: "Virtually 0% (participation exemption)"
+
+    effective_rates:
+      ip_income: "9% (NL Innovation Box)"
+      operating_income_eu: "12.5% (Ireland)"
+      operating_income_us: "21% (US federal)"
+      operating_income_apac: "17% (Singapore; lower with exemptions)"
+      treasury_income: "11.85% (Swiss) or near-0% (Singapore Section 13(8) for qualifying foreign income)"
+      dividend_to_founders: "35% Swiss WHT (refundable under treaty); 0% if from SG via Swiss holdco"
+      exit_non_us_founders: "0% (Switzerland private CGT exempt; Singapore no CGT)"
+      exit_us_founders: "0% on first $10M (QSBS); 23.8% on remainder"
+
+    trade_offs:
+      pros:
+        - "Lowest blended effective tax rate across all income streams"
+        - "NL Innovation Box at 9% captures IP income"
+        - "Singapore treasury benefits from territorial system and Section 13(8) exemptions"
+        - "Swiss HoldCo: no CFC, no exit tax, participation exemption"
+        - "Maximum geographic diversification and optionality"
+        - "Each entity has clear commercial rationale (EU licence, IP development, APAC market, US market)"
+        - "Scalable for IPO — multiple listing options"
+      cons:
+        - "5 entities = significant compliance cost (5 tax returns, 5 audits, TP documentation for all intercompany flows)"
+        - "NL BV has CFC rules — must ensure IP entity has genuine substance and the NL entity itself is not a low-tax CFC for Dutch purposes"
+        - "NL conditional WHT (25.8%) risk if NL BV is seen as conduit to low-tax recipient"
+        - "NL exit tax (conserverende aanslag) if NL-resident founders hold NL BV shares"
+        - "Transfer pricing complexity: royalties, management fees, cost-sharing across 5 entities"
+        - "Regulators may scrutinise multi-entity structure during banking licence application"
+        - "US GILTI/NCTI: inclusion on all CFC income at ~12.6% effective rate"
+        - "Over-engineered for a company at pre-seed/seed stage"
+
+    best_for: "Series B+ stage. EUR 18M+ raise. Multiple operating markets. IP commercialised at scale. Clear path to IPO."
+
+    warning: >
+      This structure is only justified if each entity has genuine commercial
+      substance and a clear business purpose beyond tax savings. The NL BV must
+      have qualifying R&D staff, office, and IP development activity. The SG entity
+      must have APAC business operations. The Irish entity must have the licence
+      and the team. If any entity is a letterbox with no real activity, the entire
+      structure unravels under substance challenges, CFC attribution, and regulatory
+      scrutiny.
+
+# =============================================================================
+# SUMMARY DECISION MATRIX
+# =============================================================================
+decision_matrix:
+  stage_to_structure:
+    - stage: "Pre-seed / Seed (< EUR 3M revenue)"
+      recommended: "Structure A (Conservative)"
+      reason: "Minimise complexity. All energy on product/market. One entity, one licence."
+    - stage: "Seed / Series A (EUR 3-18M raise)"
+      recommended: "Structure B (Balanced)"
+      reason: "Add Swiss HoldCo for IP, treasury, and investor-friendly structure. Two entities."
+    - stage: "Series B+ (EUR 18M+ raise, multi-market)"
+      recommended: "Structure C (Aggressive) or modified Structure B"
+      reason: "Add NL/SG entities only when APAC revenue or IP licensing reaches material scale."
+
+  founder_residency_to_jurisdiction:
+    - profile: "US citizen, any residence"
+      recommended: "Switzerland (Zug/Schwyz) for quality of life + network; Texas/Wyoming for US base"
+      key_lever: "QSBS (Section 1202) — $10M federal CGT exclusion"
+    - profile: "Non-US founder, EU-focused"
+      recommended: "Switzerland (Schwyz) — 0% CGT, 0% inheritance tax, 0% exit tax, ~17% income tax"
+    - profile: "Non-US founder, APAC-focused"
+      recommended: "Singapore — 0% CGT, 0% IHT, 0% exit tax, territorial system"
+    - profile: "Non-US founder, cost-sensitive"
+      recommended: "Portugal (IFICI) — 20% flat, foreign income exempt 10 years, EU citizenship in 5 years"
+
+# =============================================================================
+# META
+# =============================================================================
+meta:
+  created: "2026-03-26"
+  last_updated: "2026-03-26"
+  author: "Synthesised from 28 jurisdiction research files in this repo"
+  sources: "See individual jurisdiction files for detailed citations"
+  confidence: "medium"
+  status: "first draft — requires review by qualified tax counsel before relying on for any decision"
+  caveats:
+    - "This is analytical research, not legal or tax advice"
+    - "Rates and rules change — verify all figures against current law before acting"
+    - "US citizenship-based taxation is the binding constraint and must be addressed first"
+    - "Banking licence applications require full disclosure — structure must withstand regulatory scrutiny"
+    - "Transfer pricing documentation should be prepared from day one, not retrofitted"
+    - "OECD Pillar Two may change the calculus if the entity scales beyond EUR 750M consolidated revenue"
+    - "All intercompany arrangements must have genuine commercial substance and arm's length pricing"

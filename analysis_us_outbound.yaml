@@ -1,0 +1,1592 @@
+# =============================================================================
+# US Outbound Tax Interdependency Analysis
+# =============================================================================
+# Comprehensive assessment of US outbound tax risks and opportunities for each
+# non-US jurisdiction in the the entity structure universe.
+#
+# Assumes: US parent or US shareholders owning >=10% of foreign entities.
+# Post-OBBBA rules applied where effective (TY beginning after Dec 31, 2025).
+#
+# This is research, not legal advice.
+# Last updated: 2026-03-26
+# =============================================================================
+
+# =============================================================================
+# SUMMARY MATRIX
+# =============================================================================
+# Quick-reference grid. See per-jurisdiction sections for full analysis.
+#
+# KEY:
+#   CFC:     Is entity a CFC if >50% US-owned? (always YES for all jurisdictions)
+#   SubF:    Subpart F risk level (HIGH/MED/LOW) — depends on income type
+#   GILTI:   Effective GILTI/NCTI rate after FTC (% remaining US tax)
+#   HTE:     Qualifies for High-Tax Exception? (threshold ~23.3% post-OBBBA)
+#   PFIC:    PFIC risk for passive/investment entities (HIGH/MED/LOW/N/A)
+#   245A:    Section 245A DRD available on dividends? (YES/NO/PARTIAL)
+#   BEAT:    BEAT exposure on payments TO this jurisdiction (HIGH/MED/LOW/NONE)
+#   Treaty:  US tax treaty? (YES/NO) — with key WHT rates
+#   FATCA:   FATCA IGA type
+# =============================================================================
+
+summary_matrix:
+  - jurisdiction: "Isle of Man"
+    local_cit: "0%"
+    cfc: YES
+    subpart_f: HIGH
+    gilti_residual: "~12.6%"
+    hte: NO
+    pfic: HIGH
+    section_245a: YES
+    beat: LOW
+    treaty: "NO (TIEA only)"
+    fatca: "Model 1"
+    overall_risk: "HIGH — 0% local rate means full US top-up on all income types"
+
+  - jurisdiction: "Cayman Islands"
+    local_cit: "0%"
+    cfc: YES
+    subpart_f: HIGH
+    gilti_residual: "~12.6%"
+    hte: NO
+    pfic: HIGH
+    section_245a: YES
+    beat: LOW
+    treaty: "NO (TIEA only)"
+    fatca: "Model 1B"
+    overall_risk: "HIGH — zero tax, full US inclusion, classic PFIC trap"
+
+  - jurisdiction: "Ireland"
+    local_cit: "12.5%"
+    cfc: YES
+    subpart_f: MED
+    gilti_residual: "~2.3%"
+    hte: NO
+    pfic: LOW
+    section_245a: YES
+    beat: LOW
+    treaty: "YES — div 5/15%, int 0%, roy 0%"
+    fatca: "Model 1"
+    overall_risk: "LOW-MED — 12.5% rate provides substantial FTC offset; treaty benefits strong"
+
+  - jurisdiction: "Liechtenstein"
+    local_cit: "12.5% (2.5% effective w/NID)"
+    cfc: YES
+    subpart_f: MED
+    gilti_residual: "~2.3% to ~12%"
+    hte: NO
+    pfic: MED
+    section_245a: PARTIAL
+    beat: LOW
+    treaty: "NO"
+    fatca: "Model 1"
+    overall_risk: "MED — no treaty = 30% default WHT on US-source income; NID reduces CIT but not for FTC"
+
+  - jurisdiction: "Luxembourg"
+    local_cit: "23.87%"
+    cfc: YES
+    subpart_f: LOW
+    gilti_residual: "~0%"
+    hte: YES
+    pfic: LOW
+    section_245a: YES
+    beat: LOW
+    treaty: "YES — div 5/15%, int 0%, roy 0%"
+    fatca: "Model 1"
+    overall_risk: "LOW — rate exceeds GILTI threshold; strong treaty; EU directives"
+
+  - jurisdiction: "Georgia"
+    local_cit: "15% on distribution / 0% retained"
+    cfc: YES
+    subpart_f: HIGH
+    gilti_residual: "~12.6% (retained) / ~0% (distributed)"
+    hte: "NO (retained) / PARTIAL (distributed)"
+    pfic: MED
+    section_245a: PARTIAL
+    beat: NONE
+    treaty: "YES (USSR/CIS successor) — div 5%, int 10%, roy 0%"
+    fatca: "Model 1"
+    overall_risk: "HIGH — Estonian-model creates timing mismatch, 0% on retained = full GILTI; treaty provides some WHT relief"
+
+  - jurisdiction: "Singapore"
+    local_cit: "17%"
+    cfc: YES
+    subpart_f: LOW
+    gilti_residual: "~0%"
+    hte: YES
+    pfic: LOW
+    section_245a: YES
+    beat: LOW
+    treaty: "NO — no US-Singapore income tax treaty; 30% default WHT on US-source income"
+    fatca: "Model 1"
+    overall_risk: "LOW-MED — 17% rate provides full FTC offset; but no treaty = 30% WHT on US-source passive income to SG"
+
+  - jurisdiction: "UAE"
+    local_cit: "9% / 0% QFZP"
+    cfc: YES
+    subpart_f: HIGH
+    gilti_residual: "~6-12.6%"
+    hte: NO
+    pfic: MED
+    section_245a: PARTIAL
+    beat: NONE
+    treaty: "NO"
+    fatca: "Model 1B"
+    overall_risk: "HIGH — no treaty, low/zero rates, full US top-up likely"
+
+  - jurisdiction: "Hong Kong"
+    local_cit: "16.5%"
+    cfc: YES
+    subpart_f: MED
+    gilti_residual: "~0%"
+    hte: YES
+    pfic: LOW
+    section_245a: YES
+    beat: LOW
+    treaty: "NO"
+    fatca: "Model 2"
+    overall_risk: "LOW-MED — 16.5% rate helps; territorial system means some income may be 0%-taxed locally, creating mismatches; no treaty"
+
+  - jurisdiction: "Malta"
+    local_cit: "35% headline / 5% effective (refund)"
+    cfc: YES
+    subpart_f: MED
+    gilti_residual: "~0% (if 35% counted) / ~10% (if 5% effective)"
+    hte: "YES (headline) / COMPLEX (effective)"
+    pfic: LOW
+    section_245a: YES
+    beat: LOW
+    treaty: "YES — div 5/15%, int 10%, roy 10%"
+    fatca: "Model 1"
+    overall_risk: "MED — refund mechanism creates FTC complexity; IRS scrutiny on Malta structures"
+
+  - jurisdiction: "BVI"
+    local_cit: "0%"
+    cfc: YES
+    subpart_f: HIGH
+    gilti_residual: "~12.6%"
+    hte: NO
+    pfic: HIGH
+    section_245a: YES
+    beat: LOW
+    treaty: "NO (TIEA only)"
+    fatca: "Model 1B"
+    overall_risk: "HIGH — zero tax, full US inclusion, FATF grey list adds reputational risk"
+
+  - jurisdiction: "Switzerland"
+    local_cit: "11.9-21% combined"
+    cfc: YES
+    subpart_f: LOW
+    gilti_residual: "~0-3%"
+    hte: "YES (most cantons)"
+    pfic: LOW
+    section_245a: YES
+    beat: LOW
+    treaty: "YES — div 5/15%, int 0%, roy 0%"
+    fatca: "Model 2"
+    overall_risk: "LOW — strong treaty, high enough local rates, established planning jurisdiction"
+
+  - jurisdiction: "United Kingdom"
+    local_cit: "25%"
+    cfc: YES
+    subpart_f: LOW
+    gilti_residual: "~0%"
+    hte: YES
+    pfic: LOW
+    section_245a: YES
+    beat: LOW
+    treaty: "YES — div 0-15%, int 0%, roy 0%"
+    fatca: "Model 1"
+    overall_risk: "LOW — 25% rate fully shields from GILTI/NCTI; excellent treaty; 0% on dividends possible"
+
+# =============================================================================
+# DETAILED PER-JURISDICTION ANALYSIS
+# =============================================================================
+
+jurisdictions:
+
+  # ---------------------------------------------------------------------------
+  # ISLE OF MAN
+  # ---------------------------------------------------------------------------
+  isle_of_man:
+    iso: "IM"
+    local_corporate_rate: "0% standard; 10% banking; 20% IoM property"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Any IoM entity >50% owned by US shareholders (each >=10% vote/value)
+        is a CFC. At 0% CIT, ALL income categories are at maximum Subpart F
+        and GILTI/NCTI exposure. Passive income (dividends, interest, rents,
+        royalties, capital gains from non-active business) is Subpart F income
+        includable currently. Active business income also captured via GILTI/NCTI.
+      subpart_f_risk: HIGH
+      key_subpart_f_categories:
+        - "Foreign Personal Holding Company Income (FPHCI) — dividends, interest, rents, royalties, gains"
+        - "Foreign Base Company Sales Income — if IoM entity buys/sells on behalf of related parties"
+        - "Foreign Base Company Services Income — if services performed for/on behalf of related party"
+      mitigation: >
+        Check-the-box election (if structured as LLC under IoM 1996 Act) to
+        disregard entity for US tax purposes. This eliminates CFC classification
+        but makes the US shareholder directly taxable on all income. Only useful
+        if the US person can use FTCs from other sources. Manufacturing or active
+        trade/business exception to Subpart F may apply if genuine operations
+        exist in IoM, but 0% local rate means no FTC benefit.
+
+    gilti_ncti:
+      effective_local_rate: "0%"
+      gilti_inclusion: >
+        Post-OBBBA (TY2026+): NCTI inclusion = 100% of tested income (QBAI
+        routine return eliminated). Section 250 deduction of 40% reduces
+        corporate rate from 21% to ~12.6%. FTC allowed up to 90% of NCTI tax
+        (up from 80%). With 0% IoM tax, FTC = 0. Residual US tax on IoM
+        income = ~12.6%.
+      residual_us_tax: "~12.6%"
+      high_tax_exception: >
+        NOT available. HTE threshold post-OBBBA is ~23.3% (90% of 21% * (1/(1-0.40))).
+        IoM's 0% rate (or even 10% for banking) falls far below this threshold.
+        Banking income at 10% still does not qualify.
+      planning_notes: >
+        IoM entities provide zero FTC offset. From a pure US tax perspective,
+        an IoM subsidiary offers no advantage over a domestic US entity for
+        active business income — the US will collect ~12.6% via NCTI regardless.
+        IoM becomes useful only for non-US shareholders or where the US
+        shareholder is not a C-corp (individuals face different rates).
+        NOTE: Section 250 provides a 40% deduction for NCTI under OBBBA,
+        yielding 21% * (1 - 0.40) = 12.6% effective rate.
+
+    pfic:
+      risk: HIGH
+      analysis: >
+        Any IoM entity that is >75% passive assets or >75% passive income
+        meets the PFIC definition. Pure holding companies, investment vehicles,
+        and treasury entities in IoM will almost certainly be PFICs. Active
+        business exception requires genuine operational activity. For US
+        individual shareholders, PFIC default rules impose punitive excess
+        distribution tax + interest charges. QEF or Mark-to-Market elections
+        can mitigate but require annual income inclusion.
+      mitigation:
+        - "QEF election — annual inclusion at ordinary income / LTCG rates"
+        - "Mark-to-Market election — annual gain/loss recognition"
+        - "Check-the-box to disregard entity (eliminates PFIC but creates direct taxation)"
+        - "Ensure entity has genuine active business operations (>50% active assets/income)"
+
+    section_245a_drd:
+      available: true
+      conditions: >
+        Section 245A DRD is available for dividends from a specified 10%-owned
+        foreign corporation to a US corporate shareholder. IoM entities qualify
+        as "specified foreign corporations." The DRD provides 100% deduction
+        on the foreign-source portion of dividends. Does NOT apply to: (a)
+        hybrid dividends, (b) dividends from PFICs (unless also CFCs where
+        CFC rules take priority), (c) non-corporate US shareholders.
+      practical_impact: >
+        Dividends from an IoM subsidiary to a US C-corp parent are effectively
+        tax-free under Section 245A (100% DRD). However, GILTI/NCTI already
+        taxes the income currently — so the DRD primarily prevents double
+        taxation when previously-included earnings are actually distributed.
+        For earnings NOT previously included as GILTI/NCTI (e.g., amounts
+        below tested income thresholds), the DRD provides genuine relief.
+
+    beat:
+      exposure: LOW
+      analysis: >
+        BEAT (Base Erosion and Anti-Abuse Tax) applies to US corporations
+        with gross receipts >$500M and base erosion percentage >3%. Deductible
+        payments from a US entity TO an IoM related party (management fees,
+        royalties, interest, service fees) are "base erosion payments."
+        BEAT rate: 10.5% post-OBBBA (11.5% for banks). For the entity at
+        current scale, unlikely to meet the $500M gross receipts threshold.
+      mitigation: >
+        Keep below $500M threshold. If threshold met, minimize deductible
+        payments to IoM affiliates. COGS payments are generally excluded
+        from base erosion payments.
+
+    treaty:
+      exists: false
+      us_iom_treaty: "No comprehensive income tax treaty between US and IoM"
+      default_wht_rates:
+        us_to_iom: "IoM has 0% WHT domestically — no WHT on payments FROM IoM"
+        iom_to_us: "US default 30% WHT on dividends, interest, royalties FROM US to IoM persons"
+      impact: >
+        No treaty means: (1) US-source dividends to IoM entity face 30% WHT
+        (though portfolio interest exemption may apply to qualifying debt);
+        (2) US-source royalties to IoM face 30% WHT; (3) No LOB provisions
+        to satisfy. The lack of treaty is a significant disadvantage for any
+        IoM entity receiving US-source passive income.
+      workaround: >
+        Structure so IoM entity does not receive US-source FDAP income.
+        Route US-source payments through treaty jurisdictions (e.g., UK,
+        Ireland) where permitted under anti-conduit rules.
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: >
+        IoM financial institutions report US account holders to IoM tax
+        authority, which exchanges with IRS. Reciprocal exchange. IoM entities
+        holding financial accounts for US persons must comply with FATCA
+        due diligence and reporting. Non-compliance triggers 30% withholding
+        on US-source payments.
+      forms:
+        - "Form 5471 — US shareholders of IoM CFC (annual information return)"
+        - "Form 8865 — if IoM entity classified as partnership"
+        - "Form 8621 — if PFIC (annual)"
+        - "Form 8938 — FATCA reporting of foreign financial assets (>$50K individual / >$200K MFJ)"
+        - "FinCEN 114 (FBAR) — if aggregate foreign accounts >$10K"
+        - "Form 926 — if US person transfers property to IoM entity"
+
+  # ---------------------------------------------------------------------------
+  # CAYMAN ISLANDS
+  # ---------------------------------------------------------------------------
+  cayman_islands:
+    iso: "KY"
+    local_corporate_rate: "0%"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Identical risk profile to IoM. 0% CIT means all income — passive
+        and active — is fully exposed to US inclusion. Cayman is the
+        quintessential jurisdiction for US CFC/PFIC issues. Fund structures
+        (ELPs, SPCs) may be partnerships for US tax purposes (check-the-box),
+        which changes the analysis from CFC to direct partner taxation.
+      subpart_f_risk: HIGH
+      mitigation: >
+        Check-the-box elections widely used for Cayman LLCs and certain
+        exempted companies to treat them as disregarded entities or
+        partnerships. This eliminates CFC status but passes income through
+        directly. For fund structures (ELP), partnership treatment is default.
+
+    gilti_ncti:
+      effective_local_rate: "0%"
+      residual_us_tax: "~12.6%"
+      high_tax_exception: "NO — 0% is well below the ~23.3% HTE threshold"
+      planning_notes: >
+        Cayman entities in fund structures are typically treated as
+        partnerships (flow-through), so GILTI/NCTI does not apply at the
+        entity level — income flows to partners. For corporate Cayman entities
+        held by US C-corps, full ~12.6% NCTI applies with zero FTC offset.
+
+    pfic:
+      risk: HIGH
+      analysis: >
+        Cayman is the global epicentre of PFIC risk. Any Cayman exempted
+        company, SPC, or LLC that primarily holds investments is a PFIC.
+        Cayman funds (ELPs) structured as partnerships avoid PFIC
+        classification (partnerships are not PFICs). Foundation companies
+        used as holding vehicles are likely PFICs.
+      mitigation:
+        - "Use partnership structures (ELP, LLC) to avoid PFIC classification"
+        - "QEF or MTM elections for corporate vehicles"
+        - "Active business exception — requires genuine operations in Cayman"
+
+    section_245a_drd:
+      available: true
+      conditions: "Same as IoM — available for dividends from 10%-owned Cayman corp to US C-corp"
+      practical_impact: "Prevents double taxation on distribution of previously-included GILTI/NCTI earnings"
+
+    beat:
+      exposure: LOW
+      analysis: "Same analysis as IoM — the entity below $500M threshold"
+
+    treaty:
+      exists: false
+      default_wht_rates:
+        us_to_cayman: "Cayman has 0% WHT — no WHT on payments FROM Cayman"
+        cayman_to_us: "US default 30% WHT on FDAP income from US to Cayman persons"
+      impact: >
+        Same as IoM — no treaty means 30% default US WHT on US-source
+        income to Cayman entities. Portfolio interest exemption available
+        for qualifying debt.
+
+    fatca:
+      iga_type: "Model 1B (non-reciprocal)"
+      reporting: "Same forms as IoM (5471, 8621, 8938, FBAR, etc.)"
+      notes: >
+        Cayman financial institutions report to TIA which exchanges with IRS.
+        Non-reciprocal — US does not report Cayman persons' US accounts back.
+        Heavy FATCA compliance burden for Cayman-based funds and financial
+        institutions.
+
+  # ---------------------------------------------------------------------------
+  # IRELAND
+  # ---------------------------------------------------------------------------
+  ireland:
+    iso: "IE"
+    local_corporate_rate: "12.5% trading / 25% passive / 33% capital gains"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Irish CFC with active trading income at 12.5% — Subpart F risk is
+        moderate. Passive income (interest, royalties received, rents) taxed
+        at 25% in Ireland, which provides higher FTC offset. Key Subpart F
+        categories: FPHCI on dividends/interest received by Irish entity from
+        non-Irish sources; Foreign Base Company Sales/Services income if
+        Irish entity acts as intermediary for US parent.
+      subpart_f_risk: MED
+      mitigation: >
+        Same-country exception: if the CFC earns income from Irish-source
+        activities, Subpart F may not apply. Active business exception: genuine
+        trading operations in Ireland produce active income not subject to
+        Subpart F (only FPHCI component). Manufacturing exception: if Irish
+        entity manufactures goods, sales income is not Subpart F.
+
+    gilti_ncti:
+      effective_local_rate: "12.5% on trading income"
+      gilti_inclusion: >
+        12.5% local rate provides significant FTC offset. Post-OBBBA:
+        NCTI effective US rate = 12.6%. FTC at 90% of 12.5% = 11.25% creditable.
+        Residual US tax = 12.6% - 11.25% = ~1.35%. For passive income at 25%
+        Irish rate: FTC exceeds NCTI rate — no residual US tax (excess
+        credits may be limited by FTC basket rules).
+      residual_us_tax: "~2.3-2.8% on trading income; ~0% on passive income"
+      high_tax_exception: >
+        NOT available for trading income. HTE threshold ~23.3%. Ireland's
+        12.5% trading rate does not qualify. Ireland's 25% passive rate
+        exceeds the 23.3% threshold, so HTE may be available for passive income. Pillar Two QDTT rate of 15% also does
+        not qualify.
+      planning_notes: >
+        The ~2.75% residual is modest. Ireland remains one of the most
+        efficient jurisdictions for US-parented structures despite not meeting
+        HTE. The FTC offset is substantial.
+
+    pfic:
+      risk: LOW
+      analysis: >
+        Irish operating companies with active trading income are unlikely
+        to be PFICs. ICAVs (Irish Collective Asset-management Vehicles)
+        and Section 110 SPVs could be PFICs if they hold primarily passive
+        assets. The ICAV can check-the-box as transparent for US purposes.
+      mitigation:
+        - "Ensure operating entity has >50% active assets"
+        - "Use check-the-box for ICAVs and investment vehicles"
+
+    section_245a_drd:
+      available: true
+      conditions: "Standard conditions met — Ireland qualifies as treaty country"
+      practical_impact: >
+        Dividends from Irish subsidiary to US C-corp parent are eligible
+        for 100% DRD. This is the standard repatriation mechanism. Combined
+        with Ireland's new participation exemption for foreign dividends
+        (since 2025), multi-tier structures can repatriate efficiently.
+
+    beat:
+      exposure: LOW
+      analysis: >
+        Deductible payments from US entity to Irish affiliate (royalties,
+        service fees, management fees) are base erosion payments if related.
+        However, COGS payments and certain qualified derivative payments are
+        excluded. For IP licensing from Ireland to US, the royalty direction
+        is typically Ireland TO US (Irish IP box), not US to Ireland. Low
+        risk for the entity at current scale.
+
+    treaty:
+      exists: true
+      treaty_name: "US-Ireland Income Tax Convention"
+      wht_rates:
+        dividends_portfolio: "15%"
+        dividends_substantial: "5% (10%+ corporate holding)"
+        interest: "0%"
+        royalties: "0%"
+      lob_provisions: true
+      impact: >
+        Excellent treaty. 0% on interest and royalties eliminates WHT friction
+        on cross-border IP licensing and intercompany financing. 5% dividend
+        WHT for substantial holdings is manageable. LOB article requires
+        genuine business connection — Irish operating entity with substance
+        should qualify.
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: "Standard forms: 5471, 8938, FBAR. Irish FIs report to Revenue who exchanges with IRS."
+
+  # ---------------------------------------------------------------------------
+  # LIECHTENSTEIN
+  # ---------------------------------------------------------------------------
+  liechtenstein:
+    iso: "LI"
+    local_corporate_rate: "12.5% headline; ~2.5% with NID"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Subpart F risk depends on income type and whether NID is used. NID
+        reduces taxable base but doesn't change the characterization of income
+        for US purposes. Passive income in LI Stiftungen (foundations) is
+        particularly at risk. PAS foundations (CHF 1,800 flat tax) = near-zero
+        effective rate = maximum Subpart F/GILTI exposure.
+      subpart_f_risk: MED
+      mitigation: >
+        Standard foundations (taxed at 12.5%) provide some FTC. PAS foundations
+        should be avoided for US-connected structures. Active business
+        operations in LI reduce Subpart F risk for trading income.
+
+    gilti_ncti:
+      effective_local_rate: "2.5-12.5% depending on NID usage"
+      residual_us_tax: "~2.3% (at 12.5%) to ~12% (at 2.5% with NID)"
+      high_tax_exception: >
+        NOT available. Even at 12.5% headline, HTE threshold of ~23.3% is
+        not met. NID-reduced rates make the gap even larger.
+      planning_notes: >
+        The NID reduces LI tax but also reduces FTC available against GILTI.
+        For US-parented structures, NID can be counterproductive — the LI
+        tax saved is offset by increased US tax. Consider foregoing NID
+        for US-owned entities to maximize FTC (if LI tax at 12.5% provides
+        better overall outcome than NID at 2.5% + 12% US residual).
+
+    pfic:
+      risk: MED
+      analysis: >
+        LI foundations (Stiftungen) holding investment portfolios are PFICs.
+        PAS foundations are almost certainly PFICs. Operating companies (AG,
+        GmbH, Anstalt) with active business may avoid PFIC status.
+      mitigation:
+        - "Avoid PAS status for entities with US beneficiaries/shareholders"
+        - "Ensure active business operations if using LI companies"
+
+    section_245a_drd:
+      available: "PARTIAL"
+      conditions: >
+        Section 245A requires the foreign corporation to not be a PFIC (or
+        to be a CFC where CFC rules override PFIC). Since no US-LI treaty
+        exists, there is no treaty-based qualification. However, 245A does
+        not require a treaty — it requires the entity to be a "specified
+        10-percent owned foreign corporation." LI entities qualify, but
+        the lack of treaty means no reduced WHT on US-source dividends
+        received by the LI entity.
+      practical_impact: "DRD available for dividends FROM LI to US. But US-source income TO LI faces 30% default WHT."
+
+    beat:
+      exposure: LOW
+      analysis: "the entity below $500M threshold. Standard analysis applies."
+
+    treaty:
+      exists: false
+      us_li_treaty: "No comprehensive income tax treaty between US and Liechtenstein"
+      default_wht_rates:
+        us_to_li: "LI has 0% WHT domestically — no WHT on payments FROM LI"
+        li_to_us: "US default 30% WHT on FDAP income from US to LI persons"
+      impact: >
+        CRITICAL GAP. No treaty means: 30% US WHT on dividends, interest,
+        and royalties paid from US to LI entities. Portfolio interest exemption
+        may apply for qualifying debt interest. This makes LI unsuitable as
+        a direct recipient of US-source passive income. LI is best used as
+        an intermediate holding jurisdiction receiving income from non-US
+        sources (where its 0% WHT on outbound payments is advantageous).
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: "Standard forms. LI FIs report to LI authorities who exchange with IRS."
+
+  # ---------------------------------------------------------------------------
+  # LUXEMBOURG
+  # ---------------------------------------------------------------------------
+  luxembourg:
+    iso: "LU"
+    local_corporate_rate: "23.87% combined (Luxembourg City)"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        At 23.87% combined rate, Luxembourg provides very strong FTC offset.
+        Subpart F risk is low for active trading income. Passive income
+        (from holding structures, securitization vehicles at near-0% effective
+        rate) has higher Subpart F risk if the Luxembourg entity's income is
+        primarily FPHCI.
+      subpart_f_risk: LOW
+      mitigation: >
+        Luxembourg's high headline rate means most active income generates
+        sufficient FTCs. For SOPARFI structures receiving exempt dividends
+        (participation exemption), the income is not taxed locally — but it
+        may also not be Subpart F if the underlying subsidiary's income is
+        active. Securitization vehicles at ~0% effective rate present risk.
+
+    gilti_ncti:
+      effective_local_rate: "23.87% (standard) / ~4.77% (IP box) / ~0% (securitization)"
+      residual_us_tax: "~0% (standard rate) / ~8.5% (IP box) / ~12.6% (securitization)"
+      high_tax_exception: >
+        YES for standard rate (23.87% > 23.3% threshold? Yes, 23.87% exceeds
+        the post-OBBBA threshold of ~23.3%. However, if the calculation
+        method includes municipal tax in a way that exceeds 23.3%, it
+        clearly qualifies. Most Luxembourg communes with standard MBT
+        rates will exceed this threshold. IP box at ~4.77% and
+        securitization at ~0% clearly do NOT qualify.
+      planning_notes: >
+        Luxembourg is borderline for HTE post-OBBBA. The combined rate of
+        23.87% (Luxembourg City) exceeds the ~23.3% threshold, qualifying
+        for HTE. Entities in all Luxembourg communes likely qualify. For
+        IP box income, substantial residual US tax applies despite the
+        attractive local rate. Luxembourg's value proposition for US-parented
+        structures is primarily: (a) treaty network, (b) EU directives,
+        (c) fund structuring, rather than (d) GILTI shielding via HTE.
+
+    pfic:
+      risk: LOW
+      analysis: >
+        Luxembourg SOPARFIs and SICARs may technically meet PFIC tests if
+        >75% passive assets (holding companies by definition hold passive
+        assets — shares). However, CFC rules override PFIC for 10%+ US
+        corporate shareholders (Section 1297(d)). For individual US
+        shareholders in Luxembourg funds (RAIF, SIF), PFIC risk is high —
+        these are investment vehicles by nature. SCSp (limited partnerships)
+        are tax-transparent and avoid PFIC classification.
+
+    section_245a_drd:
+      available: true
+      conditions: "Luxembourg qualifies as treaty country. Standard 245A conditions met."
+      practical_impact: >
+        Strong. Dividends from Luxembourg SOPARFI to US C-corp parent get
+        100% DRD. Combined with Luxembourg participation exemption on
+        dividends received from subsidiaries, creates efficient multi-tier
+        repatriation: operating sub -> LU SOPARFI (exempt) -> US parent (245A DRD).
+
+    beat:
+      exposure: LOW
+      analysis: "Standard analysis. Luxembourg's 0% WHT on interest and royalties to non-residents means no tax friction on payments FROM Luxembourg."
+
+    treaty:
+      exists: true
+      treaty_name: "US-Luxembourg Income Tax Convention (1996, Protocol 2009)"
+      wht_rates:
+        dividends_portfolio: "15%"
+        dividends_substantial: "5% (10%+ corporate holding)"
+        interest: "0%"
+        royalties: "0%"
+      lob_provisions: true
+      impact: >
+        Excellent treaty, mirroring the US-Ireland treaty. 0% on interest
+        and royalties is critical for intercompany financing and IP licensing.
+        5% dividend WHT on substantial holdings. LOB requires genuine business —
+        Luxembourg SOPARFI with adequate substance should qualify.
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: "Standard forms. Luxembourg FIs report to LU authorities who exchange with IRS."
+
+  # ---------------------------------------------------------------------------
+  # GEORGIA
+  # ---------------------------------------------------------------------------
+  georgia:
+    iso: "GE"
+    local_corporate_rate: "15% on distribution; 0% on retained profits"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Georgian Estonian-model CIT creates a fundamental timing mismatch for
+        US tax purposes. Georgia taxes at 15% only on distribution. For US
+        CFC purposes, Subpart F income and GILTI/NCTI are calculated on
+        CURRENT YEAR earnings regardless of distribution. This means: (a)
+        passive income is Subpart F even if not distributed in Georgia, (b)
+        active income is GILTI/NCTI even if not distributed and therefore
+        not taxed in Georgia. The 0% on retained profits means ZERO FTC
+        available against US inclusions until profits are distributed from
+        Georgia.
+      subpart_f_risk: HIGH
+      mitigation: >
+        Distribute profits annually to trigger Georgian 15% CIT, then claim
+        FTC against GILTI/NCTI. However, this defeats the purpose of the
+        Georgian deferral model. Virtual Zone IT status (0% CIT even on
+        distribution for foreign IT income) provides zero FTC in all cases.
+        International Company Status (5% CIT) provides only minimal FTC.
+
+    gilti_ncti:
+      effective_local_rate: "0% (retained) / 15% (distributed) / 0% (Virtual Zone) / 5% (Int'l Company)"
+      residual_us_tax: "~12.6% (retained/VZ) / ~0% (distributed at 15%) / ~8.1% (Int'l Company at 5%)"
+      high_tax_exception: >
+        NO for retained profits (0% < 23.3%), NO for Virtual Zone (0%),
+        NO for International Company (5%). POSSIBLE for distributed profits
+        at 15% gross-up (~17.65% effective) but still below 23.3% threshold.
+      planning_notes: >
+        Georgia is poorly suited for US-parented structures. The entire
+        value proposition (0% on retained profits) is negated by US CFC
+        rules which tax currently. A US shareholder gets the worst of both
+        worlds: GILTI tax in the US with zero FTC from Georgia (if undistributed).
+        The Virtual Zone IT regime (0% even on distribution) is particularly
+        problematic — provides zero offset against any US tax.
+
+    pfic:
+      risk: MED
+      analysis: >
+        Georgian holding or investment entities may be PFICs. Operating IT
+        companies with genuine business activity should avoid PFIC status.
+        Georgian LLCs cannot be check-the-boxed as transparently as some
+        other jurisdictions (no established US classification precedent for
+        Georgian LLCs, though single-member entities likely qualify as
+        disregarded).
+      mitigation:
+        - "Ensure active business operations exceed passive asset/income thresholds"
+        - "Consider check-the-box election for single-member Georgian LLCs"
+
+    section_245a_drd:
+      available: "PARTIAL"
+      conditions: >
+        245A requires the entity to be a specified 10%-owned foreign
+        corporation. No treaty requirement for 245A itself. Georgian
+        entities qualify. However, the DRD is most valuable when
+        previously-included GILTI/NCTI earnings are distributed. If
+        Georgian tax was 0% at time of GILTI inclusion (because retained),
+        the DRD prevents additional US tax on actual distribution.
+      practical_impact: "Available but the timing mismatch reduces its practical value"
+
+    beat:
+      exposure: NONE
+      analysis: "the entity below threshold. No significant payment flows expected from US to Georgia."
+
+    treaty:
+      exists: true
+      treaty_name: "US-Georgia Income Tax Convention (USSR/CIS successor treaty, 1993/1994)"
+      wht_rates:
+        dividends_portfolio: "5%"
+        dividends_substantial: "5%"
+        interest: "10%"
+        royalties: "0%"
+      lob_provisions: false
+      impact: >
+        Treaty exists as a successor to the US-USSR treaty (1973), applied
+        to Georgia since independence. Treaty rates: 5% on dividends (all
+        holdings), 10% on interest, 0% on royalties. The 5% dividend rate
+        is favorable and applies regardless of holding percentage. The 0%
+        royalty rate is excellent for IP licensing flows. Georgia itself
+        levies 5% WHT on outbound payments to non-residents. Note: the
+        treaty is relatively old and basic compared to modern US treaties —
+        limited anti-abuse provisions.
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: "Standard forms. Georgia reports US-person accounts to IRS via Georgian authorities."
+
+  # ---------------------------------------------------------------------------
+  # SINGAPORE
+  # ---------------------------------------------------------------------------
+  singapore:
+    iso: "SG"
+    local_corporate_rate: "17% headline"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Singapore's 17% CIT provides strong FTC offset. Subpart F risk is
+        low for active trading income. Singapore's territorial system means
+        foreign-source income may be exempt from Singapore tax — creating
+        a mismatch if the income is Subpart F but not taxed in Singapore
+        (zero FTC). However, most operational income earned in or from
+        Singapore is taxed at 17%.
+      subpart_f_risk: LOW
+      mitigation: >
+        Ensure Singapore entity's income is primarily from Singapore-source
+        or remitted foreign-source that is actually taxed. Section 13(8)
+        foreign-source dividend exemption means dividends received by
+        Singapore company are often 0% Singapore tax — this creates FTC
+        gaps for Subpart F FPHCI purposes.
+
+    gilti_ncti:
+      effective_local_rate: "17%"
+      residual_us_tax: "~0% (17% Singapore tax exceeds ~12.6% NCTI effective rate after 90% FTC cap)"
+      high_tax_exception: >
+        NOT certain. HTE threshold ~23.3%. Singapore's 17% does not meet
+        this threshold. However, the FTC mechanism effectively eliminates
+        residual US tax even without HTE: 17% Singapore tax * 90% cap
+        = 15.3% creditable, which exceeds the ~12.6% US NCTI rate. Result:
+        zero residual US NCTI tax, with ~2.7% excess FTC (limited to
+        NCTI basket).
+      planning_notes: >
+        Singapore is highly efficient for US-parented structures. The 17%
+        rate provides more than enough FTC to fully offset NCTI. The only
+        risk is income that Singapore does not tax (foreign-source exempt
+        income under Section 13(8)/(9)/(12)) — for this income, FTC = 0
+        and full NCTI applies. Structure so that tested income is Singapore-
+        taxed income.
+
+    pfic:
+      risk: LOW
+      analysis: >
+        Singapore operating companies are rarely PFICs. VCCs (Variable Capital
+        Companies) used for fund structures may be PFICs for US individual
+        investors. Singapore LPs are partnerships (transparent) and avoid
+        PFIC. Section 13O/13U exempt funds are tax-exempt in Singapore but
+        this does not change PFIC analysis (which looks at income/asset type,
+        not local tax treatment).
+
+    section_245a_drd:
+      available: true
+      conditions: "Singapore qualifies as specified 10%-owned foreign corp. No treaty requirement for 245A."
+      practical_impact: >
+        Dividends from Singapore subsidiary to US C-corp parent get 100% DRD.
+        Singapore has 0% WHT on dividends under its one-tier system. Combined
+        result: dividends from Singapore to US flow with zero Singapore WHT
+        and 100% US DRD = effectively zero tax on repatriation.
+
+    beat:
+      exposure: LOW
+      analysis: "Standard analysis. the entity below threshold."
+
+    treaty:
+      exists: false
+      us_sg_treaty: "No comprehensive income tax treaty between US and Singapore"
+      default_wht_rates:
+        us_to_sg: "Singapore has 0% WHT on dividends (one-tier system) and generally 0% on interest; 10% on royalties to non-residents"
+        sg_to_us: "US default 30% WHT on dividends, interest, royalties FROM US to Singapore persons"
+      impact: >
+        CRITICAL GAP. No US-Singapore income tax treaty exists. Despite
+        Singapore being a major financial center, negotiations have never
+        concluded. This means: (1) US-source dividends to Singapore entities
+        face 30% WHT (portfolio interest exemption may apply to qualifying
+        debt); (2) US-source royalties to Singapore face 30% WHT; (3)
+        Singapore's domestic 0% WHT on dividends means no friction on
+        payments FROM Singapore. The lack of treaty is a significant
+        disadvantage for Singapore entities receiving US-source passive
+        income. Singapore's 70+ treaty network does NOT include the US.
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: "Standard forms. Singapore FIs report to IRAS who exchanges with IRS."
+
+  # ---------------------------------------------------------------------------
+  # UAE
+  # ---------------------------------------------------------------------------
+  uae:
+    iso: "AE"
+    local_corporate_rate: "9% standard / 0% QFZP qualifying income"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        UAE QFZP entities at 0% effective rate have maximum Subpart F/GILTI
+        exposure — identical to Cayman/BVI/IoM for qualifying income. Mainland
+        entities at 9% provide limited FTC offset. The 0% rate on first
+        AED 375,000 is immaterial for entities of any scale.
+      subpart_f_risk: HIGH
+      mitigation: >
+        For QFZP entities: accept that full US top-up applies. The 0% UAE
+        tax on qualifying income means the entire tax burden falls on the US.
+        For mainland entities at 9%: provides partial FTC offset but
+        insufficient to fully offset NCTI (~12.6% US rate).
+
+    gilti_ncti:
+      effective_local_rate: "0% (QFZP) / 9% (mainland)"
+      residual_us_tax: "~12.6% (QFZP) / ~4.5% (mainland at 9%)"
+      high_tax_exception: "NO — neither 0% nor 9% approaches the ~23.3% threshold"
+      planning_notes: >
+        UAE is poorly suited for US-parented structures if the goal is
+        minimizing combined US+UAE tax. The value proposition of QFZP (0%
+        UAE CIT) is entirely negated by US CFC rules for US shareholders.
+        Mainland 9% rate provides some FTC but still leaves significant
+        residual. UAE is best suited for non-US-connected shareholders.
+
+    pfic:
+      risk: MED
+      analysis: >
+        UAE holding companies (both free zone and mainland) may be PFICs if
+        they primarily hold participations or investments. Operating entities
+        with genuine business activities may avoid PFIC status.
+
+    section_245a_drd:
+      available: "PARTIAL"
+      conditions: >
+        245A does not require a treaty. UAE entities qualify as specified
+        10%-owned foreign corporations. However, the lack of a US-UAE treaty
+        means US-source income to UAE faces 30% default WHT.
+      practical_impact: "DRD available for dividends FROM UAE to US. No treaty protection on US-source income TO UAE."
+
+    beat:
+      exposure: NONE
+      analysis: "the entity below threshold. No significant payment flows expected."
+
+    treaty:
+      exists: false
+      us_uae_treaty: "No comprehensive income tax treaty between US and UAE"
+      default_wht_rates:
+        us_to_uae: "UAE has 0% WHT (set by Cabinet decision) — no WHT on payments FROM UAE"
+        uae_to_us: "US default 30% WHT on FDAP income from US to UAE persons"
+      impact: >
+        CRITICAL GAP — same as Liechtenstein and Georgia. 30% US WHT on
+        US-source dividends, interest, royalties to UAE entities. The
+        140+ UAE DTAs do not include the US. This is a major structural
+        limitation for any US-UAE connected operations. UAE entities should
+        not receive US-source passive income directly.
+
+    fatca:
+      iga_type: "Model 1B (non-reciprocal)"
+      reporting: "Standard forms. UAE FIs report to Ministry of Finance who exchanges with IRS."
+
+  # ---------------------------------------------------------------------------
+  # HONG KONG
+  # ---------------------------------------------------------------------------
+  hong_kong:
+    iso: "HK"
+    local_corporate_rate: "16.5% (8.25% on first HKD 2M)"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Hong Kong's territorial system creates a split: income sourced in
+        HK is taxed at 16.5% (good FTC); income sourced outside HK is
+        exempt from HK tax (0% FTC). For US CFC purposes, all income of
+        the CFC is tested regardless of HK source rules. If a HK entity
+        earns offshore profits (0% HK tax), the US sees that income as
+        CFC income with zero FTC. This mismatch is the key risk.
+      subpart_f_risk: MED
+      mitigation: >
+        Ensure HK entity's income is primarily HK-sourced and actually
+        taxed at 16.5%. Offshore profits claims (which are the backbone
+        of HK tax planning) are counterproductive for US-parented structures
+        because they eliminate FTC availability.
+
+    gilti_ncti:
+      effective_local_rate: "16.5% (HK-source) / 0% (offshore)"
+      residual_us_tax: "~0% (HK-source at 16.5%) / ~12.6% (offshore at 0%)"
+      high_tax_exception: >
+        NOT available for HK-source income (16.5% < 23.3%). However, FTC
+        mechanism at 16.5% provides more than enough credit: 16.5% * 90%
+        = 14.85% creditable vs ~12.6% NCTI rate = zero residual. For offshore
+        income at 0%, full NCTI applies with zero FTC.
+      planning_notes: >
+        For US-parented structures, DO NOT claim offshore profits exemption
+        in HK. Instead, pay HK profits tax at 16.5% to generate FTCs. This
+        is counterintuitive for traditional HK planning but optimal for
+        US-connected entities. The 16.5% HK tax fully eliminates US NCTI
+        residual, whereas 0% HK tax + 12.6% US NCTI = 12.6% total cost
+        (worse outcome). Exception: if the HK entity has non-US shareholders
+        who benefit from offshore treatment.
+
+    pfic:
+      risk: LOW
+      analysis: >
+        HK operating companies are rarely PFICs. LPFs (Limited Partnership
+        Funds) are partnerships for US tax purposes (transparent, no PFIC).
+        OFCs (Open-ended Fund Companies) could be PFICs for US individual
+        investors.
+
+    section_245a_drd:
+      available: true
+      conditions: >
+        245A does not require treaty. HK entities qualify as specified
+        10%-owned foreign corporations. HK has 0% WHT on dividends
+        domestically, so no WHT friction on distributions to US parent.
+      practical_impact: >
+        Strong. 0% HK WHT + 100% US DRD = zero-tax repatriation of
+        HK subsidiary earnings. One of the cleanest dividend pipelines
+        available despite the lack of a US-HK treaty.
+
+    beat:
+      exposure: LOW
+      analysis: "Standard analysis. the entity below threshold."
+
+    treaty:
+      exists: false
+      us_hk_treaty: "No comprehensive income tax treaty (CDTA) between US and Hong Kong"
+      default_wht_rates:
+        us_to_hk: "HK has 0% WHT on dividends and interest; ~4.95% on royalties to unconnected, 16.5% to connected"
+        hk_to_us: "US default 30% WHT on FDAP income from US to HK persons"
+      impact: >
+        No treaty means 30% US WHT on US-source dividends, interest, and
+        royalties to HK entities. Portfolio interest exemption available.
+        However, HK's 0% domestic WHT on dividends and interest means no
+        friction on payments FROM HK. The lack of treaty is a disadvantage
+        for HK entities receiving US-source passive income but not for
+        HK entities paying out.
+
+    fatca:
+      iga_type: "Model 2"
+      reporting: >
+        HK FIs report DIRECTLY to IRS (not through HK government).
+        Standard US shareholder forms apply (5471, 8938, FBAR, etc.).
+
+  # ---------------------------------------------------------------------------
+  # MALTA
+  # ---------------------------------------------------------------------------
+  malta:
+    iso: "MT"
+    local_corporate_rate: "35% headline / 5% effective after 6/7ths refund"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Malta presents a unique challenge. The headline 35% CIT is paid by
+        the company. US FTC rules look at taxes PAID by the CFC, not the
+        net after shareholder refund. Therefore, 35% tax PAID by the Maltese
+        entity should generate a 35% FTC, which far exceeds any US tax
+        on the income. The 6/7ths refund is a SHAREHOLDER-level refund,
+        not a reduction of the company's tax liability.
+
+        IRS SCRUTINY: The IRS has examined Malta's imputation system closely.
+        The question is whether the 6/7ths refund constitutes a reduction
+        of creditable foreign tax (which would reduce FTC to only 5%).
+        Under current law, the better view is that the 35% CIT paid by
+        the company is the creditable tax, and the shareholder refund is
+        a separate transaction. However, this is an area of active IRS
+        attention (Notice 2023-55 flagged certain Malta pension structures).
+      subpart_f_risk: MED
+      mitigation: >
+        Use FITWI (15% final tax) instead of the imputation system for
+        US-owned entities. This eliminates the ambiguity — 15% is clearly
+        the tax paid, and it generates clean FTCs. FITWI also simplifies
+        Pillar Two compliance.
+
+    gilti_ncti:
+      effective_local_rate: "35% (headline) or 5% (effective after refund) — see analysis"
+      residual_us_tax: "~0% if 35% FTC accepted; ~10% if only 5% effective rate credited"
+      high_tax_exception: >
+        If 35% headline is the tested rate: YES, clearly exceeds 23.3%.
+        If only 5% effective (post-refund) is considered: NO. The IRS
+        position on this remains uncertain. FITWI at 15% does NOT
+        qualify for HTE (~23.3% threshold).
+      planning_notes: >
+        The FTC treatment of Malta's imputation system is the central
+        planning question. Conservative approach: assume only 5% is
+        creditable (worst case). In that case, residual US tax is ~10%.
+        Aggressive approach: claim 35% FTC (best case). In between: use
+        FITWI at 15% for certainty — generates clean 15% FTC, leaving
+        zero residual NCTI (15% * 90% = 13.5% > ~12.6% NCTI rate).
+
+    pfic:
+      risk: LOW
+      analysis: >
+        Maltese holding companies with participation exemption income
+        could be PFICs, but CFC rules override for 10%+ US corporate
+        shareholders. Operating trading companies at 35%/5% are not
+        PFICs if they have active business.
+
+    section_245a_drd:
+      available: true
+      conditions: "Malta is a treaty country. Standard 245A conditions met."
+      practical_impact: >
+        Available for dividends from Maltese subsidiary to US C-corp parent.
+        Malta has 0% WHT on dividends to non-residents. Combined with DRD:
+        zero-tax repatriation. However, if shareholder receives 6/7ths
+        refund, the DRD interacts with the refund in complex ways.
+
+    beat:
+      exposure: LOW
+      analysis: "Standard analysis. the entity below threshold."
+
+    treaty:
+      exists: true
+      treaty_name: "US-Malta Income Tax Convention"
+      wht_rates:
+        dividends_portfolio: "15%"
+        dividends_substantial: "5% (10%+ corporate holding)"
+        interest: "10%"
+        royalties: "10%"
+      lob_provisions: true
+      impact: >
+        Treaty provides reduced rates but not 0% on interest or royalties
+        (both 10%, not 0%). Less favorable than US-Ireland or US-Luxembourg
+        for intercompany financing and IP licensing. The IRS has specifically
+        flagged Malta in Notice 2023-55 regarding abusive use of Malta
+        pension arrangements. Increased scrutiny on Malta structures
+        generally. LOB compliance essential.
+      irs_scrutiny: >
+        IRS Notice 2023-55 identified certain Malta pension arrangements
+        as "transactions of interest." While this targets pensions
+        specifically, it signals broader IRS attention to Malta tax
+        planning. Any Malta structure involving US persons should be
+        documented thoroughly with genuine business purpose.
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: "Standard forms. Malta FIs report to Maltese authorities who exchange with IRS."
+
+  # ---------------------------------------------------------------------------
+  # BVI
+  # ---------------------------------------------------------------------------
+  bvi:
+    iso: "VG"
+    local_corporate_rate: "0%"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Identical to Cayman. 0% CIT = maximum exposure on all income types.
+        BVI Business Companies are widely used as holding vehicles and SPVs.
+        All income — passive and active — is fully exposed to Subpart F
+        and GILTI/NCTI with zero FTC offset.
+      subpart_f_risk: HIGH
+      mitigation: >
+        Check-the-box elections for single-member BVI BCs (treated as
+        disregarded entities for US tax). Multi-member BCs can elect
+        partnership treatment. LPs are partnerships by default (transparent).
+        VISTA trusts add complexity — trust vs entity classification
+        for US tax purposes must be analysed.
+
+    gilti_ncti:
+      effective_local_rate: "0%"
+      residual_us_tax: "~12.6%"
+      high_tax_exception: "NO — 0% rate"
+
+    pfic:
+      risk: HIGH
+      analysis: >
+        Same as Cayman. BVI holding companies, investment vehicles, and
+        treasury entities are almost certainly PFICs. Operating businesses
+        may avoid PFIC status if >50% of assets are active.
+      additional_risk: >
+        FATF grey list status (since June 2025) adds reputational and
+        compliance risk. Some US financial institutions may apply enhanced
+        due diligence or decline to process transactions involving BVI
+        entities.
+
+    section_245a_drd:
+      available: true
+      conditions: "BVI entities qualify. No treaty requirement for 245A."
+      practical_impact: "Same as Cayman — prevents double taxation on distribution of previously-included earnings"
+
+    beat:
+      exposure: LOW
+      analysis: "Standard analysis."
+
+    treaty:
+      exists: false
+      us_bvi_treaty: "No comprehensive income tax treaty (TIEA only)"
+      default_wht_rates:
+        us_to_bvi: "BVI has 0% WHT — no WHT on payments FROM BVI"
+        bvi_to_us: "US default 30% WHT on FDAP income from US to BVI persons"
+      impact: "Same as Cayman/IoM — 30% default US WHT on US-source income to BVI"
+
+    fatca:
+      iga_type: "Model 1B (non-reciprocal)"
+      reporting: "Standard forms. BVI FIs report to ITA who exchanges with IRS."
+
+  # ---------------------------------------------------------------------------
+  # SWITZERLAND
+  # ---------------------------------------------------------------------------
+  switzerland:
+    iso: "CH"
+    local_corporate_rate: "11.9-21% combined (federal 8.5% + cantonal + municipal)"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        Switzerland's combined CIT rate (11.9-21% depending on canton)
+        provides moderate to strong FTC offset. Low-tax cantons (Zug, Schwyz,
+        Nidwalden at ~11.9-12%) provide less FTC; high-tax cantons (Geneva,
+        Zurich at ~19-21%) provide more. Patent box income (up to 90%
+        cantonal reduction) can drop effective rate to 8-10%, reducing FTC.
+        Participation exemption income (dividends from qualifying holdings)
+        is proportionally exempt — creates FTC gaps on that portion.
+      subpart_f_risk: LOW
+      mitigation: >
+        Choose canton with rate high enough to provide adequate FTC. For
+        US-parented structures, low-tax cantons may be counterproductive
+        (same analysis as Liechtenstein NID). Participation exemption
+        dividends are largely Subpart F-neutral if the underlying income
+        was already included via GILTI from the lower-tier sub.
+
+    gilti_ncti:
+      effective_local_rate: "11.9-21% (varies by canton and income type)"
+      residual_us_tax: "~0-3% (for cantons at 13%+) / ~4-5% (for low-tax cantons at 12%)"
+      high_tax_exception: >
+        YES for high-tax cantons (Geneva ~21%, Bern ~19.7%, Basel-Stadt ~18.5%
+        — Geneva at ~21% is close to the 23.3% threshold). NO for most cantons.
+        The HTE threshold of ~23.3% post-OBBBA is still higher than most
+        Swiss cantons. In practice, HTE is not available for most Swiss
+        entities. However, the FTC mechanism provides near-complete offset
+        for cantons above ~14%+.
+      planning_notes: >
+        Switzerland is efficient for US-parented structures in cantons with
+        combined rates of ~15.5%+. The FTC mechanism (up to 90% of local
+        tax creditable) fully offsets NCTI for these cantons. Patent box
+        income at reduced rates creates FTC gaps. For IP-intensive structures,
+        weigh Swiss patent box savings vs increased US NCTI. The HTE
+        threshold of ~23.3% means high-tax cantons (Geneva ~21%) still
+        fall short but are closer than under the 25.2% threshold that applied pre-OBBBA.
+
+    pfic:
+      risk: LOW
+      analysis: >
+        Swiss operating companies are not PFICs. Swiss holding companies
+        (AG/GmbH) receiving primarily participation exemption income may
+        technically meet PFIC asset tests but CFC rules override for 10%+
+        US corporate shareholders. Swiss foundations (Stiftungen) used for
+        investment purposes could be PFICs for individual US beneficiaries.
+
+    section_245a_drd:
+      available: true
+      conditions: "Switzerland is a treaty country. Standard 245A conditions met."
+      practical_impact: >
+        Dividends from Swiss subsidiary to US C-corp parent get 100% DRD.
+        Swiss WHT on dividends is 35% (Verrechnungssteuer) but refundable
+        to treaty-country recipients. US-Swiss treaty reduces dividend WHT
+        to 5% (10%+ holding) / 15% (portfolio). The 5% is a real cost
+        on repatriation. Consider timing of distributions to optimize
+        WHT/FTC interaction.
+
+    beat:
+      exposure: LOW
+      analysis: "Standard analysis. the entity below threshold."
+
+    treaty:
+      exists: true
+      treaty_name: "US-Switzerland Income Tax Convention (1996, Protocol 2009)"
+      wht_rates:
+        dividends_portfolio: "15%"
+        dividends_substantial: "5% (10%+ corporate holding)"
+        dividends_pension_fund: "0%"
+        interest: "0%"
+        royalties: "0%"
+      lob_provisions: true
+      impact: >
+        Strong treaty. 0% on interest and royalties. 5% on substantial
+        dividends. Swiss 35% Verrechnungssteuer is refundable but creates
+        cash flow timing issue (refund process takes months). Pension
+        funds get 0% on dividends — relevant for institutional investors.
+      notes: >
+        The Swiss FATCA Model 2 IGA means Swiss FIs report directly to
+        IRS (not via Swiss government). This creates higher compliance
+        burden for Swiss-based entities with US persons.
+
+    fatca:
+      iga_type: "Model 2"
+      reporting: >
+        Swiss FIs report DIRECTLY to IRS (Model 2). Individual consent
+        required or group request procedure. Standard US forms apply.
+
+  # ---------------------------------------------------------------------------
+  # UNITED KINGDOM
+  # ---------------------------------------------------------------------------
+  united_kingdom:
+    iso: "GB"
+    local_corporate_rate: "25% main rate / 19% small profits"
+
+    cfc_subpart_f:
+      is_cfc: true
+      analysis: >
+        UK's 25% CIT provides the strongest FTC offset of any jurisdiction
+        analyzed. At 25%, FTC fully eliminates all US tax on UK-sourced
+        income. Subpart F risk is minimal because the high local rate means
+        even passive income generates sufficient credits. Patent Box at 10%
+        is an exception — creates lower FTC and therefore higher residual
+        US tax.
+      subpart_f_risk: LOW
+      mitigation: >
+        For Patent Box income at 10%, residual US tax of ~5% applies. For
+        all other income at 25%, no residual US tax. UK exempt distributions
+        regime means dividends received by UK company from subsidiaries are
+        generally exempt from UK CT — this creates FTC gaps similar to
+        Swiss/Luxembourg participation exemption.
+
+    gilti_ncti:
+      effective_local_rate: "25% (main rate) / 10% (Patent Box)"
+      residual_us_tax: "~0% (main rate) / ~4.5% (Patent Box)"
+      high_tax_exception: >
+        YES at 25% main rate (25% clearly exceeds ~23.3% threshold).
+        The marginal rate of 26.5% (for profits £50k-£250k) also clearly
+        qualifies. Patent Box at 10%: NO.
+      planning_notes: >
+        UK is one of the most US-compatible jurisdictions. 25% rate provides
+        full FTC offset and potentially qualifies for HTE. Main planning
+        consideration is Patent Box: the 10% rate saves 15% UK tax but
+        creates ~4.5% US NCTI residual. Net saving: ~10.5% vs 25% (still
+        beneficial). Combined UK+US tax on Patent Box income: ~14.5%
+        vs 25% without Patent Box. Patent Box remains advantageous.
+
+    pfic:
+      risk: LOW
+      analysis: >
+        UK operating companies at 25% are never PFICs (active business,
+        high tax rate). UK investment trusts and OEICs (open-ended investment
+        companies) may be PFICs for US individual investors.
+
+    section_245a_drd:
+      available: true
+      conditions: "UK is a treaty country. Standard 245A conditions met."
+      practical_impact: >
+        Dividends from UK subsidiary to US C-corp parent get 100% DRD.
+        UK has 0% WHT on dividends. Combined: zero-tax repatriation.
+        The cleanest possible dividend repatriation among all jurisdictions
+        analyzed.
+
+    beat:
+      exposure: LOW
+      analysis: "Standard analysis. the entity below threshold."
+
+    treaty:
+      exists: true
+      treaty_name: "US-UK Income Tax Convention (2001, Protocol 2006)"
+      wht_rates:
+        dividends_portfolio: "15%"
+        dividends_substantial: "5% (10%+ holding) / 0% (80%+ with LOB)"
+        interest: "0%"
+        royalties: "0%"
+      lob_provisions: true
+      impact: >
+        Best-in-class treaty. 0% on interest and royalties. 0% on dividends
+        possible for 80%+ held qualifying companies (most generous dividend
+        article in the US treaty network). UK 0% domestic WHT on dividends
+        means no friction regardless. Combined with 25% CIT, 0% dividend
+        WHT, and 100% DRD, the UK provides the most tax-efficient repatriation
+        path of all jurisdictions analyzed.
+
+    fatca:
+      iga_type: "Model 1"
+      reporting: "Standard forms. UK FIs report to HMRC who exchanges with IRS."
+
+# =============================================================================
+# CROSS-CUTTING ANALYSIS
+# =============================================================================
+
+cross_cutting:
+
+  gilti_ncti_ranking:
+    title: "Jurisdictions Ranked by Residual US NCTI Tax (lower = better for US-parented structures)"
+    ranking:
+      - { jurisdiction: "United Kingdom", residual: "0%", notes: "25% local rate fully offsets" }
+      - { jurisdiction: "Luxembourg", residual: "~0%", notes: "23.87% combined; borderline HTE" }
+      - { jurisdiction: "Singapore", residual: "~0%", notes: "17% provides full FTC offset via 90% cap" }
+      - { jurisdiction: "Hong Kong (HK-source)", residual: "~0%", notes: "16.5% sufficient; but offshore income = 12.6%" }
+      - { jurisdiction: "Switzerland (high-tax cantons)", residual: "~0-3%", notes: "Depends on canton; Geneva/Zurich good" }
+      - { jurisdiction: "Malta (35% headline)", residual: "~0%", notes: "IF 35% FTC accepted; contested" }
+      - { jurisdiction: "Ireland", residual: "~1.3-1.4%", notes: "12.5% trading; nearly zero residual" }
+      - { jurisdiction: "Liechtenstein (at 12.5%)", residual: "~2.3%", notes: "Without NID; NID worsens position" }
+      - { jurisdiction: "Malta (5% effective)", residual: "~10%", notes: "IF only 5% credited; worst case" }
+      - { jurisdiction: "UAE (mainland 9%)", residual: "~4.5%", notes: "Partial offset" }
+      - { jurisdiction: "Georgia (distributed 15%)", residual: "~0%", notes: "Only if distributed — rarely done" }
+      - { jurisdiction: "IoM / Cayman / BVI / UAE QFZP / Georgia retained", residual: "~12.6%", notes: "Zero local tax = full US top-up" }
+
+  treaty_vs_no_treaty:
+    title: "Treaty Status Impact on US-Source Income"
+    treaty_jurisdictions:
+      - { jurisdiction: "United Kingdom", div: "0-15%", int: "0%", roy: "0%", verdict: "Excellent" }
+      - { jurisdiction: "Ireland", div: "5-15%", int: "0%", roy: "0%", verdict: "Excellent" }
+      - { jurisdiction: "Luxembourg", div: "5-15%", int: "0%", roy: "0%", verdict: "Excellent" }
+      - { jurisdiction: "Switzerland", div: "5-15%", int: "0%", roy: "0%", verdict: "Excellent" }
+      - { jurisdiction: "Malta", div: "5-15%", int: "10%", roy: "10%", verdict: "Moderate (IRS scrutiny risk)" }
+      - { jurisdiction: "Georgia", div: "5%", int: "10%", roy: "0%", verdict: "Good (USSR successor treaty)" }
+    no_treaty_jurisdictions:
+      - { jurisdiction: "Isle of Man", div: "30%", int: "30%*", roy: "30%", verdict: "Poor" }
+      - { jurisdiction: "Cayman Islands", div: "30%", int: "30%*", roy: "30%", verdict: "Poor" }
+      - { jurisdiction: "BVI", div: "30%", int: "30%*", roy: "30%", verdict: "Poor" }
+      - { jurisdiction: "Liechtenstein", div: "30%", int: "30%*", roy: "30%", verdict: "Poor" }
+      - { jurisdiction: "Singapore", div: "30%", int: "30%*", roy: "30%", verdict: "Poor — no US-SG treaty" }
+      - { jurisdiction: "UAE", div: "30%", int: "30%*", roy: "30%", verdict: "Poor" }
+      - { jurisdiction: "Hong Kong", div: "30%", int: "30%*", roy: "30%", verdict: "Poor" }
+    notes: >
+      * Portfolio interest exemption (Section 871(h)/881(c)) may eliminate WHT on
+      qualifying interest regardless of treaty status. This is a statutory exemption,
+      not treaty-based. Requires: registered form debt, not bank loans, not contingent
+      interest, not 10%-shareholder debt. For non-treaty jurisdictions, this exemption
+      is the primary mechanism to avoid 30% WHT on debt payments.
+
+  pfic_risk_matrix:
+    title: "PFIC Risk by Jurisdiction and Entity Type"
+    high_risk: >
+      IoM companies (0% rate, likely passive), Cayman exempted companies (holding),
+      BVI BCs (holding/investment), UAE QFZP holding companies, LI PAS foundations,
+      any entity primarily holding financial assets/investments
+    medium_risk: >
+      LI standard foundations, Georgia holding companies, UAE mainland holding
+      companies, Malta holding companies (mitigated by CFC override)
+    low_risk: >
+      Ireland operating companies, Luxembourg SOPARFIs (CFC override), Singapore
+      Pte Ltd (operating), HK operating companies, UK operating companies,
+      Switzerland operating companies
+    mitigation_hierarchy:
+      - "1. Use partnership structures (transparent) to avoid PFIC entirely"
+      - "2. Check-the-box to disregard entity (single member)"
+      - "3. QEF election (annual inclusion at ordinary/LTCG rates)"
+      - "4. Mark-to-Market election (annual gain/loss)"
+      - "5. Rely on CFC-override (Section 1297(d)) for 10%+ corporate shareholders"
+
+  optimal_structures_for_us_parent:
+    title: "Recommended Jurisdiction Pairings for US-Parented Structures"
+    tier_1_preferred:
+      - jurisdiction: "United Kingdom"
+        use_case: "Operating company, EU/UK market operations, IP development"
+        reason: "25% rate fully shields GILTI; best treaty; 0% dividend WHT; Patent Box for IP"
+      - jurisdiction: "Ireland"
+        use_case: "EU operating company, banking license, IP exploitation"
+        reason: "12.5% provides strong FTC; excellent treaty; EU passporting; modest ~2.5% residual"
+      - jurisdiction: "Singapore"
+        use_case: "APAC headquarters, holding company, fund management"
+        reason: "17% fully offsets GILTI; 0% WHT on dividends; NO US treaty (30% WHT on US-source passive income); territorial system"
+    tier_2_viable:
+      - jurisdiction: "Luxembourg"
+        use_case: "Holding company, fund structuring, securitization"
+        reason: "23.87% near HTE; excellent treaty; EU directives; SOPARFI regime"
+      - jurisdiction: "Switzerland"
+        use_case: "Headquarters, wealth management, IP in high-tax cantons"
+        reason: "Strong treaty; variable cantonal rates; no CFC rules at Swiss level"
+      - jurisdiction: "Malta"
+        use_case: "EU operating company, fintech licensing, IP box"
+        reason: "Treaty access; EU passporting; but FTC uncertainty on refund mechanism"
+    tier_3_use_with_caution:
+      - jurisdiction: "Hong Kong"
+        use_case: "Asia operations only; avoid offshore profits claims for US-owned entities"
+        reason: "16.5% adequate but no treaty; territorial system creates FTC gaps"
+      - jurisdiction: "Liechtenstein"
+        use_case: "EEA passporting (MiCAR); avoid for US-source income receipt"
+        reason: "No treaty; 0% WHT on outbound but 30% US WHT inbound"
+    tier_4_avoid_for_us_parented:
+      - jurisdiction: "Cayman Islands / BVI / IoM"
+        use_case: "Fund structures (as partnerships), not for US-owned operating entities"
+        reason: "0% rate = full US top-up; no treaty; use only as pass-through vehicles"
+      - jurisdiction: "UAE"
+        use_case: "Non-US-connected operations only"
+        reason: "No treaty; 0-9% rate = significant US residual"
+      - jurisdiction: "Georgia"
+        use_case: "Development center with non-US ownership"
+        reason: "Estonian model creates worst-case timing mismatch; no treaty"
+
+# =============================================================================
+# REPORTING OBLIGATIONS SUMMARY
+# =============================================================================
+
+reporting_obligations:
+  title: "US Reporting Requirements for Foreign Entities"
+  forms:
+    - form: "Form 5471"
+      trigger: "US person is officer/director/10%+ shareholder of CFC"
+      categories: "Categories 1-5 depending on level of ownership/control"
+      penalty: "$10,000 per form per year for failure to file; additional $10,000/month after notice (max $60,000)"
+      applies_to: "ALL jurisdictions where entity is a CFC"
+
+    - form: "Form 8865"
+      trigger: "US person owns interest in foreign partnership"
+      applies_to: "Cayman ELPs, BVI LPs, Singapore LPs, Luxembourg SCSp, HK LPFs"
+      penalty: "$10,000 per form per year"
+
+    - form: "Form 8621"
+      trigger: "US person owns interest in PFIC"
+      applies_to: "Any investment/holding entity in zero/low-tax jurisdictions"
+      penalty: "No specific penalty but failure extends statute of limitations indefinitely"
+
+    - form: "Form 8938 (FATCA)"
+      trigger: "Specified foreign financial assets above thresholds"
+      thresholds: "$50K (individual, domestic) / $200K (individual, foreign) / higher for MFJ"
+      applies_to: "ALL foreign financial accounts, securities, interests in foreign entities"
+
+    - form: "FinCEN 114 (FBAR)"
+      trigger: "Aggregate foreign financial accounts >$10,000 at any time during year"
+      penalty: "Up to $100,000 or 50% of account balance per violation (willful); $12,500 per violation (non-willful)"
+      applies_to: "ALL foreign bank/financial accounts"
+
+    - form: "Form 926"
+      trigger: "US person transfers property to foreign corporation"
+      penalty: "10% of value transferred (up to $100,000)"
+      applies_to: "Initial capitalization of any foreign entity"
+
+    - form: "Form 8992"
+      trigger: "US shareholder with GILTI/NCTI inclusion"
+      applies_to: "ALL CFCs — required to compute GILTI/NCTI"
+
+    - form: "Form 1118"
+      trigger: "Foreign tax credit computation for corporations"
+      applies_to: "ANY US corporation claiming FTCs against CFC income"
+
+# =============================================================================
+# KEY STRATEGIC TAKEAWAYS
+# =============================================================================
+
+strategic_takeaways:
+  - number: 1
+    title: "Zero-tax jurisdictions are tax-neutral, not tax-free, for US shareholders"
+    detail: >
+      IoM, Cayman, BVI, UAE QFZP, and Georgia (retained) provide 0% local tax but
+      trigger ~12.6% US NCTI. The combined tax burden is 12.6% — same as if the income
+      were earned through a US entity's FDDEI (~12.6% effective rate). The only
+      advantage of these jurisdictions for US shareholders is non-tax (regulation,
+      flexibility, privacy, non-US-shareholder benefits).
+
+  - number: 2
+    title: "The GILTI/NCTI sweet spot is 14%+ local rate"
+    detail: >
+      At 14% local CIT, the FTC (14% * 90% cap = 12.6%) fully offsets the
+      ~12.6% US NCTI rate. Jurisdictions at or above this threshold (UK 25%,
+      Luxembourg 23.87%, Singapore 17%, HK 16.5% on local income, Ireland 12.5%)
+      eliminate or nearly eliminate US residual tax. Ireland at 12.5% leaves only
+      ~1.35% gap (12.6% - 11.25%).
+
+  - number: 3
+    title: "No-treaty jurisdictions face 30% US WHT on inbound passive income"
+    detail: >
+      IoM, Cayman, BVI, Liechtenstein, Singapore, UAE, and Hong Kong all lack US
+      treaties. Any US-source dividends, interest, or royalties TO these
+      jurisdictions face 30% default WHT. Portfolio interest exemption is the
+      primary workaround. Structure to avoid US-source FDAP flowing to no-treaty
+      entities.
+
+  - number: 4
+    title: "Georgia's Estonian model is the worst of all worlds for US shareholders"
+    detail: >
+      0% on retained (no FTC, full NCTI) and 15% on distributed (partial FTC but
+      negates the deferral benefit). The Virtual Zone IT regime (0% even on
+      distribution) provides zero FTC in all scenarios. Georgia is excellent for
+      non-US persons but toxic for US-connected structures.
+
+  - number: 5
+    title: "Malta's FTC treatment is the biggest open question"
+    detail: >
+      Whether the 35% CIT paid by the Maltese company or the 5% net (after 6/7ths
+      refund) is the creditable amount determines whether Malta is best-in-class
+      or mediocre. FITWI at 15% provides certainty. US-owned Maltese entities
+      should seriously consider FITWI election.
+
+  - number: 6
+    title: "Section 245A DRD makes repatriation efficient regardless of jurisdiction"
+    detail: >
+      100% DRD on dividends from 10%-owned foreign corps means actual cash
+      repatriation to a US C-corp parent is tax-free (after GILTI/NCTI already
+      taxed the income currently). This applies to ALL jurisdictions, treaty or not.
+      The issue is not repatriation — it is the current-year GILTI/NCTI inclusion
+      and FTC availability.
+
+  - number: 7
+    title: "HTE threshold post-OBBBA (~23.3%) disqualifies most jurisdictions"
+    detail: >
+      UK at 25%, Luxembourg at 23.87%, and Malta at 35% headline all qualify.
+      Ireland's 25% passive rate also qualifies. The HTE is more accessible than
+      under the old threshold. The FTC mechanism (90% of local tax creditable
+      against ~12.6% NCTI rate) is
+      the primary tool, not HTE.
+
+  - number: 8
+    title: "PFIC is the trap for individual US investors"
+    detail: >
+      Corporate US shareholders have CFC override (Section 1297(d)). Individual US
+      shareholders face PFIC's punitive excess distribution regime on ANY foreign
+      investment/holding entity. Fund structures should use partnerships
+      (transparent) to avoid PFIC for individual US investors.
+
+# =============================================================================
+# META
+# =============================================================================
+meta:
+  last_updated: "2026-03-26"
+  methodology: >
+    Analysis based on jurisdiction tax profiles in /knowledge/tax/, US federal
+    tax rules post-OBBBA (signed Jul 4, 2025), IRS treaty rate tables, and
+    OECD transfer pricing guidelines. GILTI/NCTI calculations use post-OBBBA
+    parameters: 40% Section 250 deduction (effective ~12.6% US rate), 90% FTC
+    cap, eliminated QBAI routine return, ~23.3% HTE threshold.
+    CORRECTIONS (2026-03-26): Section 250 deduction corrected from 33.34% to 40%;
+    NCTI effective rate corrected from ~14% to ~12.6%; HTE threshold corrected
+    from ~25.2% to ~23.3%. US-Singapore treaty removed (no treaty exists).
+    US-Georgia treaty added (USSR/CIS successor treaty). US-Malta interest/royalties
+    corrected from 0% to 10%.
+  key_assumptions:
+    - "US parent is a C-corporation (21% rate)"
+    - "US shareholders each own >=10% (CFC classification)"
+    - "Post-OBBBA rules effective for TY beginning after Dec 31, 2025"
+    - "FTC computed on per-entity basis within NCTI basket"
+    - "No check-the-box elections unless specifically noted"
+    - "the entity is below $500M gross receipts (BEAT threshold)"
+    - "the entity is below EUR 750M consolidated revenue (Pillar Two threshold)"
+  sources:
+    - "IRS — US Income Tax Treaties A-Z: https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z"
+    - "IRS — Publication 515, Withholding on NRAs: https://www.irs.gov/publications/p515"
+    - "PWC — Worldwide Tax Summaries: https://taxsummaries.pwc.com/"
+    - "EY — GILTI/FDII/BEAT changes under OBBBA: https://www.ey.com/en_gl/technical/tax-alerts/"
+    - "Tax Foundation — OBBBA international provisions: https://taxfoundation.org/"
+    - "BDO — FDII/FDDEI Transformed: https://www.bdo.com/insights/tax/"
+    - "Greenback — PFIC Tax Rules: https://www.greenbacktaxservices.com/"
+    - "Jurisdiction profiles in /knowledge/tax/*.yaml"
+  confidence: "medium"
+  caveats:
+    - "Treaty rates are general; specific provisions, LOB, and anti-conduit rules may vary"
+    - "GILTI/NCTI calculations are simplified; actual computations require per-entity tested income/loss netting"
+    - "FTC carryover and basket limitations not modeled"
+    - "State-level US taxes not considered (can add 0-13.3% on top)"
+    - "Malta FTC treatment (35% vs 5%) requires specific US tax counsel opinion"
+    - "Post-OBBBA HTE threshold calculation may vary by interpretation"
+    - "This analysis assumes no hybrid arrangements or check-the-box elections unless noted"

@@ -1,0 +1,675 @@
+# =============================================================================
+# Tax Reference — Cyprus
+# =============================================================================
+# Comprehensive tax profile for the Republic of Cyprus.
+# Rates are percentages unless noted. Thresholds in EUR + USD equiv where useful.
+# Last researched: 2026-03-26
+# IMPORTANT: Major tax reform effective 1 January 2026 — rates reflect post-reform.
+# =============================================================================
+
+jurisdiction:
+  name: "Cyprus"
+  iso: "CY"
+  type: country
+  parent: ""
+  currency: "EUR"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31
+  residency_rule: >
+    183-day rule: present in Cyprus for 183+ days in a calendar year.
+    60-day rule (since 2017): spend 60+ days in Cyprus, do not reside 183+ days
+    in any other single country, are not tax resident elsewhere, maintain a
+    permanent home in Cyprus (owned or rented), and carry on business or are
+    employed in Cyprus. Both rules confer full tax residency.
+  residency_days_threshold: 60           # Minimum under the 60-day rule
+  territorial_vs_worldwide: "worldwide"  # Residents taxed on worldwide income
+  notes: >
+    Cyprus distinguishes between tax residency and domicile. Tax residency
+    determines liability for income tax; domicile determines liability for
+    Special Defence Contribution (SDC). Domicile of origin is acquired at
+    birth (father's domicile). A person domiciled in Cyprus who was resident
+    outside Cyprus for 17+ consecutive years before returning is treated as
+    non-domiciled for SDC purposes for 17 years from the date they become
+    Cyprus tax resident. EU member state since 2004. Eurozone since 2008.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 35
+    brackets:                            # Post-reform rates effective 1 Jan 2026
+      - { from: 0, to: 22000, rate: 0, label: "Tax-free (raised from 19,500)" }
+      - { from: 22001, to: 32000, rate: 20 }
+      - { from: 32001, to: 42000, rate: 25 }
+      - { from: 42001, to: 72000, rate: 30 }
+      - { from: 72001, to: null, rate: 35 }
+    exempt_threshold: 22000              # EUR — raised from EUR 19,500 in 2026 reform
+    special_regimes:
+      - name: "Non-domicile (non-dom) regime"
+        description: >
+          Non-domiciled Cyprus tax residents are fully exempt from Special
+          Defence Contribution (SDC) on dividends, interest, and rental income
+          for 17 years from first becoming Cyprus tax resident. Effectively
+          zero tax on passive investment income for the exemption period.
+          No annual charge (unlike former UK regime). Extended eligibility:
+          lump-sum EUR 250,000 per additional 5-year period (up to 10 extra
+          years) introduced in 2026 reform.
+      - name: "50% employment income exemption"
+        description: >
+          Individuals taking up first employment in Cyprus with annual
+          remuneration exceeding EUR 55,000 can claim a 50% exemption on
+          employment income for 17 years (extended from 10 years by 2026
+          reform). Available for first employment commencing from 1 Jan 2022
+          onwards, subject to not being Cyprus tax resident in prior 3 years.
+          Also available retroactively for those who started from 2012 if
+          they have not yet exhausted the exemption period.
+      - name: "20% or EUR 8,550 employment income exemption"
+        description: >
+          Alternative to the 50% exemption for lower-paid new arrivals.
+          First employment in Cyprus — 20% of remuneration or EUR 8,550
+          (whichever is lower) exempt for 7 years. Cannot be combined with
+          the 50% exemption.
+      - name: "Child deductions (from 2026)"
+        description: >
+          Per-parent deduction: EUR 1,000 for first child, EUR 1,250 for
+          second child, EUR 1,500 for third and each subsequent child.
+    notes: >
+      Effective marginal rate for high earners including social insurance and
+      GHS: 35% IT + 8.8% SI (capped) + 2.65% GHS = up to ~46.45% on income
+      within the SI cap. Above the SI cap (EUR 68,904), the combined rate is
+      35% + 2.65% GHS = 37.65%. SDC adds further for domiciled individuals.
+
+  capital_gains_tax:
+    short_term_rate: null                # CGT applies only to immovable property in Cyprus
+    long_term_rate: null
+    holding_period_months: null
+    crypto_treatment: "special_regime"   # Flat 8% from 1 Jan 2026 — see crypto section
+    real_estate: >
+      Capital Gains Tax of 20% applies ONLY to gains from disposal of
+      immovable property situated in Cyprus (or shares in companies where
+      the underlying value derives >20% from Cyprus immovable property —
+      threshold reduced from 50% to 20% in 2026 reform). Lifetime exemption
+      of EUR 17,086 for each individual. Additional exemptions for primary
+      residence (EUR 85,430) and agricultural land (EUR 25,629).
+    exemptions:
+      - "Disposal of securities (shares, bonds, debentures, founders' shares, futures, options, etc.) — FULLY EXEMPT from any capital gains tax"
+      - "Gains on disposal of overseas immovable property — exempt (CGT only on Cyprus-sited property)"
+      - "Lifetime exemption: EUR 17,086 per individual on Cyprus immovable property gains"
+      - "Primary residence exemption: EUR 85,430 (if owned and lived in for 5+ years)"
+      - "Agricultural land disposal by farmer: EUR 25,629"
+    loss_offset: >
+      Capital losses on Cyprus immovable property can offset gains on Cyprus
+      immovable property. Losses on securities disposals are not relevant as
+      gains are exempt. Crypto losses can only offset crypto gains within the
+      same year (no carry-forward).
+    notes: >
+      The securities exemption is one of Cyprus's most powerful features.
+      ALL gains from disposal of "titles" (shares, bonds, debentures,
+      founders' shares, and other corporate securities including derivatives)
+      are unconditionally exempt from income tax and CGT regardless of holding
+      period, trading frequency, or amount. This includes shares in private
+      companies, listed securities, and options/futures. No distinction between
+      short-term and long-term. This is a statutory exemption, not a treaty benefit.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Cyprus does not levy a wealth tax or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Cyprus abolished estate duty / inheritance tax on 1 January 2000.
+      No tax on inherited assets regardless of value, relationship, or
+      residency status of the beneficiary. Transfer fees apply at the Land
+      Registry for immovable property transfers on death (rates vary by
+      relationship — lower for closer relatives). No plans to reintroduce.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      No gift tax in Cyprus. However, transfers of immovable property in
+      Cyprus by way of gift may trigger Land Registry transfer fees (rates:
+      3% on first EUR 85,430, 5% on EUR 85,431–170,860, 8% above EUR 170,860).
+      Transfers between spouses, parents and children are exempt from
+      transfer fees. Gifts of shares/securities are free of any tax.
+
+  social_security:
+    employee_rate: 8.8                   # Social insurance only; shared equally employer/employee
+    self_employed_rate: 16.6             # Self-employed rate from 1 Jan 2024
+    cap: 68904                           # EUR per annum (2026); EUR 5,742/month, EUR 1,325/week
+    notes: >
+      Social Insurance (SI): 8.8% each for employer and employee (total 17.6%).
+      Rate fixed until 2028. Self-employed: 16.6% of declared insurable earnings.
+      Cap: EUR 68,904/year (2026).
+
+      General Healthcare System (GHS/GESY):
+        Employee: 2.65% (no SI cap — separate GHS cap of EUR 180,000)
+        Employer: 2.90%
+        Self-employed: 2.65%
+        Pensioners/other income: 2.65%
+        State: 4.70%
+      GHS cap: EUR 180,000 total annual income.
+
+      Social Cohesion Fund: Employer-only, 2% on gross emoluments (no cap).
+
+      Redundancy Fund: Employer-only, 1.2% of emoluments (capped at SI ceiling).
+
+      Industrial Training Fund: Employer-only, 0.5% of emoluments (capped at SI ceiling).
+
+      Total employer cost (on capped earnings): 8.8% SI + 2.9% GHS + 2% SCF + 1.2% RF + 0.5% ITF = 15.4%.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      ATAD-compliant exit tax: deemed disposal of assets when a Cyprus tax
+      resident company transfers assets to a foreign PE, transfers tax
+      residence abroad, or transfers a PE's business out of Cyprus. Applies
+      to unrealised gains at market value.
+    rate: 15                             # Corporate rate (12.5% pre-2026, 15% from 2026)
+    deferral_available: true             # EU/EEA companies may pay in instalments over 5 years
+    notes: >
+      Implemented under ATAD transposition. Exit tax applies at the prevailing
+      corporate income tax rate (15% from 2026). Instalment payment available
+      for transfers within EU/EEA (5 annual instalments). No personal exit
+      tax on emigration for individuals (securities gains remain exempt
+      regardless). CGT exit tax on Cyprus immovable property would apply at
+      20% if property is disposed before departure.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 15                    # Increased from 12.5% effective 1 Jan 2026
+    effective_rate_range: "2.5–15%"      # 2.5% via IP box, ~0% via NID on equity-financed structures
+    small_business_rate: null            # No separate SME rate
+    brackets:
+      - { type: "Standard CIT", rate: 15, notes: "Flat rate on all corporate income from 1 Jan 2026 (was 12.5%)" }
+      - { type: "IP box effective rate", rate: 2.5, notes: "80% deemed deduction on qualifying IP profits → 15% × 20% = 3%; actual effective ~2.5%" }
+      - { type: "Shipping — tonnage tax", rate: 0, notes: "Qualifying shipping companies exempt under tonnage tax regime" }
+    notes: >
+      The increase from 12.5% to 15% aligns Cyprus with the OECD Pillar Two
+      global minimum tax. The rate was unchanged for 13 years (2013–2025).
+      Despite the increase, Cyprus remains competitive due to: (1) IP box
+      regime reducing effective rate to ~2.5%, (2) NID reducing effective
+      rate for equity-financed structures, (3) full exemption on securities
+      disposal gains, (4) participation exemption on dividends.
+      Deemed dividend distribution (DDD) mechanism abolished from 1 Jan 2026.
+
+  ip_box:
+    applies: true
+    rate: 2.5                            # Effective rate: 15% CIT × (100% - 80% deduction) = 3%, but ~2.5% in practice
+    qualifying_ip:
+      - "Patents"
+      - "Copyrighted software"
+      - "Utility models"
+      - "Supplementary protection certificates"
+      - "Plant breeders' rights"
+      - "Other IP assets certified as novel, non-obvious, and useful"
+    notes: >
+      80% deemed deduction on qualifying profits from eligible IP assets.
+      OECD modified nexus approach compliant — qualifying expenditure must be
+      incurred on R&D activities. Effective rate: 15% × 20% = 3% (in practice
+      ~2.5% after accounting for cost deductions). Additionally, a 120%
+      super-deduction on qualifying R&D expenditure on intangible assets is
+      available (extended until 2030). IP box and NID cannot be combined on
+      the same income stream but can apply to different income within the
+      same entity. One of the lowest effective IP rates in the EU.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: null                # No minimum holding percentage required
+    min_holding_period: ""               # No minimum holding period
+    notes: >
+      Participation exemption on dividends: incoming dividends are generally
+      exempt from CIT with NO minimum holding requirement and NO minimum
+      holding period. Exception: dividends are taxable if (a) the paying
+      company's income is >50% from investment activities AND (b) the foreign
+      tax burden is significantly lower than the Cyprus tax burden (i.e.,
+      effective rate <6.25% prior to 2026, likely ~7.5% threshold post-reform).
+      Even then, credit is given for foreign tax paid.
+
+      Capital gains on disposal of securities (including shares in
+      subsidiaries): FULLY EXEMPT regardless of holding period, percentage,
+      or residence of subsidiary.
+
+      No WHT on outbound dividends (except to related entities in low-tax
+      jurisdictions — 17% WHT from 2026).
+
+      No WHT on outbound interest or royalties (except royalties for rights
+      used in Cyprus — 10% WHT; and non-deductible interest/royalties to
+      low-tax jurisdictions from 2026).
+
+      Combined effect: Cyprus holding company can receive dividends and
+      dispose of subsidiaries tax-free, and distribute to shareholders
+      with no WHT (subject to new LTJ rules).
+
+  vat_gst:
+    standard_rate: 19
+    reduced_rates:
+      - { rate: 9, applies_to: "Hotel accommodation, restaurant services, local transport" }
+      - { rate: 5, applies_to: "Certain foodstuffs, books, newspapers, pharmaceuticals, cultural events, renovation of private dwellings" }
+      - { rate: 3, applies_to: "Fertilisers, animal feed, seeds" }
+      - { rate: 0, applies_to: "Intra-community and international supplies, food (basic), medical equipment, export of goods" }
+    registration_threshold: 15600        # EUR per annum
+    digital_services: >
+      Digital services (SaaS, e-books, streaming) subject to 19% VAT when
+      supplied to Cyprus consumers. B2C cross-border digital services: EU
+      OSS (One-Stop Shop) applies — charge destination country VAT above
+      EUR 10,000 EU-wide threshold. B2B: reverse charge mechanism applies.
+    notes: >
+      Cyprus operates the EU VAT system. Intra-community supplies zero-rated.
+      MOSS/OSS for cross-border digital services. Small enterprise exemption
+      if turnover below EUR 15,600. VAT grouping available.
+
+  payroll_taxes:
+    employer_rate: 15.4                  # Total employer cost: 8.8% SI + 2.9% GHS + 2% SCF + 1.2% RF + 0.5% ITF
+    notes: >
+      Breakdown of employer-side contributions:
+        Social Insurance: 8.8% (capped at EUR 68,904/year)
+        GHS: 2.9% (capped at EUR 180,000/year)
+        Social Cohesion Fund: 2.0% (no cap)
+        Redundancy Fund: 1.2% (capped at SI ceiling)
+        Industrial Training Fund: 0.5% (capped at SI ceiling)
+      Total: 15.4% on capped earnings.
+
+  withholding_taxes:
+    dividends: 0                         # No WHT on outbound dividends (general rule)
+    interest: 0                          # No WHT on outbound interest (general rule)
+    royalties: 0                         # No WHT on royalties for rights NOT used in Cyprus
+    treaty_rates: >
+      Extensive treaty network (65+ DTTs). General domestic rule: 0% WHT on
+      dividends and interest paid to non-residents. 10% WHT on royalties for
+      rights used within Cyprus (5% for cinematographic films). Treaty rates
+      typically reduce further.
+
+      NEW from 2026 — defensive measures:
+      (1) 17% WHT on dividends paid to related companies in low-tax
+          jurisdictions (CIT <6.25%) or EU-blacklisted jurisdictions.
+      (2) Interest and royalties to associated entities in low-tax/blacklisted
+          jurisdictions are NON-DEDUCTIBLE for CIT purposes.
+      (3) These rules override treaty provisions.
+    notes: >
+      The 0% WHT regime on dividends and interest is one of Cyprus's core
+      attractions. The 2026 defensive measures specifically target payments
+      to low-tax jurisdictions (effective corporate tax below 6.25%) and
+      EU-blacklisted non-cooperative jurisdictions. Payments to normal-tax
+      jurisdictions remain at 0% WHT. EU Parent-Subsidiary Directive and
+      Interest & Royalties Directive apply for intra-EU payments.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Cyprus has not implemented a Digital Services Tax. Aligned with EU
+      approach of deferring to OECD Pillar One/Two framework rather than
+      unilateral DSTs.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors:
+      - "Small enterprise exemption: transactions below thresholds per category"
+      - "Minimum TP documentation for sub-threshold transactions (Circular 6/2023)"
+    notes: >
+      Transfer pricing rules under Article 33 of the Income Tax Law. Arm's
+      length principle applies. From 2026, revised Local File thresholds:
+        Financial transactions: EUR 10M per annum
+        Goods transactions: EUR 5M per annum
+        Other controlled transactions: EUR 2.5M per annum
+      Summary Information Table (SIT) required for all entities with
+      controlled transactions. Master File required for groups exceeding
+      EUR 750M consolidated revenue. Advance Pricing Agreements (APAs)
+      available. OECD Transfer Pricing Guidelines incorporated by reference.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid"                   # Tax-transparent for non-resident beneficiaries; opaque features
+    notes: >
+      Cyprus International Trust (CIT) governed by the International Trusts
+      Law 69(I)/1992, amended 2012. Key features:
+        - Settlor must be non-resident of Cyprus at time of creation
+        - At least one trustee must be Cyprus resident
+        - Beneficiaries must be non-resident (except charitable trusts)
+        - Duration: unlimited (no perpetuity period)
+        - No inheritance/estate tax
+        - Income from sources outside Cyprus: exempt if beneficiaries are
+          non-resident. If beneficiary is Cyprus tax resident, worldwide
+          trust income is taxable in their hands.
+        - Asset protection: 2-year claw-back period (shorter than most
+          jurisdictions)
+        - Settlor can reserve powers (change trustees, modify terms, revoke)
+      Widely used for succession planning, asset protection, and holding
+      structures. Cyprus is a common law jurisdiction with English trust
+      principles.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: >
+      Cyprus does not have a private foundation regime comparable to
+      Liechtenstein Stiftung or Dutch STAK. Companies limited by guarantee
+      serve a similar purpose for non-profit structures. For private wealth
+      structuring, the Cyprus International Trust is the preferred vehicle.
+
+  llc_equivalents:
+    name: "Private Company Limited by Shares (Ltd)"
+    pass_through_available: false        # No pass-through/transparent taxation for Cyprus companies
+    notes: >
+      Most common vehicle: Private Company Limited by Shares (Ltd) under
+      the Companies Law, Cap. 113. No minimum share capital requirement.
+      1–50 shareholders. Based on English Companies Act 1948. Other types:
+        - Public Limited Company (PLC): min EUR 25,629 share capital
+        - Company Limited by Guarantee: typically non-profit
+        - European Company (SE): pan-EU vehicle
+        - Variable Capital Investment Company (VCIC): new fund vehicle
+          introduced 2020
+      All companies are opaque for Cyprus tax purposes (no pass-through).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 67                 # ~67 in force, additional under negotiation
+  crs_participating: true
+  fatca_iga: "Model 1"
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC charge arises where a Cyprus tax resident company (alone or with
+      associated enterprises) holds >50% of the voting rights, capital, or
+      profit entitlement in a non-Cyprus company, and the CFC's actual
+      corporate tax paid is less than 50% of the tax that would have been
+      paid in Cyprus on the same income.
+    notes: >
+      ATAD-compliant CFC rules effective from 1 Jan 2019. Applies to
+      undistributed income of CFCs attributable to significant people
+      functions (SPFs) performed in Cyprus. Exemptions:
+        (1) CFC with accounting profits ≤EUR 750,000 AND non-trading income
+            ≤EUR 75,000
+        (2) CFC carries on substantive economic activity (staff, equipment,
+            assets, premises proportionate to income)
+        (3) CFC's effective tax rate ≥50% of Cyprus rate (i.e., ≥7.5% from 2026)
+      CFC income taxed at the Cyprus CIT rate (15%) with credit for foreign
+      tax paid.
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty: fixed place of business through which
+      business is wholly or partly carried on. Includes office, branch,
+      factory, workshop, mine/quarry. Agent PE where dependent agent
+      habitually concludes contracts on behalf of the enterprise.
+    digital_pe: false
+    notes: >
+      Traditional PE definition. No unilateral digital PE concept. MLI
+      provisions apply to certain treaties (anti-fragmentation, anti-splitting).
+      Service PE under some treaties: 183 days in 12-month period.
+  substance_requirements: >
+    Critical for all Cyprus structures. Tax authorities increasingly focus on:
+    (1) Board of directors with genuine decision-making authority, majority
+        Cyprus-resident directors recommended
+    (2) Key management and commercial decisions made in Cyprus
+    (3) Qualified employees with relevant expertise
+    (4) Physical office space and infrastructure in Cyprus
+    (5) Bank accounts maintained in Cyprus
+    (6) Adequate capitalisation and arm's length transfer pricing
+    (7) Local accounting, audit, and tax compliance
+    Post-BEPS, ATAD, and DAC6, substance scrutiny has intensified. Shell
+    companies and brass-plate structures carry significant risk. For holding
+    companies, NID and IP box claims require demonstrable economic substance.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "regulated_asset"        # MiCA-aligned definition; legal, regulated
+  mining_taxation: "income"              # Taxed under general income tax rules (not under 8% regime)
+  staking_taxation: "unclear"            # Not explicitly addressed in Article 20E; likely income
+  defi_taxation: >
+    Swaps between crypto assets are taxable disposals under the 8% regime.
+    LP positions, yield farming, and other DeFi activities are not
+    specifically addressed. Likely treated as disposals/income under general
+    principles. Regulatory guidance expected as MiCA implementation matures.
+  nft_taxation: >
+    NFTs meeting the MiCA definition of crypto-assets fall under the 8%
+    regime. Unique NFTs not qualifying as crypto-assets under MiCA may be
+    subject to general income tax rules.
+  reporting_requirements: >
+    DAC8 effective from 1 Jan 2026 — crypto-asset service providers (CASPs)
+    must automatically report client transaction data, balances, and
+    residency information to Cyprus tax authorities for exchange with other
+    EU member states under CARF (Crypto-Asset Reporting Framework).
+    Self-assessment: individuals must declare crypto disposals in annual
+    tax returns.
+  travel_rule_implemented: true          # EU Transfer of Funds Regulation (TFR) applies
+  notes: >
+    NEW from 1 Jan 2026: Article 20E of the Income Tax Law introduces a
+    flat 8% tax on profits from disposal of crypto-assets for both
+    individuals and companies. This is Cyprus's first dedicated crypto tax
+    regime. Key details:
+      - Aligns "crypto-asset" definition with MiCA
+      - Taxable disposals: sale for fiat, exchange for another crypto,
+        use as payment, donation
+      - Losses can offset crypto gains in same year ONLY — no carry-forward
+      - Mining income EXCLUDED from 8% regime — taxed as income at normal
+        rates (up to 35% individual / 15% corporate)
+      - 8% rate is significantly below the headline 15% CIT and 35% PIT rates
+    MiCA implementation: CASPs must obtain full license from CySEC.
+    Existing registered CASPs must be fully MiCA-compliant by July 2026.
+    Capital requirements up to EUR 150,000 for CASP licensing.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      Securities disposal exemption is UNCONDITIONAL — no CGT, no income tax,
+      no minimum holding period, no minimum percentage, no limit on amount.
+      Covers shares, bonds, debentures, futures, forwards, options, shorts,
+      swaps. This is the single most powerful feature of the Cyprus tax system
+      for investors and holding companies.
+    impact: positive
+    relevance: >
+      Any the entity equity disposal, share sale, or exit event structured
+      through a Cyprus entity would be entirely tax-free. Crucial for
+      fundraising rounds and eventual exit.
+
+  - description: >
+      Non-dom regime provides 17-year SDC exemption on dividends, interest,
+      and rental income. Combined with zero CGT on securities and the 50%
+      employment income exemption (also 17 years), Cyprus is one of the most
+      tax-efficient jurisdictions for founder relocation in the EU.
+    impact: positive
+    relevance: >
+      Founders or key team members relocating to Cyprus would face zero tax on
+      investment income (dividends, interest) for 17 years, plus 50% exemption
+      on employment income above EUR 55,000 for 17 years. Effective income
+      tax on EUR 200k salary: ~12% vs ~35% headline.
+
+  - description: >
+      CIT rate increase from 12.5% to 15% (effective 2026) reduces headline
+      competitiveness vs Ireland (12.5%) and Hungary (9%). However, the IP box
+      (~2.5% effective), NID, and securities exemption mean the effective rate
+      for well-structured entities remains among the lowest in the EU.
+    impact: neutral
+    relevance: >
+      The 15% rate aligns with Pillar Two and may actually improve Cyprus's
+      reputation — no longer perceived as aggressive. Effective rate for
+      the entity with IP box could be 2.5–3%.
+
+  - description: >
+      Flat 8% crypto tax from 2026 is one of the lowest dedicated crypto
+      rates in the EU. Combined with MiCA licensing through CySEC and no
+      loss carry-forward restriction, Cyprus is positioning as a crypto-
+      friendly EU jurisdiction.
+    impact: positive
+    relevance: >
+      Relevant if the entity or operator's trading generates significant crypto
+      gains. 8% flat rate vs 33% in Ireland or 26.375% in Germany.
+
+  - description: >
+      Notional Interest Deduction (NID) allows a deemed interest deduction
+      on new equity introduced from 1 Jan 2015 onwards. NID rate = 10-year
+      government bond yield of the country where equity is deployed + 5%.
+      Capped at 80% of taxable profits from the equity-financed activities.
+      Can reduce effective CIT to near zero on equity-financed structures.
+    impact: positive
+    relevance: >
+      Equity raised by the entity could benefit from NID — the notional
+      deduction on new share capital could significantly reduce CIT on
+      profits generated from that equity. Requires genuine substance and
+      business purpose.
+
+  - description: >
+      Deemed Dividend Distribution (DDD) mechanism ABOLISHED from 1 Jan 2026.
+      Previously, 70% of after-tax profits not distributed within 2 years
+      were deemed distributed and subject to 17% SDC. Removal is a major
+      simplification for Cyprus companies.
+    impact: positive
+    relevance: >
+      No more forced deemed distributions. the entity Cyprus entity can
+      retain profits indefinitely without triggering SDC at shareholder level.
+
+  - description: >
+      SDC on actual dividends reduced from 17% to 5% (for domiciled
+      individuals) from 2026. SDC on rental income abolished entirely.
+      Interest SDC remains at 17% for domiciled individuals (3% for EU
+      government bonds).
+    impact: positive
+    relevance: >
+      Even for domiciled shareholders, dividend tax dropped dramatically.
+      Non-dom shareholders still pay 0% SDC. Makes Cyprus more attractive
+      for actual dividend distributions.
+
+  - description: >
+      2026 defensive measures: 17% WHT on dividends to related entities in
+      low-tax jurisdictions (CIT <6.25%). Interest/royalties to such
+      jurisdictions non-deductible. Overrides treaty relief.
+    impact: negative
+    relevance: >
+      Constrains certain structures involving BVI, Cayman, UAE (pre-CIT era),
+      or other low-tax jurisdictions. the entity must ensure holding chain
+      avoids LTJ classification for dividend flows.
+
+  - description: >
+      Property-rich company threshold reduced from 50% to 20%. Disposal of
+      shares in a company where >20% of value derives from Cyprus immovable
+      property is now subject to 20% CGT.
+    impact: neutral
+    relevance: >
+      Only relevant if the entity holds significant Cyprus real estate.
+      Not expected to be material for a fintech/banking infrastructure company.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Ireland"
+    type: "treaty"
+    details: >
+      CY-IE DTA. Both EU holding company jurisdictions with participation
+      exemptions. Ireland at 12.5% CIT vs Cyprus at 15%, but Cyprus has
+      superior IP box (2.5% vs 10%), no CGT on securities, and no WHT on
+      dividends. Complementary: Ireland for EU banking license / passporting,
+      Cyprus for holding / IP / treasury. Combined structure is powerful.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      CY-UK DTA. Historical ties (former colony, common law, English-language
+      legal system). Treaty rates: 0% WHT on dividends (portfolio and
+      substantial), 0% on interest, 0% on royalties. UK abolished non-dom
+      regime from April 2025 — Cyprus is now a prime alternative for UK
+      non-doms relocating within the EU/EEA sphere.
+
+  - with: "Greece"
+    type: "treaty"
+    details: >
+      CY-GR DTA. Close economic ties, large Cypriot-Greek business community.
+      Many Greek HNWIs and businesses use Cyprus holding structures for
+      regional investments.
+
+  - with: "Israel"
+    type: "treaty"
+    details: >
+      CY-IL DTA. Geographic proximity. Cyprus increasingly used as a holding
+      and IP company jurisdiction for Israeli tech companies accessing EU
+      markets. MiCA licensing from CySEC relevant for Israeli crypto firms.
+
+  - with: "Russia / Eastern Europe"
+    type: "treaty"
+    details: >
+      Cyprus has extensive treaty network with Eastern European and CIS
+      countries. Historically the dominant holding jurisdiction for Russian
+      investments. Post-2022 sanctions have reduced Russian flows but the
+      treaty network with Eastern Europe (Ukraine, Romania, Bulgaria, Poland,
+      Baltics) remains valuable.
+
+  - with: "Middle East (UAE, Qatar, Kuwait)"
+    type: "treaty"
+    details: >
+      CY-AE, CY-QA, CY-KW DTAs. Cyprus as a gateway between EU and Middle
+      East. Strong presence of Middle Eastern investors. 2026 defensive
+      measures may affect structures involving UAE entities with effective
+      CIT below 6.25%.
+
+  - with: "EU/EEA (general)"
+    type: "info-exchange"
+    details: >
+      Full EU membership: CRS, DAC6, DAC7, DAC8 (crypto), ATAD, CFC rules,
+      interest limitation, hybrid mismatch. EU Parent-Subsidiary Directive
+      (0% WHT on qualifying intra-EU dividends). Interest & Royalties
+      Directive (0% WHT between 25%+ associated EU companies). MiCA, PSD2,
+      EMD2 passporting available. State aid scrutiny applies.
+
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      CY-CH DTA. Swiss holding + Cyprus operating/IP subsidiary is a
+      viable structure. Treaty provides 0% WHT on dividends (participation),
+      0% on interest, 0% on royalties. Relevant for the entity's Swiss
+      connections.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — taxsummaries.pwc.com/cyprus (corporate, individual, WHT, other taxes)"
+    - "Cyprus Ministry of Finance — gov.cy/mof (official DTT list, tax legislation)"
+    - "KPMG Cyprus — NID reference rates 2025, local file thresholds 2026, social insurance 2026"
+    - "EY Global — Cyprus defensive tax measures for low-tax/blacklisted jurisdictions"
+    - "Harneys Fiduciary — Cyprus Tax Reform 2026 key changes, crypto tax Article 20E"
+    - "Chambers & Partners — Cyprus Notional Interest Deduction, Transfer Pricing 2025"
+    - "Philippou Law — Cyprus Tax Reform 2026 proven changes"
+    - "IBCCS Tax — Cyprus Tax Reform 2026: 15% CIT, 5% SDC on dividends"
+    - "Naklaw — Cyprus Tax Reform 2026 key changes at a glance"
+    - "Clover.Tax — Cyprus capital gains tax on shares 0% guide"
+    - "Chambers.law — Cyprus Tax Reform 2026 changes for individuals and businesses"
+    - "Eurofast — Cyprus Tax Reform changes from 1 January 2026"
+    - "Easy Corporate Cyprus — SDC complete guide (updated 2026 reform)"
+    - "Global Citizen Solutions — Cyprus non-domiciled tax residence 2026 guide"
+    - "GeSY (gesy.org.cy) — GHS financing and contribution rates"
+    - "KTC Cyprus — Social Insurance Contributions 2026 rates guide"
+    - "Mondaq — Updated Local File Thresholds 2026"
+    - "Coincub / Legasset / Finance Magnates — Cyprus 8% crypto tax analysis"
+    - "LCK Financial — Cyprus International Trusts HNWI guide 2026"
+    - "AGPLAW — Cyprus International Trust guide, NID guide, SDC reform"
+  confidence: "medium"
+  research_status: "partial"

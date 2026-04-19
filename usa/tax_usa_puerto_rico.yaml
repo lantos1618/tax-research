@@ -1,0 +1,547 @@
+# =============================================================================
+# Tax Reference — USA: Puerto Rico (Territory)
+# =============================================================================
+# Act 60 (formerly Acts 20/22) is the main incentive regime. PR residents are
+# generally exempt from US federal income tax on PR-sourced income, but remain
+# subject to federal tax on US-sourced income and federal payroll taxes (FICA).
+# =============================================================================
+
+jurisdiction:
+  name: "United States — Puerto Rico"
+  iso: "US-PR"
+  type: territory
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Bona fide residency under IRC 937(a) requires passing three tests each tax
+    year: (1) Presence Test — at least 183 days in PR during the tax year, OR
+    549 days over 3 years with at least 60 days per year; (2) Tax Home Test —
+    tax home must be in PR (no tax home outside PR); (3) Closer Connection
+    Test — facts-and-circumstances analysis that the individual has a closer
+    connection to PR than to the US mainland or any foreign country. Year-of-
+    move safe harbor: tests 2 and 3 need only be satisfied for the last 183
+    days of the move year if the individual is a bona fide resident for the
+    following 3 years. Form 8898 must be filed when changing residency.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "territorial"  # PR taxes PR-sourced income; US-sourced income goes to IRS
+  notes: >
+    Puerto Rico is an unincorporated US territory. Bona fide PR residents are
+    exempt from US federal income tax on PR-sourced income (Section 933 IRC)
+    but remain subject to federal tax on US-sourced income (wages, investment
+    income from mainland assets, etc.). All residents and employers remain
+    subject to federal FICA/FUTA. Puerto Rico has its own internal revenue
+    code (Codigo de Rentas Internas) administered by Hacienda (Department of
+    Treasury).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 33
+    brackets:
+      # Single filers
+      - { from: 0, to: 9000, rate: 0 }
+      - { from: 9001, to: 25000, rate: 7 }
+      - { from: 25001, to: 41500, rate: 14 }
+      - { from: 41501, to: 61500, rate: 25 }
+      - { from: 61501, to: null, rate: 33 }
+    exempt_threshold: 9000  # USD, single filers
+    special_regimes:
+      - name: "Act 60 Ch. 2 — Individual Resident Investor"
+        description: >
+          100% PR tax exemption on interest, dividends, and capital gains
+          accrued AFTER becoming a bona fide PR resident. Pre-move
+          appreciation is NOT exempt — it remains US-sourced (10-year
+          lookback). After holding property 10+ years post-move, pre-move
+          gains taxed at 5% (PR) instead of federal rates.
+        rate_on_post_move_gains: 0  # for decrees issued before 2027
+        rate_on_post_move_gains_new: 4  # for NEW decrees issued after Dec 31 2026
+        rate_on_interest: 0
+        rate_on_dividends: 0
+        valid_through: 2035  # must become resident by Dec 31 2035
+        extended_to: 2055  # program extended to 2055 by recent legislation
+        requirements:
+          - "Bona fide PR resident (183-day / tax home / closer connection)"
+          - "Not a PR resident between Jan 17 2006 and Jan 17 2012"
+          - "For applications after Dec 31 2026: not a PR resident for 6 years prior"
+          - "Obtain tax decree from DDEC (Dept. of Economic Development)"
+          - "Annual $10,000 donation to PR-certified nonprofits (50% to child poverty orgs)"
+          - "Purchase real estate in PR within 2 years of decree"
+          - "File annual report with DDEC"
+      - name: "Act 60 Ch. 3 — Export Services (individual flow-through)"
+        description: >
+          If an individual owns a pass-through entity with an Export Services
+          decree, the 4% rate on qualifying export services income flows
+          through. Dividends from exempt export services corps are 100%
+          exempt from PR income tax.
+    notes: >
+      Additional 5% gradual adjustment tax applies on income over $500,000.
+      Married-filing-jointly brackets are roughly double the single brackets.
+      Alternative Basic Tax (ABT) — PR's version of AMT — may also apply.
+
+  capital_gains_tax:
+    short_term_rate: "as income"  # taxed at ordinary rates
+    long_term_rate: 15  # standard long-term rate for PR residents
+    holding_period_months: 12
+    crypto_treatment: "property"  # follows US federal treatment — gains sourced to residence of seller
+    real_estate: >
+      Subject to standard CGT. Act 60 Ch. 2 decree holders get 0% on
+      post-move appreciation of all capital assets including real estate.
+      Pre-move appreciation on property sold within 10 years of moving
+      remains US-sourced and subject to federal CGT.
+    exemptions:
+      - "Act 60 Ch. 2 decree: 0% on post-move capital gains (4% for post-2026 decrees)"
+      - "Pre-move gains: 5% PR rate if property held 10+ years after move (vs. federal rates)"
+    loss_offset: "Capital losses offset capital gains; net capital loss deduction up to $1,000/year; carryforward allowed"
+    notes: >
+      CRITICAL SOURCING RULE: Capital gains on personal property (stocks,
+      crypto) are sourced to the seller's residence at time of sale. This is
+      what makes the Act 60 play work — if you are a bona fide PR resident
+      when you sell, post-move appreciation is PR-sourced and eligible for
+      0% under the decree. The IRS actively audits Act 60 filers and
+      scrutinizes residency, especially for crypto traders. Pre-move
+      appreciation is US-sourced regardless of where you sell.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: ""
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Puerto Rico eliminated its estate and inheritance taxes in 2017.
+      Informative return still required within 12 months of death. However,
+      for US estate tax purposes, PR residents are treated as non-resident
+      aliens for the federal estate tax — only a $60,000 exemption applies
+      to US-situs assets (vs. $13.99M for US residents in 2025). This is a
+      significant trap for high-net-worth PR residents holding mainland
+      assets.
+
+  gift_tax:
+    applies: true
+    top_rate: 50  # historical rate; local gift tax may apply on PR-situs transfers
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      PR has a local gift tax on transfers of PR-situs property. Federal
+      gift tax applies to US citizens regardless of residence — PR residents
+      who are US citizens remain subject to federal gift tax rules on
+      worldwide transfers. Non-citizen PR residents treated as non-resident
+      aliens for federal gift tax (only US-situs tangible property taxed).
+
+  social_security:
+    employee_rate: 7.65  # 6.2% SS + 1.45% Medicare (federal FICA)
+    self_employed_rate: 15.3  # 12.4% SS + 2.9% Medicare
+    cap: 176100  # 2025 SS wage base ($184,500 for 2026); Medicare uncapped
+    notes: >
+      Federal FICA applies in PR identically to the 50 states. Employers
+      and employees each pay 7.65%. Social Security wage base: $176,100
+      (2025), $184,500 (2026). Additional 0.9% Medicare surtax on wages
+      over $200k (single). PR also has local payroll contributions:
+      PR unemployment insurance, PR temporary disability, chauffeur
+      insurance, and workforce development fund.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No PR exit tax. However, leaving PR has federal consequences: gains
+      on property acquired while a PR resident may become US-sourced upon
+      returning to the mainland. The 10-year lookback for pre-move gains
+      works in both directions — property acquired before moving to PR and
+      sold within 10 years of returning to mainland triggers complex
+      sourcing rules. Act 60 decree benefits terminate upon loss of bona
+      fide residency.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 37.5  # maximum combined normal + surtax
+    effective_rate_range: "4% (Act 60) to 37.5% (standard)"
+    small_business_rate: null  # graduated surtax; no single small biz rate
+    brackets:
+      # Normal tax: flat 18.5% on net taxable income
+      # Plus graduated surtax on (net taxable income - $25,000 deduction):
+      - { label: "Normal tax", rate: 18.5, note: "Flat on all net taxable income" }
+      - { label: "Surtax: $0–$25,000", rate: 0, note: "Surtax deduction" }
+      - { label: "Surtax: $25,001–$75,000", rate: 5, note: "On surtax net income" }
+      - { label: "Surtax: $75,001–$125,000", rate: 15, note: "$3,750 + 15% of excess" }
+      - { label: "Surtax: $125,001–$175,000", rate: 16, note: "$11,250 + 16% of excess" }
+      - { label: "Surtax: $175,001–$225,000", rate: 17, note: "$19,250 + 17% of excess" }
+      - { label: "Surtax: $225,001–$275,000", rate: 18, note: "$27,750 + 18% of excess" }
+      - { label: "Surtax: $275,001+", rate: 19, note: "$36,750 + 19% of excess → ~37.5% combined" }
+    notes: >
+      Standard CIT is brutal at 37.5% for large corps. The entire point
+      of the Act 60 regime is to collapse this to 4% for qualifying
+      export services businesses.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      No formal IP box regime. However, Act 60 export services at 4% can
+      effectively cover IP licensing income if the services are exported
+      from PR to clients outside PR.
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal holding company regime. However, Act 60 export services
+      entities receive 100% exemption on dividends distributed from exempt
+      operations, effectively creating a tax-efficient distribution path.
+
+  vat_gst:
+    standard_rate: 11.5  # 10.5% state + 1% municipal
+    reduced_rates:
+      - { category: "B2B services", rate: 4 }
+      - { category: "Designated professional services", rate: 4 }
+      - { category: "Unprocessed food, prescription medicine", rate: 0 }
+    registration_threshold: null  # no threshold — all businesses must collect SUT
+    digital_services: >
+      Digital products and SaaS are subject to SUT at 11.5% (or 4% for
+      B2B). Remote sellers with PR customers may have nexus obligations.
+    notes: >
+      Puerto Rico uses Sales and Use Tax (SUT / IVU) rather than VAT.
+      10.5% is the state portion, 1% is the municipal portion = 11.5%
+      combined. B2B services taxed at 4%. Export services (sold to
+      non-PR clients) may be exempt.
+
+  payroll_taxes:
+    employer_rate: 12  # approximate total: FICA 7.65% + local ~4-5%
+    notes: >
+      Employers pay: federal FICA 7.65%, FUTA 0.6% (after credit),
+      PR unemployment insurance (SUTA) ~1-5.4% (experience-rated),
+      PR temporary disability insurance ~0.3%, chauffeur insurance,
+      Christmas bonus (mandatory 2-6% of salary, capped). Total
+      employer burden approximately 10-15% depending on experience rating.
+
+  withholding_taxes:
+    dividends: 10  # 10% on dividends to non-resident corps; 15% to non-resident individuals
+    interest: 29  # to non-residents on PR-source interest (related party)
+    royalties: 29  # to non-residents on PR-source royalties
+    treaty_rates: "n/a — PR is a US territory, not a treaty partner. US tax treaties do not apply to PR-sourced income."
+    notes: >
+      Non-resident individuals: 29% WHT on FDAP income (interest, royalties,
+      rents, etc.); 15% on dividends. Non-resident corporations: 29% on FDAP;
+      10% on dividends. Branch profits tax of 10% may also apply to foreign
+      corps with PR branches. Act 60 exempt entities: dividends from exempt
+      operations are 100% exempt.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: ""
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      PR follows US IRC Section 482 transfer pricing rules. A 51%
+      disallowance applies to expenses paid to related parties not engaged
+      in PR trade or business UNLESS the taxpayer submits a transfer pricing
+      study following Section 482 methodology. Documentation must be
+      prepared contemporaneously and filed with the PR income tax return.
+      This is a significant compliance cost for intercompany structures.
+
+# ---------------------------------------------------------------------------
+# ACT 60 SPECIAL REGIMES — DETAIL
+# ---------------------------------------------------------------------------
+# Not in the standard template but critical for the entity's analysis.
+act_60:
+  export_services:
+    formal_name: "Act 60 Chapter 3 — Export Services"
+    formerly: "Act 20 (2012)"
+    cit_rate: 4  # flat on qualifying export services income
+    cit_rate_small: 2  # for businesses with volume <= $3M, first 5 years
+    dividends_from_exempt: 0  # 100% exempt
+    property_tax_exemption: 75  # percent exemption
+    municipal_license_tax_exemption: 50  # percent exemption
+    qualifying_activities:
+      - "Consulting and advisory services"
+      - "Software development and IT services"
+      - "Financial services and fund management"
+      - "Marketing, advertising, public relations"
+      - "Engineering and architectural services"
+      - "Research and development"
+      - "Creative industries (design, content)"
+      - "Centralized management services (shared services centers)"
+      - "Data processing and hosting"
+      - "Call centers and BPO"
+    requirements:
+      - "At least 80% of services must be provided to clients outside PR"
+      - "Must have a bona fide office in PR"
+      - "Must employ PR residents"
+      - "Must file annual report with DDEC ($5,000 filing fee)"
+      - "Must obtain tax decree from DDEC"
+    notes: >
+      This is the primary corporate incentive. The 4% rate applies to net
+      income from qualifying export services. The entity must genuinely
+      perform services from PR — the IRS and Hacienda scrutinize substance.
+      For the entity: AI platform services, consulting, software development
+      performed from PR for non-PR clients would likely qualify.
+
+  individual_investor:
+    formal_name: "Act 60 Chapter 2 — Individual Resident Investor"
+    formerly: "Act 22 (2012)"
+    capital_gains_rate_pre_2027_decrees: 0  # on post-move appreciation
+    capital_gains_rate_post_2026_decrees: 4  # NEW: 4% for applications after Dec 31 2026
+    interest_rate: 0
+    dividend_rate: 0
+    requirements:
+      - "Become bona fide PR resident (183 days / tax home / closer connection)"
+      - "Not a PR resident between Jan 17 2006 and Jan 17 2012"
+      - "Post-2026 applicants: not a PR resident for 6 years prior"
+      - "Obtain individual investor decree from DDEC"
+      - "$10,000 annual donation to PR-certified nonprofits (50% to child poverty orgs)"
+      - "Purchase residential real estate in PR within 2 years of decree"
+      - "File annual report"
+    sunset: 2035  # must become resident by this date
+    program_extended_to: 2055  # legislative extension
+    notes: >
+      The key change: applications submitted after Dec 31, 2026 will face
+      4% on post-move capital gains instead of 0%. Existing decree holders
+      are grandfathered at 0%. This creates urgency for anyone considering
+      the move — the 0% window is closing. Pre-move appreciation remains
+      subject to federal CGT regardless of decree terms.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid"
+    notes: >
+      PR recognizes trusts. Taxation depends on type: grantor trusts are
+      transparent; non-grantor trusts taxed at entity level with compressed
+      brackets. For Act 60 purposes, trust structures require careful
+      planning — the decree is personal to the individual, not the trust.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: "PR does not have a private foundation law comparable to Liechtenstein or Panama."
+
+  llc_equivalents:
+    name: "LLC (Limited Liability Company)"
+    pass_through_available: true
+    notes: >
+      PR LLCs default to corporate taxation under PR law. However, since
+      Act 52-2022, LLCs can elect pass-through (PTE) treatment, similar
+      to US partnerships. Single-member LLCs can elect disregarded entity
+      status. Classification election must be filed with both Hacienda and
+      IRS. Annual $150 statement fee. Audit required if revenue exceeds $3M.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 0  # PR itself has no treaty network
+  crs_participating: false  # US territory; US does not participate in CRS
+  fatca_iga: "n/a — PR is US territory, FATCA applies directly as domestic law"
+  cfc_rules:
+    applies: false  # no local CFC rules
+    threshold: ""
+    notes: >
+      PR has no local CFC rules. However, the federal CFC/PFIC/Subpart F
+      and GILTI rules are critical: bona fide PR residents who are US
+      citizens remain subject to these federal rules on their worldwide
+      holdings. Special exception: a bona fide PR resident is NOT treated
+      as a "US shareholder" for CFC purposes of a PR corporation, provided
+      the PR corp does not derive 25%+ of income from US-ECI. This is a
+      key planning opportunity.
+  permanent_establishment:
+    definition: "Follows US domestic law concepts; PR office creates nexus for non-PR entities"
+    digital_pe: false
+    notes: >
+      Non-PR entities with employees, offices, or significant activity in
+      PR may create PR income tax nexus. For Act 60 companies, the PR
+      office IS the substance — it is required, not a risk.
+  substance_requirements: >
+    Act 60 export services: bona fide PR office, PR employees, services
+    actually performed from PR. IRS and Hacienda conduct audits to verify
+    genuine substance. Individual investors: must meet all three prongs of
+    bona fide residency test (presence, tax home, closer connection) —
+    the IRS has an active audit campaign targeting Act 60 individual
+    investors.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"  # follows US federal classification
+  mining_taxation: "business income at ordinary rates; Act 60 export services may apply if mining for external clients"
+  staking_taxation: "income at receipt (fair market value); follows IRS Rev. Rul. 2023-14"
+  defi_taxation: "each swap/LP action likely a taxable event; follows federal guidance"
+  nft_taxation: "property — gains on sale taxed as capital gains or ordinary income depending on holding period"
+  reporting_requirements: >
+    PR residents who are US citizens must file federal returns reporting
+    US-sourced income plus any income not excluded under Section 933.
+    Crypto transactions must be reported on PR tax returns. Form 8949
+    requirements apply for federal filing obligations. Starting 2026,
+    broker reporting requirements (Form 1099-DA) begin phasing in.
+  travel_rule_implemented: true  # follows federal FinCEN requirements
+  notes: >
+    Crypto is the #1 reason people pursue Act 60 Ch. 2 individual investor
+    decrees. The play: establish bona fide PR residency, then gains on
+    crypto acquired or appreciated AFTER the move are PR-sourced (because
+    personal property gains are sourced to seller's residence) and exempt
+    under the decree at 0% (or 4% for post-2026 decrees). PRE-MOVE
+    appreciation remains US-sourced and subject to federal CGT — the IRS
+    actively audits this distinction. Holland & Knight (Nov 2025) and GAO
+    (2026) reports both highlight increased IRS enforcement. Proper
+    cost-basis documentation is essential.
+
+# ---------------------------------------------------------------------------
+# MUNICIPAL TAXES
+# ---------------------------------------------------------------------------
+# Not in standard template but relevant for PR.
+municipal:
+  municipal_license_tax:
+    rate_range: "0.2% to 0.5%"
+    base: "gross receipts"
+    notes: >
+      All businesses operating in PR pay a municipal license tax (patente)
+      based on gross receipts, not net income. Rate varies by municipality.
+      Act 60 export services entities get 50% exemption.
+  property_tax:
+    rate_range: "8.03% to 11.83%"
+    assessment_basis: >
+      Based on hypothetical 1957 fair market value, which typically equals
+      40-50% of actual cost. Assessed by CRIM (Municipal Revenue Collection
+      Center). Effective rates are therefore much lower than nominal rates.
+    personal_property_tax: "5.80% to 9.83% on business personal property"
+    notes: >
+      Act 60 export services entities get up to 75% property tax exemption.
+      The 1957 valuation basis makes PR property tax significantly lower
+      in practice than the nominal rates suggest.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "IRS active audit campaign targeting Act 60 individual investors"
+    impact: negative
+    relevance: >
+      The IRS has a dedicated compliance campaign auditing taxpayers who
+      claim Act 60 benefits. They focus on: (1) whether the taxpayer is
+      truly a bona fide resident, (2) whether capital gains were properly
+      sourced (pre-move vs. post-move), and (3) whether the taxpayer
+      filed correctly. Criminal prosecutions have occurred.
+  - description: "Federal estate tax trap — $60K exemption vs. $13.99M"
+    impact: negative
+    relevance: >
+      PR residents treated as non-resident aliens for federal estate tax
+      purposes. Only $60,000 exemption on US-situs assets (mainland
+      stocks, bonds, real estate). Compared to $13.99M for US domiciliaries.
+      High-net-worth PR residents must structure US-situs holdings carefully
+      (e.g., hold through non-US entities or insurance wrappers).
+  - description: "0% CGT window closing — 4% rate for post-2026 decree applicants"
+    impact: negative
+    relevance: >
+      The signature 0% capital gains rate only applies to decrees issued
+      before Jan 1, 2027. After that, 4%. For the entity founders
+      considering personal relocation, the window is now through end of
+      2026 to lock in 0%.
+  - description: "51% related-party expense disallowance without TP study"
+    impact: negative
+    relevance: >
+      If a PR Act 60 entity pays fees/royalties to a related non-PR entity
+      without a transfer pricing study, 51% of those expenses are
+      disallowed. This significantly increases the effective tax rate.
+      Must budget for TP documentation.
+  - description: "Act 60 program extended to 2055"
+    impact: positive
+    relevance: >
+      Recent legislative extension provides long-term certainty. The 4%
+      corporate rate and individual investor regime are locked in through
+      2055 (though individual rates change for new applicants post-2026).
+  - description: "B2B SUT rate only 4% vs. 11.5% standard"
+    impact: positive
+    relevance: >
+      Intercompany and B2B service transactions taxed at 4% SUT rather
+      than the standard 11.5%, reducing the cost of operating in PR.
+  - description: "US citizens remain subject to GILTI/Subpart F/PFIC"
+    impact: negative
+    relevance: >
+      Even with bona fide PR residency, US citizens cannot escape federal
+      anti-deferral regimes on foreign (non-PR) holdings. The CFC
+      exemption only applies to PR corporations meeting the 25% ECI test.
+      Offshore structures layered on top of PR still face federal scrutiny.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "USA — Federal"
+    type: "tax-credit"
+    details: >
+      Section 933 IRC excludes PR-sourced income from federal tax for bona
+      fide PR residents. US-sourced income remains federally taxable. FICA
+      applies regardless. Federal estate/gift tax applies with NRA rules.
+      CFC/PFIC/GILTI rules apply to US citizen PR residents on foreign holdings.
+  - with: "USA — Federal"
+    type: "info-exchange"
+    details: >
+      IRS has full access to PR tax information. FATCA applies domestically.
+      No information barrier between Hacienda and IRS. Act 60 decree holders
+      are flagged for enhanced IRS scrutiny.
+  - with: "USA — Federal"
+    type: "CFC-risk"
+    details: >
+      Special rule: bona fide PR resident not treated as US shareholder of PR
+      corp for CFC purposes (if PR corp <25% US-ECI). Does NOT apply to
+      non-PR foreign corps — those still subject to full CFC/GILTI analysis.
+  - with: "Isle of Man"
+    type: "PE-risk"
+    details: >
+      If the entity has an IOM entity with personnel or activity in PR,
+      this could create PR nexus and trigger PR CIT at up to 37.5% on
+      PR-sourced income (unless covered by Act 60 decree on the PR side).
+  - with: "Switzerland"
+    type: "CFC-risk"
+    details: >
+      Swiss entities controlled by US-citizen PR residents remain subject
+      to federal CFC/GILTI. PR residency does not shield Swiss holdcos from
+      US anti-deferral rules for US citizens.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "IRS Publication 570 (2025) — Tax Guide for Individuals With Income From US Territories"
+    - "PwC Tax Summaries — Puerto Rico (Corporate & Individual)"
+    - "Holland & Knight — Puerto Rico's Act 60, Income Sourcing and IRS Scrutiny (Nov 2025)"
+    - "Procopio — Puerto Rico Extends Act 60 to 2055 (2025)"
+    - "GAO-26-107225 — Puerto Rico: IRS Should Improve Oversight of Taxpayers Claiming Exemption"
+    - "Grant Thornton PR — Transfer Pricing, Disregarded Entities, PTE guidance"
+    - "PR Internal Revenue Code (Codigo de Rentas Internas)"
+    - "Sabalier Law — Comprehensive Guide to Act 60 Export Services Tax Incentives"
+    - "Gordon Law — Puerto Rico Crypto Tax Haven (2025)"
+    - "Caplin & Drysdale — Defending PR Bona Fide Residency Against IRS Campaign Audit"
+  confidence: "medium"
+  research_status: "partial"  # needs verification on gift tax specifics, municipal rate tables, and post-2026 decree changes
+  corrections: >
+    2026-03-26: Updated Social Security wage base from $168,600 (2024) to
+    $176,100 (2025) / $184,500 (2026).

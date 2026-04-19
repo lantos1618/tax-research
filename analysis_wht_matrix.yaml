@@ -1,0 +1,1716 @@
+# ============================================================================
+# WITHHOLDING TAX TREATY RATE MATRIX
+# ============================================================================
+# Covers: USA, Switzerland, UK, Ireland, Isle of Man, Liechtenstein,
+#         Luxembourg, Netherlands, Singapore, Hong Kong, Cayman Islands,
+#         BVI, UAE, Malta, Georgia
+#
+# Purpose: Intercompany flow planning (dividends, interest, royalties)
+# Compiled: 2026-03-26
+# Sources: PwC Tax Summaries, IRS Treaty Tables, IRAS, IRD Hong Kong,
+#          Irish Revenue, KPMG, Deloitte DITS, Freeman Law, official treaties
+#
+# NOTES:
+# - Rates are treaty-reduced WHT rates levied by the SOURCE country
+# - "domestic" = rate without treaty (statutory rate)
+# - "portfolio" = general/non-qualifying dividend rate
+# - "participation" = reduced rate for substantial holdings (threshold noted)
+# - Zero-tax jurisdictions (Cayman, BVI, UAE, HK, IOM) levy 0% outbound
+#   regardless of treaties — treaty rates matter for INBOUND payments to them
+# - EU Parent-Subsidiary Directive may further reduce rates between EU members
+#   (Ireland, Luxembourg, Netherlands, Malta) to 0% on qualifying dividends
+# - MLI (Multilateral Instrument) may modify certain treaty provisions
+# - Always verify current rates with tax counsel before structuring
+# ============================================================================
+
+metadata:
+  compiled: "2026-03-26"
+  jurisdictions:
+    - USA
+    - Switzerland
+    - UK
+    - Ireland
+    - Isle_of_Man
+    - Liechtenstein
+    - Luxembourg
+    - Netherlands
+    - Singapore
+    - Hong_Kong
+    - Cayman_Islands
+    - BVI
+    - UAE
+    - Malta
+    - Georgia
+  zero_tax_outbound:
+    # These jurisdictions levy 0% WHT on outbound payments regardless of treaties
+    - Cayman_Islands    # No income tax, no WHT
+    - BVI               # No income tax, no WHT
+    - Hong_Kong         # 0% WHT on dividends/interest; 2.475-4.95% on royalties only
+    - UAE               # 0% WHT (rate set at 0% under CT law)
+    - Isle_of_Man       # 0% WHT on dividends; generally 0% on interest/royalties
+    - Liechtenstein     # 0% WHT on all payment types
+
+# ============================================================================
+# SOURCE: USA
+# Domestic rates: Dividends 30%, Interest 30%, Royalties 30%
+# ============================================================================
+usa:
+  domestic_rates:
+    dividends: "30%"
+    interest: "30%"
+    royalties: "30%"
+  treaties:
+    switzerland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Limitation on Benefits (LOB) article"
+
+    uk:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB; REIT provisions may apply higher rates"
+
+    ireland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB article"
+
+    isle_of_man:
+      treaty_exists: false
+      dividends_portfolio: "30%"
+      dividends_participation: "30%"
+      interest: "30%"
+      royalties: "30%"
+      special_provisions: "No treaty — full statutory rates apply. TIEA only (FATCA)"
+
+    liechtenstein:
+      treaty_exists: false
+      dividends_portfolio: "30%"
+      dividends_participation: "30%"
+      interest: "30%"
+      royalties: "30%"
+      special_provisions: "No treaty — full statutory rates apply. TIEA only"
+
+    luxembourg:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB; Pillar Two interaction on interest/royalties"
+
+    netherlands:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB; REIT dividend rules"
+
+    singapore:
+      treaty_exists: false
+      dividends_portfolio: "30%"
+      dividends_participation: "30%"
+      interest: "30%"
+      royalties: "30%"
+      special_provisions: "NO comprehensive treaty — only limited shipping/aircraft income agreement. Full 30% statutory WHT applies"
+
+    hong_kong:
+      treaty_exists: false
+      dividends_portfolio: "30%"
+      dividends_participation: "30%"
+      interest: "30%"
+      royalties: "30%"
+      special_provisions: "No treaty — TIEA and FATCA IGA only"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends_portfolio: "30%"
+      dividends_participation: "30%"
+      interest: "30%"
+      royalties: "30%"
+      special_provisions: "No treaty — full statutory rates. FATCA IGA exists"
+
+    bvi:
+      treaty_exists: false
+      dividends_portfolio: "30%"
+      dividends_participation: "30%"
+      interest: "30%"
+      royalties: "30%"
+      special_provisions: "Legacy USSR-era treaty may technically apply but limited practical use"
+
+    uae:
+      treaty_exists: false
+      dividends_portfolio: "30%"
+      dividends_participation: "30%"
+      interest: "30%"
+      royalties: "30%"
+      special_provisions: "No treaty — FATCA IGA (Model 1) only"
+
+    malta:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "10%"
+      royalties: "10%"
+      special_provisions: "Higher interest/royalty rates than typical US treaties due to Malta's imputation system. LOB article"
+
+    georgia:
+      treaty_exists: true
+      dividends_portfolio: "5%"
+      dividends_participation: "5%"
+      participation_threshold: "N/A — flat 5%"
+      interest: "10%"
+      royalties: "0%"
+      special_provisions: "Former USSR treaty (CIS successor, 1993/1994). Dividends 5% (all holdings), interest 10%, royalties 0%. Limited provisions, no LOB"
+
+# ============================================================================
+# SOURCE: SWITZERLAND
+# Domestic rates: Dividends 35%, Interest 35% (bank interest/bonds only,
+#   otherwise 0%), Royalties 0%
+# ============================================================================
+switzerland:
+  domestic_rates:
+    dividends: "35%"
+    interest: "35% (bank/bond interest only; 0% on intercompany loans)"
+    royalties: "0%"
+  treaties:
+    usa:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB article; Swiss participation exemption may further reduce"
+
+    uk:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Very favorable — 0% on qualifying dividends"
+
+    ireland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "25% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "0% participation rate requires 25% holding"
+
+    isle_of_man:
+      treaty_exists: false
+      dividends_portfolio: "35%"
+      dividends_participation: "35%"
+      interest: "35%"
+      royalties: "0%"
+      special_provisions: "No treaty — full statutory WHT on dividends/interest. Royalties 0% domestically"
+
+    liechtenstein:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Close bilateral relationship; favorable terms"
+
+    luxembourg:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "25% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Interest/royalties taxed only in recipient state"
+
+    netherlands:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Very clean structure for holding companies"
+
+    singapore:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% capital"
+      interest: "5%"
+      royalties: "5%"
+      special_provisions: "National bank payments exempt. Bank-to-bank interest exempt"
+
+    hong_kong:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Very favorable rates"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends_portfolio: "35%"
+      dividends_participation: "35%"
+      interest: "35%"
+      royalties: "0%"
+      special_provisions: "No treaty. Full statutory WHT on dividends/interest"
+
+    bvi:
+      treaty_exists: false
+      dividends_portfolio: "35%"
+      dividends_participation: "35%"
+      interest: "35%"
+      royalties: "0%"
+      special_provisions: "No treaty. Full statutory WHT"
+
+    uae:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Favorable for holding structures"
+
+    malta:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Clean treaty; Malta imputation system provides additional refunds"
+
+    georgia:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Favorable rates for Swiss investment into Georgia"
+
+# ============================================================================
+# SOURCE: UK
+# Domestic rates: Dividends 0% (no WHT), Interest 20%, Royalties 20%
+# Note: UK does NOT levy WHT on dividends under domestic law
+# ============================================================================
+uk:
+  domestic_rates:
+    dividends: "0% (no UK WHT on dividends)"
+    interest: "20%"
+    royalties: "20%"
+  treaties:
+    usa:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "UK has no dividend WHT regardless. Interest/royalties 0% under treaty"
+
+    switzerland:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Fully exempt across all categories"
+
+    ireland:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Fully exempt. Former EU IRD benefits now embedded in treaty"
+
+    isle_of_man:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Crown Dependency — comprehensive DTA in place"
+
+    liechtenstein:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption"
+
+    luxembourg:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "New treaty signed — reduces royalties from 5% to 0%"
+
+    netherlands:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Fully exempt"
+
+    singapore:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "8%"
+      special_provisions: "Royalties reduced from 20% to 8% (some sources cite 10% post-MLI). Verify current rate"
+
+    hong_kong:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Very low royalty rate"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "20%"
+      royalties: "20%"
+      special_provisions: "No treaty. Dividends still 0% (UK domestic law). Interest/royalties at full 20%"
+
+    bvi:
+      treaty_exists: false
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "20%"
+      royalties: "20%"
+      special_provisions: "No treaty. Dividends 0% (UK domestic). Interest/royalties full 20%"
+
+    uae:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption under treaty"
+
+    malta:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "10%"
+      royalties: "10%"
+      special_provisions: "Higher than most UK treaties on interest/royalties"
+
+    georgia:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption"
+
+# ============================================================================
+# SOURCE: IRELAND
+# Domestic rates: Dividends 25%, Interest 20%, Royalties 20%
+# EU Interest & Royalties Directive may apply for EU recipients
+# ============================================================================
+ireland:
+  domestic_rates:
+    dividends: "25%"
+    interest: "20%"
+    royalties: "20%"
+  treaties:
+    usa:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting power"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB article"
+
+    switzerland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "25% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Protocol prevents restriction on deductions"
+
+    uk:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "25% shares"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Post-Brexit treaty. Interest cap was 10% in old treaty, now widely applied at 0%"
+
+    isle_of_man:
+      treaty_exists: false
+      dividends_portfolio: "25%"
+      dividends_participation: "25%"
+      interest: "20%"
+      royalties: "20%"
+      special_provisions: "No comprehensive DTA. Limited scope agreement for individuals only. Full domestic rates for corporates"
+
+    liechtenstein:
+      treaty_exists: false
+      dividends_portfolio: "25%"
+      dividends_participation: "25%"
+      interest: "20%"
+      royalties: "20%"
+      special_provisions: "Treaty signed but not yet in force as of 2026. Full domestic rates apply"
+
+    luxembourg:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "EU IRD/PSD may further reduce. Clean treaty"
+
+    netherlands:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "2020 treaty — very favorable participation rate"
+
+    singapore:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      participation_threshold: "N/A"
+      interest: "5%"
+      royalties: "5%"
+      special_provisions: "0% on all dividends is unusually favorable"
+
+    hong_kong:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      participation_threshold: "N/A"
+      interest: "10%"
+      royalties: "3%"
+      special_provisions: "Low royalty rate; interest higher than typical"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends_portfolio: "25%"
+      dividends_participation: "25%"
+      interest: "20%"
+      royalties: "20%"
+      special_provisions: "No treaty — full domestic rates"
+
+    bvi:
+      treaty_exists: false
+      dividends_portfolio: "25%"
+      dividends_participation: "25%"
+      interest: "20%"
+      royalties: "20%"
+      special_provisions: "No treaty — full domestic rates"
+
+    uae:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      participation_threshold: "N/A"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption"
+
+    malta:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "5%"
+      special_provisions: "EU PSD/IRD may further reduce dividends to 0%"
+
+    georgia:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "50% control + EUR 2M invested"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "High participation threshold; 5% rate at 25% ownership"
+
+# ============================================================================
+# SOURCE: ISLE OF MAN
+# Domestic rates: Dividends 0%, Interest 0% (generally), Royalties 0% (generally)
+# 0% domestic — no treaty needed for outbound payments
+# ============================================================================
+isle_of_man:
+  domestic_rates:
+    dividends: "0%"
+    interest: "0% (generally; 20% may apply in limited cases)"
+    royalties: "0% (generally)"
+  note: "0% domestic — no treaty needed for outbound. Isle of Man levies no WHT on dividends and generally none on interest/royalties"
+  treaties:
+    usa:
+      treaty_exists: false
+      inbound_from_source: "30% US WHT on payments to IOM"
+      special_provisions: "FATCA IGA only. No treaty relief for US-source income"
+
+    switzerland:
+      treaty_exists: false
+      inbound_from_source: "35% Swiss WHT on dividends to IOM"
+      special_provisions: "No treaty — full Swiss statutory rates on payments to IOM"
+
+    uk:
+      treaty_exists: true
+      inbound_from_source: "0% UK WHT (dividends 0% domestic; interest/royalties 0% under treaty)"
+      special_provisions: "Crown Dependency DTA — full relief"
+
+    ireland:
+      treaty_exists: false
+      inbound_from_source: "25% Irish WHT on dividends; 20% on interest/royalties"
+      special_provisions: "Limited scope agreement for individuals only"
+
+    liechtenstein:
+      treaty_exists: false
+      inbound_from_source: "0% (Liechtenstein levies no WHT)"
+      special_provisions: "Both zero-tax outbound — no treaty needed"
+
+    luxembourg:
+      treaty_exists: true
+      inbound_from_source: "0% Lux WHT on interest/royalties; 0-15% on dividends"
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    netherlands:
+      treaty_exists: true
+      inbound_from_source: "0-15% NL WHT on dividends"
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    singapore:
+      treaty_exists: true
+      inbound_from_source: "0% SG dividends; 12% interest; 8% royalties"
+      dividends: "0%"
+      interest: "12%"
+      royalties: "8%"
+      special_provisions: "Comprehensive DTA"
+
+    hong_kong:
+      treaty_exists: false
+      inbound_from_source: "0% HK dividends/interest; 2.475-4.95% royalties"
+      special_provisions: "HK levies minimal WHT regardless"
+
+    cayman_islands:
+      treaty_exists: false
+      inbound_from_source: "0% (Cayman levies no tax)"
+      special_provisions: "Both zero-tax — no treaty needed"
+
+    bvi:
+      treaty_exists: false
+      inbound_from_source: "0% (BVI levies no tax)"
+      special_provisions: "Both zero-tax — no treaty needed"
+
+    uae:
+      treaty_exists: true
+      inbound_from_source: "0% (UAE WHT rate is 0%)"
+      special_provisions: "Treaty exists but UAE WHT is 0% anyway"
+
+    malta:
+      treaty_exists: true
+      inbound_from_source: "0% Malta WHT on dividends/interest/royalties (domestic exemption)"
+      special_provisions: "Comprehensive DTA; Malta doesn't levy WHT on these items"
+
+    georgia:
+      treaty_exists: false
+      inbound_from_source: "5% Georgian WHT on dividends/interest/royalties (domestic)"
+      special_provisions: "No treaty — Georgian domestic 5% rates apply"
+
+# ============================================================================
+# SOURCE: LIECHTENSTEIN
+# Domestic rates: Dividends 0%, Interest 0%, Royalties 0%
+# 0% domestic — no treaty needed for outbound payments
+# ============================================================================
+liechtenstein:
+  domestic_rates:
+    dividends: "0%"
+    interest: "0%"
+    royalties: "0%"
+  note: "0% domestic — no treaty needed for outbound. Liechtenstein levies NO WHT on any payment type"
+  treaties:
+    usa:
+      treaty_exists: false
+      inbound_from_source: "30% US WHT on payments to Liechtenstein"
+      special_provisions: "No treaty — TIEA only"
+
+    switzerland:
+      treaty_exists: true
+      inbound_from_source: "0% Swiss WHT on qualifying dividends/interest/royalties"
+      special_provisions: "Close bilateral relationship. Swiss participation exemption applies"
+
+    uk:
+      treaty_exists: true
+      inbound_from_source: "0% UK WHT (dividends 0% domestic; interest/royalties 0% under treaty)"
+      special_provisions: "Full relief"
+
+    ireland:
+      treaty_exists: false
+      inbound_from_source: "25%/20%/20% Irish domestic rates"
+      special_provisions: "Treaty signed but NOT in force. Full domestic Irish rates apply"
+
+    isle_of_man:
+      treaty_exists: false
+      inbound_from_source: "0% (IOM levies no WHT)"
+      special_provisions: "Both zero-tax — no treaty needed"
+
+    luxembourg:
+      treaty_exists: true
+      inbound_from_source: "0-15% Lux dividends; 0% interest/royalties"
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    netherlands:
+      treaty_exists: true
+      inbound_from_source: "0-15% NL dividends; 0% interest/royalties"
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    singapore:
+      treaty_exists: true
+      inbound_from_source: "0% SG dividends; 12% interest; 8% royalties"
+      dividends: "0%"
+      interest: "12%"
+      royalties: "8%"
+      special_provisions: "Comprehensive DTA"
+
+    hong_kong:
+      treaty_exists: true
+      inbound_from_source: "0% HK dividends/interest; 3% royalties"
+      special_provisions: "HK treaty partner — low royalty rate"
+
+    cayman_islands:
+      treaty_exists: false
+      inbound_from_source: "0% (Cayman levies no tax)"
+      special_provisions: "Both zero-tax — no treaty needed"
+
+    bvi:
+      treaty_exists: false
+      inbound_from_source: "0% (BVI levies no tax)"
+      special_provisions: "Both zero-tax — no treaty needed"
+
+    uae:
+      treaty_exists: true
+      inbound_from_source: "0% (UAE WHT is 0%)"
+      special_provisions: "Treaty exists but UAE WHT is 0% anyway"
+
+    malta:
+      treaty_exists: true
+      inbound_from_source: "0% Malta WHT (domestic exemption)"
+      special_provisions: "Comprehensive DTA"
+
+    georgia:
+      treaty_exists: true
+      inbound_from_source: "0% Georgian WHT under treaty"
+      dividends: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption under treaty"
+
+# ============================================================================
+# SOURCE: LUXEMBOURG
+# Domestic rates: Dividends 15%, Interest 0% (non-residents), Royalties 0%
+# EU PSD eliminates dividend WHT for qualifying EU parent companies
+# ============================================================================
+luxembourg:
+  domestic_rates:
+    dividends: "15%"
+    interest: "0% (non-residents)"
+    royalties: "0%"
+  note: "Luxembourg levies 0% WHT on interest (non-resident) and royalties domestically. Treaty rates mainly relevant for dividends"
+  treaties:
+    usa:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "5%"
+      participation_threshold: "10% voting stock"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB article"
+
+    switzerland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "25% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Interest/royalties exclusively taxed in recipient state"
+
+    uk:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "New treaty signed — royalties reduced to 0%"
+
+    ireland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "EU PSD/IRD further reduce to 0% for qualifying holdings"
+
+    isle_of_man:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    liechtenstein:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    netherlands:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "EU PSD eliminates dividend WHT for qualifying EU parents"
+
+    singapore:
+      treaty_exists: true
+      dividends_portfolio: "0%"
+      dividends_participation: "0%"
+      participation_threshold: "N/A — 0% on all"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Exceptionally favorable — 0% across all categories"
+
+    hong_kong:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Clean treaty"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends_portfolio: "15%"
+      dividends_participation: "15%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "No treaty. Full 15% on dividends. Interest/royalties 0% domestically"
+
+    bvi:
+      treaty_exists: false
+      dividends_portfolio: "15%"
+      dividends_participation: "15%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "No treaty. Full 15% on dividends. Interest/royalties 0% domestically"
+
+    uae:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Favorable treaty"
+
+    malta:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "EU PSD/IRD further reduce for qualifying holdings"
+
+    georgia:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "50% ownership + EUR 3M invested"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "High participation threshold for 0% rate; 5% at 25% holding"
+
+# ============================================================================
+# SOURCE: NETHERLANDS
+# Domestic rates: Dividends 15% (conditional WHT 25.8% on certain payments),
+#                 Interest 0% (conditional WHT 25.8%), Royalties 0% (conditional WHT 25.8%)
+# Conditional WHT applies to payments to low-tax/blacklisted jurisdictions
+# ============================================================================
+netherlands:
+  domestic_rates:
+    dividends: "15% (25.8% conditional WHT to low-tax jurisdictions)"
+    interest: "0% (25.8% conditional WHT to low-tax/abusive structures)"
+    royalties: "0% (25.8% conditional WHT to low-tax/abusive structures)"
+  note: "Conditional WHT of 25.8% on interest/royalties to low-tax jurisdictions (incl. Cayman, BVI). Participation exemption eliminates dividend WHT for 5%+ holdings in many cases"
+  treaties:
+    usa:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "80% voting power (0%); 10% (5%)"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "LOB; 0% requires 80%+ holding, 5% for 10%+ holding"
+
+    switzerland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Very favorable"
+
+    uk:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital (0%); 25%+ (10%)"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Clean structure"
+
+    ireland:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "2020 treaty; EU PSD may further benefit"
+
+    isle_of_man:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    liechtenstein:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Comprehensive DTA"
+
+    luxembourg:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "EU PSD further reduces for qualifying parents"
+
+    singapore:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "10%"
+      royalties: "0%"
+      special_provisions: "Interest rate higher than most NL treaties"
+
+    hong_kong:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital (0%); 25%+ (10%)"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Low royalty rate"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends_portfolio: "15%"
+      dividends_participation: "15%"
+      interest: "25.8%"
+      royalties: "25.8%"
+      special_provisions: "NO treaty. Conditional WHT of 25.8% on interest/royalties to low-tax jurisdictions. Full 15% dividend WHT"
+
+    bvi:
+      treaty_exists: false
+      dividends_portfolio: "15%"
+      dividends_participation: "15%"
+      interest: "25.8%"
+      royalties: "25.8%"
+      special_provisions: "NO treaty. Conditional WHT 25.8% applies to low-tax jurisdictions"
+
+    uae:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "5%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Treaty may mitigate conditional WHT"
+
+    malta:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital (0%); 25%+ (5%)"
+      interest: "10%"
+      royalties: "10%"
+      special_provisions: "Higher interest/royalty rates. EU PSD/IRD may override"
+
+    georgia:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "50% ownership + EUR 2M (0%); 10%+ (5%)"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Tiered participation rates"
+
+# ============================================================================
+# SOURCE: SINGAPORE
+# Domestic rates: Dividends 0%, Interest 15%, Royalties 10%
+# Singapore has NO WHT on dividends (one-tier system)
+# ============================================================================
+singapore:
+  domestic_rates:
+    dividends: "0% (one-tier corporate tax system — no dividend WHT)"
+    interest: "15%"
+    royalties: "10%"
+  note: "0% domestic dividend WHT — no treaty needed for outbound dividends"
+  treaties:
+    usa:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "15%"
+      royalties: "10%"
+      special_provisions: "NO comprehensive treaty. Limited shipping/aircraft agreement only. Domestic rates apply on interest/royalties"
+
+    switzerland:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "5%"
+      royalties: "5%"
+      special_provisions: "Bank-to-bank interest exempt"
+
+    uk:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "5%"
+      royalties: "8%"
+      special_provisions: "Post-MLI may be 10% on royalties — verify current rate"
+
+    ireland:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "5%"
+      royalties: "5%"
+      special_provisions: "Clean treaty"
+
+    isle_of_man:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "12%"
+      royalties: "8%"
+      special_provisions: "Comprehensive DTA"
+
+    liechtenstein:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "12%"
+      royalties: "8%"
+      special_provisions: "Comprehensive DTA"
+
+    luxembourg:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "7%"
+      special_provisions: "0% interest is unusually favorable"
+
+    netherlands:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "10%"
+      royalties: "0%"
+      special_provisions: "0% on royalties is very favorable"
+
+    hong_kong:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "15%"
+      royalties: "10%"
+      special_provisions: "NO comprehensive treaty. Domestic rates apply"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "15%"
+      royalties: "10%"
+      special_provisions: "No treaty. Domestic rates on interest/royalties"
+
+    bvi:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "15%"
+      royalties: "10%"
+      special_provisions: "No treaty. Domestic rates on interest/royalties"
+
+    uae:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "5%"
+      special_provisions: "Very favorable — 0% interest"
+
+    malta:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "7%"
+      royalties: "10%"
+      special_provisions: "7% interest; 10% royalties. Some sources cite 10% interest for certain types"
+
+    georgia:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption — exceptionally favorable"
+
+# ============================================================================
+# SOURCE: HONG KONG
+# Domestic rates: Dividends 0%, Interest 0%, Royalties 2.475-4.95%
+# Hong Kong levies NO WHT on dividends or interest
+# ============================================================================
+hong_kong:
+  domestic_rates:
+    dividends: "0%"
+    interest: "0%"
+    royalties: "2.475% (first HKD 6.67M) / 4.95% (remainder)"
+  note: "0% domestic on dividends/interest — no treaty needed for outbound. Royalty WHT is computed as profits tax on deemed 30% profit (8.25% or 16.5% rate)"
+  treaties:
+    usa:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "0%"
+      royalties: "4.95%"
+      special_provisions: "No treaty. HK domestic rates apply. No dividends/interest WHT regardless"
+
+    switzerland:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Treaty caps royalties at 3%"
+
+    uk:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Treaty caps royalties at 3%"
+
+    ireland:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Treaty caps royalties at 3%"
+
+    isle_of_man:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "0%"
+      royalties: "4.95%"
+      special_provisions: "No treaty. HK domestic rates"
+
+    liechtenstein:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Treaty caps royalties at 3%"
+
+    luxembourg:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Treaty caps royalties at 3%"
+
+    netherlands:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Treaty caps royalties at 3%"
+
+    singapore:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "0%"
+      royalties: "4.95%"
+      special_provisions: "No comprehensive treaty. HK domestic rates"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "0%"
+      royalties: "4.95%"
+      special_provisions: "No treaty. HK domestic rates"
+
+    bvi:
+      treaty_exists: false
+      dividends: "0%"
+      interest: "0%"
+      royalties: "4.95%"
+      special_provisions: "No treaty. HK domestic rates"
+
+    uae:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "5%"
+      special_provisions: "Treaty rate on royalties is 5%"
+
+    malta:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "3%"
+      special_provisions: "Treaty caps royalties at 3%"
+
+    georgia:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "5%"
+      special_provisions: "Treaty rate on royalties is 5%"
+
+# ============================================================================
+# SOURCE: CAYMAN ISLANDS
+# Domestic rates: ALL 0% — no income tax, no WHT
+# ============================================================================
+cayman_islands:
+  domestic_rates:
+    dividends: "0%"
+    interest: "0%"
+    royalties: "0%"
+  note: "0% domestic — no treaty needed for outbound. Cayman Islands levies NO taxes on income, capital gains, or withholding. No tax treaties exist (only TIEAs)"
+  treaties:
+    # Cayman has NO comprehensive tax treaties with any jurisdiction
+    # All inbound WHT is determined solely by the SOURCE country's domestic or treaty rates
+    usa:
+      treaty_exists: false
+      inbound_from_source: "30% US WHT on all payments to Cayman"
+    switzerland:
+      treaty_exists: false
+      inbound_from_source: "35% Swiss WHT on dividends; 0% on royalties"
+    uk:
+      treaty_exists: false
+      inbound_from_source: "0% UK dividends; 20% UK interest/royalties"
+    ireland:
+      treaty_exists: false
+      inbound_from_source: "25% Irish dividends; 20% interest/royalties"
+    isle_of_man:
+      treaty_exists: false
+      inbound_from_source: "0% IOM (no domestic WHT)"
+    liechtenstein:
+      treaty_exists: false
+      inbound_from_source: "0% Liechtenstein (no domestic WHT)"
+    luxembourg:
+      treaty_exists: false
+      inbound_from_source: "15% Lux dividends; 0% interest/royalties"
+    netherlands:
+      treaty_exists: false
+      inbound_from_source: "15% NL dividends; 25.8% conditional WHT on interest/royalties"
+    singapore:
+      treaty_exists: false
+      inbound_from_source: "0% SG dividends; 15% interest; 10% royalties"
+    hong_kong:
+      treaty_exists: false
+      inbound_from_source: "0% HK dividends/interest; 4.95% royalties"
+    bvi:
+      treaty_exists: false
+      inbound_from_source: "0% (BVI levies no tax)"
+    uae:
+      treaty_exists: false
+      inbound_from_source: "0% (UAE WHT is 0%)"
+    malta:
+      treaty_exists: false
+      inbound_from_source: "0% Malta WHT (domestic exemption)"
+    georgia:
+      treaty_exists: false
+      inbound_from_source: "15% Georgian WHT (blacklisted jurisdiction rate)"
+
+# ============================================================================
+# SOURCE: BVI (British Virgin Islands)
+# Domestic rates: ALL 0% — no income tax, no WHT
+# ============================================================================
+bvi:
+  domestic_rates:
+    dividends: "0%"
+    interest: "0%"
+    royalties: "0%"
+  note: "0% domestic — no treaty needed for outbound. BVI levies NO taxes on income, capital gains, or withholding. No substantive tax treaties"
+  treaties:
+    # BVI has essentially NO comprehensive tax treaties — only TIEAs
+    usa:
+      treaty_exists: false
+      inbound_from_source: "30% US WHT on all payments to BVI"
+    switzerland:
+      treaty_exists: false
+      inbound_from_source: "35% Swiss WHT on dividends; 0% on royalties"
+    uk:
+      treaty_exists: false
+      inbound_from_source: "0% UK dividends; 20% UK interest/royalties"
+    ireland:
+      treaty_exists: false
+      inbound_from_source: "25% Irish dividends; 20% interest/royalties"
+    isle_of_man:
+      treaty_exists: false
+      inbound_from_source: "0% IOM (no domestic WHT)"
+    liechtenstein:
+      treaty_exists: false
+      inbound_from_source: "0% Liechtenstein (no domestic WHT)"
+    luxembourg:
+      treaty_exists: false
+      inbound_from_source: "15% Lux dividends; 0% interest/royalties"
+    netherlands:
+      treaty_exists: false
+      inbound_from_source: "15% NL dividends; 25.8% conditional WHT on interest/royalties"
+    singapore:
+      treaty_exists: false
+      inbound_from_source: "0% SG dividends; 15% interest; 10% royalties"
+    hong_kong:
+      treaty_exists: false
+      inbound_from_source: "0% HK dividends/interest; 4.95% royalties"
+    cayman_islands:
+      treaty_exists: false
+      inbound_from_source: "0% (Cayman levies no tax)"
+    uae:
+      treaty_exists: false
+      inbound_from_source: "0% (UAE WHT is 0%)"
+    malta:
+      treaty_exists: false
+      inbound_from_source: "0% Malta WHT (domestic exemption)"
+    georgia:
+      treaty_exists: false
+      inbound_from_source: "15% Georgian WHT (blacklisted jurisdiction rate)"
+
+# ============================================================================
+# SOURCE: UAE
+# Domestic rates: ALL 0% (WHT rate set at 0% under corporate tax law)
+# ============================================================================
+uae:
+  domestic_rates:
+    dividends: "0%"
+    interest: "0%"
+    royalties: "0%"
+  note: "0% domestic — no treaty needed for outbound. UAE has legislated WHT but set the rate at 0%. Extensive treaty network exists for inbound protection"
+  treaties:
+    usa:
+      treaty_exists: false
+      inbound_from_source: "30% US WHT on all payments to UAE"
+      special_provisions: "FATCA IGA (Model 1) only. No income tax treaty"
+
+    switzerland:
+      treaty_exists: true
+      inbound_from_source: "5-15% Swiss WHT on dividends; 0% interest/royalties"
+      special_provisions: "Swiss treaty — 5% participation, 15% portfolio dividends"
+
+    uk:
+      treaty_exists: true
+      inbound_from_source: "0% UK WHT (dividends 0% domestic; interest/royalties 0% under treaty)"
+      special_provisions: "Full relief"
+
+    ireland:
+      treaty_exists: true
+      inbound_from_source: "0% Irish WHT under treaty"
+      special_provisions: "Full exemption"
+
+    isle_of_man:
+      treaty_exists: true
+      inbound_from_source: "0% IOM (no domestic WHT)"
+      special_provisions: "Treaty exists; IOM has no WHT anyway"
+
+    liechtenstein:
+      treaty_exists: true
+      inbound_from_source: "0% Liechtenstein (no domestic WHT)"
+      special_provisions: "Treaty exists; LI has no WHT anyway"
+
+    luxembourg:
+      treaty_exists: true
+      inbound_from_source: "0-10% Lux dividends; 0% interest/royalties"
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Favorable treaty"
+
+    netherlands:
+      treaty_exists: true
+      inbound_from_source: "5-10% NL dividends; 0% interest/royalties"
+      dividends_portfolio: "10%"
+      dividends_participation: "5%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Treaty may help avoid conditional WHT"
+
+    singapore:
+      treaty_exists: true
+      inbound_from_source: "0% SG dividends; 0% interest; 5% royalties"
+      special_provisions: "Very favorable"
+
+    hong_kong:
+      treaty_exists: true
+      inbound_from_source: "0% HK dividends/interest; 5% royalties"
+      special_provisions: "Treaty rate on royalties"
+
+    cayman_islands:
+      treaty_exists: false
+      inbound_from_source: "0% (Cayman levies no tax)"
+      special_provisions: "Both zero-tax — no treaty needed"
+
+    bvi:
+      treaty_exists: false
+      inbound_from_source: "0% (BVI levies no tax)"
+      special_provisions: "Both zero-tax — no treaty needed"
+
+    malta:
+      treaty_exists: true
+      inbound_from_source: "0% Malta WHT (domestic exemption)"
+      special_provisions: "Comprehensive treaty"
+
+    georgia:
+      treaty_exists: true
+      inbound_from_source: "0% Georgian WHT under treaty"
+      special_provisions: "Full exemption"
+
+# ============================================================================
+# SOURCE: MALTA
+# Domestic rates: Dividends 0%, Interest 0% (corporates), Royalties 0%
+# Malta full imputation system — no WHT on dividends/interest/royalties to non-residents
+# ============================================================================
+malta:
+  domestic_rates:
+    dividends: "0% (full imputation system)"
+    interest: "0% (non-resident corporations)"
+    royalties: "0%"
+  note: "Malta does NOT levy WHT on dividends, interest (to non-resident corporates), or royalties. Treaties matter only for INBOUND protection"
+  treaties:
+    usa:
+      treaty_exists: true
+      inbound_from_source: "5-15% US WHT on dividends; 10% interest; 10% royalties"
+      special_provisions: "Higher US rates on interest/royalties due to Malta imputation system"
+
+    switzerland:
+      treaty_exists: true
+      inbound_from_source: "0-15% Swiss WHT on dividends; 0% interest/royalties"
+      special_provisions: "Swiss treaty — 0% participation dividends"
+
+    uk:
+      treaty_exists: true
+      inbound_from_source: "0% UK dividends; 10% interest; 10% royalties"
+      special_provisions: "Higher UK rates on Malta interest/royalties vs other UK treaties"
+
+    ireland:
+      treaty_exists: true
+      inbound_from_source: "5-15% Irish dividends; 0% interest; 5% royalties"
+      special_provisions: "EU PSD may eliminate dividend WHT"
+
+    isle_of_man:
+      treaty_exists: true
+      inbound_from_source: "0% IOM (no domestic WHT)"
+      special_provisions: "Comprehensive DTA"
+
+    liechtenstein:
+      treaty_exists: true
+      inbound_from_source: "0% Liechtenstein (no domestic WHT)"
+      special_provisions: "Comprehensive DTA"
+
+    luxembourg:
+      treaty_exists: true
+      inbound_from_source: "0-15% Lux dividends; 0% interest/royalties"
+      special_provisions: "EU PSD/IRD may reduce dividends to 0%"
+
+    netherlands:
+      treaty_exists: true
+      inbound_from_source: "0-15% NL dividends; 10% interest; 10% royalties"
+      special_provisions: "Higher NL rates vs other NL treaties. EU directives may override"
+
+    singapore:
+      treaty_exists: true
+      inbound_from_source: "0% SG dividends; 7-10% interest; 10% royalties"
+      special_provisions: "Singapore domestic rates reduced by treaty"
+
+    hong_kong:
+      treaty_exists: true
+      inbound_from_source: "0% HK dividends/interest; 3% royalties"
+      special_provisions: "Low HK royalty rate under treaty"
+
+    cayman_islands:
+      treaty_exists: false
+      inbound_from_source: "0% (Cayman levies no tax)"
+      special_provisions: "Both zero-WHT — no treaty needed"
+
+    bvi:
+      treaty_exists: false
+      inbound_from_source: "0% (BVI levies no tax)"
+      special_provisions: "Both zero-WHT — no treaty needed"
+
+    uae:
+      treaty_exists: true
+      inbound_from_source: "0% (UAE WHT is 0%)"
+      special_provisions: "Treaty exists; UAE WHT is 0% anyway"
+
+    georgia:
+      treaty_exists: true
+      inbound_from_source: "0% Georgian WHT under treaty"
+      special_provisions: "Full exemption under treaty"
+
+# ============================================================================
+# SOURCE: GEORGIA
+# Domestic rates: Dividends 5%, Interest 5%, Royalties 5%
+# (15% WHT applies to payments to blacklisted/offshore jurisdictions)
+# ============================================================================
+georgia:
+  domestic_rates:
+    dividends: "5%"
+    interest: "5%"
+    royalties: "5%"
+    blacklisted_jurisdictions: "15% (applies to Cayman, BVI, and other listed offshore jurisdictions)"
+  treaties:
+    usa:
+      treaty_exists: true
+      dividends_portfolio: "5%"
+      dividends_participation: "5%"
+      interest: "5%"
+      royalties: "5%"
+      special_provisions: "Former USSR/CIS treaty. Limited modernization"
+
+    switzerland:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "10% capital"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Very favorable for Swiss investors"
+
+    uk:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "50% ownership + GBP 2M invested"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "High threshold for 0% dividends"
+
+    ireland:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "50% control + EUR 2M invested"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "5% rate at 25% ownership; 0% at 50%+ with investment threshold"
+
+    isle_of_man:
+      treaty_exists: false
+      dividends: "5%"
+      interest: "5%"
+      royalties: "5%"
+      special_provisions: "No treaty — domestic 5% rates apply"
+
+    liechtenstein:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption"
+
+    luxembourg:
+      treaty_exists: true
+      dividends_portfolio: "10%"
+      dividends_participation: "0%"
+      participation_threshold: "50% ownership + EUR 3M invested"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "5% at 25% holding; 0% at 50%+ with investment threshold"
+
+    netherlands:
+      treaty_exists: true
+      dividends_portfolio: "15%"
+      dividends_participation: "0%"
+      participation_threshold: "50% ownership + EUR 2M invested"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "5% at 25% holding; 0% at 50%+ with investment threshold"
+
+    singapore:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption — exceptionally favorable"
+
+    hong_kong:
+      treaty_exists: true
+      dividends: "5%"
+      interest: "5%"
+      royalties: "5%"
+      special_provisions: "Standard rates"
+
+    cayman_islands:
+      treaty_exists: false
+      dividends: "15%"
+      interest: "15%"
+      royalties: "15%"
+      special_provisions: "Blacklisted jurisdiction — 15% WHT applies"
+
+    bvi:
+      treaty_exists: false
+      dividends: "15%"
+      interest: "15%"
+      royalties: "15%"
+      special_provisions: "Blacklisted jurisdiction — 15% WHT applies"
+
+    uae:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption"
+
+    malta:
+      treaty_exists: true
+      dividends: "0%"
+      interest: "0%"
+      royalties: "0%"
+      special_provisions: "Full exemption"
+
+# ============================================================================
+# PLANNING SUMMARY — OPTIMAL ROUTES
+# ============================================================================
+planning_notes:
+  best_zero_wht_corridors:
+    - "UK -> any treaty partner: 0% dividends always (domestic law), 0% interest/royalties to most treaty partners"
+    - "Luxembourg -> Singapore: 0% on ALL payment types"
+    - "Singapore -> Georgia: 0% on ALL payment types"
+    - "Georgia -> Liechtenstein: 0% on ALL payment types"
+    - "Georgia -> Singapore: 0% on ALL payment types"
+    - "Georgia -> UAE: 0% on ALL payment types"
+    - "Georgia -> Malta: 0% on ALL payment types"
+    - "Malta -> all: 0% outbound (no domestic WHT on dividends/interest/royalties)"
+    - "Liechtenstein -> all: 0% outbound (no domestic WHT)"
+    - "HK -> all: 0% dividends/interest; 2.475-4.95% royalties (3% to most treaty partners)"
+    - "Cayman/BVI -> all: 0% outbound (no tax)"
+    - "UAE -> all: 0% outbound (WHT rate set at 0%)"
+    - "IOM -> all: 0% outbound (generally no WHT)"
+
+  problematic_corridors:
+    - "USA -> Singapore: 30% WHT — NO treaty exists"
+    - "USA -> Hong Kong: 30% WHT — NO treaty exists"
+    - "USA -> Cayman/BVI: 30% WHT — NO treaty exists"
+    - "USA -> UAE: 30% WHT — NO treaty exists"
+    - "USA -> Liechtenstein: 30% WHT — NO treaty exists"
+    - "USA -> Isle of Man: 30% WHT — NO treaty exists"
+    - "Switzerland -> Cayman/BVI: 35% WHT on dividends — NO treaty exists"
+    - "Netherlands -> Cayman/BVI: 25.8% conditional WHT on interest/royalties"
+    - "Ireland -> Cayman/BVI: 25%/20%/20% — NO treaty exists"
+    - "Georgia -> Cayman/BVI: 15% blacklist WHT rate"
+
+  eu_directive_benefits:
+    parent_subsidiary_directive: "Eliminates dividend WHT between EU parent/subsidiary with 10%+ holding held 2+ years. Applies to: Ireland, Luxembourg, Netherlands, Malta"
+    interest_royalties_directive: "Eliminates WHT on interest/royalties between associated EU companies. Applies to: Ireland, Luxembourg, Netherlands, Malta"
+    note: "EU directives override lower treaty rates and provide 0% for qualifying intra-EU payments"
+
+  key_observations:
+    - "UK is the cleanest source jurisdiction — 0% dividend WHT domestically, 0% interest/royalties to most treaty partners"
+    - "Luxembourg has 0% interest/royalties domestically — treaty rates only matter for dividends (15% portfolio)"
+    - "Malta has 0% WHT outbound on all categories — imputation system provides further refunds"
+    - "Switzerland's 35% statutory WHT on dividends makes treaty relief critical"
+    - "USA's 30% statutory rate and LOB provisions make treaty qualification essential"
+    - "Cayman/BVI are clean for outbound but face punitive inbound rates from most source countries"
+    - "Georgia has very favorable treaty rates with key jurisdictions (0% with LI, SG, UAE, MT)"
+    - "Singapore's lack of US treaty is a significant gap for US-SG structures"
+
+  disclaimer: |
+    These rates are compiled from publicly available sources as of March 2026.
+    Treaty rates are subject to:
+    - Beneficial ownership requirements
+    - Anti-avoidance provisions (LOB, PPT, MLI)
+    - Substance requirements in the recipient jurisdiction
+    - EU directive conditions (for EU members)
+    - Domestic anti-abuse rules
+    Always verify with qualified tax counsel before structuring transactions.
+
+  corrections: >
+    2026-03-26: Updated US-Georgia treaty rates (interest from 5% to 10%,
+    royalties from 5% to 0%).

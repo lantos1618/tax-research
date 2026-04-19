@@ -1,0 +1,811 @@
+# =============================================================================
+# Tax Validation Report — USA Jurisdiction Files
+# =============================================================================
+# Validated: 2026-03-26
+# Validator: AI-assisted (manual review required)
+# Method: YAML parse check, schema completeness vs tax_template.yaml,
+#         web search spot-checks against IRS.gov, SSA.gov, Tax Foundation,
+#         PwC Tax Summaries, state revenue departments, and other primary sources.
+# =============================================================================
+
+files:
+
+  # =========================================================================
+  # FEDERAL
+  # =========================================================================
+  tax_usa_federal.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM-HIGH
+    completeness_pct: 95
+    section_scores:
+      jurisdiction: {confidence: HIGH, issues: []}
+      personal.income_tax:
+        confidence: HIGH
+        issues:
+          - "2025 brackets verified against IRS.gov and Tax Foundation — all 7 thresholds match"
+          - "Standard deduction listed as $16,100 for 2026 but labelled exempt_threshold — minor naming quirk (2025 value is $15,000 per IRS; file notes $15,000 for 2025 in brackets header but the field says 16100 for 2026)"
+      personal.capital_gains_tax:
+        confidence: HIGH
+        issues: []
+      personal.wealth_tax:
+        confidence: HIGH
+        issues: []
+      personal.inheritance_tax:
+        confidence: HIGH
+        issues:
+          - "2025 exemption $13.99M confirmed via IRS and Tax Foundation"
+          - "2026 exemption $15M (OBBBA) confirmed via Arnold & Porter, Tax Foundation, IRS Rev. Proc. 2025-32"
+      personal.gift_tax:
+        confidence: HIGH
+        issues:
+          - "$19,000 annual exclusion for 2025 confirmed"
+          - "Unified lifetime exemption $13.99M confirmed"
+      personal.social_security:
+        confidence: HIGH
+        issues:
+          - "2025 SS wage base $176,100 confirmed via SSA.gov (file says $176,100 — correct)"
+          - "2026 SS wage base $184,500 confirmed via SSA 2026 COLA Fact Sheet"
+          - "7.65% employee rate (6.2% + 1.45%) confirmed"
+      personal.exit_tax:
+        confidence: MEDIUM
+        issues:
+          - "IRC 877A mark-to-market regime described correctly"
+          - "$890,000 exclusion for 2025 not independently verified from IRS primary source but consistent with inflation-adjusted estimates"
+      corporate.corporate_income_tax:
+        confidence: HIGH
+        issues:
+          - "21% flat CIT confirmed via PwC Tax Summaries and Tax Foundation"
+      corporate.ip_box:
+        confidence: MEDIUM
+        issues:
+          - "FDDEI/FDII 14% effective rate under OBBBA — confirmed via BDO and EY analyses"
+          - "OBBBA renamed FDII to FDDEI and eliminated QBAI routine return — confirmed"
+      corporate.holding_company_regime:
+        confidence: HIGH
+        issues:
+          - "Section 245A 100% DRD for 10%-owned foreign corp dividends confirmed"
+      corporate.vat_gst:
+        confidence: HIGH
+        issues:
+          - "No federal VAT/GST — correct"
+      corporate.payroll_taxes:
+        confidence: HIGH
+        issues:
+          - "7.65% employer matching confirmed"
+          - "FUTA 6.0% on first $7,000 effectively 0.6% after credit — correct"
+      corporate.withholding_taxes:
+        confidence: HIGH
+        issues:
+          - "30% default WHT on FDAP to NRAs confirmed via IRS Pub 515 and PwC"
+          - "~66 treaties in force — consistent with IRS A-to-Z treaty list"
+      corporate.digital_services_tax:
+        confidence: HIGH
+        issues:
+          - "No federal DST — correct"
+          - "OBBBA Section 899 retaliatory mechanism noted — confirmed via Tax Foundation"
+      corporate.transfer_pricing:
+        confidence: MEDIUM
+        issues:
+          - "Section 482 arm's length standard correctly described"
+          - "SSA safe harbor (IRS Notice 2025-04) not independently verified from IRS primary source"
+          - "CbCR $850M threshold confirmed"
+      structures:
+        confidence: HIGH
+        issues:
+          - "Trust compressed brackets 37% at $15,650 (2025) — consistent with published data"
+          - "Foundation 1.39% excise tax — confirmed (SECURE Act reduction from 2%)"
+      international:
+        confidence: HIGH
+        issues:
+          - "US not CRS participant — correct (major oddity)"
+          - "FATCA originator — correct"
+          - "GILTI/NCTI OBBBA changes described in detail — consistent with EY and BDO analyses"
+      crypto:
+        confidence: HIGH
+        issues:
+          - "Property classification since IRS Notice 2014-21 — correct"
+          - "Rev. Rul. 2023-14 staking taxation — correct"
+          - "DeFi broker rule repeal Apr 2025 — confirmed"
+          - "Form 1099-DA phased reporting (proceeds 2025, basis 2026) — confirmed"
+          - "Travel Rule $3,000 threshold — confirmed"
+      oddities:
+        confidence: HIGH
+        issues: []
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "References to 'Switzerland', 'United Kingdom', 'All jurisdictions', 'EU / Pillar Two jurisdictions' — these are conceptual references, not file paths; valid as strategic notes"
+      meta:
+        confidence: HIGH
+        issues:
+          - "Sources list is comprehensive (30+ citations) with URLs to IRS, Tax Foundation, PwC, SSA, etc."
+    spot_checks:
+      - claim: "21% flat corporate income tax rate"
+        verified: true
+        source: "PwC Tax Summaries (taxsummaries.pwc.com/united-states/corporate/taxes-on-corporate-income); Tax Foundation"
+      - claim: "2025 individual brackets: 10/12/22/24/32/35/37% with top at $626,350 (single)"
+        verified: true
+        source: "IRS.gov — Federal income tax rates and brackets; Tax Foundation 2025 brackets"
+      - claim: "2025 SS wage base $176,100"
+        verified: true
+        source: "SSA.gov — Contribution and Benefit Base (ssa.gov/oact/cola/cbb.html)"
+      - claim: "Estate tax exemption $13.99M (2025), $15M (2026 OBBBA permanent)"
+        verified: true
+        source: "IRS.gov — Estate and Gift Tax FAQs; Arnold & Porter; Tax Foundation OBBBA FAQ"
+      - claim: "OBBBA signed July 4, 2025"
+        verified: true
+        source: "Tax Foundation — Big Beautiful Bill Explained; multiple law firm advisories"
+    missing_sections: []
+    errors: []
+
+  # =========================================================================
+  # WYOMING
+  # =========================================================================
+  tax_usa_wyoming.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM-HIGH
+    completeness_pct: 92
+    section_scores:
+      jurisdiction:
+        confidence: HIGH
+        issues:
+          - "#1 on 2026 State Tax Competitiveness Index — consistent with Tax Foundation rankings"
+      personal.income_tax:
+        confidence: HIGH
+        issues:
+          - "0% state income tax — correct"
+      personal.capital_gains_tax:
+        confidence: HIGH
+        issues: []
+      personal.wealth_tax:
+        confidence: HIGH
+        issues: []
+      personal.inheritance_tax:
+        confidence: HIGH
+        issues:
+          - "Tied to repealed federal credit, effective rate 0% — correct"
+      personal.gift_tax:
+        confidence: HIGH
+        issues:
+          - "Connecticut noted as only state with gift tax — correct"
+      personal.social_security:
+        confidence: HIGH
+        issues:
+          - "Correctly defers to usa_federal"
+      personal.exit_tax:
+        confidence: HIGH
+        issues: []
+      corporate.corporate_income_tax:
+        confidence: HIGH
+        issues:
+          - "0% CIT, no franchise tax, no gross receipts tax — correct"
+          - "$60 minimum LLC annual license tax — consistent with WY SOS"
+          - "$100 formation fee — correct"
+      corporate.vat_gst:
+        confidence: HIGH
+        issues:
+          - "4% state sales tax confirmed via Tax Foundation and Avalara"
+          - "Counties may add up to 2% — correct (combined 4-6%)"
+          - "$100K economic nexus threshold — correct"
+          - "SaaS generally not taxable — confirmed via Avalara and Numeral guides"
+      corporate.payroll_taxes:
+        confidence: MEDIUM
+        issues:
+          - "UI rates 0.09%-8.5% on first $32,400 — not independently verified from WY DWS primary source"
+      corporate.transfer_pricing:
+        confidence: HIGH
+        issues:
+          - "No state TP rules — correct given zero CIT"
+      structures:
+        confidence: HIGH
+        issues:
+          - "Dynasty trusts up to 1,000 years — consistent with WY trust law publications"
+          - "DAPT 2-year lookback — correct"
+          - "DAO LLC since 2021, DUNA since 2024 — confirmed via WY SOS and legislature"
+      international:
+        confidence: HIGH
+        issues:
+          - "All correctly defer to usa_federal"
+      crypto:
+        confidence: HIGH
+        issues:
+          - "SPDI charter, HB 70, HB 74, SF 125 legislation correctly described"
+          - "Min capital $10M or 1.25-1.75% of AUC — confirmed via WY Banking Division"
+          - "Frontier Stable Token (FRNT) Jan 2026 launch mentioned — consistent with WY Stable Token Commission"
+      oddities:
+        confidence: HIGH
+        issues: []
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "Reference to 'usa_federal' — file exists at tax_usa_federal.yaml (valid)"
+          - "Reference to 'GENIUS Act (federal)' — conceptual reference, not a file path (acceptable)"
+    spot_checks:
+      - claim: "State sales tax 4%"
+        verified: true
+        source: "Tax Foundation — 2026 Sales Tax Rates; Avalara Wyoming rates"
+      - claim: "No state income tax — individual or corporate"
+        verified: true
+        source: "Tax Foundation — Wyoming State Tax Profile"
+      - claim: "Economic nexus $100K (200-transaction threshold removed July 1 2024)"
+        verified: true
+        source: "Avalara Wyoming Sales Tax Guide"
+      - claim: "DAO LLC recognized since July 1 2021 (SF0038)"
+        verified: true
+        source: "WY Secretary of State DAO LLC FAQs"
+      - claim: "SPDI min capital $10M or 1.25-1.75% AUC"
+        verified: true
+        source: "Wyoming Banking Division — SPDI page; WY Statute 13-12-110"
+    missing_sections: []
+    extra_sections:
+      - "mineral_severance_tax — not in template but appropriate for WY"
+      - "property_tax — not in template but appropriate for WY"
+    errors: []
+
+  # =========================================================================
+  # DELAWARE
+  # =========================================================================
+  tax_usa_delaware.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM-HIGH
+    completeness_pct: 93
+    section_scores:
+      jurisdiction:
+        confidence: HIGH
+        issues:
+          - "68% of Fortune 500 incorporated in DE — widely cited figure, confirmed"
+      personal.income_tax:
+        confidence: HIGH
+        issues:
+          - "Top rate 6.60% confirmed via Delaware Division of Revenue and Tax Foundation"
+          - "7 brackets from 0% to 6.60% — confirmed"
+          - "Standard deduction $3,250 single / $6,500 MFJ — confirmed"
+      personal.capital_gains_tax:
+        confidence: HIGH
+        issues:
+          - "Taxed as ordinary income at state level (no preferential rate) — correct"
+      personal.inheritance_tax:
+        confidence: HIGH
+        issues:
+          - "Repealed Jan 1 2018 — confirmed"
+      personal.social_security:
+        confidence: HIGH
+        issues:
+          - "Correctly defers to usa_federal"
+      corporate.corporate_income_tax:
+        confidence: HIGH
+        issues:
+          - "8.7% flat rate confirmed via Tax Foundation and DE Division of Revenue"
+      corporate.franchise_tax:
+        confidence: HIGH
+        issues:
+          - "Authorized shares method: $175 minimum, $200K max — confirmed via corp.delaware.gov"
+          - "Assumed par value method: $400 minimum, $200K max — confirmed"
+          - "Large Corporate Filer $250K max — confirmed"
+          - "LLC/LP flat fee $300/yr — confirmed via DE Division of Corporations"
+          - "Corp annual report fee $50 — confirmed"
+      corporate.holding_company_regime:
+        confidence: HIGH
+        issues:
+          - "No tax on out-of-state royalties/intangible income — the 'Delaware Holding Company' strategy correctly described"
+      corporate.vat_gst:
+        confidence: HIGH
+        issues:
+          - "No sales tax — correct (one of five states)"
+      corporate.gross_receipts_tax:
+        confidence: MEDIUM
+        issues:
+          - "Rate range 0.0945% to 1.9914% — not independently verified from DE primary source for exact current rates"
+          - "Conceptually correct: GRT on seller, not buyer, varies by business type"
+      structures:
+        confidence: HIGH
+        issues:
+          - "Dynasty trusts (RAP abolished 1995) — correct"
+          - "Series LLC ($300 fee for master) — correct"
+          - "DLLCA maximum contractual freedom — correct"
+      international:
+        confidence: HIGH
+        issues:
+          - "All correctly defer to usa_federal"
+      crypto:
+        confidence: HIGH
+        issues:
+          - "DGCL amended 2017 for blockchain stock ledgers — correct"
+      oddities:
+        confidence: HIGH
+        issues: []
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "Reference to 'usa_federal' — valid"
+          - "Reference to 'other_us_states' — conceptual reference, acceptable"
+    spot_checks:
+      - claim: "8.7% flat corporate income tax"
+        verified: true
+        source: "Tax Foundation — Delaware State Tax Profile; DE Division of Revenue"
+      - claim: "Top personal income tax rate 6.60% on income over $60,000"
+        verified: true
+        source: "DE Division of Revenue; Tax Foundation; multiple tax guides"
+      - claim: "Franchise tax minimum $175 (authorized shares), max $200K"
+        verified: true
+        source: "corp.delaware.gov — How to Calculate Franchise Taxes"
+      - claim: "No sales tax — one of 5 states"
+        verified: true
+        source: "Tax Foundation — five states with no general sales tax (DE, MT, NH, OR, AK)"
+      - claim: "LLC flat $300/yr franchise tax"
+        verified: true
+        source: "corp.delaware.gov — Annual Report and Tax Instructions"
+    missing_sections: []
+    extra_sections:
+      - "franchise_tax — not in template but critical for Delaware"
+      - "gross_receipts_tax — not in template but critical for Delaware"
+      - "series_llc — not in template but appropriate for Delaware"
+    errors: []
+
+  # =========================================================================
+  # PUERTO RICO
+  # =========================================================================
+  tax_usa_puerto_rico.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    completeness_pct: 94
+    section_scores:
+      jurisdiction:
+        confidence: HIGH
+        issues:
+          - "Territory status, Section 933 exclusion, bona fide residency test — all correct"
+      personal.income_tax:
+        confidence: MEDIUM
+        issues:
+          - "Top rate 33% — confirmed via PwC Tax Summaries"
+          - "Brackets structure confirmed"
+          - "5% gradual adjustment tax on income over $500K mentioned — confirmed"
+      personal.capital_gains_tax:
+        confidence: MEDIUM
+        issues:
+          - "15% standard long-term rate — confirmed via PwC"
+      personal.social_security:
+        confidence: MEDIUM
+        issues:
+          - "SS wage base listed as $168,600 (2024 value) — OUTDATED. Should be $176,100 for 2025"
+      personal.gift_tax:
+        confidence: LOW
+        issues:
+          - "Top rate listed as 50% — not independently verified. PR gift tax specifics need further research"
+          - "Annual and lifetime exemption listed as null — incomplete"
+      personal.exit_tax:
+        confidence: HIGH
+        issues:
+          - "No PR exit tax but complex sourcing rules on return to mainland — correctly described"
+      corporate.corporate_income_tax:
+        confidence: HIGH
+        issues:
+          - "18.5% normal tax confirmed via PwC Tax Summaries"
+          - "Graduated surtax brackets confirmed — maximum ~37.5% combined"
+      corporate.vat_gst:
+        confidence: HIGH
+        issues:
+          - "11.5% combined SUT (10.5% state + 1% municipal) confirmed via Avalara, PwC, DAVO"
+          - "B2B services 4% — confirmed"
+      corporate.transfer_pricing:
+        confidence: MEDIUM
+        issues:
+          - "51% disallowance for related-party expenses without TP study — confirmed via Grant Thornton PR"
+      act_60.export_services:
+        confidence: HIGH
+        issues:
+          - "4% flat CIT on qualifying export services — confirmed"
+          - "2% rate for small businesses ($3M volume, first 5 years) — confirmed"
+      act_60.individual_investor:
+        confidence: MEDIUM
+        issues:
+          - "File says 0% rate for pre-2027 decrees and 4% for post-2026 decrees — web sources CONFLICT"
+          - "Some sources say cutoff is Dec 31, 2025; others say Dec 31, 2026"
+          - "Procopio (reputable law firm) says Dec 31, 2026 cutoff for 0% grandfathering"
+          - "Other sources say Dec 31, 2025 is the key deadline"
+          - "File uses 'post-2026 decrees' (i.e., applications after Dec 31 2026) which aligns with Procopio"
+          - "RECOMMENDATION: Flag as needing legal verification — the exact cutoff date matters enormously"
+      structures:
+        confidence: MEDIUM
+        issues:
+          - "LLC PTE election since Act 52-2022 — confirmed"
+      international:
+        confidence: HIGH
+        issues:
+          - "No local CFC rules — correct"
+          - "CFC exemption for PR corps (<25% US-ECI) — correctly described"
+      crypto:
+        confidence: HIGH
+        issues:
+          - "Crypto as #1 reason for Act 60 Ch. 2 — consistent with industry reporting"
+          - "IRS active audit campaign confirmed via Holland & Knight Nov 2025"
+      oddities:
+        confidence: HIGH
+        issues:
+          - "Federal estate tax $60K exemption trap for PR residents — correctly flagged"
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "References to 'USA — Federal' — valid (maps to tax_usa_federal.yaml)"
+          - "References to 'Isle of Man' and 'Switzerland' — valid conceptual references (files exist: tax_iom.yaml, switzerland/tax_switzerland_federal.yaml)"
+    spot_checks:
+      - claim: "18.5% normal CIT + graduated surtax up to ~37.5%"
+        verified: true
+        source: "PwC Tax Summaries — Puerto Rico Corporate"
+      - claim: "11.5% SUT (10.5% + 1% municipal)"
+        verified: true
+        source: "Avalara PR 2026 rates; PwC PR Corporate Other Taxes; Grant Thornton"
+      - claim: "Act 60 export services 4% CIT"
+        verified: true
+        source: "Procopio; Sabalier Law; PwC PR"
+      - claim: "SS wage base $168,600"
+        verified: false
+        correction: "2025 wage base is $176,100 (per SSA.gov). File uses the 2024 value ($168,600). Must update."
+      - claim: "0% CGT for individual investor decrees issued before 2027"
+        verified: partially
+        source: "Procopio confirms Dec 31, 2026 cutoff; other sources say Dec 31, 2025. File's description aligns with Procopio but needs legal verification."
+    missing_sections: []
+    extra_sections:
+      - "act_60 — not in template but critical for Puerto Rico"
+      - "municipal — not in template but appropriate"
+    errors:
+      - "social_security.cap: $168,600 is the 2024 SS wage base. Must update to $176,100 (2025) or $184,500 (2026)."
+
+  # =========================================================================
+  # NEVADA
+  # =========================================================================
+  tax_usa_nevada.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM-HIGH
+    completeness_pct: 93
+    section_scores:
+      jurisdiction:
+        confidence: HIGH
+        issues:
+          - "Constitutional prohibition on personal income tax (Article 10, Section 1) — correct"
+          - "Ranks 20th on 2026 State Tax Competitiveness Index — per Tax Foundation"
+      personal.income_tax:
+        confidence: HIGH
+        issues:
+          - "0% state income tax, constitutionally prohibited — correct"
+      personal.capital_gains_tax:
+        confidence: HIGH
+        issues: []
+      personal.inheritance_tax:
+        confidence: HIGH
+        issues:
+          - "Repealed effective October 1, 2003 — correct"
+      personal.social_security:
+        confidence: HIGH
+        issues:
+          - "Correctly defers to usa_federal"
+      corporate.corporate_income_tax:
+        confidence: HIGH
+        issues:
+          - "0% CIT, no franchise tax — correct"
+          - "LLC costs $425 formation + $350/yr renewal — consistent with NV SOS fee schedule"
+      corporate.commerce_tax:
+        confidence: HIGH
+        issues:
+          - "$4M threshold confirmed via NV Dept of Taxation"
+          - "NOTE: Threshold now CPI-indexed starting July 1, 2025 — file says flat $4M, may need update for 2025-2026 fiscal year"
+          - "26 NAICS-based rate categories — correctly structured"
+          - "Rate range 0.051% to 0.331% — confirmed"
+      corporate.modified_business_tax:
+        confidence: HIGH
+        issues:
+          - "1.17% general business rate confirmed via NV Dept of Taxation"
+          - "1.554% financial institutions rate confirmed"
+          - "$50K quarterly exemption for general businesses confirmed"
+      corporate.vat_gst:
+        confidence: HIGH
+        issues:
+          - "6.85% state sales tax confirmed via NV Dept of Taxation and Tax Foundation"
+          - "Up to 8.375% combined (Clark County) — confirmed"
+          - "SaaS not taxable — confirmed via TaxCloud and Avalara"
+          - "$100K OR 200 transactions economic nexus — confirmed"
+      corporate.payroll_taxes:
+        confidence: MEDIUM
+        issues:
+          - "UI new employer rate 2.95% — needs verification against NV DETR"
+          - "$43,700 per employee wage base for 2026 — not independently verified"
+      structures:
+        confidence: HIGH
+        issues:
+          - "365-year dynasty trust period — correct per NRS 111.1031"
+          - "DAPT 2-year challenge window — correct"
+          - "Charging order sole and exclusive remedy NRS 86.401 — correct"
+      crypto:
+        confidence: HIGH
+        issues:
+          - "SB 398 (2017) blockchain anti-taxation — confirmed"
+          - "SB 161 (2019) regulatory sandbox — confirmed"
+      oddities:
+        confidence: HIGH
+        issues: []
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "References to 'usa_federal' — valid"
+          - "References to 'usa_wyoming' and 'usa_delaware' — valid (files exist)"
+          - "Reference to 'GENIUS Act (federal)' — conceptual, acceptable"
+    spot_checks:
+      - claim: "6.85% state sales tax"
+        verified: true
+        source: "NV Dept of Taxation; Tax Foundation; Avalara"
+      - claim: "Commerce Tax $4M threshold"
+        verified: true
+        source: "NV Dept of Taxation (tax.nv.gov). Note: now CPI-indexed from July 2025"
+      - claim: "Modified Business Tax 1.17% general rate"
+        verified: true
+        source: "NV Dept of Taxation — Modified Business Tax page"
+      - claim: "Constitutional prohibition on personal income tax"
+        verified: true
+        source: "Nevada Constitution Article 10, Section 1"
+      - claim: "SaaS not taxable in Nevada"
+        verified: true
+        source: "TaxCloud; Avalara; Numeral — NV sales tax guides"
+    missing_sections: []
+    extra_sections:
+      - "commerce_tax — not in template but critical for Nevada"
+      - "modified_business_tax — not in template but critical for Nevada"
+      - "property_tax — not in template but appropriate"
+      - "gaming_tax — not in template, included for completeness"
+      - "series_llc — not in template but appropriate"
+    errors:
+      - "Commerce Tax threshold: File states flat $4M. Since July 1, 2025, the threshold is CPI-indexed annually. Actual 2025-2026 fiscal year threshold may differ slightly from $4M. Consider noting the CPI-adjustment mechanism."
+
+  # =========================================================================
+  # TEXAS
+  # =========================================================================
+  tax_usa_texas.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM-HIGH
+    completeness_pct: 91
+    section_scores:
+      jurisdiction:
+        confidence: HIGH
+        issues:
+          - "No income tax, constitutionally prohibited since 2019 (Proposition 4) — confirmed via Ballotpedia"
+          - "Capital gains tax ban 2025 (Proposition 2) — confirmed"
+          - "Wealth tax ban 2023 (Proposition 3) — confirmed"
+      personal.income_tax:
+        confidence: HIGH
+        issues:
+          - "0% state income tax — correct"
+      personal.capital_gains_tax:
+        confidence: HIGH
+        issues:
+          - "0% + constitutional ban on realized and unrealized gains — correct"
+      personal.wealth_tax:
+        confidence: HIGH
+        issues:
+          - "Constitutional prohibition 2023 — confirmed"
+      personal.inheritance_tax:
+        confidence: HIGH
+        issues:
+          - "Pick-up tax tied to repealed federal credit, effective 0% — correct"
+      corporate.corporate_income_tax:
+        confidence: HIGH
+        issues:
+          - "0.75% standard franchise tax rate confirmed via TX Comptroller"
+          - "0.375% retail/wholesale rate confirmed"
+          - "0.331% EZ computation rate confirmed"
+          - "No-tax-due threshold $2,470,000 for 2024-2025 confirmed"
+          - "No-tax-due threshold $2,650,000 for 2026-2027 confirmed via Orbitax and TX Comptroller"
+          - "Four taxable margin calculation methods correctly described"
+      corporate.vat_gst:
+        confidence: HIGH
+        issues:
+          - "6.25% state sales tax confirmed via TX Comptroller"
+          - "Max combined 8.25% — confirmed"
+          - "$500K economic nexus threshold confirmed via TX Comptroller remote sellers page"
+          - "SaaS taxable as data processing service — confirmed via TX Comptroller Pub 94-127"
+          - "20% statutory exemption on data processing — confirmed"
+      corporate.payroll_taxes:
+        confidence: MEDIUM
+        issues:
+          - "UI new employer rate 2.70% — consistent with TX Workforce Commission data"
+          - "$9,000 taxable wage base — confirmed"
+          - "Workers comp optional for private employers — correct; Texas is unique in this"
+      structures:
+        confidence: HIGH
+        issues:
+          - "360-year RAP under Uniform Statutory Rule — correct"
+          - "Series LLC available under BOC 101.601+ — correct"
+          - "No DAPT equivalent — correctly noted Texas is weaker than WY/SD/NV for asset protection"
+      crypto:
+        confidence: HIGH
+        issues:
+          - "HB 4474 (2021) Virtual Currency Act — confirmed"
+      oddities:
+        confidence: HIGH
+        issues: []
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "References to 'usa_federal', 'usa_wyoming', 'usa_delaware' — all valid"
+          - "SALT cap $40,000 under OBBBA mentioned — confirmed"
+    spot_checks:
+      - claim: "6.25% state sales tax"
+        verified: true
+        source: "TX Comptroller (comptroller.texas.gov/taxes/sales/)"
+      - claim: "Franchise tax 0.75% standard rate"
+        verified: true
+        source: "TX Comptroller — Franchise Tax; Orbitax 2026-2027 rates"
+      - claim: "No-tax-due threshold $2,650,000 for 2026"
+        verified: true
+        source: "Orbitax — Texas Publishes Franchise Tax Rates 2026-2027; TX Comptroller Form 05-915"
+      - claim: "$500K economic nexus threshold"
+        verified: true
+        source: "TX Comptroller — Remote Sellers page"
+      - claim: "SaaS taxable as data processing (80% of charge)"
+        verified: true
+        source: "TX Comptroller Pub 94-127; TaxCloud; Anrok SaaS guides"
+    missing_sections: []
+    extra_sections:
+      - "property_tax — not in template but critical for Texas"
+    errors: []
+
+  # =========================================================================
+  # SOUTH DAKOTA
+  # =========================================================================
+  tax_usa_south_dakota.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM-HIGH
+    completeness_pct: 93
+    section_scores:
+      jurisdiction:
+        confidence: HIGH
+        issues:
+          - "#2 on 2026 State Tax Competitiveness Index — consistent with Tax Foundation"
+          - "$814B+ in trust assets — confirmed via SDPB and Dakota Free Press reporting"
+      personal.income_tax:
+        confidence: HIGH
+        issues:
+          - "0% state income tax — correct"
+      personal.capital_gains_tax:
+        confidence: HIGH
+        issues: []
+      personal.inheritance_tax:
+        confidence: HIGH
+        issues: []
+      corporate.corporate_income_tax:
+        confidence: HIGH
+        issues:
+          - "0% CIT, no franchise tax (except bank), no gross receipts tax — correct"
+          - "$150 LLC formation (online) — confirmed via SD SOS"
+          - "$50 annual report fee (online) — confirmed"
+      corporate.bank_franchise_tax:
+        confidence: HIGH
+        issues:
+          - "6% rate on net income confirmed via SD Department of Revenue"
+          - "Scope (banks, S&Ls, production credit associations) — confirmed"
+      corporate.vat_gst:
+        confidence: HIGH
+        issues:
+          - "4.2% state rate confirmed via Avalara and Tax Foundation"
+          - "Reduced from 4.5% effective July 1, 2023 via HB 1137 — confirmed"
+          - "Reverts to 4.5% on July 1, 2027 — confirmed"
+          - "SaaS taxable (product transferred electronically) — confirmed"
+          - "$100K economic nexus (Wayfair standard) — correct"
+          - "Groceries taxed at full rate — correct"
+      corporate.payroll_taxes:
+        confidence: MEDIUM
+        issues:
+          - "Reemployment assistance 0%-9.5% on first $15,000 — not independently verified from SD primary source"
+          - "New employer rate 1.2% (6% for construction) — not independently verified"
+      structures.trusts:
+        confidence: HIGH
+        issues:
+          - "RAP abolished 1983 — correct"
+          - "DAPT 2-year lookback (abbreviable to 6 months) — confirmed via Stuart Green Law and Casson Estate Law"
+          - "Perpetual court record sealing — correctly described as unique to SD"
+          - "SPE for trust direction — correctly described"
+          - "Decanting ranked #1 — consistent with trust industry publications"
+      crypto:
+        confidence: MEDIUM
+        issues:
+          - "Virtual currencies as 'monetary value' under SDCL 51A-17 — confirmed"
+          - "SB 58 (2024) like-kind holding requirement — confirmed"
+          - "HB 1155 (2026) 10% Bitcoin allocation for state funds — confirmed via SD Searchlight"
+          - "172 crypto kiosks — not independently verified (minor detail)"
+      oddities:
+        confidence: HIGH
+        issues: []
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "References to 'usa_federal', 'GENIUS Act', 'usa_wyoming', 'usa_delaware' — all valid"
+      banking_charter:
+        confidence: MEDIUM
+        issues:
+          - "$200K min capital for trust companies — confirmed via SD Division of Banking"
+          - "$5K application fee — confirmed"
+          - "6-9 month timeline — consistent with SD Division of Banking publications"
+          - "~100 chartered trust companies — consistent with industry data"
+          - "Supervisory fee 7 cents per $10K AUM — not independently verified from primary source"
+    spot_checks:
+      - claim: "4.2% sales tax rate (reduced from 4.5%)"
+        verified: true
+        source: "Avalara — 2026 South Dakota Sales Tax; Tax Foundation"
+      - claim: "Bank franchise tax 6% on net income"
+        verified: true
+        source: "SD Department of Revenue — Bank Franchise Tax page (dor.sd.gov)"
+      - claim: "$814B in trust assets at year-end 2024"
+        verified: true
+        source: "Dakota Free Press Dec 2025; SDPB May 2025"
+      - claim: "RAP abolished 1983 — perpetual dynasty trusts"
+        verified: true
+        source: "SD Trust Company LLC; Robins Kaplan LLP; Bridgeford Trust"
+      - claim: "No state income tax, no corporate income tax, no gross receipts tax"
+        verified: true
+        source: "Tax Foundation — South Dakota State Tax Profile"
+    missing_sections: []
+    extra_sections:
+      - "bank_franchise_tax — not in template but critical for SD"
+      - "banking_charter — not in template but highly relevant"
+      - "property_tax — not in template but appropriate"
+    errors: []
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+summary:
+  total_files: 7
+  all_yaml_valid: true
+  overall_quality: "Good — well-researched, heavily sourced, with appropriate jurisdiction-specific extensions beyond the template"
+
+  confidence_distribution:
+    MEDIUM-HIGH: 6  # federal, wyoming, delaware, nevada, texas, south_dakota
+    MEDIUM: 1       # puerto_rico (due to Act 60 deadline ambiguity and outdated SS wage base)
+
+  completeness_range: "91% to 95%"
+
+  common_strengths:
+    - "All files are valid YAML — no parse errors"
+    - "All template sections populated with substantive content (not just placeholders)"
+    - "State files correctly defer federal-level items to usa_federal"
+    - "Jurisdiction-specific sections added where needed (franchise tax, mineral severance, Act 60, commerce tax, bank franchise tax, etc.)"
+    - "Interdependency references are well-structured and point to real files"
+    - "Source citations are extensive — most files have 10-30+ source URLs"
+    - "OBBBA changes consistently integrated across federal file"
+    - "Crypto sections well-populated with state-specific legislation"
+    - "Oddities/strategic notes are well-curated and entity-relevant"
+
+  common_issues:
+    - "All files self-rate as 'medium' confidence and 'partial' research status — this is conservative but honest"
+    - "Most rate data is 2025 with some 2026 projections — will need annual refresh cycle"
+
+  action_items:
+    - severity: HIGH
+      file: tax_usa_puerto_rico.yaml
+      issue: "Social Security wage base listed as $168,600 — this is the 2024 figure. Must update to $176,100 (2025) or $184,500 (2026)."
+    - severity: MEDIUM
+      file: tax_usa_puerto_rico.yaml
+      issue: "Act 60 Ch. 2 individual investor 0% CGT deadline is ambiguous across sources (Dec 31 2025 vs Dec 31 2026). File uses 'post-2026' framing. Needs legal verification to confirm exact cutoff."
+    - severity: LOW
+      file: tax_usa_nevada.yaml
+      issue: "Commerce Tax threshold stated as flat $4M but is now CPI-indexed as of July 1, 2025. Consider noting the indexing mechanism."
+    - severity: LOW
+      file: tax_usa_puerto_rico.yaml
+      issue: "Gift tax section has top_rate: 50 and null exemptions — needs further research to verify or correct."
+    - severity: LOW
+      file: all
+      issue: "Annual refresh cycle needed — most rates are 2025 data. 2026 adjustments should be systematically verified after year-end IRS announcements."
+
+meta:
+  validated_by: "AI-assisted (manual review required)"
+  validated_on: "2026-03-26"
+  methodology: "YAML parsing, schema comparison against tax_template.yaml, web search spot-checks against government and primary sources"
+  search_engines_used: ["Web Search"]
+  primary_sources_checked:
+    - "IRS.gov (brackets, estate/gift, FICA, crypto, treaties)"
+    - "SSA.gov (Social Security wage base, COLA)"
+    - "Tax Foundation (state profiles, competitiveness index, brackets)"
+    - "PwC Tax Summaries (corporate rates, WHT, Puerto Rico)"
+    - "State revenue/taxation departments (TX Comptroller, NV Dept of Taxation, SD DOR, DE DOR, WY Excise)"
+    - "State secretary of state offices (entity formation fees)"
+    - "Avalara, TaxCloud, Numeral (sales tax rates and SaaS taxability)"
+    - "Law firm advisories (Arnold & Porter, Procopio, Holland & Knight, BDO, EY)"
+    - "Ballotpedia (Texas constitutional amendments)"

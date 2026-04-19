@@ -1,0 +1,470 @@
+# =============================================================================
+# Tax Reference — Georgia (Country)
+# =============================================================================
+# Rates are percentages unless noted. Thresholds in local currency + USD equiv.
+# =============================================================================
+
+jurisdiction:
+  name: "Georgia"
+  iso: "GE"
+  type: country
+  parent: ""
+  currency: "GEL (Georgian Lari)"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31
+  residency_rule: >
+    183-day physical presence in any 12-month period. Also: centre of vital interests,
+    Georgian state officials posted abroad. High-net-worth individuals (assets ≥ USD 500k
+    in Georgia or income ≥ USD 72k/yr for 3 consecutive years) may obtain residency
+    without 183-day presence.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "territorial for individuals on foreign-source income; worldwide on Georgian-source income"
+  notes: >
+    Georgia operates a hybrid system. Resident individuals are taxed on worldwide
+    Georgian-source income but foreign-source income is exempt (territorial).
+    Companies follow the Estonian-style CIT — tax only on distribution, not on retained
+    earnings. One of the easiest jurisdictions globally for incorporation (1 day, no
+    minimum capital, 100% foreign ownership allowed).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 20
+    brackets:
+      - { from: 0, to: null, rate: 20 }   # flat rate, no brackets
+    exempt_threshold: null                  # no personal allowance / zero band
+    special_regimes:
+      - name: "Micro Business Status"
+        rate: 0
+        conditions: "Turnover ≤ GEL 30,000/yr (~USD 11,000); no employees; individual only"
+      - name: "Small Business Status (Individual Entrepreneur)"
+        rate: 1
+        conditions: "Turnover ≤ GEL 500,000/yr (~USD 180,000); 3% on amount exceeding threshold"
+      - name: "International Company Employee"
+        rate: 5
+        conditions: "Employees of companies holding International Company Status (IT/Maritime)"
+    notes: >
+      Flat 20% on Georgian-source income for individuals. Foreign-source income
+      of resident individuals is exempt. The 1% small business regime is extremely
+      popular with freelancers and digital nomads.
+
+  capital_gains_tax:
+    short_term_rate: 20                     # taxed as ordinary income
+    long_term_rate: 20                      # no separate long-term rate
+    holding_period_months: null             # no distinction
+    crypto_treatment: "exempt"              # crypto gains not considered Georgian-source income for individuals
+    real_estate: >
+      Sale of residential property owned ≥ 2 years is exempt. Otherwise 20% on gain.
+      Non-residents pay 20% WHT on Georgian real estate gains.
+    exemptions:
+      - "Primary residence held ≥ 2 years"
+      - "Crypto asset gains for individuals (not Georgian-source)"
+    loss_offset: "Losses can offset gains within the same category; limited carry-forward"
+    notes: >
+      Crypto capital gains for individuals are fully exempt — crypto supply/exchange
+      income does not qualify as Georgian-source income. This makes Georgia one of
+      the most attractive jurisdictions globally for individual crypto investors.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Georgia does not impose any wealth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: "Georgia does not impose inheritance tax."
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "Georgia does not impose gift tax."
+
+  social_security:
+    employee_rate: 2                        # mandatory funded pension scheme
+    self_employed_rate: null                 # voluntary for self-employed
+    cap: null                               # no cap on employee contributions
+    notes: >
+      Mandatory funded pension scheme (FPS) since 2018: 2% employee + 2% employer +
+      2% government (on earnings up to GEL 24,000/yr; 1% govt on GEL 24k–60k).
+      Mandatory for employees born after Aug 6, 1978. Voluntary for older employees
+      and self-employed. No other social security contributions.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "Georgia does not impose an exit tax on departing residents."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 15
+    effective_rate_range: "0–15%"
+    small_business_rate: null               # small business is individual entrepreneur regime, not corporate
+    brackets: []                            # flat rate
+    notes: >
+      Estonian-style CIT since Jan 1, 2017. Tax is levied only on distributed profits
+      (dividends), non-business expenses, gratuitous transfers, and representation
+      costs exceeding 1% of revenue. Retained/reinvested profits: 0%. Rate: 15% on
+      distribution (gross-up: 15/85 = ~17.65% effective on net distribution).
+      Banks, credit unions, microfinance orgs: 20% from Jan 1, 2023.
+      Virtual Zone IT companies: 0% on foreign-sourced IT income.
+      International Company Status (IT/Maritime): 5% CIT on distribution.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      No formal IP box regime, but the Virtual Zone IT company status and
+      International Company Status effectively function as IP/tech incentives
+      with 0% and 5% CIT respectively on qualifying foreign-sourced income.
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal participation exemption or holding company regime. However,
+      the Estonian-style CIT (no tax on retained earnings) and 0% dividend WHT
+      under some treaty networks make Georgia viable for certain holding structures.
+
+  vat_gst:
+    standard_rate: 18
+    reduced_rates:
+      - { category: "Financial services", rate: 0, type: "exempt" }
+      - { category: "Medical/healthcare", rate: 0, type: "exempt" }
+      - { category: "Education", rate: 0, type: "exempt" }
+      - { category: "Exports", rate: 0, type: "zero-rated" }
+      - { category: "Crypto asset transactions", rate: 0, type: "exempt" }
+    registration_threshold: "GEL 100,000 (~USD 36,000) turnover in 12 consecutive months"
+    digital_services: >
+      Digital services supplied by non-residents to Georgian consumers are subject
+      to reverse-charge VAT at 18%. Virtual Zone IT companies exporting IT services
+      are zero-rated (treated as exports).
+    notes: >
+      18% flat VAT. Threshold for mandatory registration: GEL 100,000 in any
+      consecutive 12-month period. Voluntary registration available below threshold.
+
+  payroll_taxes:
+    employer_rate: 2                        # pension contribution only
+    notes: >
+      2% employer pension contribution (FPS). No other employer-side payroll taxes.
+      Total employer cost beyond gross salary is minimal by European standards.
+
+  withholding_taxes:
+    dividends: 5
+    interest: 5
+    royalties: 5
+    treaty_rates: >
+      58 double taxation treaties in force. Treaty rates commonly reduce WHT to
+      0–5% on dividends, 0–5% on interest, 0–5% on royalties. Key treaties:
+      all EU members, UK, US (limited), UAE, China, Hong Kong, Japan, South Korea,
+      Turkey, Qatar, India, most former CIS states.
+    notes: >
+      Domestic WHT: 5% dividends, 5% interest (15% if paid to offshore jurisdiction),
+      5% royalties to non-residents. Free Industrial Zone entities: 0% dividend WHT.
+      Virtual Zone IT companies: 5% on dividends distributed to individuals.
+      International Company Status: 0% dividend WHT.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Georgia does not impose a separate digital services tax."
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Arm's length principle applies for transactions with related foreign entities.
+      Country-by-Country reporting mandatory from Jan 1, 2025 for MNE groups with
+      consolidated revenue ≥ EUR 750M. Preference for local tested parties; high
+      burden of proof for foreign tested parties. TP documentation requirements
+      are less onerous than OECD-standard jurisdictions but tightening.
+
+# ---------------------------------------------------------------------------
+# SPECIAL REGIMES
+# ---------------------------------------------------------------------------
+# (Not in template but critical for Georgia — added as extension)
+
+special_regimes:
+  virtual_zone_it:
+    name: "Virtual Zone IT Company"
+    cit_rate: 0                             # on foreign-sourced IT income
+    vat: "zero-rated on exports"
+    dividend_wht: 5                         # to individual shareholders
+    eligible_activities:
+      - "Software development and publishing"
+      - "IT consulting"
+      - "System administration"
+      - "Research and development of IT systems"
+    requirements: >
+      Must be engaged in IT activities (development, support, implementation of
+      IT systems/software). Income must be from non-resident clients for services
+      delivered from Georgia. Application is free, processed online in ~10 business days.
+    notes: >
+      The most popular regime for IT freelancers and small tech companies.
+      0% CIT on foreign-sourced IT income. Domestic clients taxed at standard 15%.
+
+  international_company_status:
+    name: "International Company Status (IT/Maritime)"
+    cit_rate: 5                             # on distributed profits
+    pit_rate_employees: 5
+    dividend_wht: 0
+    property_tax: "exempt (except land)"
+    eligible_activities:
+      - "Software development and publishing"
+      - "IT consulting and system administration"
+      - "Maritime: voyage planning, fuel logistics, port coordination, vessel maintenance"
+    requirements: >
+      ≥ 98% of annual revenue from qualifying IT or Maritime sectors. Must perform
+      operations from within Georgia with local qualified personnel. Meaningful
+      local substance required.
+    notes: >
+      Introduced as an upgrade path from Virtual Zone for companies with real
+      Georgian operations. 5% CIT + 5% PIT on salaries + 0% dividend WHT is
+      very competitive for scaling IT businesses.
+
+  free_industrial_zones:
+    name: "Free Industrial Zones (FIZ)"
+    cit_rate: 0
+    dividend_tax: 0
+    property_tax: 0
+    import_tax: 0
+    vat: 0
+    notes: >
+      FIZ entities enjoy 0% on CIT, dividends, property, imports, and VAT on
+      eligible activities within the zone. WHT on payments to foreign shareholders
+      may still apply. Currently operational FIZs exist in Poti and Kutaisi.
+
+  micro_business:
+    name: "Micro Business Status"
+    rate: 0
+    threshold: "GEL 30,000/yr (~USD 11,000)"
+    conditions: "Individual only, no employees, no VAT registration"
+    notes: "True zero-tax regime for very small individual businesses."
+
+  small_business:
+    name: "Small Business Status (Individual Entrepreneur)"
+    rate: 1
+    threshold: "GEL 500,000/yr (~USD 180,000)"
+    excess_rate: 3
+    conditions: >
+      Must register as Individual Entrepreneur. 1% on turnover up to GEL 500k;
+      3% on excess. Agritourism threshold: GEL 700k. Status revoked if threshold
+      exceeded for 2 consecutive years. Construction services to Georgian entities
+      excluded from 2025 (taxed at 20% instead).
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: ""
+    notes: >
+      Georgian law does not formally recognize common-law trusts. Foreign trusts
+      may hold Georgian assets but there is no specific trust taxation framework.
+
+  foundations:
+    recognized: true
+    taxation: "Standard CIT rules apply"
+    notes: >
+      Non-commercial legal entities (NCLEs, similar to foundations) exist under
+      Georgian law. Subject to standard CIT on commercial income. Grant income
+      and donations generally exempt.
+
+  llc_equivalents:
+    name: "LLC (Ltd / შპს / shps)"
+    pass_through_available: false
+    notes: >
+      The Georgian LLC (შპს) is the most common business form. No minimum share
+      capital. 100% foreign ownership allowed. Incorporation in 1 day at the
+      Public Service Hall or House of Justice. No pass-through taxation —
+      all LLCs subject to Estonian-style CIT (15% on distribution only).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 58
+  crs_participating: true                   # joined CRS, first exchanges from 2025
+  fatca_iga: "Model 1"                      # signed July 10, 2015
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: "Georgia does not have CFC rules."
+  permanent_establishment:
+    definition: >
+      Standard PE definition: fixed place of business, dependent agent, construction
+      site > 6/12 months (varies by treaty). Georgian tax code broadly follows
+      OECD model.
+    digital_pe: false
+    notes: "No digital PE concept. PE risk is low for remote service providers."
+  substance_requirements: >
+    Minimal by European standards. Main requirements: local registered address,
+    local director or representative (can be foreign national), basic local
+    presence. Virtual Zone IT companies have very light substance requirements
+    (online application, no office requirement). International Company Status
+    requires meaningful local operations and qualified local personnel.
+    No formal economic substance legislation comparable to EU/OECD standards.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "legal, largely unregulated"
+  mining_taxation: >
+    Not specifically addressed. Individual mining income likely exempt as
+    foreign-source / non-Georgian-source. Corporate mining subject to standard
+    CIT (15% on distribution). Cheap electricity makes Georgia attractive for mining.
+  staking_taxation: >
+    Not specifically addressed in legislation. For individuals, likely exempt
+    as non-Georgian-source income. For companies, subject to standard CIT on distribution.
+  defi_taxation: "Not specifically addressed. General principles apply — likely exempt for individuals."
+  nft_taxation: "Not specifically addressed. Likely follows general crypto treatment — exempt for individuals."
+  reporting_requirements: >
+    No crypto-specific reporting requirements for individuals. VASPs (Virtual Asset
+    Service Providers) subject to National Bank of Georgia registration requirements.
+    CRS reporting from 2025 may capture crypto held at Georgian exchanges.
+  travel_rule_implemented: false
+  notes: >
+    Georgia is one of the most crypto-friendly jurisdictions globally for individuals.
+    Crypto asset supply/exchange income is not considered Georgian-source income,
+    resulting in 0% tax for resident individuals. No VAT on crypto transactions.
+    The National Bank of Georgia has been developing a VASP regulatory framework
+    but enforcement remains light. No specific travel rule implementation yet.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Estonian-style CIT — 0% on retained profits, 15% only on distribution"
+    impact: positive
+    relevance: >
+      Allows the entity to reinvest profits indefinitely without corporate tax.
+      Only pay when extracting cash as dividends.
+
+  - description: "Virtual Zone IT: 0% CIT on foreign IT income, free application, ~10 day approval"
+    impact: positive
+    relevance: >
+      the entity could operate a Georgian IT subsidiary for software development
+      with 0% CIT on all foreign-sourced revenue. Minimal substance requirements.
+
+  - description: "International Company Status: 5% CIT + 5% PIT + 0% dividend WHT"
+    impact: positive
+    relevance: >
+      For a scaled operation with local employees, total tax burden of ~5% is
+      extremely competitive. Requires real local substance.
+
+  - description: "Crypto is effectively tax-free for individuals"
+    impact: positive
+    relevance: >
+      Georgian tax residency could shelter individual crypto income entirely.
+      Attractive for founders/team members holding crypto.
+
+  - description: "CRS joined in 2025 — financial account information now exchanged automatically"
+    impact: negative
+    relevance: >
+      Georgia's previous opacity advantage is eroding. Bank account information
+      will be shared with CRS partner jurisdictions. Plan accordingly.
+
+  - description: "Limited treaty network (58) compared to major hubs"
+    impact: neutral
+    relevance: >
+      Covers EU, UK, and key Asian markets but gaps remain. Check treaty coverage
+      before routing payments through Georgia. No US income tax treaty.
+
+  - description: "No US double tax treaty"
+    impact: negative
+    relevance: >
+      US-sourced income may face double taxation. Standard 30% US WHT on dividends/
+      interest/royalties with no treaty reduction. Limits usefulness for US-facing
+      payment flows.
+
+  - description: "1-day company incorporation, no minimum capital, 100% foreign ownership"
+    impact: positive
+    relevance: "Fastest incorporation in Europe. Extremely low barrier to entry."
+
+  - description: "GEL is a small, volatile currency"
+    impact: neutral
+    relevance: >
+      Functional currency risk if operating in GEL. Most international businesses
+      operate in USD/EUR. Consider FX hedging for GEL-denominated obligations.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      Georgia–Switzerland DTT in force. Reduces WHT on dividends to 0% (≥25%
+      holding) or 10%, interest to 0%, royalties to 0%. Useful for
+      the entity Swiss–Georgian structures.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      Georgia–UK DTT in force. Reduces WHT on dividends (typically 0–5%),
+      interest (0%), royalties (0%). Good for UK-facing operations.
+
+  - with: "European Union (member states)"
+    type: treaty
+    details: >
+      Individual treaties with all 27 EU member states. Common dividend WHT
+      reductions to 0–5%. Facilitates EU market access from Georgia.
+
+  - with: "United States"
+    type: info-exchange
+    details: >
+      FATCA Model 1 IGA in force. No income tax treaty — 30% US WHT applies
+      on US-sourced passive income. Major limitation for US-facing structures.
+
+  - with: "UAE"
+    type: treaty
+    details: >
+      Georgia–UAE DTT in force. 0% WHT on dividends and interest under certain
+      conditions. Useful for Middle Eastern routing.
+
+  - with: "Estonia"
+    type: CFC-risk
+    details: >
+      Both use distributed-profits CIT model. No CFC risk from either side
+      (neither has CFC rules), but EU anti-avoidance directives may create
+      issues if an Estonian parent holds a Georgian subsidiary.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "PWC Tax Summaries — Georgia (taxsummaries.pwc.com/georgia)"
+    - "Andersen in Georgia — Virtual Zone, International Company Status, Corporate Tax (ge.andersen.com)"
+    - "ExpatHub.GE — Taxes in Georgia, Small Business, Crypto (expathub.ge)"
+    - "Gegidze — Tax Rates Guide 2025, Virtual Zone Guide (gegidze.com)"
+    - "Georgia Ministry of Finance — Double Taxation Treaties (mof.ge)"
+    - "OECD — CRS by Jurisdiction, Transfer Pricing Country Profile (oecd.org)"
+    - "IRS — FATCA Governments, Georgia Tax Treaty (irs.gov)"
+    - "No More Tax — Free Zones Georgia (nomoretax.eu)"
+    - "Cryptal — 0% Crypto Tax Georgia (cryptal.com)"
+    - "PB Services Georgia — Virtual Zone, Crypto (pbservices.ge)"
+    - "Eurofast — International Company Status, Transfer Pricing (eurofast.eu)"
+  confidence: medium
+  research_status: "partial"

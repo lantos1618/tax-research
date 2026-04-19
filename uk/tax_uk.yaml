@@ -1,0 +1,543 @@
+# =============================================================================
+# Tax Reference — United Kingdom
+# =============================================================================
+# Tax year 2025/26 (6 Apr 2025 – 5 Apr 2026) unless otherwise noted.
+# Corporation tax periods aligned to financial year (1 Apr – 31 Mar).
+# Rates are percentages unless noted. Thresholds in GBP + USD equiv.
+# =============================================================================
+
+jurisdiction:
+  name: "United Kingdom"
+  iso: "GB"
+  type: country
+  parent: ""
+  currency: "GBP"
+  fiscal_year: "Apr 6 – Apr 5 (individuals); Apr 1 – Mar 31 (corporate)"
+  residency_rule: >
+    Statutory Residence Test (SRT) since 2013. Three-tier test applied in
+    order: (1) automatic overseas tests, (2) automatic UK tests (including
+    the 183-day rule and sole-UK-home test), (3) sufficient ties test
+    if neither automatic test is conclusive. Days count as midnight-to-midnight
+    presence.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide"   # but see FIG regime below
+  notes: >
+    Worldwide taxation for UK residents. Scotland sets its own income tax
+    rates on non-savings, non-dividend income. Wales can vary the basic
+    rate (currently aligned to England). Northern Ireland aligned to England.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 45                         # 48% in Scotland
+    brackets:
+      # --- England, Wales & Northern Ireland ---
+      - { from: 0, to: 12570, rate: 0, label: "Personal Allowance" }
+      - { from: 12571, to: 50270, rate: 20, label: "Basic rate" }
+      - { from: 50271, to: 125140, rate: 40, label: "Higher rate" }
+      - { from: 125141, to: null, rate: 45, label: "Additional rate" }
+    exempt_threshold: 12570              # £12,570 (~$15,840 USD)
+    special_regimes:
+      - name: "Scottish Income Tax (divergent rates)"
+        notes: >
+          Scotland has six bands for non-savings, non-dividend income:
+          Starter 19% (£12,571–£15,397), Basic 20% (£15,398–£27,491),
+          Intermediate 21% (£27,492–£43,662), Higher 42% (£43,663–£75,000),
+          Advanced 45% (£75,001–£125,140), Top 48% (over £125,140).
+          Personal allowance remains £12,570 (same as rest of UK).
+      - name: "Foreign Income and Gains (FIG) regime"
+        notes: >
+          Replaced the non-dom remittance basis from 6 Apr 2025. Available to
+          individuals who were non-UK resident for 10+ consecutive tax years
+          before arrival. Provides a 4-year window during which foreign income
+          and gains (FIG) are not subject to UK tax, even if remitted to the UK.
+          Must be claimed each year. Transitional provisions apply to those
+          resident < 4 years as at 6 Apr 2025.
+      - name: "Temporary Repatriation Facility (TRF)"
+        notes: >
+          Allows former non-doms to remit historic foreign income/gains at
+          reduced rates: 12% for 2025/26 and 2026/27, rising to 15% for 2027/28.
+          Three-year window only.
+      - name: "Personal Allowance taper"
+        notes: >
+          £1 reduction for every £2 of adjusted net income above £100,000.
+          Fully withdrawn at £125,140, creating an effective 60% marginal
+          rate in the £100,000–£125,140 band.
+    notes: >
+      Personal allowance frozen at £12,570 until April 2028 (fiscal drag).
+      Dividend allowance: £500 (2025/26). Dividend rates: 8.75% basic,
+      33.75% higher, 39.35% additional. Savings allowance: £1,000 basic-rate
+      taxpayers, £500 higher-rate, £0 additional-rate.
+
+  capital_gains_tax:
+    short_term_rate: null                # UK has no short/long distinction
+    long_term_rate: null                 # rate depends on income band, not holding period
+    holding_period_months: null          # no holding period distinction
+    crypto_treatment: "property"         # HMRC treats crypto as property (not currency)
+    real_estate: >
+      Residential property: 18% basic-rate / 24% higher-rate. Non-residential
+      and other assets: 18% basic-rate / 24% higher-rate (aligned post-Oct 2024
+      Budget). Principal private residence relief (PPR) exempts main home.
+    exemptions:
+      - "Annual Exempt Amount (AEA): £3,000 for 2025/26 (reduced from £6,000 in 2023/24)"
+      - "Principal Private Residence Relief (PPR) — main home fully exempt"
+      - "ISA gains exempt"
+      - "Transfers between spouses/civil partners — no gain, no loss"
+      - "Business Asset Disposal Relief (BADR): 14% rate in 2025/26, rising to 18% in Apr 2026; £1m lifetime limit"
+      - "Investors' Relief: 10% on qualifying gains up to £1m lifetime limit"
+    loss_offset: >
+      Capital losses must be offset against gains in the same year first.
+      Excess losses can be carried forward indefinitely. Losses cannot be
+      carried back except in the year of death. Losses must be reported to
+      HMRC within 4 years to be usable.
+    notes: >
+      Post-Autumn Budget 2024: all CGT rates aligned at 18%/24% (basic/higher)
+      for all asset classes from 30 Oct 2024. Carried interest: single 32% rate
+      from 6 Apr 2025; moving to income tax treatment from Apr 2026.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth tax in the UK. Periodically debated but not enacted."
+
+  inheritance_tax:
+    applies: true
+    top_rate: 40
+    exempt_threshold: 325000             # £325,000 NRB (~$409,000 USD)
+    spouse_exempt: true                  # unlimited spouse/civil partner exemption
+    lineal_rates:
+      - { rate: 40, notes: "Flat 40% above NRB for all beneficiaries, including children" }
+    non_lineal_rates:
+      - { rate: 40, notes: "Same 40% rate — UK IHT does not vary by relationship" }
+    notes: >
+      Nil-Rate Band (NRB): £325,000 — frozen since 2009, now frozen until April 2031 (extended by Autumn Budget 2025).
+      Residence Nil-Rate Band (RNRB): additional £175,000 when passing a home to
+      direct descendants (tapered away £1 for £2 above £2m estate). Married
+      couples can transfer unused allowances: up to £1m combined (£325k + £175k x 2).
+      36% rate if 10%+ of net estate left to charity. From Apr 2025, IHT uses
+      residence-based test (10 of last 20 years) instead of domicile, following
+      non-dom abolition. Unused pension funds brought into IHT from Apr 2027.
+
+  gift_tax:
+    applies: false                       # no standalone gift tax
+    top_rate: null
+    annual_exemption: 3000               # £3,000 per year
+    lifetime_exemption: null             # no lifetime exemption — gifts covered by IHT
+    notes: >
+      No separate gift tax. Lifetime gifts are Potentially Exempt Transfers (PETs)
+      under IHT. If donor survives 7 years, the gift is fully exempt. If donor dies
+      within 7 years, the gift is added to the estate and taxed at 40% above NRB.
+      Taper relief reduces IHT on gifts made 3-7 years before death. Small gifts
+      exemption: £250 per person per year. Wedding/civil partnership gifts:
+      £5,000 (parent), £2,500 (grandparent), £1,000 (others). Normal expenditure
+      out of income exemption also available.
+
+  social_security:
+    employee_rate: 8                     # Class 1 primary (8% on £242-£967/week)
+    self_employed_rate: 6                # Class 4 (6% on £12,570-£50,270)
+    cap: 50270                           # Upper earnings limit / upper profits limit
+    notes: >
+      Employee Class 1 NIC: 8% on earnings £12,570–£50,270 (primary threshold
+      £242/wk); 2% on earnings above £50,270. Employer Class 1 NIC: 15% (up
+      from 13.8%) on earnings above £5,000/yr (reduced secondary threshold from
+      Apr 2025). Employment Allowance: £10,500 for eligible employers. Self-
+      employed: Class 4 NIC 6% (£12,570–£50,270), 2% above. Class 2 voluntary
+      at £3.50/week for NI record purposes.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No formal exit tax. However, temporary non-residence rules mean that
+      gains realised during a period of non-residence of fewer than 5 complete
+      tax years may be taxed on return. The new FIG regime's 4-year relief
+      window also creates de facto timing considerations.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25
+    effective_rate_range: "19–25%"
+    small_business_rate: 19              # profits <= £50,000
+    brackets:
+      - { from: 0, to: 50000, rate: 19, label: "Small profits rate" }
+      - { from: 50001, to: 250000, rate: 26.5, label: "Marginal relief (effective marginal rate)" }
+      - { from: 250001, to: null, rate: 25, label: "Main rate" }
+    notes: >
+      25% main rate capped at this level for the duration of the current
+      parliament. Marginal relief applies between £50k and £250k, creating
+      an effective marginal rate of 26.5% in that band. Thresholds divided
+      equally among associated companies. Bank surcharge: 3% on profits
+      above £100m (total effective rate 28%).
+
+  ip_box:
+    applies: true
+    rate: 10
+    qualifying_ip:
+      - "Patents (UK, EEA, and certain other granted patents)"
+      - "Supplementary protection certificates"
+      - "Plant variety rights"
+      - "Regulatory data protection"
+      - "Orphan drug designations (EU)"
+    notes: >
+      Patent Box provides a 10% effective corporation tax rate on qualifying
+      patent profits (vs 25% main rate). Must have created, significantly
+      developed, or actively managed the IP. OECD nexus approach applies —
+      relief proportional to qualifying R&D expenditure. Election required.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true        # via SSE
+    min_holding_pct: 10
+    min_holding_period: "12 months continuous within preceding 6 years (or 2 years for SSE)"
+    notes: >
+      Substantial Shareholding Exemption (SSE): gains on disposal of shares
+      exempt from corporation tax if disposing company held 10%+ of ordinary
+      share capital for continuous 12-month period in preceding 6 years.
+      Both companies must be trading companies or members of trading groups.
+      Automatic — no election needed. Relaxed conditions for qualifying
+      institutional investors (80%+ institutional ownership). No formal
+      participation exemption for dividends, but most UK-received dividends
+      are exempt under the exempt distributions regime (very broad exemption
+      since 2009).
+
+  vat_gst:
+    standard_rate: 20
+    reduced_rates:
+      - { rate: 5, items: "Domestic fuel & power, children's car seats, some energy-saving materials" }
+      - { rate: 0, items: "Most food, children's clothing, books, newspapers, public transport, new residential construction" }
+    registration_threshold: 90000        # £90,000 taxable turnover
+    digital_services: >
+      Digital services to UK consumers subject to 20% VAT. Non-UK suppliers
+      must register for UK VAT if supplying B2C digital services to UK customers
+      (no threshold for non-UK businesses). B2B: reverse charge applies.
+    notes: >
+      Registration threshold £90,000 (from Apr 2024). Deregistration threshold
+      £88,000. Threshold frozen until at least Apr 2026. Making Tax Digital (MTD)
+      for VAT mandatory for all VAT-registered businesses. Financial services
+      generally exempt (no input VAT recovery). Potential threshold reduction
+      being discussed for post-2026.
+
+  payroll_taxes:
+    employer_rate: 15                    # Employer NIC Class 1
+    notes: >
+      Employer NIC: 15% on earnings above secondary threshold (£5,000/yr from
+      Apr 2025 — reduced from £9,100). Employment Allowance: £10,500/yr
+      (up from £5,000, eligibility cap removed). Apprenticeship Levy: 0.5%
+      on pay bills > £3m (£15,000 annual allowance).
+
+  withholding_taxes:
+    dividends: 0                         # Most UK dividends paid gross
+    interest: 20                         # 20% WHT on UK-source interest to non-residents
+    royalties: 20                        # 20% WHT on royalties to non-residents
+    treaty_rates: >
+      Extensive treaty network (130+ treaties). Treaty rates typically reduce
+      interest WHT to 0–15% and royalties to 0–15%. Most treaties reduce
+      dividend WHT to 0–15%, but UK domestic law already imposes 0% on most
+      distributions. EU Interest & Royalties Directive no longer applies
+      post-Brexit, but many bilateral treaties replicate 0% rates.
+    notes: >
+      REIT Property Income Distributions (PIDs) subject to 20% WHT.
+      Patent royalties and annual interest paid by UK companies subject to
+      20% WHT unless treaty relief, EU exemption (legacy), or domestic
+      exemption applies. UK-to-UK interest payments generally paid gross.
+
+  digital_services_tax:
+    applies: true
+    rate: 2
+    threshold: "£500m global revenue + £25m UK digital services revenue"
+    notes: >
+      2% tax on revenues from UK users of search engines, social media
+      platforms, and online marketplaces. £25m annual allowance (first
+      £25m UK revenue exempt). Under government review (Nov 2025 report).
+      Originally intended as temporary pending OECD Pillar 1 agreement.
+      Under pressure from US tariff disputes.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      UK TP rules based on OECD arm's length principle (TIOPA 2010 Part 4).
+      Applies to all cross-border related-party transactions and, since 2004,
+      to domestic transactions. SME exemption currently exists but proposed
+      for abolition in Finance Bill 2025-26 consultations. Country-by-Country
+      Reporting (CbCR) required for groups with consolidated revenue >= EUR 750m.
+      New International Controlled Transactions Schedule (ICTS) filing expected
+      from Jan 2027. Advance Pricing Agreements (APAs) available. Diverted
+      Profits Tax (31% rate) applies where arrangements lack economic substance —
+      being folded into corporation tax from Jan 2026.
+
+  r_and_d_tax_relief:
+    applies: true
+    merged_rdec_rate: 20                 # Above-the-line 20% credit
+    eris_payable_credit: 27              # For R&D-intensive loss-making SMEs
+    notes: >
+      Merged RDEC scheme (from Apr 2024): 20% above-the-line expenditure
+      credit on qualifying R&D costs. Net benefit ~15-16.2% after corporation
+      tax. Enhanced R&D Intensive Support (ERIS): payable credit up to 27%
+      for loss-making SMEs where qualifying R&D spend >= 30% of total
+      expenditure. Overseas subcontractor costs now restricted (must be
+      UK/qualifying overseas). HMRC pre-notification and additional
+      information requirements apply.
+
+  enterprise_investment_schemes:
+    - name: "Enterprise Investment Scheme (EIS)"
+      income_tax_relief: 30
+      annual_investment_limit: 1000000   # £1m (£2m if excess in KICs)
+      cgt_exemption: true                # No CGT on EIS shares held 3+ years
+      loss_relief: true                  # Losses can be offset against income
+      company_annual_limit: 5000000      # Rising to £10m from Apr 2026
+      company_lifetime_limit: 12000000   # Rising to £24m from Apr 2026
+      notes: >
+        30% income tax relief, CGT exemption after 3 years, CGT deferral
+        relief, loss relief against income. Company must be < 7 years old
+        (12 for KICs), < 250 employees, gross assets < £15m (rising to £30m
+        from Apr 2026). Extended to 2035 sunset.
+    - name: "Seed Enterprise Investment Scheme (SEIS)"
+      income_tax_relief: 50
+      annual_investment_limit: 200000    # £200,000
+      cgt_exemption: true
+      loss_relief: true
+      company_lifetime_limit: 250000     # £250,000 total SEIS raise
+      notes: >
+        50% income tax relief on up to £200,000 investment. Company must have
+        < £350,000 gross assets, < 25 employees, < 3 years old. CGT
+        reinvestment relief: 50% of gain reinvested in SEIS exempt.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid"
+    notes: >
+      UK is the global home of trust law. Trusts taxed as separate entities at
+      45% income tax (trust rate) and 24% CGT. Bare trusts transparent.
+      Interest in possession trusts: beneficiary taxed on income. Discretionary
+      trusts: trustee pays at trust rate. IHT: 20% entry charge on transfers
+      above NRB, 6% ten-year anniversary charge (proportionate), exit charges.
+      Settlor-interested trusts: income taxed on settlor. Non-resident trusts
+      used to be popular for deferral — now largely closed post-2017 and further
+      restricted by FIG regime changes.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: >
+      UK does not have a general foundation regime (unlike civil law
+      jurisdictions). Charitable Incorporated Organisations (CIOs) serve
+      a similar purpose for charitable purposes. Community Interest Companies
+      (CICs) for social enterprises. No private foundation vehicle as such.
+
+  llc_equivalents:
+    name: "Limited company (Ltd), Limited Liability Partnership (LLP)"
+    pass_through_available: true
+    notes: >
+      Ltd company: separate legal entity, taxed at corporation tax rates.
+      LLP: transparent for tax purposes — members taxed as self-employed
+      (income tax + Class 4 NIC). Scottish LP historically used as opaque
+      structure but now requires transparency. No equivalent of US LLC
+      check-the-box election.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 130                # 130+ comprehensive DTAs
+  crs_participating: true
+  fatca_iga: "Model 1"
+  cfc_rules:
+    applies: true
+    threshold: "< 75% of equivalent UK tax"
+    notes: >
+      UK CFC rules (TIOPA 2010 Part 9A) apply where a UK-resident company
+      controls a non-UK company and the CFC's local tax is < 75% of the UK
+      tax that would be due. Five gateways determine whether profits are
+      apportioned: (1) profits attributable to UK activities, (2) non-trading
+      finance profits, (3) trading finance profits, (4) captive insurance,
+      (5) solo consolidation. Exempt period of 12 months after acquisition.
+      Entity-level and chapter-level exemptions available (e.g., low profits
+      exemption, excluded territories, low profit margin). CFC charge is at
+      the main CT rate (25%).
+  permanent_establishment:
+    definition: >
+      Based on OECD model (fixed place of business or dependent agent).
+      Includes: branch, office, factory, workshop, mine/oil well, building
+      site (12+ months). Dependent agent PE where a person habitually
+      exercises authority to conclude contracts on behalf of the enterprise.
+    digital_pe: false
+    notes: >
+      No digital PE concept under current UK law. DST addresses the digital
+      nexus issue separately. UK follows OECD PE definition in treaties.
+      HMRC consulting on modernising PE rules as part of Finance Bill 2025-26
+      transfer pricing reform package.
+  substance_requirements: >
+    No formal economic substance law (unlike Crown Dependencies and Overseas
+    Territories). However, substance is critical for: (1) avoiding PE risk
+    for foreign companies, (2) supporting TP positions, (3) CFC exemptions,
+    (4) treaty access, (5) avoiding DPT. HMRC increasingly scrutinises
+    substance as part of avoidance challenges.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"               # Not legal tender; treated as property/asset
+  mining_taxation: "income"              # Mining income taxed as miscellaneous or trading income
+  staking_taxation: "income"             # Staking rewards taxed as miscellaneous income at receipt
+  defi_taxation: >
+    Lending/staking: government confirmed 'no gain, no loss' (NGNL) treatment
+    for DeFi lending and staking transactions (replacing proposed 'repo' approach).
+    Swaps between tokens are disposals triggering CGT. LP positions and yield
+    farming assessed case-by-case — generally disposals when tokens change.
+  nft_taxation: >
+    NFTs treated as cryptoassets. Disposal subject to CGT. Creation and sale
+    may be income if constituting a trade. HMRC has no separate NFT guidance
+    — falls under general cryptoasset manual.
+  reporting_requirements: >
+    Self-assessment: gains/losses reported on tax return. No UK equivalent of
+    US Form 8949 specifically for crypto (yet). Cryptoasset Reporting Framework
+    (CARF): from 1 Jan 2026, UK Reporting Crypto Asset Service Providers (RCASPs)
+    must collect and report transaction data for all customers including UK residents.
+    HMRC issuing 'nudge letters' aggressively — 65,000 sent in 2024/25 tax year.
+  travel_rule_implemented: true
+  notes: >
+    HMRC Cryptoassets Manual (CRYPTO) is the primary guidance. Key principles:
+    (1) tokens are not money or currency, (2) each disposal is a CGT event
+    (sale, exchange, gift, payment for goods/services), (3) pooled cost basis
+    (section 104 pool + same-day/30-day matching rules), (4) mining/staking/
+    airdrops are income at market value on receipt, (5) DeFi NGNL regime
+    forthcoming, (6) FCA regulates crypto promotions (from Oct 2023) and
+    AML-registered crypto firms. UK is not crypto-friendly from a tax
+    perspective — no annual CGT exemption of meaningful size (£3,000) and
+    aggressive HMRC enforcement.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "60% effective marginal rate trap at £100,000–£125,140"
+    impact: negative
+    relevance: >
+      Personal allowance taper creates a 60% effective marginal rate in this
+      band. Salary sacrifice, pension contributions, or Gift Aid can mitigate.
+      Relevant for the entity UK-based executives/contractors.
+  - description: "Fiscal drag — frozen thresholds until 2028-2031"
+    impact: negative
+    relevance: >
+      Income tax personal allowance and NRB frozen while inflation erodes
+      real value. More people dragged into higher bands. NRB frozen to 2031
+      (Autumn Budget 2025 extension from previous 2030 end date).
+  - description: "Non-dom abolition and FIG regime create 4-year window"
+    impact: neutral
+    relevance: >
+      New arrivals to UK get 4 years of foreign income/gains exemption.
+      After that, full worldwide taxation. Plan structuring around this
+      window for any the entity personnel relocating to UK.
+  - description: "EIS/SEIS — generous founder/investor tax relief"
+    impact: positive
+    relevance: >
+      the entity fundraising: UK investors can get 30% (EIS) or 50% (SEIS)
+      income tax relief, plus CGT exemption. Strong incentive for UK angel
+      investors. Limits expanding from Apr 2026.
+  - description: "No withholding tax on most dividends"
+    impact: positive
+    relevance: >
+      UK holding companies can distribute dividends to foreign parents with
+      0% WHT — no treaty needed. Combined with SSE for capital gains,
+      makes UK competitive as a holding jurisdiction.
+  - description: "Diverted Profits Tax — punitive 31% rate"
+    impact: negative
+    relevance: >
+      DPT at 31% (above CT rate) targets arrangements lacking substance.
+      Being folded into corporation tax from Jan 2026. Relevant for any
+      the entity intercompany pricing or offshore structuring.
+  - description: "Patent Box — 10% rate on qualifying IP income"
+    impact: positive
+    relevance: >
+      If the entity develops patentable technology in the UK, profits
+      attributable to that IP taxed at 10% vs 25%. Significant saving
+      for fintech/AI innovation.
+  - description: "HMRC crypto enforcement escalation"
+    impact: negative
+    relevance: >
+      65,000 nudge letters in 2024/25, CARF reporting from Jan 2026.
+      HMRC actively targeting crypto non-compliance. Trading activity by
+      UK-resident operators is fully reportable.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      UK-Switzerland DTA: dividends 0-15%, interest 0%, royalties 0%.
+      Relevant for entities with Swiss operations or UK-resident Swiss-source
+      income. Swiss-UK information exchange active under CRS.
+  - with: "United States"
+    type: treaty
+    details: >
+      UK-US DTA: dividends 0-15%, interest 0%, royalties 0%. FATCA Model 1
+      IGA in place. Critical for any US fundraising or payment processing.
+  - with: "Crown Dependencies (Jersey, Guernsey, Isle of Man)"
+    type: CFC-risk
+    details: >
+      CFC rules may apply to UK parent companies controlling Crown
+      Dependency subsidiaries. Crown Dependencies have economic substance
+      requirements. Tax information exchange agreements in place.
+  - with: "EU/EEA"
+    type: info-exchange
+    details: >
+      Post-Brexit: no EU Interest & Royalties Directive or Parent-Subsidiary
+      Directive benefits. CRS and bilateral treaties still provide access.
+      UK-EU Trade and Cooperation Agreement does not cover tax. WHT on
+      interest/royalties to EU now depends on bilateral treaties only.
+  - with: "Ireland"
+    type: treaty
+    details: >
+      UK-Ireland DTA: dividends 0-15%, interest 0%, royalties 0%.
+      Common Travel Area. Important for fintech/payment companies using
+      Irish entities for EU market access post-Brexit.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "GOV.UK — Income Tax rates and Personal Allowances (2025/26)"
+    - "GOV.UK — Capital Gains Tax rates of tax (Oct 2024 changes)"
+    - "GOV.UK — Rates and thresholds for employers 2025 to 2026"
+    - "GOV.UK — Corporation Tax rates (2025/26)"
+    - "GOV.UK — Inheritance Tax thresholds and interest rates"
+    - "GOV.UK — VAT rates"
+    - "GOV.UK — Stamp Duty Land Tax rates"
+    - "GOV.UK — R&D Tax Relief: merged scheme and ERIS"
+    - "GOV.UK — Cryptoassets Manual (CRYPTO)"
+    - "GOV.UK — Controlled Foreign Companies (CFC) overview"
+    - "GOV.UK — Digital Services Tax"
+    - "GOV.UK — Substantial Shareholding Exemption (CG53000)"
+    - "GOV.UK — Non-domicile reform: Foreign Income and Gains regime"
+    - "House of Commons Library — Direct taxes: Rates and allowances 2025/26 (CBP-10237)"
+    - "Scottish Government — Scottish Income Tax 2025-2026 factsheet"
+    - "PWC Tax Summaries — United Kingdom (Corporate & Individual)"
+    - "Deloitte TaxScape — HMRC approach to taxation of cryptoassets"
+    - "Freshfields — Autumn Budget 2025: DeFi NGNL regime"
+    - "Norton Rose Fulbright — Abolition of the non-dom regime"
+    - "Pinsent Masons — Diverted Profits Tax regime"
+    - "Pinsent Masons — Substantial Shareholding Exemption"
+  confidence: "high"
+  research_status: "partial"
+  corrections: >
+    2026-03-26: Updated IHT NRB freeze end date from April 2030 to April 2031
+    (Autumn Budget 2025 extension).

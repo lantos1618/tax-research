@@ -1,0 +1,717 @@
+# =============================================================================
+# Tax Reference — Mauritius
+# =============================================================================
+# Comprehensive tax profile for the Republic of Mauritius.
+# Rates are percentages unless noted. Thresholds in MUR + USD equiv where useful.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Mauritius"
+  iso: "MU"
+  type: country
+  parent: ""
+  currency: "MUR"
+  fiscal_year: "Jul 1 – Jun 30"          # Income year runs 1 July to 30 June
+  residency_rule: >
+    Individuals: tax resident if (a) domiciled in Mauritius unless permanent place
+    of abode is outside Mauritius; (b) present in Mauritius for 183+ days in the
+    income year; or (c) present in Mauritius for an aggregate of 270+ days across
+    the current and two preceding income years. Residence is determined per income
+    year (1 July – 30 June).
+    Companies: resident if incorporated in Mauritius OR centrally managed and
+    controlled in Mauritius. A company not incorporated in Mauritius is resident
+    only if its central management and control is exercised in Mauritius (place of
+    effective management / POEM test). Global Business Licence (GBL) companies
+    must demonstrate management and control from Mauritius to claim treaty benefits.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "remittance-based"
+  notes: >
+    Mauritius taxes residents on worldwide income derived in Mauritius plus foreign
+    income remitted to Mauritius. Non-residents are taxed only on Mauritius-source
+    income. For individuals, foreign-source income is taxable only when remitted
+    (or deemed remitted) to Mauritius. Companies holding a Global Business Licence
+    (GBL) are resident and taxed at 15% but can access the 80% partial exemption
+    regime on qualifying foreign-source income (effective rate 3%). No exchange
+    controls since 1994. The Mauritian rupee is freely convertible. Mauritius
+    positions itself as a gateway to Africa and India, leveraging its extensive
+    treaty network and membership of COMESA, SADC, and the African Union.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 20
+    brackets:
+      - { from: 0, to: 500000, rate: 0, label: "Exempt (first MUR 500k)" }
+      - { from: 500001, to: 1000000, rate: 10, label: "Second MUR 500k" }
+      - { from: 1000001, to: null, rate: 20, label: "Balance" }
+    exempt_threshold: 500000               # MUR 500,000 (~USD 11,000)
+    special_regimes:
+      - name: "Occupation Permit / Residence Permit holders"
+        description: >
+          Non-citizens can obtain an Occupation Permit (OP) as investor, self-employed,
+          or professional by meeting minimum income/investment thresholds. OP holders
+          are tax resident and benefit from the remittance basis — foreign income not
+          remitted to Mauritius is not taxed. Combined with no CGT and no inheritance
+          tax, this makes Mauritius attractive for HNWIs. Minimum monthly income
+          threshold for OP: MUR 60,000 (professional) or USD 50,000 investment
+          (investor category).
+      - name: "Fair Share Contribution (from 1 July 2025)"
+        description: >
+          Individuals with net income exceeding MUR 12 million (inclusive of domestic
+          dividend income and share of dividends in resident societes/successions)
+          pay a Fair Share Contribution at 15% on leviable income above MUR 12 million.
+          Applies for income years commencing 1 July 2025 and for the two subsequent
+          income years (i.e. a 3-year sunset measure). Dividends from trusts and
+          foundations are excluded from the FSC calculation regardless of GBL status.
+    notes: >
+      Non-residents are taxed on Mauritius-source income only at the same progressive
+      rates (0%/10%/20%). The exempt threshold of MUR 500,000 applies to all taxpayers.
+      Monthly PAYE threshold: employees earning up to MUR 38,462/month are exempt
+      from PAYE. No local/municipal income taxes — single national system.
+      Previously, Mauritius had a flat 15% rate; the progressive system was introduced
+      1 July 2023 with the 20% top band.
+
+  capital_gains_tax:
+    short_term_rate: null                 # No capital gains tax
+    long_term_rate: null                  # No capital gains tax
+    holding_period_months: null
+    crypto_treatment: "exempt"            # No CGT — but trading profits may be taxed as income
+    real_estate: >
+      No capital gains tax on disposal of immovable property. However, Registration
+      Duty of 5% applies on transfer of immovable property (payable by purchaser).
+      Land Transfer Tax of 5% also applies. Non-citizens purchasing property face
+      additional requirements under the Non-Citizens (Property Restriction) Act —
+      typically limited to approved schemes (IRS, RES, PDS, Smart City) with minimum
+      investment thresholds (typically USD 375,000+). Gains from habitual property
+      trading may be assessed as business income.
+    exemptions:
+      - "No capital gains tax — all capital gains exempt by default"
+      - "Gains on disposal of securities (including virtual assets) are exempt from income tax"
+      - "Property transferred to heirs on death is exempt from land transfer tax and registration duty"
+    loss_offset: >
+      Not applicable — no capital gains tax. If MRA characterises gains as business
+      income (habitual trading), normal income tax loss rules apply (losses can be
+      carried forward for up to 5 years against income from the same source).
+    notes: >
+      The absence of CGT is one of Mauritius's headline attractions. The Income Tax
+      Act specifically exempts gains on disposal of securities. For individuals, the
+      remittance basis means even if some gain were theoretically taxable, it would
+      only be taxed if remitted. The Finance Act 2025 confirmed that gains on disposal
+      of securities (now explicitly including virtual assets) remain exempt.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Mauritius does not levy a wealth tax or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      No inheritance, succession, estate, donation, or gift tax in Mauritius.
+      Property transferred to heirs is exempt from land transfer tax and registration
+      duty. Mauritius does not impose forced heirship rules for assets held in
+      Mauritius trusts or foundations, making it attractive for succession planning.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      No donation or gift tax in Mauritius. Assets (other than immovable property
+      where registration duty may apply on transfer) can be freely gifted without
+      incurring any tax. However, if a gift is in substance a form of income, the
+      MRA may assess it as taxable income.
+
+  social_security:
+    employee_rate: 2.5                    # CSG 1.5% (≤MUR 50k) or 3% (>MUR 50k) + NSF 1%
+    self_employed_rate: null              # Nominal MUR 150/month CSG
+    cap: null                             # No ceiling on CSG contributions
+    notes: >
+      The Contribution Sociale Generalisee (CSG), introduced 1 September 2020,
+      replaced the old National Pensions Fund (NPF). Rates:
+        Employee earning ≤MUR 50,000/month: Employee 1.5%, Employer 3%
+        Employee earning >MUR 50,000/month: Employee 3%, Employer 6%
+      National Savings Fund (NSF): Employee 1%, Employer 2.5% (of basic salary).
+      NSF has a ceiling — employee max contribution MUR 19,900/year.
+      Training Levy: Employer pays 1.5% of total basic wages/salaries.
+      Self-employed: compulsory CSG of MUR 150/month.
+      Total employer burden for high earners: ~10% (CSG 6% + NSF 2.5% + Training 1.5%).
+      The CSG fund has faced solvency concerns in 2025; future reform possible.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      Mauritius has no exit tax on individuals or companies. No deemed disposal
+      on emigration or change of tax residence. Assets can be transferred out of
+      Mauritius without triggering a departure tax. Combined with no CGT and the
+      remittance basis, Mauritius is clean for relocation and restructuring.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 15
+    effective_rate_range: "3–15%"         # 3% effective via 80% partial exemption on qualifying income
+    small_business_rate: null             # No separate small business rate
+    brackets:
+      - { type: "Standard CIT", rate: 15, notes: "Flat rate on all chargeable income" }
+      - { type: "Partial Exemption Regime (80%)", rate: 3, notes: "80% exemption on qualifying foreign-source income — effective rate 3%. Must meet substance requirements." }
+      - { type: "CIS/Closed-End Fund (95% exemption)", rate: 0.75, notes: "Collective Investment Schemes and closed-end funds licensed by FSC: 95% exemption on interest income." }
+      - { type: "Freeport zone companies", rate: 0, notes: "Tax holiday on profits from freeport activities (manufacturing, logistics, warehousing)." }
+      - { type: "QDMTT (from 1 July 2025)", rate: 15, notes: "Qualified Domestic Minimum Top-up Tax for MNE groups with consolidated revenue ≥EUR 750M in 2 of last 4 fiscal years." }
+    notes: >
+      The 15% headline rate applies to all resident companies including GBL holders.
+      The Partial Exemption Regime (PER), introduced 1 January 2019, replaced the
+      old "deemed foreign tax credit" (DFTC) system. Under PER, qualifying companies
+      receive an 80% exemption on specified foreign-source income categories:
+        (1) Foreign dividends (not deductible in source country)
+        (2) Interest income (excluding bank interest)
+        (3) Profit attributable to a PE of a resident company abroad
+        (4) Income from ship/aircraft operations in international traffic
+        (5) Income from reinsurance of risks outside Mauritius
+        (6) Leasing of equipment outside Mauritius
+        (7) Income from provision of specified financial services
+        (8) Income from sale/licensing of qualifying IP assets developed in Mauritius
+      The exemption is elective — companies choose between PER (80% exemption) or
+      actual foreign tax credit. Cannot claim both on same income. Companies must
+      demonstrate Core Income Generating Activities (CIGA) are conducted in Mauritius.
+      The QDMTT (Pillar Two) was introduced by the Finance Act 2025, effective from
+      assessments commencing 1 July 2025, for in-scope MNE groups.
+
+  ip_box:
+    applies: true
+    rate: 0                               # 8-year tax holiday on qualifying IP income
+    qualifying_ip:
+      - "Patents"
+      - "Copyrighted software"
+      - "Other IP similar to patentable inventions (smaller companies only)"
+    notes: >
+      Innovation Box Regime: 8-year income tax holiday on income derived from
+      qualifying IP assets developed in Mauritius. Administered by the Mauritius
+      Research and Innovation Council (MRIC). Requirements: the company must carry
+      out the R&D leading to creation of the patent, copyrighted software, or (for
+      smaller companies) other IP similar to a patentable invention. Two-stage
+      application process. Application fees: EUR 1,210 (stage 1) to EUR 4,200
+      (stage 2) depending on technical complexity. Nexus approach applies consistent
+      with OECD BEPS Action 5. Additionally, companies can benefit from the 80%
+      partial exemption on income from sale/licensing of qualifying IP.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true          # Via 80% partial exemption on foreign dividends
+    min_holding_pct: null                  # No minimum holding percentage specified
+    min_holding_period: ""
+    notes: >
+      Mauritius is widely used as a holding company jurisdiction, particularly for
+      investments into India and Africa. Key features:
+        (1) 80% partial exemption on foreign dividends — effective 3% tax on
+            qualifying dividend income received from foreign subsidiaries.
+        (2) No capital gains tax on disposal of shares in subsidiaries.
+        (3) No withholding tax on dividends paid to non-residents.
+        (4) Extensive treaty network (46+ DTAs) with reduced WHT on inbound
+            dividends from treaty partners.
+        (5) 46 Investment Promotion and Protection Agreements (IPPAs) providing
+            BIT protection for outbound investments (critical for Africa exposure).
+      However, post-2016 India-Mauritius treaty amendment, India can now tax capital
+      gains on shares acquired after 1 April 2017, significantly reducing the
+      India-Mauritius holding company arbitrage for new investments. The 2024
+      protocol added a Principal Purpose Test (PPT), further tightening treaty
+      shopping risks. Substance requirements are now material — see international
+      section.
+
+  vat_gst:
+    standard_rate: 15
+    reduced_rates:
+      - { rate: 0, applies_to: "Exports of goods and services, certain basic foodstuffs, medical/pharmaceutical supplies, educational materials" }
+    registration_threshold: 3000000       # MUR 3 million (from 1 Oct 2025; previously MUR 6M)
+    digital_services: >
+      From 1 January 2026, foreign suppliers of digital and electronic services
+      must register for VAT and charge 15% VAT on digital services supplied to
+      recipients in Mauritius, regardless of turnover (no minimum threshold for
+      foreign digital suppliers). Digital/electronic services broadly defined:
+      e-books, music, software, web hosting, online advertising, e-learning.
+      Foreign suppliers with annual taxable supplies >MUR 3 million must appoint
+      a local tax representative. Reverse charge mechanism applies for B2B where
+      the foreign supplier is not registered.
+    notes: >
+      Standard VAT rate is 15% (unchanged since introduction). Registration threshold
+      was reduced from MUR 6 million to MUR 3 million effective 1 October 2025.
+      Certain professionals (accountants, lawyers, consultants, surveyors) must
+      register regardless of turnover. VAT-registered persons with taxable turnover
+      >MUR 10 million file monthly electronic returns. Others file bi-monthly.
+      Financial services (interest, insurance, securities dealing) are exempt supplies.
+      GBL companies are generally exempt from VAT as they do not make taxable supplies
+      in Mauritius. Tourism sector: 0% VAT on accommodation.
+
+  payroll_taxes:
+    employer_rate: 10                     # CSG 3-6% + NSF 2.5% + Training Levy 1.5%
+    notes: >
+      Total employer payroll burden:
+        CSG: 3% (employees earning ≤MUR 50k/month) or 6% (>MUR 50k/month)
+        NSF: 2.5% of basic salary
+        Training Levy: 1.5% of total basic wages/salaries
+      Total: ~7% for lower-paid employees, ~10% for higher-paid employees.
+      No additional payroll taxes. PAYE is withheld by employers on employee income
+      and remitted monthly to MRA.
+
+  withholding_taxes:
+    dividends: 0                          # No WHT on dividends — domestic or cross-border
+    interest: 15                          # 15% WHT on interest to non-residents (10% for financial institutions)
+    royalties: 15                         # 15% WHT on royalties to non-residents (5% for literary/artistic/scientific)
+    treaty_rates: >
+      46+ comprehensive DTAs. Typical treaty rates: dividends 0-15% (often 0-5%
+      for substantial holdings), interest 0-10%, royalties 0-12.5%. Key treaty
+      partners include India, China, UK, France, South Africa, Singapore, Luxembourg,
+      Cyprus, and 17 African countries. Treaty benefits require a Tax Residence
+      Certificate (TRC) from the MRA. Post-2024 India protocol: PPT applies, so
+      treaty benefits can be denied if a principal purpose of the arrangement is
+      to obtain treaty benefits.
+    notes: >
+      No WHT on dividends paid by Mauritius companies (domestic or cross-border).
+      Interest WHT: 15% on gross (10% if recipient is a financial institution,
+      insurance company, or investment company). Royalties WHT: 15% on gross
+      (5% for literary, artistic, or scientific copyrights excluding films/tapes).
+      Exemption from WHT where royalties/interest are paid out of foreign-source
+      income by a company. Treaty rates frequently reduce these domestic rates.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Mauritius has not implemented a unilateral Digital Services Tax. The VAT on
+      cross-border digital services (from 1 Jan 2026) is a consumption tax, not a
+      DST on revenue. Mauritius participates in the OECD Inclusive Framework and
+      has adopted Pillar Two (QDMTT) from 1 July 2025 for in-scope MNE groups.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []                       # Secondary legislation on safe harbours pending
+    notes: >
+      Transfer pricing rules exist under Section 75 of the Income Tax Act (arm's
+      length principle). The Finance Act 2025 significantly strengthened the TP
+      framework by introducing, for the first time, a statutory obligation to
+      maintain transfer pricing documentation (master file, local file, benchmarking,
+      functional/economic analyses), expected to align with OECD standards. Detailed
+      requirements to be published via secondary legislation (regulations pending
+      as of early 2026). Prior to 2025, Mauritius had basic arm's length rules but
+      limited documentation requirements, making enforcement weak. The enhanced
+      framework signals Mauritius's intent to meet OECD BEPS standards and maintain
+      its white-list status. Safe harbour provisions may be introduced via secondary
+      legislation. TP adjustments can be made by the MRA on assessment.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid"                    # Depends on residency and structure
+    notes: >
+      Mauritius recognises trusts under the Trusts Act 2001 (based on Hague
+      Convention principles). Both purpose trusts and beneficiary trusts available.
+      A trust can hold a Global Business Licence (GBL) — making the trustee company
+      a tax resident entity subject to 15% CIT with access to the partial exemption
+      regime and treaty network. Private Trust Companies (PTCs) must be established
+      as GBL or Authorised Company entities, regulated by the FSC.
+      Tax treatment:
+        - Resident trusts: trustee taxed on trust income at 15% (can claim partial
+          exemption on qualifying foreign-source income).
+        - Non-resident trusts: taxed on Mauritius-source income only.
+        - Distributions to beneficiaries from already-taxed income are not further
+          taxed (no distribution tax).
+      The Finance Act 2025 excluded dividends from trusts/foundations from the Fair
+      Share Contribution calculation. No forced heirship rules under Mauritius trust
+      law. Trusts are commonly used for family wealth planning, especially for
+      India/Africa-connected families.
+
+  foundations:
+    recognized: true
+    taxation: "hybrid"
+    notes: >
+      Mauritius foundations established under the Foundations Act 2012. A foundation
+      is a hybrid between a trust and a company — it has separate legal personality
+      and can hold assets in its own name. Can be established as a GBL entity
+      (resident, subject to 15% CIT with partial exemption) or as an Authorised
+      Company (non-resident for tax purposes). Useful for asset protection, wealth
+      planning, and as holding vehicles for African/Indian investments. Foundations
+      can be used as an alternative to trusts where the settlor/founder prefers a
+      corporate-like governance structure. Council of the foundation acts similarly
+      to a board. Registered with the FSC.
+
+  llc_equivalents:
+    name: "Global Business Licence Company (GBL) / Authorised Company (AC) / Domestic Company"
+    pass_through_available: false          # No pass-through taxation for companies
+    notes: >
+      Primary structures:
+
+      1. Global Business Licence (GBL) Company (formerly GBC1):
+         The main vehicle for international business. Tax resident in Mauritius,
+         subject to 15% CIT, eligible for 80% partial exemption on qualifying
+         foreign-source income (effective 3%), access to treaty network and IPPAs.
+         Must be licensed by the FSC. Substance requirements: at least 2 resident
+         directors of sufficient calibre, principal bank account in Mauritius, board
+         meetings in Mauritius, accounting records and audited financial statements
+         prepared in Mauritius, core income-generating activities in/from Mauritius.
+         Minimum paid-up capital: no statutory minimum (but FSC may impose based on
+         activity). Annual compliance: audited accounts, tax return to MRA, annual
+         return to FSC. Management company required.
+
+      2. Authorised Company (AC) (formerly GBC2):
+         Replaced GBC2 from 1 January 2019. Non-resident for Mauritius tax purposes.
+         Not subject to tax on foreign-source income. Cannot access Mauritius treaty
+         network or IPPAs. Subject to tax only on Mauritius-source income. Must file
+         tax returns with MRA. Not eligible for partial exemption. Used primarily
+         for pure offshore holding where treaty access is not needed. Must elect tax
+         residence elsewhere (POEM in another jurisdiction).
+
+      3. Domestic Company:
+         Incorporated under the Companies Act 2001. Tax resident, subject to 15% CIT.
+         Not regulated by FSC (unless conducting financial services). Used for
+         Mauritius-domestic operations.
+
+      Limited partnerships available under the Limited Partnerships Act 2011 — used
+      for fund structures. Societes and successions also exist under Mauritius civil
+      law (French-origin). Protected Cell Companies (PCCs) available for insurance
+      and fund structures.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 46                  # 46 comprehensive DTAs in force or signed
+  crs_participating: true                 # CRS reporting active; deadline 31 July annually
+  fatca_iga: "Model 1"                   # Model 1 IGA — FIs report to MRA, MRA exchanges with IRS
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC rules apply where a Mauritius resident company (alone or with associated
+      enterprises) holds >50% of total participation rights in a non-resident company.
+    notes: >
+      CFC rules introduced effective 1 July 2020. A CFC is a non-resident company
+      in which a Mauritius resident company (or together with associated enterprises)
+      holds >50% total participation rights. CFC income attributed on arm's length
+      basis. Exemptions (any one sufficient to exclude):
+        (a) Accounting profits <EUR 750,000 AND non-trading income <EUR 75,000;
+        (b) Accounting profits <10% of operating costs for the tax period;
+        (c) Tax rate in CFC's country ≥50% of the Mauritius rate (i.e. ≥7.5%).
+      These thresholds and design follow EU Anti-Tax Avoidance Directive (ATAD)
+      principles, reflecting Mauritius's effort to align with international standards.
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty definition in most treaties: fixed place of business
+      through which the business of an enterprise is wholly or partly carried on.
+      Includes branch, office, factory, workshop, mine/quarry. Agent PE where a
+      dependent agent habitually concludes contracts. Domestic law: a non-resident
+      person carrying on business through a PE in Mauritius is taxed on income
+      attributable to that PE.
+    digital_pe: false
+    notes: >
+      Mauritius does not have a unilateral digital PE concept. PE definition follows
+      individual treaty provisions, generally tracking the OECD model. Mauritius has
+      signed the MLI (Multilateral Instrument), which modifies certain treaty PE
+      provisions (anti-fragmentation, anti-splitting). Service PE provisions exist
+      in some treaties (typically 183 days in any 12-month period).
+  substance_requirements: >
+    Post-2019 reforms significantly tightened substance requirements for GBL companies.
+    To benefit from the partial exemption regime and treaty access, GBL companies must:
+      (1) Maintain at least 2 directors resident in Mauritius, of sufficient calibre
+          to exercise independent judgment;
+      (2) Hold board meetings in Mauritius (including at least 2 directors present
+          in Mauritius);
+      (3) Maintain principal bank account in Mauritius;
+      (4) Keep and maintain accounting records at registered office in Mauritius;
+      (5) Prepare statutory financial statements and have them audited in Mauritius;
+      (6) Carry out Core Income Generating Activities (CIGA) in or from Mauritius;
+      (7) Employ directly or indirectly a reasonable number of suitably qualified
+          persons to conduct the CIGA;
+      (8) Incur a minimum level of expenditure proportionate to level of activities.
+    The FSC actively monitors substance compliance. Failure to meet requirements can
+    result in revocation of GBL licence, denial of partial exemption, and loss of
+    treaty benefits. These reforms were driven by OECD BEPS Action 5 (harmful tax
+    practices) and the EU Code of Conduct Group review. Mauritius was removed from
+    the EU list of non-cooperative jurisdictions in October 2021 after implementing
+    these reforms. The FATF removed Mauritius from its grey list in October 2021.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "regulated"              # Legal and regulated under VAITOS Act 2021
+  mining_taxation: "unclear"             # No specific guidance; likely business income if conducted as trade
+  staking_taxation: "unclear"            # FSC issued guidance on staking licensing; tax treatment follows general principles
+  defi_taxation: >
+    No specific MRA guidance on DeFi taxation. General income tax principles apply:
+    if DeFi activity (swaps, LP provision, yield farming) constitutes a business or
+    professional activity, profits are taxable as income at 15%. If activity is
+    passive investment, gains are capital in nature and exempt (no CGT). The FSC
+    issued guidance in early 2024 requiring DeFi platforms and staking services
+    targeting Mauritius residents to obtain VASP licences under the VAITOS Act.
+    Each protocol interaction should be analysed on its facts.
+  nft_taxation: >
+    No specific MRA guidance on NFTs. General income tax principles apply. If NFT
+    creation/trading is a business, profits are taxable as income. If held as
+    investment, disposal gains are capital (exempt — no CGT). No specific VAT
+    treatment for NFTs; general VAT rules apply if sold as a service in Mauritius.
+  reporting_requirements: >
+    No Mauritius-specific crypto reporting form. Taxpayers must include crypto-related
+    business income in their income tax return under general rules. Licensed VASPs
+    must comply with AML/CFT regulations under FIAMLA (Financial Intelligence and
+    Anti-Money Laundering Act), including suspicious transaction reporting, customer
+    due diligence, record-keeping, and (from March 2025) mandatory transaction
+    monitoring systems and real-time reporting of cross-border transfers above
+    specified thresholds. Annual cybersecurity audits required for all VASPs.
+    FATCA/CRS reporting applies to financial institutions holding crypto accounts.
+  travel_rule_implemented: true           # Under VAITOS Act and FATF recommendations
+  notes: >
+    The Virtual Asset and Initial Token Offering Services (VAITOS) Act 2021 (in
+    force 7 February 2022) provides a comprehensive regulatory framework for crypto
+    in Mauritius. Key features:
+      - Five VASP licence classes: brokerage, wallet services, custody, advisory,
+        marketplace operations.
+      - Minimum capital: MUR 2 million to MUR 6.5 million depending on licence type.
+      - Regulated by the Financial Services Commission (FSC).
+      - ITO (Initial Token Offering) issuers must register with the FSC and publish
+        a white paper.
+      - Enhanced AML/CFT obligations from March 2025 (mandatory transaction monitoring,
+        strengthened beneficial ownership disclosures, FATF-aligned standards).
+    Tax treatment: No specific crypto tax legislation. General principles apply:
+      - Gains on disposal of securities (now explicitly including virtual assets)
+        are exempt from income tax (Finance Act 2025 confirmation).
+      - Trading in the ordinary course of business: taxable as professional income
+        at 15% CIT or progressive individual rates.
+      - Budget 2025-2026 introduced 80% partial exemption for licensed VASPs'
+        qualifying income (exchange, transfer, safekeeping, administration),
+        subject to substance rules — effective 3% rate.
+    Mauritius is positioning itself as a crypto-friendly jurisdiction for Africa,
+    combining regulatory clarity with favourable tax treatment.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      No capital gains tax, no inheritance tax, no gift tax, no wealth tax.
+      Combined with the remittance basis for individuals and the 80% partial
+      exemption for companies (effective 3% on qualifying income), Mauritius
+      offers one of the lightest tax burdens globally for international structures.
+    impact: positive
+    relevance: >
+      Core advantage for the entity. A Mauritius GBL entity could serve as a
+      holding vehicle for Africa/India-facing investments with 3% effective CIT,
+      0% WHT on outbound dividends, and treaty/BIT protection.
+
+  - description: >
+      India-Mauritius DTAA renegotiation (2016 protocol + 2024 protocol). The 2016
+      amendment allowed India to tax capital gains on shares acquired after 1 April
+      2017 (previously exempt under the treaty). The 2024 protocol added a Principal
+      Purpose Test (PPT) aligned with the MLI/BEPS — treaty benefits can be denied
+      if obtaining a tax benefit is one of the principal purposes of an arrangement.
+      CBDT (India) clarified in January 2025 that PPT applies prospectively.
+    impact: negative
+    relevance: >
+      The India-Mauritius treaty arbitrage that drove billions in FDI into India via
+      Mauritius is largely dead for new investments. The PPT adds further uncertainty.
+      For the entity's India strategy, Mauritius holding structures for Indian
+      investments now carry significant treaty-denial risk. Singapore faces similar
+      issues (2016 amendment). Direct India structures or alternative jurisdictions
+      should be evaluated for new India-facing investments.
+
+  - description: >
+      Africa gateway — Mauritius has DTAs with 17 African countries (in force),
+      46 IPPAs (BITs) with 30 in force, and is a member of COMESA (Common Market
+      for Eastern and Southern Africa) and SADC (Southern African Development
+      Community). Mauritius International Financial Centre (IFC) is the dominant
+      conduit for FDI into Africa, particularly East and Southern Africa.
+    impact: positive
+    relevance: >
+      Directly relevant for the entity's Africa strategy. A Mauritius GBL entity
+      provides treaty-protected investment into most key African markets, with BIT
+      protection against expropriation/nationalisation. The combination of 3%
+      effective tax, 0% WHT on dividends, and BIT protection is unmatched for
+      Africa-facing structures.
+
+  - description: >
+      OECD/EU compliance journey: Mauritius was on the EU list of non-cooperative
+      jurisdictions and the FATF grey list until October 2021. Removal was achieved
+      by implementing substance requirements, abolishing the DFTC regime, introducing
+      CFC rules, and strengthening AML/CFT frameworks. This history means ongoing
+      scrutiny — Mauritius must maintain compliance to avoid re-listing. The
+      substance requirements and TP documentation reforms are part of this effort.
+    impact: neutral
+    relevance: >
+      The reforms mean Mauritius structures now require genuine substance (real
+      directors, real offices, real expenditure). Shell company arbitrage is dead.
+      For the entity, this means any Mauritius entity must be properly staffed
+      and managed — budget for local management company fees (USD 5,000-15,000/year
+      minimum), local directors, and compliance costs.
+
+  - description: >
+      Qualified Domestic Minimum Top-up Tax (QDMTT) from 1 July 2025 for MNE
+      groups with consolidated revenue ≥EUR 750 million. Ensures minimum 15%
+      effective tax rate in Mauritius for in-scope groups, nullifying the 3%
+      partial exemption benefit for large multinationals.
+    impact: neutral
+    relevance: >
+      the entity well below Pillar Two threshold. Only relevant if the entity
+      grows into or is acquired by a large MNE group. The 3% effective rate via
+      partial exemption remains available for entities below the EUR 750M threshold.
+
+  - description: >
+      VAITOS Act + Budget 2025-2026 crypto incentives position Mauritius as a
+      regulated crypto hub for Africa. Licensed VASPs can access the 80% partial
+      exemption (effective 3% tax) on qualifying income. Gains on disposal of
+      virtual assets are explicitly exempt. Five VASP licence classes with clear
+      regulatory framework under the FSC.
+    impact: positive
+    relevance: >
+      Directly relevant for the entity's digital asset and payment infrastructure
+      strategy. A VASP-licensed GBL entity in Mauritius could handle crypto custody,
+      exchange, and transfer services for Africa-facing operations at 3% effective
+      tax, with regulatory clarity and treaty protection.
+
+  - description: >
+      Freeport regime: companies operating in designated Freeport zones enjoy tax
+      holidays on profits from freeport activities (manufacturing, logistics,
+      warehousing, distribution). No customs duty on goods imported into and
+      exported from freeport zones.
+    impact: positive
+    relevance: >
+      Limited direct relevance for the entity unless physical goods logistics are
+      involved. More relevant for companies using Mauritius as a regional distribution
+      hub for Africa.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "India"
+    type: "treaty"
+    details: >
+      India-Mauritius DTAA (1983, amended by 2016 and 2024 protocols). Historically
+      the single most important treaty for Mauritius — an estimated 30-40% of FDI
+      into India flowed via Mauritius. Treaty rates: dividends 5-15%, interest 0-7.5%,
+      royalties 15%. Capital gains: India can now tax gains on shares acquired after
+      1 April 2017 (2016 protocol). 2024 protocol: PPT introduced — treaty benefits
+      can be denied if tax avoidance is a principal purpose. CBDT clarified PPT is
+      prospective (January 2025 circular). The arbitrage is significantly narrowed
+      but the treaty remains relevant for legitimate business structures with
+      genuine Mauritius substance.
+
+  - with: "South Africa"
+    type: "treaty"
+    details: >
+      Mauritius-South Africa DTA: dividends 5-15%, interest 0-10%, royalties 0-5%.
+      South Africa is the largest economy in Sub-Saharan Africa. Mauritius is a
+      major conduit for investment into SA, though South Africa has tightened its
+      own anti-avoidance rules. South African exchange controls affect outbound
+      investment structures.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      Mauritius-UK DTA: dividends 0-15%, interest 0%, royalties 0-15%.
+      Historical colonial ties (Mauritius was a British colony until 1968). Common
+      law legal system. UK investors use Mauritius as a gateway to Africa. UK-
+      Mauritius trade facilitated by the UK-Eastern and Southern Africa EPA.
+
+  - with: "France"
+    type: "treaty"
+    details: >
+      Mauritius-France DTA: dividends 5-15%, interest 0-15%, royalties 0-15%.
+      French is widely spoken in Mauritius (dual official language with English).
+      French civil law influence in property law, succession, and societe structures.
+      Mauritius is a member of La Francophonie.
+
+  - with: "China"
+    type: "treaty"
+    details: >
+      Mauritius-China DTA: dividends 5%, interest 10%, royalties 10%.
+      Mauritius is used as a platform for Chinese investment into Africa (Belt and
+      Road Initiative linkage). Mauritius-China FTA entered into force 1 January
+      2021 — first FTA between China and an African country.
+
+  - with: "Luxembourg"
+    type: "treaty"
+    details: >
+      Mauritius-Luxembourg DTA: dividends 0-10%, interest 0%, royalties 0%.
+      Both are international holding company jurisdictions. Complementary use:
+      Luxembourg for EU access (banking license passporting, UCITS, AIFMD),
+      Mauritius for Africa/India access. Luxembourg-Mauritius fund structures are
+      common in PE/VC targeting Africa.
+
+  - with: "Singapore"
+    type: "treaty"
+    details: >
+      Mauritius-Singapore DTA: dividends 0%, interest 0%, royalties 0-5%.
+      Both are territorial-ish systems with no CGT. Direct competitors as holding
+      company jurisdictions for Asia/Africa. Singapore has deeper treaty network
+      and stronger regulatory reputation, but Mauritius has superior Africa coverage
+      and BIT network.
+
+  - with: "African countries (general)"
+    type: "treaty"
+    details: >
+      17 DTAs in force with African countries including South Africa, Botswana,
+      Lesotho, Mozambique, Namibia, Senegal, Swaziland, Uganda, Zimbabwe, Tunisia,
+      Madagascar, Rwanda, and others. 7 treaties awaiting ratification (Gabon,
+      Comoros, Kenya, Morocco, Nigeria, Angola, Russia). 19 under negotiation.
+      25+ BITs/IPPAs with African countries. COMESA and SADC membership provide
+      additional trade facilitation. Mauritius is the de facto financial gateway
+      to Africa for structured investment.
+
+  - with: "European Union"
+    type: "info-exchange"
+    details: >
+      Mauritius was removed from the EU list of non-cooperative tax jurisdictions
+      in October 2021 after implementing substance requirements, abolishing the
+      DFTC, introducing CFC rules, and strengthening AML/CFT. Ongoing monitoring
+      by EU Code of Conduct Group. Mauritius must maintain compliance to avoid
+      re-listing. The EU Economic Partnership Agreement (EPA) with Eastern and
+      Southern Africa applies to Mauritius.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — taxsummaries.pwc.com/mauritius (corporate, individual, WHT, other taxes)"
+    - "EY — Mauritius Budget 2025/26 Fiscal Analysis (ey.com)"
+    - "KPMG — Mauritius Finance Bill 2025 analysis; QDMTT Tax Alert"
+    - "Mauritius Revenue Authority — mra.mu (CSG, NSF, VAT, PAYE, CRS, FATCA, DTA list)"
+    - "Financial Services Commission — fscmauritius.org (VAITOS Act, GBL licensing, FSC Guide)"
+    - "EDB Mauritius — edbmauritius.org (bilateral agreements, IPPAs, DTAs)"
+    - "Government of Mauritius — govmu.org (Budget 2025-2026 press releases)"
+    - "Regan van Rooy — Partial Exemption Regime guide; substance requirements summary"
+    - "Bowmans — GBC transition analysis; VAITOS overview; VAT on digital services"
+    - "Taxand — India-Mauritius treaty renegotiation implications"
+    - "UNCTAD Investment Policy Hub — Mauritius BIT/IPPA database"
+    - "Forvis Mazars — Partial Exemption practical guide; Transfer Pricing in Mauritius"
+    - "Mondaq — Corporate Tax Comparative Guide Mauritius"
+    - "CMS — Expert Guide on Crypto Regulation in Mauritius"
+    - "WTS — Mauritius Budget 2025-2026 Key Tax Reforms"
+    - "Lightspark — Is Crypto Legal in Mauritius (2026 guide)"
+    - "Renesis Financial — VAITOS in Mauritius Complete 2026 Guide"
+    - "Chambers and Partners — Private Wealth 2025 Mauritius"
+    - "OECD — Mauritius tax residency information; MLI position"
+    - "U.S. State Department — 2025 Investment Climate Statements: Mauritius"
+    - "ICLG — Corporate Tax Laws and Regulations Report 2026 Mauritius"
+    - "Nomad Capitalist — Tax Benefits in Mauritius 2025"
+  confidence: "medium"
+  research_status: "partial"

@@ -1,0 +1,363 @@
+# =============================================================================
+# Tax File Validation Report — Switzerland (Federal, Zug, Zurich, Schwyz) + UK
+# =============================================================================
+# Generated: 2026-03-26
+# Validator: AI-assisted (manual review required)
+# Method: YAML parse check, schema completeness vs tax_template.yaml,
+#         web-search spot-checks of 3-5 key figures per file,
+#         cross-reference validation.
+# =============================================================================
+
+files:
+
+  # =========================================================================
+  # 1. SWITZERLAND — FEDERAL
+  # =========================================================================
+  tax_switzerland_federal.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    completeness_pct: 98
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        confidence: MEDIUM
+        issues:
+          - "social_security.notes claims ALV solidarity contribution (1% on income above CHF 148,200) was abolished — multiple 2025/2026 sources (EY, Findea, BSV) confirm it STILL applies at 0.5% each employer/employee. The Zug and Schwyz files correctly note it. Contradicts itself within the repo."
+          - "pillar_system section is an extension beyond template — good addition but not in schema"
+          - "income_tax brackets appear to be 2024 values (exempt threshold CHF 18,500); 2025 FTA schedule may differ slightly — verify against estv.admin.ch Kreisschreiben"
+      corporate:
+        confidence: HIGH
+        issues:
+          - "OECD Pillar Two QDMTT 2024 / IIR 2025 correctly noted"
+          - "CIT 8.5% after-tax / ~7.83% pre-tax confirmed by PwC and Chambers"
+      structures: { confidence: HIGH, issues: [] }
+      international:
+        confidence: MEDIUM
+        issues:
+          - "FATCA IGA listed as Model 2 — correct as of today but Switzerland signed a new Model 1 IGA (reciprocal) effective 1 Jan 2027. Should note upcoming transition."
+          - "tax_treaties_count listed as 100 — PwC says 100+, some sources say 80+. Reasonable but imprecise."
+          - "bilateral_eu_agreements section is a useful extension beyond template"
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Federal income tax top average rate is 11.5%"
+        verified: true
+        source: "PwC Tax Summaries — Switzerland Individual; Fiduciaire Genevoise 2025"
+      - claim: "Corporate income tax 8.5% on profit after tax, effective ~7.83% pre-tax"
+        verified: true
+        source: "PwC Tax Summaries — Switzerland Corporate; Chambers Corporate Tax 2025"
+      - claim: "VAT standard rate 8.1%, reduced 2.6%, accommodation 3.8%"
+        verified: true
+        source: "ESTV official rates page; Avalara; Anrok (delay of 8.8% to 2028 confirmed)"
+      - claim: "Verrechnungssteuer 35% on dividends and qualifying interest"
+        verified: true
+        source: "PwC WHT page; ESTV; Goldblum.ch"
+      - claim: "ALV solidarity contribution abolished (in notes)"
+        verified: false
+        source: "EY Tax Alert 2025/2026, Findea 2025, BSV official page — all confirm 0.5% each still applies above CHF 148,200. Reichlin Hess 2023 confirms abolition of the temporary debt-relief surcharge, NOT the base solidarity contribution."
+      - claim: "Pillar 3a max CHF 7,258 (2025) for employed with 2nd pillar"
+        verified: true
+        source: "ThePoorSwiss forums; Moneyland.ch; UBS; Alpian"
+    missing_sections: []
+    extra_sections:
+      - "personal.pillar_system — valuable addition, covers 3-pillar pension"
+      - "international.bilateral_eu_agreements — covers EU bilateral package"
+    errors:
+      - "CRITICAL: ALV solidarity contribution stated as abolished — it was the temporary debt-relief surcharge that was abolished in Jan 2023, not the base solidarity percentage. Current rate is 1% total (0.5%/0.5%) on salary above CHF 148,200."
+      - "MINOR: FATCA Model 2 is correct today but should note transition to Model 1 effective 1 Jan 2027"
+
+  # =========================================================================
+  # 2. SWITZERLAND — CANTON OF ZUG
+  # =========================================================================
+  tax_switzerland_zug.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    completeness_pct: 95
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        confidence: MEDIUM
+        issues:
+          - "income_tax brackets show CHF 200,000 cantonal exempt threshold for single filers — this is the WEALTH TAX threshold doubled in 2024, but web sources also confirm the income tax exemption at cantonal level. Confusing because the first bracket entry (0 to 200000 at 0%) overlaps with the subsequent bracket list starting at 0. Structure is ambiguous."
+          - "income_tax brackets mix the exempt threshold entry with the progressive schedule — unclear if the CHF 200k applies to income tax or only wealth tax"
+      corporate:
+        confidence: HIGH
+        issues:
+          - "headline_rate 11.85% combined effective — confirmed by Reichlin Hess, Nomad Capitalist, economy.zg.ch"
+          - "transfer_pricing.documentation_required set to true but federal file says false (no statutory requirement). The federal position is more accurate — there is no statutory TP documentation requirement in Switzerland, only CbCR for large groups."
+      structures: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: ["Correctly defers to switzerland_federal for most fields"] }
+      crypto:
+        confidence: HIGH
+        issues:
+          - "BTC/ETH tax payment limit CHF 1.5M since March 2023 — plausible but not independently verified to exact date"
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: ["All cross-references (switzerland_federal, liechtenstein, european_union, united_states) map to existing files"] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Cantonal multiplier reduced from 82% to 78% for 2026-2029, voter-approved Nov 30 2025"
+        verified: true
+        source: "MME.ch; Lexology; EY Switzerland — all confirm 68.21% voter approval on Nov 30 2025"
+      - claim: "Combined corporate effective rate ~11.85% in Zug city"
+        verified: true
+        source: "Reichlin Hess 2025; economy.zg.ch; Swiss Incorporated"
+      - claim: "Zug city communal Steuerfuss 52%"
+        verified: true
+        source: "Stadt Zug Budget 2026"
+      - claim: "CHF 200,000 income/wealth tax exempt threshold for singles, doubled in 2024"
+        verified: true
+        source: "MME.ch — Amendment to Zug Tax Act Jan 2024; Nomad Capitalist; MyOffices.ch"
+    missing_sections: []
+    extra_sections:
+      - "communes — municipal multiplier table for all 11 Zug communes"
+    errors:
+      - "MINOR: transfer_pricing.documentation_required says true, should be false (no statutory requirement per federal law). Arm's length principle enforced but no master/local file mandate."
+      - "MINOR: Several commune multipliers listed as null/tbd (Oberaegeri, Unteraegeri, Menzingen, Walchwil) — incomplete data"
+
+  # =========================================================================
+  # 3. SWITZERLAND — CANTON OF ZURICH
+  # =========================================================================
+  tax_switzerland_zurich.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    completeness_pct: 96
+    section_scores:
+      jurisdiction:
+        confidence: MEDIUM
+        issues:
+          - "CRITICAL: States cantonal Steueranlage is 98% for 2025 — correct for 2025 but OUTDATED for 2026. Zurich Cantonal Council voted to reduce from 98% to 95% effective 2026-2027. Since file claims last_updated 2026-03-26 and is labeled 2025/2026, the 2026 rate should be 95%."
+      personal:
+        confidence: MEDIUM
+        issues:
+          - "Income tax brackets described as '2025/2026' but the cantonal multiplier changed for 2026 (95% vs 98%). The bracket base rates themselves may be unchanged but effective rates differ."
+          - "Combined top marginal rate ~39.7% for City of Zurich — plausible but very high; includes federal 13.2% marginal + cantonal base 13% * multipliers. Needs careful verification."
+      corporate:
+        confidence: HIGH
+        issues:
+          - "headline_rate 19.6% combined for City of Zurich — consistent with Reichlin Hess 2025. Will be slightly lower in 2026 due to 95% Steueranlage."
+          - "Kilchberg 17.3% confirmed as low-tax commune"
+      structures: { confidence: HIGH, issues: [] }
+      international:
+        confidence: MEDIUM
+        issues:
+          - "tax_treaties_count listed as 80 — the federal file says 100+. The federal figure is more authoritative. Should either match federal or defer with null."
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: ["All cross-references valid: switzerland_federal, germany, united_kingdom, european_union, liechtenstein"] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Cantonal Steueranlage 98% for 2025"
+        verified: true
+        source: "Multiple sources confirm 98% for 2025"
+      - claim: "Steueranlage reduced to 95% for 2026"
+        verified: true
+        source: "iamexpat.ch; Tsri.ch; Schwiizerfranke.com — Zurich Cantonal Council approved reduction, effective 2026"
+      - claim: "City of Zurich Steuerfuss 119%"
+        verified: true
+        source: "Multiple cantonal tax references cite 119% for City of Zurich"
+      - claim: "Lump-sum taxation abolished at cantonal level (2010)"
+        verified: true
+        source: "KPMG Swiss Lump-Sum Taxation; PwC; Fiduciaire Genevoise"
+      - claim: "Rueschlikon lowest Steuerfuss at 72%"
+        verified: true
+        source: "Consistent with Schwiizerfranke.com cantonal comparison tables"
+    missing_sections: []
+    extra_sections:
+      - "notable_communes — useful reference for the entity commune selection"
+    errors:
+      - "CRITICAL: Cantonal Steueranlage stated as 98% throughout — must be updated to 95% for 2026-2027. This affects ALL effective rate calculations in the file (personal income, wealth, corporate)."
+      - "MINOR: tax_treaties_count says 80 — should be 100+ or null (defer to federal). Inconsistent with federal file."
+
+  # =========================================================================
+  # 4. SWITZERLAND — CANTON OF SCHWYZ
+  # =========================================================================
+  tax_switzerland_schwyz.yaml:
+    yaml_valid: true
+    overall_confidence: MEDIUM
+    completeness_pct: 94
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        confidence: MEDIUM
+        issues:
+          - "income_tax brackets are illustrative combined rates from Reichlin Hess, not actual cantonal bracket schedule — noted in comments but less precise than other files"
+          - "wealth_tax.threshold listed as CHF 250,000 single — not independently verified via official Schwyz sources; most web sources focus on combined effective rates rather than the exempt threshold"
+      corporate:
+        confidence: HIGH
+        issues:
+          - "simple cantonal rate 1.95% confirmed as plausible"
+          - "transfer_pricing.documentation_required set to true — same issue as Zug file, should be false per federal law"
+          - "Cantonal multiplier reduction to 150% for legal entities confirmed by Schwiizerfranke.com"
+      structures: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: ["Correctly defers to switzerland_federal"] }
+      crypto: { confidence: HIGH, issues: [] }
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies:
+        confidence: HIGH
+        issues:
+          - "Cross-reference to switzerland_zug (tax competition) is a useful addition"
+          - "All references map to existing files"
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Schwyz has NO inheritance or gift tax — one of only two cantons (with Obwalden)"
+        verified: true
+        source: "ch.ch official; Centrolaw; PwC Switzerland Individual; Nomad Capitalist"
+      - claim: "Cantonal multiplier cut to 110% for natural persons, 150% for legal entities, effective 2026"
+        verified: true
+        source: "Schwiizerfranke.com; RSM Switzerland; swissinfo.ch — confirmed Kantonsrat Dec 2025 approval"
+      - claim: "Freienbach effective wealth tax ~0.11%"
+        verified: true
+        source: "Reichlin Hess 2025 corporate and individual rate comparison"
+      - claim: "Wollerau combined NP Steuerfuss 182%"
+        verified: true
+        source: "Consistent with Canton Schwyz official Steuerfusstabelle 2026"
+    missing_sections: []
+    extra_sections:
+      - "communes — detailed Steuerfuss table by district and commune"
+    errors:
+      - "MINOR: transfer_pricing.documentation_required says true, should be false"
+      - "MINOR: Income tax brackets are illustrative combined rates, not actual cantonal base schedule — less useful for precise calculations"
+      - "MINOR: Several commune multipliers listed as null (Altendorf, Lachen, Einsiedeln, Gersau)"
+
+  # =========================================================================
+  # 5. UNITED KINGDOM
+  # =========================================================================
+  tax_uk.yaml:
+    yaml_valid: true
+    overall_confidence: HIGH
+    completeness_pct: 98
+    section_scores:
+      jurisdiction: { confidence: HIGH, issues: [] }
+      personal:
+        confidence: HIGH
+        issues:
+          - "All income tax bands verified correct for 2025/26"
+          - "CGT rates 18%/24% confirmed post-Autumn Budget 2024"
+          - "BADR 14% for 2025/26, rising to 18% from Apr 2026 — confirmed"
+      corporate:
+        confidence: HIGH
+        issues:
+          - "25% main rate, 19% small profits, 26.5% marginal — all confirmed"
+          - "R&D and EIS sections are valuable extensions beyond template"
+      structures: { confidence: HIGH, issues: [] }
+      international: { confidence: HIGH, issues: [] }
+      crypto:
+        confidence: HIGH
+        issues:
+          - "DeFi NGNL treatment correctly noted as forthcoming"
+          - "CARF from Jan 2026 confirmed"
+      oddities: { confidence: HIGH, issues: [] }
+      interdependencies: { confidence: HIGH, issues: [] }
+      meta: { confidence: HIGH, issues: [] }
+    spot_checks:
+      - claim: "Personal allowance £12,570, basic rate 20%, higher 40%, additional 45%"
+        verified: true
+        source: "GOV.UK Income Tax rates; House of Commons Library CBP-10237"
+      - claim: "Employer NIC 15% on earnings above £5,000/yr from Apr 2025"
+        verified: true
+        source: "GOV.UK Rates and thresholds 2025-26; BDO; Xero"
+      - claim: "Corporation tax 25% main rate, 19% small profits, 26.5% effective marginal"
+        verified: true
+        source: "PwC Tax Summaries UK Corporate; GOV.UK Corporation Tax rates"
+      - claim: "IHT NRB frozen at £325,000 until April 2030"
+        verified: false
+        source: "GOV.UK and House of Commons Library confirm freeze extended to April 2031 (not 2030) per Autumn Budget Nov 2025"
+      - claim: "VAT registration threshold £90,000"
+        verified: true
+        source: "GOV.UK VAT Registration; House of Commons Library — £90,000 from Apr 2024, frozen until at least Apr 2026"
+      - claim: "BADR 14% in 2025/26, rising to 18% from Apr 2026"
+        verified: true
+        source: "Deloitte TaxScape; Wow Company; multiple accountancy sources"
+      - claim: "CGT annual exempt amount £3,000 for 2025/26"
+        verified: true
+        source: "GOV.UK Capital Gains Tax rates and allowances; ii.co.uk"
+    missing_sections: []
+    extra_sections:
+      - "corporate.r_and_d_tax_relief — merged RDEC 20% and ERIS 27%"
+      - "corporate.enterprise_investment_schemes — EIS 30% and SEIS 50%"
+    errors:
+      - "MINOR: IHT nil-rate band freeze stated as 'until April 2030' — should be April 2031 per Autumn Budget 2025 announcement"
+
+# =============================================================================
+# CROSS-FILE CONSISTENCY CHECKS
+# =============================================================================
+cross_file_issues:
+  - file: "tax_switzerland_federal.yaml"
+    issue: "ALV solidarity contribution stated as abolished — contradicted by Zug and Schwyz files which correctly note 0.5% each above CHF 148,200"
+    severity: HIGH
+
+  - file: "tax_switzerland_zug.yaml + tax_switzerland_schwyz.yaml"
+    issue: "transfer_pricing.documentation_required set to true — federal file correctly says false. No statutory master/local file requirement in Switzerland."
+    severity: LOW
+
+  - file: "tax_switzerland_zurich.yaml"
+    issue: "tax_treaties_count says 80 while federal says 100+. Should be consistent or null."
+    severity: LOW
+
+  - file: "tax_switzerland_zurich.yaml"
+    issue: "Steueranlage 98% is 2025 value; 2026 value is 95%. File claims to cover 2025/2026 but only has 2025 rate."
+    severity: HIGH
+
+  - file: "All Swiss cantonal files"
+    issue: "Cross-references use 'see switzerland_federal' text strings — not machine-parseable links. Functional for human readers but not for automated resolution."
+    severity: LOW
+
+# =============================================================================
+# CROSS-REFERENCE VALIDATION
+# =============================================================================
+cross_references:
+  switzerland_federal:
+    references_to: ["European Union", "United States", "United Kingdom", "Singapore", "Liechtenstein", "OECD/G20"]
+    all_valid: true
+    notes: "Uses display names in interdependencies. EU, US, UK, Singapore, Liechtenstein all have corresponding tax files in repo."
+
+  switzerland_zug:
+    references_to: ["switzerland_federal", "liechtenstein", "european_union", "united_states"]
+    all_valid: true
+    notes: "All referenced identifiers map to existing files."
+
+  switzerland_zurich:
+    references_to: ["switzerland_federal", "germany", "united_kingdom", "european_union", "liechtenstein"]
+    all_valid: true
+    notes: "germany reference maps to no file (no tax_germany.yaml exists) — but this is an interdependency note, not a file cross-reference."
+
+  switzerland_schwyz:
+    references_to: ["switzerland_federal", "switzerland_zug", "liechtenstein", "european_union", "united_states"]
+    all_valid: true
+    notes: "All referenced identifiers map to existing files."
+
+  tax_uk:
+    references_to: ["Switzerland", "United States", "Crown Dependencies", "EU/EEA", "Ireland"]
+    all_valid: true
+    notes: "Uses display names. Switzerland, US, Ireland have files. Crown Dependencies (Jersey, Guernsey, IOM) — IOM has a file (tax_iom.yaml)."
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+summary:
+  total_files_validated: 5
+  all_yaml_valid: true
+  critical_issues: 2
+  critical_issue_list:
+    - "Federal file: ALV solidarity contribution incorrectly stated as abolished"
+    - "Zurich file: Steueranlage must be updated from 98% to 95% for 2026"
+  minor_issues: 6
+  minor_issue_list:
+    - "Federal file: FATCA transition from Model 2 to Model 1 (Jan 2027) not noted"
+    - "Zug file: transfer_pricing.documentation_required should be false"
+    - "Schwyz file: transfer_pricing.documentation_required should be false"
+    - "Zurich file: tax_treaties_count inconsistent with federal (80 vs 100+)"
+    - "UK file: IHT NRB freeze is until April 2031, not 2030"
+    - "Multiple commune multiplier fields are null/tbd in Zug and Schwyz"
+  overall_assessment: >
+    All five files are structurally sound (valid YAML, complete schema coverage).
+    Data quality is generally good — the vast majority of figures verified correct
+    against authoritative sources (PwC, GOV.UK, official cantonal/federal sites).
+    Two critical issues need immediate correction: the ALV solidarity contribution
+    error in the federal file propagates misinformation, and the Zurich Steueranlage
+    is outdated given the file's 2026-03-26 update date. The UK file is the strongest
+    of the five with only one minor date error. All cantonal files appropriately
+    defer federal-level items to the parent file. Extra sections (communes, pillar
+    system, R&D relief, EIS) add genuine value beyond the template schema.

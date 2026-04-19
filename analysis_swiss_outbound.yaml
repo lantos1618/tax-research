@@ -1,0 +1,1211 @@
+# =============================================================================
+# Swiss Outbound Tax Interdependency Analysis
+# =============================================================================
+# Comprehensive assessment of tax risks and opportunities for a Swiss (Zug)
+# parent/holding company interacting with each target jurisdiction.
+#
+# Assumptions:
+#   - Swiss HoldCo is a Zug AG/GmbH (combined CIT ~11.85%)
+#   - Sub-threshold for Pillar Two (consolidated revenue < EUR 750M)
+#   - Qualifying participations (>=10% or FMV >= CHF 1M) in subsidiaries
+#   - Active trading operations (not passive investment)
+#
+# Last updated: 2026-03-26
+# =============================================================================
+
+# =============================================================================
+# SUMMARY MATRIX
+# =============================================================================
+summary_matrix:
+  columns:
+    - jurisdiction
+    - local_cit_rate
+    - swiss_participation_exemption  # dividends up to CH virtually tax-free?
+    - verrechnungssteuer_risk        # 35% WHT on dividends OUT of Switzerland
+    - treaty_div_rate_to_ch          # WHT on dividends FROM subsidiary TO Swiss parent
+    - treaty_div_rate_from_ch        # WHT on dividends FROM Swiss parent TO sub jurisdiction shareholders
+    - treaty_interest_to_ch          # WHT on interest FROM subsidiary TO Swiss parent
+    - treaty_royalty_to_ch           # WHT on royalties FROM subsidiary TO Swiss parent
+    - swiss_gaar_risk                # substance-based anti-avoidance risk
+    - pillar_two_interaction         # QDMTT / top-up exposure
+    - overall_risk_rating            # low / medium / high
+
+  data:
+    - jurisdiction: "United States"
+      local_cit_rate: "21%"
+      swiss_participation_exemption: "YES"
+      verrechnungssteuer_risk: "HIGH — 35% default; treaty reduces to 5% (>=10% holding) or 15% (portfolio)"
+      treaty_div_rate_to_ch: "5% (>=10%) / 15% (portfolio)"
+      treaty_div_rate_from_ch: "5% (>=10%) / 15% (portfolio)"
+      treaty_interest_to_ch: "0%"
+      treaty_royalty_to_ch: "0%"
+      swiss_gaar_risk: "LOW"
+      pillar_two_interaction: "N/A (sub-threshold)"
+      overall_risk_rating: "MEDIUM"
+
+    - jurisdiction: "Ireland"
+      local_cit_rate: "12.5% trading / 25% passive"
+      swiss_participation_exemption: "YES"
+      verrechnungssteuer_risk: "HIGH — 35% default; treaty reduces to 0% (>=10% holding, 2yr+) or 15% (portfolio)"
+      treaty_div_rate_to_ch: "0% (>=10%, EU bilateral equivalent) / 15% (portfolio)"
+      treaty_div_rate_from_ch: "0% (>=10%, EU bilateral equivalent) / 15% (portfolio)"
+      treaty_interest_to_ch: "0%"
+      treaty_royalty_to_ch: "0%"
+      swiss_gaar_risk: "LOW"
+      pillar_two_interaction: "N/A (sub-threshold)"
+      overall_risk_rating: "LOW"
+
+    - jurisdiction: "United Kingdom"
+      local_cit_rate: "25% (19% small profits)"
+      swiss_participation_exemption: "YES"
+      verrechnungssteuer_risk: "HIGH — 35% default; treaty reduces to 0% (>=10% holding) or 15% (portfolio)"
+      treaty_div_rate_to_ch: "0% (UK exempt distributions — no WHT on most dividends domestically)"
+      treaty_div_rate_from_ch: "0% (>=10%) / 15% (portfolio)"
+      treaty_interest_to_ch: "0%"
+      treaty_royalty_to_ch: "0%"
+      swiss_gaar_risk: "LOW"
+      pillar_two_interaction: "N/A (sub-threshold)"
+      overall_risk_rating: "LOW"
+
+    - jurisdiction: "Luxembourg"
+      local_cit_rate: "23.87% combined (Lux City)"
+      swiss_participation_exemption: "YES"
+      verrechnungssteuer_risk: "HIGH — 35% default; treaty reduces to 0% (>=10%, 12mo+, qualifying sub) or 15%"
+      treaty_div_rate_to_ch: "0% (EU Parent-Sub equivalent for >=25% / bilateral 0% for >=10%) / 15%"
+      treaty_div_rate_from_ch: "0% (qualifying) / 15%"
+      treaty_interest_to_ch: "0%"
+      treaty_royalty_to_ch: "0%"
+      swiss_gaar_risk: "LOW"
+      pillar_two_interaction: "N/A (sub-threshold)"
+      overall_risk_rating: "LOW"
+
+    - jurisdiction: "Liechtenstein"
+      local_cit_rate: "12.5% (effective as low as 2.5% with NID)"
+      swiss_participation_exemption: "YES"
+      verrechnungssteuer_risk: "MODERATE — 35% default; DTA (2017) reduces to 0% (>=10%) or 15%"
+      treaty_div_rate_to_ch: "0% (LI has no WHT on dividends)"
+      treaty_div_rate_from_ch: "0% (>=10%) / 15% (portfolio)"
+      treaty_interest_to_ch: "0% (LI has no WHT on interest)"
+      treaty_royalty_to_ch: "0% (LI has no WHT on royalties)"
+      swiss_gaar_risk: "MEDIUM — proximity and customs union may invite scrutiny on substance"
+      pillar_two_interaction: "N/A (sub-threshold)"
+      overall_risk_rating: "LOW-MEDIUM"
+
+    - jurisdiction: "Singapore"
+      local_cit_rate: "17%"
+      swiss_participation_exemption: "YES"
+      verrechnungssteuer_risk: "HIGH — 35% default; treaty reduces to 5% (>=10%) or 15% (portfolio)"
+      treaty_div_rate_to_ch: "0% (SG has no WHT on dividends — one-tier system)"
+      treaty_div_rate_from_ch: "5% (>=10%) / 15% (portfolio)"
+      treaty_interest_to_ch: "5%"
+      treaty_royalty_to_ch: "5%"
+      swiss_gaar_risk: "LOW"
+      pillar_two_interaction: "N/A (sub-threshold)"
+      overall_risk_rating: "MEDIUM"
+
+    - jurisdiction: "Hong Kong"
+      local_cit_rate: "16.5% (8.25% on first HKD 2M)"
+      swiss_participation_exemption: "YES"
+      verrechnungssteuer_risk: "HIGH — 35% default; CDTA reduces to 0% (>=10%) or 10% (portfolio)"
+      treaty_div_rate_to_ch: "0% (HK has no WHT on dividends)"
+      treaty_div_rate_from_ch: "0% (>=10%) / 10% (portfolio)"
+      treaty_interest_to_ch: "0% (HK has no WHT on interest)"
+      treaty_royalty_to_ch: "3% (deemed profit basis — reduced under CDTA)"
+      swiss_gaar_risk: "LOW"
+      pillar_two_interaction: "N/A (sub-threshold)"
+      overall_risk_rating: "LOW"
+
+    - jurisdiction: "Isle of Man"
+      local_cit_rate: "0% (standard); 10% (banking/large retail)"
+      swiss_participation_exemption: "CONDITIONAL — participation exemption requires sub taxed at sufficient rate; 0% IoM rate is a red flag"
+      verrechnungssteuer_risk: "HIGH — 35% default; NO comprehensive DTA — limited treaty relief"
+      treaty_div_rate_to_ch: "0% (IoM has no WHT on any payment)"
+      treaty_div_rate_from_ch: "35% (no DTA to reduce — CRITICAL ISSUE)"
+      treaty_interest_to_ch: "0% (IoM has no WHT)"
+      treaty_royalty_to_ch: "0% (IoM has no WHT)"
+      swiss_gaar_risk: "HIGH — 0% CIT jurisdiction, no DTA, minimal substance may invite Steuerumgehung challenge"
+      pillar_two_interaction: "N/A (sub-threshold); IoM QDMTT from Jan 2025 for large MNEs"
+      overall_risk_rating: "HIGH"
+
+    - jurisdiction: "Cayman Islands"
+      local_cit_rate: "0%"
+      swiss_participation_exemption: "DENIED — 0% tax means participation exemption conditions likely not met for cap gains; dividends may still qualify"
+      verrechnungssteuer_risk: "CRITICAL — 35% default; NO DTA — full 35% WHT applies on Swiss-source dividends"
+      treaty_div_rate_to_ch: "0% (Cayman has no WHT)"
+      treaty_div_rate_from_ch: "35% (NO DTA — full Verrechnungssteuer applies)"
+      treaty_interest_to_ch: "0% (Cayman has no WHT)"
+      treaty_royalty_to_ch: "0% (Cayman has no WHT)"
+      swiss_gaar_risk: "HIGH — 0% tax, no treaty, substance-over-form doctrine applies aggressively"
+      pillar_two_interaction: "N/A (sub-threshold); Pillar Two pending in Cayman"
+      overall_risk_rating: "HIGH"
+
+# =============================================================================
+# DETAILED JURISDICTION ANALYSIS
+# =============================================================================
+
+jurisdictions:
+
+  # ---------------------------------------------------------------------------
+  # UNITED STATES
+  # ---------------------------------------------------------------------------
+  united_states:
+    overview: >
+      The US is a high-tax jurisdiction with aggressive international tax rules
+      (Subpart F, GILTI/NCTI, BEAT, PFIC). A Swiss parent holding a US subsidiary
+      faces moderate complexity but benefits from a strong DTA (1996, protocol 2009).
+
+    participation_exemption:
+      eligible: true
+      conditions: >
+        Swiss HoldCo holding >=10% of US subsidiary qualifies for participation
+        exemption on dividends received. No minimum holding period for dividends.
+        Capital gains on disposal require >=10% and 1-year holding. The US CIT rate
+        of 21% far exceeds any substance/rate threshold that could challenge the
+        exemption.
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level (participation exemption applies)"
+      notes: >
+        Section 245A DRD on the US side provides 100% deduction on dividends paid
+        by the US sub to a 10%-owned foreign parent, making repatriation tax-efficient
+        from both ends. However, hybrid dividend rules under Section 245A(e) could
+        deny the DRD if the Swiss participation exemption results in a double
+        non-taxation scenario — careful structuring required.
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% default"
+      treaty_reduced_rate: "5% (>=10% holding) / 15% (portfolio)"
+      refund_mechanism: >
+        US recipient files for refund of excess WHT above treaty rate. Swiss
+        Verrechnungssteuer is applied at source (35%) and refunded down to treaty
+        rate. Process can take 12-24 months. For a US parent receiving Swiss
+        dividends: 5% final WHT (creditable against US tax).
+      planning_note: >
+        If Swiss HoldCo distributes to US shareholders, the 5% treaty WHT is
+        a real cash cost. For VC/PE investors, this may be acceptable. For
+        ongoing distributions to US corporate parent, consider whether Luxembourg
+        or other intermediary reduces total friction (but adds complexity and
+        substance requirements).
+
+    treaty_rates:
+      dividends_to_ch: "5% (>=10%) / 15% (portfolio)"
+      dividends_from_ch: "5% (>=10%) / 15% (portfolio)"
+      interest_to_ch: "0%"
+      interest_from_ch: "0%"
+      royalties_to_ch: "0%"
+      royalties_from_ch: "0%"
+      pension_funds: "0% on dividends (both directions)"
+      notes: >
+        The US-CH treaty is among the most favourable for interest and royalties
+        (0% both ways). Limitation on Benefits (LOB) article applies — Swiss
+        HoldCo must qualify under the active trade/business, ownership, or
+        derivative benefits tests.
+
+    gaar_risk:
+      level: "LOW"
+      analysis: >
+        US subsidiary with 21% CIT is clearly a substantial-tax jurisdiction.
+        No risk of Swiss GAAR (Steuerumgehung/Durchgriff) challenge on the
+        US holding. The US entity will have genuine operations, employees, and
+        economic substance. No CFC concerns from the Swiss side (Switzerland
+        has no CFC rules). However, the US will apply its own CFC rules
+        (Subpart F / NCTI) to any subsidiaries below the US entity.
+      key_risks:
+        - "US GILTI/NCTI inclusion on Swiss sub's low-taxed income (if US parent holds Swiss entity)"
+        - "PFIC classification risk if Swiss entity is investment-heavy"
+        - "BEAT exposure if large base erosion payments flow from US to Swiss parent"
+
+    transfer_pricing:
+      risk_level: "HIGH"
+      notes: >
+        US has the most aggressive TP enforcement globally. Section 482, mandatory
+        contemporaneous documentation, 20%/40% penalty regime. Any intercompany
+        transactions between Swiss HoldCo and US sub (management fees, IP royalties,
+        intercompany loans, cost allocations) must be rigorously documented at
+        arm's length. Consider bilateral APA if material flows exist.
+      key_considerations:
+        - "Management fee charges from Swiss HoldCo to US sub — must reflect actual services"
+        - "IP licensing — FDDEI interaction if US entity exports IP-derived income"
+        - "Intercompany loans — Swiss WHT on interest is 0% (ordinary loans not subject to Verrechnungssteuer)"
+        - "Cost-plus or TNMM benchmarking for service arrangements"
+
+    eu_bilateral_implications:
+      relevant: false
+      notes: >
+        US is not covered by Swiss-EU bilateral agreements. Standard DTA governs.
+        FATCA Model 2 IGA applies (Swiss FIs report directly to IRS).
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        Sub-threshold (< EUR 750M). If the entity scales, US GILTI/NCTI at ~12.6%
+        effective rate may not satisfy Pillar Two minimum in some jurisdictions.
+        Swiss QDMTT would apply to top up Swiss entities to 15%. US NCTI deduction
+        reduction (OBBBA) means US effective rate on CFC income is ~12.6%, potentially
+        below GloBE 15%.
+
+  # ---------------------------------------------------------------------------
+  # IRELAND
+  # ---------------------------------------------------------------------------
+  ireland:
+    overview: >
+      Ireland is the premier EU operating jurisdiction for the entity. 12.5% trading
+      rate, EU passporting (banking, payments, MiCA), participation exemption on
+      foreign dividends (from 2025), and strong DTA with Switzerland. Low friction
+      for a Swiss parent to hold an Irish trading subsidiary.
+
+    participation_exemption:
+      eligible: true
+      conditions: >
+        Swiss HoldCo holding >=10% of Irish subsidiary. Dividends received by Swiss
+        HoldCo from Irish OpCo qualify for participation exemption (Beteiligungsabzug),
+        reducing Swiss tax to effectively 0%. Ireland's 12.5% CIT is well above any
+        rate threshold that would challenge the exemption.
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level"
+      reverse_direction: >
+        Ireland introduced its own participation exemption from 1 Jan 2025 for
+        qualifying foreign dividends. Irish sub receiving dividends from Swiss parent
+        can elect for exemption (>=5% holding, treaty country, 12-month hold in
+        24-month window). This is new and creates bidirectional dividend efficiency.
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% default"
+      treaty_reduced_rate: "0% (>=10% holding, held 2+ years, qualifying conditions) / 15% (portfolio)"
+      refund_mechanism: >
+        The Swiss-Ireland DTA, combined with the EU bilateral equivalent provisions,
+        reduces WHT to 0% for qualifying corporate holdings (>=10%, held 2+ years).
+        This mirrors the EU Parent-Subsidiary Directive result that Switzerland
+        achieves via bilateral treaty provisions (since Switzerland is not an EU member).
+      planning_note: >
+        Ireland is one of the BEST jurisdictions for bidirectional dividend flow with
+        Switzerland. 0% WHT in both directions for qualifying holdings. The Irish
+        DWT (25% domestic) is reduced to 0% for Swiss parent under treaty + Irish
+        domestic exemptions for treaty-country recipients.
+
+    treaty_rates:
+      dividends_to_ch: "0% (Irish DWT exempt for treaty-country corporate recipients) / 15% portfolio"
+      dividends_from_ch: "0% (>=10%, 2yr+) / 15% portfolio"
+      interest_to_ch: "0%"
+      interest_from_ch: "0%"
+      royalties_to_ch: "0%"
+      royalties_from_ch: "0%"
+      notes: >
+        Exceptionally clean treaty. 0% across the board for qualifying corporate
+        transactions. Ireland exempts dividends paid to residents of treaty countries
+        from DWT, provided the recipient is the beneficial owner and not controlled
+        by Irish residents.
+
+    gaar_risk:
+      level: "LOW"
+      analysis: >
+        Irish OpCo at 12.5% CIT with genuine trading operations (banking license,
+        employees, office, clients) presents zero GAAR risk from the Swiss side.
+        Ireland itself has CFC rules (ATAD implementation) which could theoretically
+        catch a Swiss sub if Irish entity controls it and Swiss entity is low-taxed —
+        but Switzerland at 11.85% is above the 50%-of-Irish-rate threshold (6.25%).
+      key_risks:
+        - "Irish CFC rules — unlikely to bite given Swiss rate exceeds 50% of Irish rate"
+        - "Irish substance requirements — need genuine management and control in Ireland"
+        - "Revenue (Irish tax authority) scrutiny on transfer pricing of any intercompany flows"
+
+    transfer_pricing:
+      risk_level: "MEDIUM"
+      notes: >
+        Ireland follows OECD TP Guidelines. Mandatory master file / local file for
+        large enterprises. Arm's length principle enforced. Key flows to document:
+        management fees from Swiss HoldCo, any IP licensing, treasury/cash pooling,
+        cost sharing arrangements. Ireland is a substance-focused jurisdiction —
+        Irish OpCo must have genuine employees and decision-making to support its
+        profit allocation.
+
+    eu_bilateral_implications:
+      relevant: true
+      notes: >
+        Swiss-EU bilateral agreements provide:
+        - AEOI/CRS automatic exchange of financial account information
+        - Free movement of persons (facilitates employee secondments)
+        - Equivalent treatment to EU Parent-Subsidiary Directive for WHT (0% on qualifying dividends)
+        - NOT covered: EU Interest & Royalties Directive (but treaty achieves 0% anyway)
+        - Ireland is the EU gateway for banking license passporting — CRD VI, PSD2, MiCA
+        - Swiss entity cannot directly passport into EU; Irish subsidiary provides the bridge
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        Ireland enacted QDMTT bringing effective rate to 15% for in-scope groups.
+        Not relevant for the entity currently. If scaled, the 12.5% Irish rate
+        would be topped up to 15% by Irish QDMTT (revenue stays in Ireland).
+        Swiss QDMTT would top up Swiss entities to 15% (from ~11.85%).
+
+  # ---------------------------------------------------------------------------
+  # UNITED KINGDOM
+  # ---------------------------------------------------------------------------
+  united_kingdom:
+    overview: >
+      The UK is a high-tax jurisdiction (25% CIT) but offers zero WHT on dividends,
+      a strong DTA with Switzerland, EIS/SEIS investor incentives, and a 10% Patent
+      Box. Relevant for the entity as a potential operating base, R&D centre, or
+      investor jurisdiction.
+
+    participation_exemption:
+      eligible: true
+      conditions: >
+        Swiss HoldCo holding >=10% of UK subsidiary qualifies for participation
+        exemption on dividends. UK CIT at 25% is well above any threshold. Capital
+        gains on disposal of UK shares also qualify (>=10%, 1-year hold).
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level"
+      reverse_direction: >
+        UK exempt distributions regime means most dividends received by UK company
+        from Swiss parent are exempt from UK corporation tax (very broad exemption
+        since 2009). SSE exempts capital gains on disposal of Swiss subsidiary shares
+        (>=10%, 12-month continuous hold, both trading).
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% default"
+      treaty_reduced_rate: "0% (>=10% holding) / 15% (portfolio)"
+      refund_mechanism: >
+        Treaty reduces to 0% for qualifying corporate holdings. This is one of
+        the strongest treaty results Switzerland has — full elimination of
+        Verrechnungssteuer for substantial UK corporate shareholders.
+      planning_note: >
+        UK-CH corridor is extremely efficient for dividends in both directions.
+        UK pays no WHT on dividends domestically; Switzerland reduces to 0% under
+        treaty for qualifying holdings.
+
+    treaty_rates:
+      dividends_to_ch: "0% (UK has no domestic WHT on most dividends)"
+      dividends_from_ch: "0% (>=10%) / 15% (portfolio)"
+      interest_to_ch: "0%"
+      interest_from_ch: "0%"
+      royalties_to_ch: "0%"
+      royalties_from_ch: "0%"
+      notes: >
+        Post-Brexit, UK no longer benefits from EU Interest & Royalties Directive,
+        but the bilateral DTA achieves 0% on interest and royalties anyway. The
+        UK-CH DTA also covers inheritance tax (one of only ~8 IHT treaties
+        Switzerland has).
+
+    gaar_risk:
+      level: "LOW"
+      analysis: >
+        UK subsidiary at 25% CIT with genuine operations presents zero GAAR risk
+        from the Swiss side. UK has its own CFC rules (TIOPA 2010 Part 9A) which
+        apply to UK parents controlling foreign CFCs — relevant if UK entity holds
+        Swiss sub (Swiss ~11.85% is below 75% of UK 25% = 18.75%, so Swiss sub
+        could be a CFC for UK purposes). Swiss parent holding UK sub: no issue.
+      key_risks:
+        - "UK CFC rules may catch Swiss entities held by UK parent (not relevant for Swiss parent direction)"
+        - "Diverted Profits Tax (DPT) at 31% — being folded into CT from Jan 2026"
+        - "UK substance requirements for TP and anti-avoidance"
+
+    transfer_pricing:
+      risk_level: "MEDIUM-HIGH"
+      notes: >
+        UK has robust TP rules (TIOPA 2010 Part 4). DPT previously at 31% for
+        arrangements lacking substance — now folding into CT. HMRC is aggressive
+        on TP enforcement. Any management fees, IP charges, or intercompany loans
+        between Swiss HoldCo and UK sub must be at arm's length with full
+        documentation. New ICTS filing requirement from Jan 2027.
+
+    eu_bilateral_implications:
+      relevant: false
+      notes: >
+        Post-Brexit, UK is no longer covered by Swiss-EU bilateral agreements.
+        Standard bilateral DTA governs. UK-Swiss financial services access governed
+        by separate bilateral arrangements (mutual recognition in some areas).
+        UK-Swiss trade agreement maintains continuity of economic relations.
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        UK has implemented Pillar Two (from 31 Dec 2023). 25% UK CIT already
+        exceeds 15% minimum. No top-up exposure for UK entities. Swiss entities
+        at ~11.85% would be topped up to 15% by Swiss QDMTT if in scope.
+
+  # ---------------------------------------------------------------------------
+  # LUXEMBOURG
+  # ---------------------------------------------------------------------------
+  luxembourg:
+    overview: >
+      Luxembourg is the premier EU holding and fund jurisdiction. SOPARFI regime
+      provides full participation exemption, 88+ DTAs, EU directive access, and
+      sophisticated fund structures (RAIF, SIF, SICAR, securitization vehicles).
+      Combined CIT ~23.87% (Lux City). Relevant for intermediate holding, fund
+      administration, or IP routing.
+
+    participation_exemption:
+      eligible: true
+      conditions: >
+        Swiss HoldCo holding >=10% of Luxembourg subsidiary qualifies for Swiss
+        participation exemption. Luxembourg CIT at 23.87% easily satisfies any
+        rate-based tests. Both Swiss and Luxembourg participation exemptions apply,
+        creating double exemption on dividend flows.
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level"
+      reverse_direction: >
+        Luxembourg SOPARFI regime provides 100% exemption on dividends from Swiss
+        subsidiary (>=10% or EUR 1.2M acquisition price, 12-month hold, Swiss sub
+        subject to comparable tax). Swiss ~11.85% CIT meets the "comparable to
+        Luxembourg CIT" test (minimum ~8.5% effective).
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% default"
+      treaty_reduced_rate: "0% (>=10%, 12mo+, qualifying) / 15% portfolio"
+      refund_mechanism: >
+        CH-LU DTA reduces to 0% for qualifying corporate holdings. Luxembourg is
+        one of the jurisdictions where the EU Parent-Sub Directive equivalent
+        applies under Swiss bilateral arrangements (>=25% holding, held 2+ years).
+        Standard DTA provisions reduce to 0% for >=10% holdings.
+      planning_note: >
+        Swiss-Luxembourg corridor is exceptionally clean. Zero leakage on dividends
+        in both directions for qualifying holdings. Luxembourg's own 15% WHT on
+        dividends is eliminated for qualifying parent companies.
+
+    treaty_rates:
+      dividends_to_ch: "0% (qualifying) / 15% (portfolio)"
+      dividends_from_ch: "0% (qualifying) / 15% (portfolio)"
+      interest_to_ch: "0%"
+      interest_from_ch: "0%"
+      royalties_to_ch: "0%"
+      royalties_from_ch: "0%"
+      notes: >
+        Luxembourg has 0% domestic WHT on interest and royalties to non-residents,
+        making the treaty rate academic for outbound payments from Luxembourg.
+        Inbound interest to Luxembourg has 0% domestic WHT under DTA.
+
+    gaar_risk:
+      level: "LOW"
+      analysis: >
+        Luxembourg subsidiary at 23.87% CIT with genuine holding/operational
+        functions presents zero Swiss GAAR risk. Luxembourg itself has ATAD CFC
+        rules (transactional approach), but Swiss sub at ~11.85% likely exceeds
+        the 50% of Luxembourg rate threshold (~12%), so borderline — need to
+        verify if specific income types trigger CFC charge.
+      key_risks:
+        - "Luxembourg CFC rules — borderline for Swiss sub (11.85% vs 12% threshold)"
+        - "Luxembourg substance requirements — board must be Luxembourg-resident majority"
+        - "Interest limitation rules (ATAD) — 30% EBITDA cap or EUR 3M"
+        - "Luxembourg minimum NWT (EUR 535-4,815/year for holding companies)"
+
+    transfer_pricing:
+      risk_level: "MEDIUM"
+      notes: >
+        Luxembourg follows OECD TP Guidelines. Circular L.I.R. 56/1 - 56/4
+        provides detailed guidance for intra-group financing. Key risk area:
+        Luxembourg financing companies (conduit structures) require genuine
+        risk assumption, adequate equity, and arm's length remuneration.
+        Swiss-Luxembourg intercompany loans must be at market rates.
+
+    eu_bilateral_implications:
+      relevant: true
+      notes: >
+        Swiss-EU bilateral agreements provide equivalent treatment to EU directives:
+        - 0% WHT on qualifying dividends (Parent-Sub equivalent)
+        - AEOI/CRS automatic exchange
+        - Free movement of persons
+        - Luxembourg provides full EU regulatory passporting for banking, payments,
+          funds, and MiCA — alternative to Ireland as EU gateway
+        - Luxembourg's RAIF/SCSp fund structures are accessible for Swiss investors
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        Luxembourg enacted QDMTT from FY2024. IP box (~4.77%), securitization
+        vehicles (~0%), and fund structures may be topped up to 15% for in-scope
+        groups. Not relevant for the entity currently.
+
+  # ---------------------------------------------------------------------------
+  # LIECHTENSTEIN
+  # ---------------------------------------------------------------------------
+  liechtenstein:
+    overview: >
+      Liechtenstein is geographically and economically integrated with Switzerland
+      (customs union since 1923, shared VAT, CHF currency). EEA member (not EU).
+      12.5% CIT with powerful NID reducing effective rates to ~2.5%. No WHT on
+      any outbound payment. PAS foundation for wealth structuring. Key for
+      founder wealth planning and potential EEA regulatory access.
+
+    participation_exemption:
+      eligible: true
+      conditions: >
+        Swiss HoldCo holding >=10% of Liechtenstein subsidiary qualifies for
+        Swiss participation exemption. Liechtenstein CIT at 12.5% (or lower with
+        NID) is above any rate that would challenge the exemption. However,
+        Liechtenstein's own participation exemption requires >=25% and anti-abuse
+        applies if sub earns >50% passive income and is low-taxed (<12.5%).
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level"
+      notes: >
+        Liechtenstein's 0% WHT on dividends means zero source-country leakage.
+        Combined with Swiss participation exemption, dividends flow from LI to CH
+        virtually tax-free. For capital gains on disposal of LI participations:
+        Swiss participation exemption applies (>=10%, 1-year hold).
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% default"
+      treaty_reduced_rate: "0% (>=10%) / 15% (portfolio)"
+      refund_mechanism: >
+        CH-LI DTA (in force since 2017) reduces to 0% for qualifying corporate
+        holdings (>=10%). Refund mechanism applies for excess WHT.
+      planning_note: >
+        DTA is relatively recent (2017). Before this, the customs union relationship
+        meant tax coordination was less formal. Now fully treatied. Key advantage:
+        Liechtenstein charges 0% WHT on all outbound payments AND the DTA eliminates
+        Swiss Verrechnungssteuer on inbound dividends from CH to LI for qualifying
+        holdings.
+
+    treaty_rates:
+      dividends_to_ch: "0% (LI has no WHT)"
+      dividends_from_ch: "0% (>=10%) / 15% (portfolio)"
+      interest_to_ch: "0% (LI has no WHT)"
+      interest_from_ch: "0% (no Swiss WHT on ordinary intercompany loans)"
+      royalties_to_ch: "0% (LI has no WHT)"
+      royalties_from_ch: "0% (no Swiss WHT on royalties)"
+      notes: >
+        Near-perfect treaty efficiency. Only friction point is Swiss
+        Verrechnungssteuer on dividends from CH to LI for portfolio holdings (<10%).
+
+    gaar_risk:
+      level: "MEDIUM"
+      analysis: >
+        Despite strong treaty and integration, Swiss tax authorities may scrutinise
+        Liechtenstein structures more carefully due to:
+        (1) Geographic proximity (30-minute drive from Zug)
+        (2) NID-reduced effective rates can be as low as 2.5%
+        (3) Historical reputation as tax haven (pre-2008 reforms)
+        (4) PAS foundations at CHF 1,800/year flat tax
+        The Swiss Steuerumgehung doctrine (substance-over-form) applies to structures
+        that lack business rationale. A Liechtenstein entity must have genuine economic
+        purpose beyond tax reduction.
+      key_risks:
+        - "NID-reduced effective rate below 5% may invite Swiss scrutiny on transfer pricing"
+        - "PAS foundation status removes treaty eligibility — cannot claim DTA benefits"
+        - "Liechtenstein GAAR (Art. 3 Tax Act) mirrors Swiss approach"
+        - "EEA membership provides some regulatory arbitrage but invites substance questions"
+
+    transfer_pricing:
+      risk_level: "MEDIUM"
+      notes: >
+        Liechtenstein publishes safe harbour interest rates for related-party loans.
+        Arm's length principle applies. Swiss-LI intercompany transactions should
+        follow OECD TP Guidelines. Key risk: if Swiss HoldCo shifts profits to LI
+        entity benefiting from NID, the arm's length justification must be robust.
+        No specific Swiss TP legislation, but arm's length enforced via general
+        anti-avoidance provisions and case law.
+
+    eu_bilateral_implications:
+      relevant: true
+      notes: >
+        Liechtenstein is an EEA member — provides single market access for goods,
+        services, capital, and persons. MiCAR passporting via EEA membership.
+        AIFMD and UCITS passporting available. This is a key advantage over
+        pure Swiss structures that lack direct EU/EEA access. However, for
+        banking services, EEA passporting may have limitations compared to full
+        EU membership (Ireland/Luxembourg).
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        Liechtenstein implemented GloBE rules from 1 Jan 2024. NID-reduced rates
+        below 15% would be topped up by Liechtenstein QDMTT for in-scope groups.
+        Not relevant for the entity currently.
+
+  # ---------------------------------------------------------------------------
+  # SINGAPORE
+  # ---------------------------------------------------------------------------
+  singapore:
+    overview: >
+      Singapore is the premier APAC holding and operating jurisdiction. Territorial
+      taxation, no CGT, no WHT on dividends, broad foreign income exemptions, and
+      98+ DTAs. 17% CIT headline (effective near 0% for startups via SUTE/PTE).
+      Key for the entity's APAC operations, fund structuring, and MAS licensing.
+
+    participation_exemption:
+      eligible: true
+      conditions: >
+        Swiss HoldCo holding >=10% of Singapore subsidiary qualifies for Swiss
+        participation exemption. Singapore CIT at 17% easily satisfies any rate-based
+        tests. Singapore's own Section 13(8) exempts foreign dividends received if
+        headline rate >=15% in source country — Swiss ~11.85% is BELOW this threshold.
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level"
+      reverse_direction_warning: >
+        CRITICAL: Singapore's Section 13(8) foreign dividend exemption requires
+        headline tax rate of at least 15% in the source jurisdiction. Swiss combined
+        rate of ~11.85% (Zug) is BELOW 15%. Dividends from Swiss parent to
+        Singapore sub would NOT qualify for the automatic Section 13(8) exemption.
+        Singapore sub would need to claim foreign tax credit instead, or the
+        Comptroller would need to be satisfied the exemption is "beneficial."
+        This is a meaningful structural consideration.
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% default"
+      treaty_reduced_rate: "5% (>=10%) / 15% (portfolio)"
+      refund_mechanism: >
+        SG-CH DTA reduces to 5% for qualifying corporate holdings (>=10%).
+        Refund mechanism applies for excess WHT above treaty rate.
+      planning_note: >
+        The 5% residual WHT on CH-to-SG dividends is higher than the 0% achievable
+        with UK, Ireland, or Luxembourg. This makes Singapore less efficient as a
+        direct recipient of Swiss dividends compared to EU/UK jurisdictions.
+        Consider whether Singapore operations should be funded via equity
+        contributions rather than dividend distributions.
+
+    treaty_rates:
+      dividends_to_ch: "0% (SG has no WHT on dividends — one-tier system)"
+      dividends_from_ch: "5% (>=10%) / 15% (portfolio)"
+      interest_to_ch: "5% (SG domestic WHT 15%, reduced by treaty)"
+      interest_from_ch: "5% (treaty rate; note Swiss WHT on interest applies only to bank deposits/bonds, not ordinary intercompany loans)"
+      royalties_to_ch: "5% (SG domestic WHT 10%, reduced by treaty)"
+      royalties_from_ch: "0% (no Swiss WHT on royalties)"
+      notes: >
+        Singapore's one-tier system means 0% WHT on dividends regardless. Treaty
+        rates for interest and royalties (5% each) are moderate — not the best
+        available but reasonable.
+
+    gaar_risk:
+      level: "LOW"
+      analysis: >
+        Singapore subsidiary at 17% CIT with genuine operations (MAS license,
+        employees, office) presents zero Swiss GAAR risk. Singapore's territorial
+        system and absence of CFC rules means Singapore entity does not attribute
+        income of foreign subsidiaries to itself — clean holding structure.
+      key_risks:
+        - "Singapore Section 13(8) — Swiss source dividends may not qualify for exemption (rate below 15%)"
+        - "Singapore substance requirements for COR — need genuine management and control"
+        - "IRAS badges-of-trade test if gains are characterised as trading income"
+
+    transfer_pricing:
+      risk_level: "MEDIUM"
+      notes: >
+        IRAS TP Guidelines (8th edition, 2025) aligned with OECD. Mandatory
+        documentation if revenue >S$10M. From YA 2026, S$2M per-category threshold
+        for detailed documentation. 5% surcharge on TP adjustments. Key flows:
+        management fees, IP licensing, intercompany loans, cost sharing. Singapore
+        is commercially sophisticated but enforcement is pragmatic.
+
+    eu_bilateral_implications:
+      relevant: false
+      notes: >
+        Singapore is not covered by Swiss-EU bilateral agreements. Standard DTA
+        governs. Singapore-EU FTA (EUSFTA) is in force but covers trade, not tax.
+        For the entity, Singapore and Ireland serve complementary roles (APAC
+        and EU respectively).
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        Singapore implemented DTT and MTT from FY 2025. 17% headline rate exceeds
+        15% minimum for most income. The Refundable Investment Credit (RIC) replaces
+        concessionary rates topped up under Pillar Two. Swiss QDMTT would top up
+        Swiss entities to 15%.
+
+  # ---------------------------------------------------------------------------
+  # HONG KONG
+  # ---------------------------------------------------------------------------
+  hong_kong:
+    overview: >
+      Hong Kong offers territorial taxation, no CGT, no WHT on dividends or
+      interest, no VAT/GST, and 16.5% CIT (8.25% on first HKD 2M). The HK-CH CDTA
+      provides excellent treaty rates. Key for APAC operations, fund structuring
+      (LPF, OFC, UFE), and crypto licensing (HKMA stablecoin, SFC VATP).
+
+    participation_exemption:
+      eligible: true
+      conditions: >
+        Swiss HoldCo holding >=10% of HK subsidiary qualifies for Swiss participation
+        exemption. HK profits tax at 16.5% satisfies rate-based tests. HK's
+        territorial system means dividends from foreign subsidiaries of HK entity are
+        not taxable (foreign-source). No formal participation exemption needed in HK.
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level"
+      notes: >
+        HK's 0% WHT on dividends means zero source-country leakage. Combined with
+        Swiss participation exemption, dividends flow from HK to CH virtually
+        tax-free.
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% default"
+      treaty_reduced_rate: "0% (>=10% holding) / 10% (portfolio)"
+      refund_mechanism: >
+        CH-HK CDTA reduces to 0% for qualifying corporate holdings (>=10%).
+        HK portfolio rate is 10% (better than most treaties which provide 15%).
+      planning_note: >
+        The 0% treaty rate for qualifying holdings makes HK an excellent recipient
+        of Swiss dividends. The 10% portfolio rate is also among the lowest
+        available. Hong Kong is a top-tier corridor for Swiss outbound distributions.
+
+    treaty_rates:
+      dividends_to_ch: "0% (HK has no WHT on dividends)"
+      dividends_from_ch: "0% (>=10%) / 10% (portfolio)"
+      interest_to_ch: "0% (HK has no WHT on interest)"
+      interest_from_ch: "0%"
+      royalties_to_ch: "3% (HK deemed profit basis — reduced under CDTA)"
+      royalties_from_ch: "0% (no Swiss WHT on royalties)"
+      notes: >
+        Near-zero friction across all payment types. The 3% HK royalty WHT
+        (reduced from deemed profit basis of ~4.95%) is the only non-zero rate.
+
+    gaar_risk:
+      level: "LOW"
+      analysis: >
+        HK subsidiary at 16.5% CIT with genuine operations presents zero Swiss
+        GAAR risk. HK has no CFC rules and no general GAAR (though Section 61A
+        IRO is a specific anti-avoidance provision). The territorial system is
+        inherently structure-friendly.
+      key_risks:
+        - "HK offshore profits claim — if HK entity claims offshore treatment, must document non-HK source"
+        - "Stamp duty on share transfers (0.2%) — friction on restructuring"
+        - "HKMA stablecoin licensing requirements if crypto activities are conducted"
+
+    transfer_pricing:
+      risk_level: "LOW-MEDIUM"
+      notes: >
+        HK TP rules (OECD-aligned, from YA 2018/19) are comprehensive but
+        enforcement is less aggressive than US/UK. Safe harbour exemption for
+        entities meeting 2 of 3 criteria (revenue <=HKD 400M, assets <=HKD 300M,
+        employees <=100). Documentation required within 9 months of year-end.
+
+    eu_bilateral_implications:
+      relevant: false
+      notes: >
+        Hong Kong is not covered by Swiss-EU bilateral agreements. Standard CDTA
+        governs. HK provides no EU passporting — Irish or Luxembourg subsidiary
+        needed for EU market access.
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        HK enacted HKMTT and IIR from FY 2025 (retroactive). 16.5% HK rate exceeds
+        15% minimum for most income (but two-tier 8.25% rate on first HKD 2M could
+        trigger top-up for in-scope groups on that tranche).
+
+  # ---------------------------------------------------------------------------
+  # ISLE OF MAN
+  # ---------------------------------------------------------------------------
+  isle_of_man:
+    overview: >
+      The Isle of Man presents the highest-risk profile of any analysed jurisdiction
+      for Swiss outbound structuring. The 0% standard CIT rate, absence of a
+      comprehensive DTA with Switzerland, and limited treaty network create
+      significant Verrechnungssteuer and GAAR exposure. Use with extreme caution
+      in any structure involving Swiss dividend flows.
+
+    participation_exemption:
+      eligible: "CONDITIONAL — HIGH RISK"
+      conditions: >
+        Swiss participation exemption for DIVIDENDS applies based on a mechanical
+        test (>=10% or CHF 1M FMV) without a minimum-tax-rate condition. So dividends
+        from IoM subsidiary would technically qualify for Swiss participation exemption.
+        HOWEVER: for CAPITAL GAINS on disposal, the substance-over-form doctrine and
+        the general business-purpose requirement may challenge the exemption if the
+        IoM entity is viewed as lacking business rationale beyond tax avoidance.
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level (mechanical test met)"
+      warning: >
+        While the mechanical participation exemption test is met, the Swiss
+        Steuerumgehung doctrine could recharacterise the structure if the IoM entity
+        has no genuine economic purpose. An IoM entity at 0% CIT with no real
+        operations is a textbook GAAR target.
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% — NO DTA TO REDUCE"
+      treaty_reduced_rate: "N/A — NO comprehensive DTA between Switzerland and Isle of Man"
+      refund_mechanism: >
+        CRITICAL ISSUE: There is no comprehensive DTA between Switzerland and the
+        Isle of Man. Only TIEAs may exist for information exchange. The full 35%
+        Verrechnungssteuer applies to dividends paid by Swiss HoldCo to an IoM
+        shareholder with NO treaty reduction available.
+      planning_note: >
+        This is a dealbreaker for any structure where dividends flow FROM Switzerland
+        TO Isle of Man. The 35% Verrechnungssteuer cannot be reduced without a DTA.
+        IoM entity should NOT be a direct shareholder of Swiss HoldCo unless
+        the Verrechnungssteuer is acceptable as a cost (it almost never is).
+        If IoM entity is a subsidiary of Swiss HoldCo (dividends flowing UP from
+        IoM to CH), the 0% IoM WHT means no source-country leakage, and Swiss
+        participation exemption applies — this direction is fine.
+
+    treaty_rates:
+      dividends_to_ch: "0% (IoM has no WHT on any payment)"
+      dividends_from_ch: "35% (FULL VERRECHNUNGSSTEUER — no DTA)"
+      interest_to_ch: "0% (IoM has no WHT)"
+      interest_from_ch: "0% (Swiss WHT on interest does not apply to ordinary intercompany loans)"
+      royalties_to_ch: "0% (IoM has no WHT)"
+      royalties_from_ch: "0% (no Swiss WHT on royalties)"
+      notes: >
+        The critical asymmetry: IoM-to-CH is clean (0% WHT on everything from IoM),
+        but CH-to-IoM dividends face full 35% Verrechnungssteuer with no relief.
+        This makes IoM a viable subsidiary of Swiss HoldCo but a terrible
+        shareholder of Swiss HoldCo.
+
+    gaar_risk:
+      level: "HIGH"
+      analysis: >
+        An IoM entity at 0% CIT in a structure with a Swiss parent is a prime
+        target for the Swiss Steuerumgehung doctrine. Swiss tax authorities will
+        scrutinise:
+        (1) Whether the IoM entity has genuine economic substance
+        (2) Whether the structure has business rationale beyond tax avoidance
+        (3) Whether the IoM entity's role could be performed directly by the Swiss parent
+        IoM economic substance requirements (since 2019) require CIGAs in IoM, but
+        the substance bar for pure equity holding companies is low (reduced test).
+      key_risks:
+        - "No DTA — full Verrechnungssteuer exposure on CH-to-IoM dividends"
+        - "Swiss Steuerumgehung doctrine — 0% CIT invites aggressive challenge"
+        - "IoM economic substance requirements — must demonstrate real activity"
+        - "Limited treaty network (11 CDTAs) — treaty shopping limited"
+        - "Banking business classification would trigger 10% IoM CIT"
+
+    transfer_pricing:
+      risk_level: "MEDIUM-HIGH"
+      notes: >
+        IoM has no formal TP rules, but the Swiss side must still ensure arm's
+        length pricing on all intercompany transactions. The 0% IoM rate creates
+        a strong incentive for Swiss authorities to challenge any profit shifting
+        to IoM. Ensure all management fees, service charges, and IP payments are
+        robustly documented.
+
+    eu_bilateral_implications:
+      relevant: false
+      notes: >
+        IoM is not covered by Swiss-EU bilateral agreements. IoM is not EU/EEA.
+        IoM is in a customs union with the UK (not Switzerland). No EU passporting
+        for financial services from IoM. IoM entity provides no EU market access.
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        IoM implemented QDMTT and IIR from Jan 2025 for large MNEs. If in scope,
+        0% IoM rate would be topped up to 15% by IoM QDMTT. Not relevant for
+        the entity currently.
+
+  # ---------------------------------------------------------------------------
+  # CAYMAN ISLANDS
+  # ---------------------------------------------------------------------------
+  cayman_islands:
+    overview: >
+      The Cayman Islands present similar risks to IoM but worse — zero direct
+      taxation, only 1 DTA (with UK), and no DTA with Switzerland. The full 35%
+      Verrechnungssteuer applies with no relief. Cayman is useful as a fund
+      jurisdiction or for structures where no Swiss dividend flows occur, but
+      toxic for direct Swiss outbound dividend payments.
+
+    participation_exemption:
+      eligible: "CONDITIONAL — VERY HIGH RISK"
+      conditions: >
+        Mechanically, Swiss participation exemption for DIVIDENDS does not require
+        a minimum tax rate in the subsidiary jurisdiction (only the >=10% or CHF 1M
+        FMV test). So dividends from a Cayman subsidiary would technically qualify.
+        For CAPITAL GAINS, the 0% Cayman tax rate is a major red flag —
+        Steuerumgehung risk is extremely high. Swiss tax authorities will challenge
+        any structure where a Cayman entity serves no purpose beyond tax avoidance.
+      effective_tax_on_dividends_to_ch: "~0% at Swiss HoldCo level IF participation exemption is accepted"
+      warning: >
+        The Cayman entity must have genuine business purpose beyond tax. Fund
+        structures (exempted by economic substance rules) are generally acceptable.
+        Pure holding companies face elevated scrutiny. IP entities face highest
+        substance bar.
+
+    verrechnungssteuer:
+      swiss_wht_on_dividends_out: "35% — NO DTA TO REDUCE"
+      treaty_reduced_rate: "N/A — NO DTA between Switzerland and Cayman Islands"
+      refund_mechanism: >
+        CRITICAL ISSUE: There is no DTA between Switzerland and the Cayman Islands.
+        The full 35% Verrechnungssteuer applies to dividends paid by Swiss HoldCo
+        to a Cayman shareholder. This is irrecoverable — no treaty, no refund
+        beyond the Swiss-domestic relief for Swiss tax residents (which Cayman
+        entities are not).
+      planning_note: >
+        SAME AS IOM BUT WORSE: No DTA means full 35% Verrechnungssteuer on
+        CH-to-Cayman dividends. Cayman entities should NEVER be direct shareholders
+        of Swiss HoldCo if dividends are expected. However, Cayman as a subsidiary
+        of Swiss HoldCo works fine (dividends flow UP from Cayman at 0% WHT,
+        Swiss participation exemption applies on receipt).
+        Common structure: Cayman fund invests in Luxembourg or Irish intermediate
+        HoldCo which then holds Swiss operating entity — avoids direct
+        Verrechnungssteuer exposure.
+
+    treaty_rates:
+      dividends_to_ch: "0% (Cayman has no WHT)"
+      dividends_from_ch: "35% (FULL VERRECHNUNGSSTEUER — NO DTA)"
+      interest_to_ch: "0% (Cayman has no WHT)"
+      interest_from_ch: "0% (Swiss WHT on interest does not apply to ordinary intercompany loans)"
+      royalties_to_ch: "0% (Cayman has no WHT)"
+      royalties_from_ch: "0% (no Swiss WHT on royalties)"
+      notes: >
+        Same asymmetry as IoM: Cayman-to-CH is clean, CH-to-Cayman faces full 35%.
+        For fund structures: Cayman fund typically invests via Luxembourg SOPARFI
+        or Irish HoldCo to avoid Verrechnungssteuer on Swiss distributions.
+
+    gaar_risk:
+      level: "HIGH"
+      analysis: >
+        Cayman entity at 0% CIT in any structure connected to Swiss HoldCo is a
+        prime GAAR target. Swiss Steuerumgehung doctrine, beneficial ownership
+        tests, and substance-over-form principles all apply. Cayman economic
+        substance requirements (since 2019) provide some defence, but:
+        (1) Fund structures are EXEMPT from substance rules (useful)
+        (2) Holding companies face reduced substance test (moderate defence)
+        (3) IP entities face highest substance bar (risky)
+      key_risks:
+        - "No DTA — full 35% Verrechnungssteuer on CH-to-Cayman dividends"
+        - "Swiss Steuerumgehung — 0% tax, no treaty = maximum scrutiny"
+        - "Cayman economic substance reporting — spontaneous exchange with foreign tax authorities on non-compliance"
+        - "EU historically blacklisted Cayman (Feb-Oct 2020) — reputational residue"
+
+    transfer_pricing:
+      risk_level: "LOW (from Swiss perspective)"
+      notes: >
+        Cayman has no TP rules or corporate tax base. From the Swiss side, any
+        payments to Cayman entities must be at arm's length. Swiss authorities will
+        scrutinise deductibility of management fees, service charges, or IP
+        payments to Cayman entities. The 0% Cayman rate maximises the incentive
+        for Swiss authorities to challenge.
+
+    eu_bilateral_implications:
+      relevant: false
+      notes: >
+        Cayman is not covered by Swiss-EU bilateral agreements. No EU passporting.
+        Cayman provides no EU market access. CRS exchange active with all EU
+        member states and Switzerland.
+
+    pillar_two:
+      exposure: "N/A at current scale"
+      notes: >
+        Cayman Pillar Two legislation pending (not yet enacted as of March 2026).
+        Most Cayman entities (funds, SPVs) would qualify for Excluded Entities
+        exemption. If enacted, 0% rate would be topped up to 15% for in-scope MNE
+        constituent entities. Fund structures generally exempt.
+
+# =============================================================================
+# CROSS-CUTTING THEMES
+# =============================================================================
+
+cross_cutting:
+
+  verrechnungssteuer_strategy:
+    summary: >
+      The 35% Swiss Verrechnungssteuer is the single most important variable in
+      Swiss outbound structuring. It applies to ALL dividend distributions from
+      Swiss entities, with relief available ONLY through:
+      (1) Swiss-domestic full refund to Swiss tax residents who declare the income
+      (2) Treaty-reduced rates for treaty-country residents
+      (3) EU bilateral equivalent (0% for qualifying corporate holdings >=25%, 2yr+)
+    optimal_corridors:
+      - "CH -> IE: 0% (>=10%, 2yr+)"
+      - "CH -> UK: 0% (>=10%)"
+      - "CH -> LU: 0% (>=10%, 12mo+)"
+      - "CH -> LI: 0% (>=10%)"
+      - "CH -> HK: 0% (>=10%) / 10% portfolio"
+      - "CH -> US: 5% (>=10%) / 15% portfolio"
+      - "CH -> SG: 5% (>=10%) / 15% portfolio"
+    toxic_corridors:
+      - "CH -> IoM: 35% (NO DTA)"
+      - "CH -> Cayman: 35% (NO DTA)"
+    mitigation: >
+      For Cayman/IoM investors or parents: interpose a Luxembourg SOPARFI or Irish
+      HoldCo between the Swiss entity and the zero-tax jurisdiction. Swiss entity
+      pays dividends to Luxembourg (0% WHT), Luxembourg pays to Cayman/IoM (0% WHT
+      under Luxembourg participation exemption). Adds complexity and substance
+      requirements but eliminates the 35% Verrechnungssteuer trap.
+
+  swiss_gaar_hierarchy:
+    summary: >
+      Switzerland has no formal CFC rules but enforces substance-based GAAR
+      (Steuerumgehung / Durchgriff). Risk correlates with the subsidiary
+      jurisdiction's CIT rate and the structure's economic substance.
+    risk_tiers:
+      low_risk:
+        - "US (21% CIT) — genuinely high-tax; no GAAR concern"
+        - "UK (25% CIT) — genuinely high-tax; no GAAR concern"
+        - "Luxembourg (23.87% CIT) — high tax; established holding jurisdiction"
+        - "Ireland (12.5% CIT) — above Swiss rate; genuine operations expected"
+        - "Singapore (17% CIT) — above Swiss rate; territorial but well-regulated"
+        - "Hong Kong (16.5% CIT) — above Swiss rate; territorial, well-regulated"
+      medium_risk:
+        - "Liechtenstein (12.5% nominal, 2.5% effective with NID) — proximity, NID, PAS"
+      high_risk:
+        - "Isle of Man (0% CIT) — zero tax, no DTA, no CFC shield"
+        - "Cayman (0% CIT) — zero tax, no DTA, fund exemption helps but operational entities exposed"
+
+  participation_exemption_checklist:
+    dividends:
+      threshold: ">=10% of share capital OR fair market value >=CHF 1M"
+      holding_period: "None for dividends"
+      rate_requirement: "None (mechanical test only)"
+      practical_risk: >
+        While no formal rate test exists, the Steuerumgehung doctrine can deny the
+        exemption for structures that exist solely for tax avoidance purposes.
+        Structures involving 0%-tax subsidiaries (IoM, Cayman) should have
+        demonstrable business purpose beyond tax.
+    capital_gains:
+      threshold: ">=10% of share capital"
+      holding_period: ">=1 year"
+      rate_requirement: "None (mechanical test only)"
+      practical_risk: >
+        Same GAAR risk as dividends. Swiss participation exemption on capital gains
+        also requires the subsidiary to be a "participation" held for investment
+        purposes, not speculative trading.
+
+  pillar_two_overview:
+    current_status: >
+      Switzerland implemented QDMTT from 1 Jan 2024 and IIR from 1 Jan 2025.
+      UTPR not yet adopted. Only applies to MNE groups with consolidated revenue
+      >=EUR 750M in 2+ of 4 prior fiscal years. the entity is well below threshold.
+    impact_if_triggered: >
+      Swiss QDMTT would top up the effective rate on Swiss entities from ~11.85%
+      to 15% (the top-up stays in Switzerland as revenue to the canton/confederation).
+      This partially erodes the Zug low-rate advantage for very large groups.
+      Foreign QDMTTs (Ireland, Luxembourg, Singapore, HK, IoM, Liechtenstein, Cayman
+      when enacted) similarly top up local rates to 15%.
+    strategic_note: >
+      For sub-threshold groups, Pillar Two is irrelevant. Swiss QDMTT ensures that
+      even if the entity scales past the threshold, the top-up tax stays in
+      Switzerland rather than being collected by foreign jurisdictions under IIR/UTPR.
+      This is better than having the top-up collected abroad.
+
+  eu_bilateral_framework:
+    summary: >
+      Switzerland is NOT an EU/EEA member but has extensive bilateral agreements
+      that replicate many EU benefits:
+    key_agreements:
+      - agreement: "AEOI / CRS"
+        effect: "Automatic exchange of financial account information with all EU states"
+      - agreement: "Free Movement of Persons (AFMP)"
+        effect: "Right to live and work in each other's territories (with conditions)"
+      - agreement: "Parent-Subsidiary Directive equivalent"
+        effect: "0% WHT on qualifying intra-corporate dividends (>=25% holding, 2yr+)"
+      - agreement: "Bilaterals III (2025 package)"
+        effect: "Comprehensive institutional framework update — dispatch to parliament March 2026"
+    limitations:
+      - "EU Interest & Royalties Directive does NOT apply — but most DTAs achieve 0% anyway"
+      - "Swiss entities cannot directly passport EU financial services licences"
+      - "No EU Anti-Tax Avoidance Directive (ATAD) obligations apply directly to Swiss entities"
+      - "No EU Mandatory Disclosure Rules (DAC6) obligations for Swiss entities"
+    strategic_implication: >
+      Irish or Luxembourg subsidiary is essential for EU regulatory passporting.
+      The bilateral framework provides tax efficiency (0% WHT on dividends) but
+      NOT regulatory equivalence. Swiss HoldCo + Irish OpCo is the optimal
+      structure for EU market access.
+
+  transfer_pricing_summary:
+    swiss_position: >
+      Switzerland has no specific TP legislation but enforces arm's length via
+      general anti-avoidance provisions and case law. No statutory master/local
+      file requirement (CbCR only for groups >=CHF 900M). Practical recommendation:
+      maintain TP documentation voluntarily, especially for flows to low-tax
+      jurisdictions.
+    highest_risk_flows:
+      - "CH <-> US: US has most aggressive TP enforcement globally (Section 482, 20%/40% penalties)"
+      - "CH <-> UK: HMRC aggressive; DPT at 31% for substance-lacking arrangements"
+      - "CH <-> Ireland: Revenue increasingly scrutinises intercompany pricing"
+      - "CH <-> Liechtenstein: NID-reduced rates invite Swiss authority challenge"
+      - "CH <-> IoM/Cayman: 0% CIT maximises Swiss incentive to challenge deductibility"
+    lowest_risk_flows:
+      - "CH <-> Luxembourg: well-established holding/financing practices with clear guidance"
+      - "CH <-> Singapore: pragmatic enforcement; safe harbours available"
+      - "CH <-> Hong Kong: moderate enforcement; safe harbour exemption for smaller entities"
+
+# =============================================================================
+# RECOMMENDED STRUCTURES
+# =============================================================================
+
+recommended_structures:
+
+  optimal_swiss_holdco_to_eu:
+    structure: "Swiss HoldCo (Zug AG) -> Irish OpCo (LTD) for EU operations"
+    why: >
+      0% WHT on dividends in both directions. Irish 12.5% trading rate. EU
+      passporting for banking (CRD VI), payments (PSD2), e-money (EMD2),
+      crypto (MiCA). Ireland's new participation exemption (2025) for inbound
+      foreign dividends complements Swiss exemption.
+    verrechnungssteuer: "0% (>=10%, 2yr+)"
+    swiss_participation_exemption: "YES"
+    gaar_risk: "LOW"
+
+  optimal_swiss_holdco_to_apac:
+    structure: "Swiss HoldCo (Zug AG) -> Singapore OpCo (Pte Ltd) or HK OpCo (Ltd)"
+    why: >
+      HK preferred if 0% Verrechnungssteuer needed (treaty reduces to 0% for >=10%).
+      Singapore if MAS licensing or territorial tax benefits needed (but 5%
+      residual Verrechnungssteuer on CH-to-SG dividends). Both jurisdictions have
+      no CGT and no CFC rules.
+    verrechnungssteuer: "0% (HK) or 5% (SG) for >=10% holdings"
+    swiss_participation_exemption: "YES (both)"
+    gaar_risk: "LOW (both)"
+
+  cayman_fund_into_swiss:
+    structure: "Cayman ELP (fund) -> Luxembourg SOPARFI -> Swiss OpCo (Zug AG)"
+    why: >
+      Avoids 35% Verrechnungssteuer on direct CH-to-Cayman dividends. Luxembourg
+      SOPARFI receives Swiss dividends at 0% WHT (treaty), then distributes to
+      Cayman at 0% WHT (Luxembourg participation exemption). Cayman fund is exempt
+      from economic substance rules.
+    verrechnungssteuer: "0% (CH to LU) + 0% (LU to Cayman)"
+    swiss_participation_exemption: "N/A (dividends flow up from CH through LU)"
+    gaar_risk: "MEDIUM — Luxembourg must have genuine substance; conduit risk"
+
+  wealth_structuring:
+    structure: "Liechtenstein PAS Foundation for personal wealth; Swiss HoldCo for business"
+    why: >
+      PAS foundation at CHF 1,800/year flat tax for private asset management.
+      No inheritance/gift tax in Liechtenstein. No exit tax. However, PAS
+      loses treaty eligibility — cannot claim DTA benefits. Only suitable for
+      pure wealth holding (securities, real estate, family assets), not for
+      active business income.
+    verrechnungssteuer: "N/A (PAS foundation is for personal wealth, not corporate distributions)"
+    gaar_risk: "MEDIUM — must genuinely not engage in commercial activity"
+
+# =============================================================================
+# KEY ACTION ITEMS
+# =============================================================================
+
+action_items:
+  - priority: "CRITICAL"
+    item: "Never structure Cayman or IoM entities as direct shareholders of Swiss HoldCo"
+    reason: "Full 35% Verrechnungssteuer applies with no treaty relief"
+
+  - priority: "CRITICAL"
+    item: "Verify Singapore Section 13(8) eligibility for dividends from Swiss parent"
+    reason: "Swiss Zug combined rate (~11.85%) is below Singapore's 15% headline rate threshold"
+
+  - priority: "HIGH"
+    item: "Ensure Irish OpCo has genuine substance (employees, office, board meetings in Ireland)"
+    reason: "Irish Revenue and Swiss authorities both scrutinise brass-plate structures"
+
+  - priority: "HIGH"
+    item: "Maintain voluntary TP documentation for all intercompany flows"
+    reason: "Switzerland has no statutory requirement but authorities expect it during audits"
+
+  - priority: "HIGH"
+    item: "If Liechtenstein entities used, ensure NID-reduced effective rate is supportable"
+    reason: "2.5% effective rate on CHF flowing through Liechtenstein will invite Swiss scrutiny"
+
+  - priority: "MEDIUM"
+    item: "Monitor Bilaterals III implementation (dispatch to Swiss parliament March 2026)"
+    reason: "May affect Swiss-EU regulatory equivalence and bilateral tax provisions"
+
+  - priority: "MEDIUM"
+    item: "Consider Luxembourg SOPARFI interposition for any Cayman fund investors"
+    reason: "Eliminates 35% Verrechnungssteuer on Swiss distributions to Cayman"
+
+  - priority: "LOW"
+    item: "Track Pillar Two developments — Swiss QDMTT and foreign QDMTT/IIR"
+    reason: "Not relevant at current scale but important for growth planning"
+
+# =============================================================================
+# META
+# =============================================================================
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "Swiss Federal Tax Administration (ESTV/FTA) — estv.admin.ch"
+    - "Swiss State Secretariat for International Finance (SIF) — sif.admin.ch"
+    - "PwC Tax Summaries — all jurisdictions (taxsummaries.pwc.com)"
+    - "OECD — Transfer Pricing Country Profile Switzerland"
+    - "OECD — GloBE Rules Implementation Status"
+    - "Internal tax schema files (all 11 jurisdiction files)"
+    - "Chambers & Partners — Corporate Tax, Transfer Pricing, Private Wealth 2025"
+    - "KPMG — International Tax Reviews 2025-2026"
+  confidence: "medium"
+  research_status: "comprehensive_analysis"
+  notes: >
+    This analysis is based on the tax reference schema files for each jurisdiction
+    as of 2026-03-26. Treaty rates are approximations based on general DTA provisions
+    — specific treaty articles should be verified for each transaction. The analysis
+    assumes the entity is below the Pillar Two threshold (< EUR 750M consolidated
+    revenue). All planning should be validated with qualified tax counsel in each
+    relevant jurisdiction. This is research, not legal or tax advice.

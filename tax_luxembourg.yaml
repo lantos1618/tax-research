@@ -1,0 +1,647 @@
+# =============================================================================
+# Tax Reference -- Luxembourg
+# =============================================================================
+# Grand Duchy of Luxembourg: EU founding member, premier holding/fund domicile.
+# Key strengths: participation exemption (SOPARFI), IP box, securitization
+# vehicles, RAIF/SIF/SICAR fund structures, 88 tax treaties, lowest EU VAT.
+# Combined CIT ~23.87% (Luxembourg City). Pillar Two live from FY2024.
+# =============================================================================
+
+jurisdiction:
+  name: "Luxembourg"
+  iso: "LU"
+  type: country
+  parent: ""
+  currency: "EUR"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Tax residence determined by either tax domicile (domicile fiscal) or
+    habitual abode (sejour habituel). Tax domicile is the place occupied as
+    a home under circumstances indicating intent to retain and use it.
+    Habitual abode requires continuous presence for 6 months (short absences
+    disregarded) or 183 days in a calendar year. Centre of vital interests
+    (personal + economic ties) is the tiebreaker under treaty situations.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide"
+  notes: >
+    Worldwide taxation for residents. Non-residents taxed only on
+    Luxembourg-source income. Three tax classes (1, 1a, 2) determine
+    personal tax calculations.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 42.0
+    brackets:
+      # 2025 brackets (adjusted by 2.5 index brackets for inflation relief).
+      # Solidarity surcharge of 7% (or 9% above EUR 150k class 1/1a,
+      # EUR 300k class 2) applied on top. Effective top marginal ~45.78%.
+      - { from: 0, to: 13230, rate: 0.0 }
+      - { from: 13230, to: 15270, rate: 8.0 }
+      - { from: 15270, to: 17310, rate: 10.0 }
+      - { from: 17310, to: 19350, rate: 12.0 }
+      - { from: 19350, to: 21390, rate: 14.0 }
+      - { from: 21390, to: 23430, rate: 16.0 }
+      - { from: 23430, to: 25470, rate: 18.0 }
+      - { from: 25470, to: 27510, rate: 20.0 }
+      - { from: 27510, to: 29550, rate: 22.0 }
+      - { from: 29550, to: 31590, rate: 24.0 }
+      - { from: 31590, to: 33630, rate: 26.0 }
+      - { from: 33630, to: 35670, rate: 28.0 }
+      - { from: 35670, to: 37710, rate: 30.0 }
+      - { from: 37710, to: 39750, rate: 32.0 }
+      - { from: 39750, to: 41790, rate: 34.0 }
+      - { from: 41790, to: 43830, rate: 36.0 }
+      - { from: 43830, to: 45870, rate: 38.0 }
+      - { from: 45870, to: 100002, rate: 39.0 }
+      - { from: 100002, to: 150000, rate: 40.0 }
+      - { from: 150000, to: 200004, rate: 41.0 }
+      - { from: 200004, to: 234870, rate: 42.0 }
+      # Income above EUR 234,870 also at 42% (flat top)
+    exempt_threshold: 13230  # EUR, class 1 (2025)
+    special_regimes:
+      - name: "Impatriate regime (Art. 115-13a LITL)"
+        details: >
+          Tax-exempt impatriate premium of up to 50% of annual fixed gross
+          remuneration (capped at EUR 400,000) for qualifying inbound
+          employees. Relocation and school fees also exempt. Applies for
+          up to 8 years. Introduced 2021, amended 2024.
+      - name: "Carried interest regime (Draft Law 8590)"
+        details: >
+          Proposed 2025: contractual carried interest taxed as extraordinary
+          income (~11-12% effective); participation-linked carried interest
+          benefits from capital gains treatment.
+    notes: >
+      Solidarity surcharge (contribution au fonds pour l'emploi): 7% of tax
+      due, increasing to 9% for high earners (>EUR 150k class 1/1a, >EUR 300k
+      class 2). Effective top marginal rate including surcharge: ~45.78%.
+      Tax class 2 available to married/partnered couples (joint filing).
+
+  capital_gains_tax:
+    short_term_rate: "as income"  # held < 6 months = speculative, taxed at marginal rate
+    long_term_rate: 0.0  # held >= 6 months: generally exempt for movable property
+    holding_period_months: 6
+    crypto_treatment: "property"
+    real_estate: >
+      Capital gains on real estate: taxed at half the marginal rate if held
+      >2 years. Full rate if held <2 years. EUR 50,000 lifetime exemption
+      on principal residence (EUR 100,000 for couples). Reinvestment relief
+      available.
+    exemptions:
+      - "Gains on movable property held >6 months generally exempt"
+      - "Speculative gains <EUR 500/year exempt"
+      - "Principal residence exemption (EUR 50k single / EUR 100k couple)"
+      - "Participation exemption for qualifying substantial holdings"
+    loss_offset: >
+      Speculative losses can offset speculative gains within same year.
+      Capital losses on substantial participations can be carried forward
+      indefinitely. Real estate losses offset against real estate gains only.
+    notes: >
+      'Substantial participation' (>10% holding) gains on disposal are taxed
+      at half the average rate (effective ~21% max). Non-residents: gains on
+      Luxembourg real estate and substantial participations remain taxable.
+      No general CGT on portfolio investments held >6 months.
+
+  wealth_tax:
+    applies: false  # No personal net wealth tax
+    rate: null
+    threshold: null
+    notes: >
+      Luxembourg does NOT levy a personal net wealth tax on individuals.
+      Net wealth tax applies only to corporate entities (see corporate
+      section). Individuals are not subject to wealth tax on any asset class.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 48.0  # 15% base * up to 2.2x surcharge for large estates to non-related
+    exempt_threshold: 1250  # EUR; estates below this exempt regardless of relationship
+    spouse_exempt: true  # Spouses and registered partners (3+ years) fully exempt
+    lineal_rates:
+      - { relationship: "children (legal share)", rate: 0.0 }
+      - { relationship: "children (excess over legal share)", rate: "2.0-2.5" }
+      - { relationship: "siblings", rate: 6.0 }
+      - { relationship: "aunts/uncles/nephews/nieces", rate: 9.0 }
+    non_lineal_rates:
+      - { relationship: "unrelated parties", base_rate: 15.0 }
+      # Surcharges apply based on estate value:
+      # 1/10 surcharge: EUR 10,001 - 20,000
+      # 2/10 surcharge: EUR 20,001 - 30,000
+      # ...up to 22/10 (2.2x) surcharge for amounts > EUR 1,750,000
+      # Maximum effective rate: 15% * 2.2 = ~33% (but can compound to ~48%)
+    notes: >
+      Inheritance tax applies to assets located in Luxembourg or received by
+      Luxembourg residents. Direct line heirs (children, parents) pay 0% on
+      their reserved legal share. Progressive surcharges (up to 2.2x) apply
+      based on the net value received by each heir. No inheritance tax on
+      transfers between spouses or registered partners (partnership of 3+
+      years). The tax is computed per heir, not on the total estate.
+
+  gift_tax:
+    applies: true
+    top_rate: 14.4  # Maximum gift registration duty for non-related
+    annual_exemption: null  # No fixed annual exemption
+    lifetime_exemption: null  # No fixed lifetime exemption
+    notes: >
+      Gift tax (registration duty) ranges from 1.8% to 14.4% depending on
+      relationship. Immovable property gifts require notarial deed + 1%
+      registration fee + 1% transcription fee. Manual gifts of movable
+      property (don manuel) not subject to registration duty unless
+      voluntarily registered or donor dies within 1 year. Rates halved
+      for gifts made by marriage contract. No progressive surcharges
+      (unlike inheritance tax).
+
+  social_security:
+    employee_rate: 12.45  # 2025: pension 8% + health 3.05% + dependency 1.4%
+    self_employed_rate: 23.5  # Approximate: covers both employee + employer portions
+    cap: 143803  # EUR/year (5x social minimum wage, 2025 parameter)
+    notes: >
+      2025 rates: Pension 8% each (employee + employer), health (CNS) 3.05%
+      each, dependency contribution 1.4% (employee only, no ceiling).
+      Employer also pays: accident insurance ~0.70%, mutualite 0.25-2.65%.
+      Total employer cost ~14-15%. 2026 change: pension increases to 8.5%
+      each (total 25.5% pension, up from 24%).
+
+  exit_tax:
+    applies: false  # No general exit tax for individuals
+    trigger: "Substantial participation disposal within 5 years of emigration"
+    rate: null  # Taxed at applicable CGT rates if triggered
+    deferral_available: false
+    notes: >
+      No general exit tax on individuals leaving Luxembourg. However,
+      safeguard provision: capital gains on disposal of substantial
+      participations (>10%) in Luxembourg entities remain taxable if the
+      taxpayer was resident for >15 years and emigrated <5 years before
+      disposal. Real estate in Luxembourg always taxable regardless of
+      residence.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 16.0  # CIT rate from 1 Jan 2025 (down from 17%)
+    effective_rate_range: "23.87% (Luxembourg City combined)"
+    small_business_rate: 14.0  # Taxable income < EUR 175,000
+    brackets:
+      - { from: 0, to: 175000, rate: 14.0 }
+      - { from: 175000, to: 200001, rate: "EUR 24,500 + 30% of excess over EUR 175k" }
+      - { from: 200001, to: null, rate: 16.0 }
+    notes: >
+      Combined effective rate for Luxembourg City (2025):
+      - CIT: 16% (reduced from 17% as of 1 Jan 2025)
+      - Solidarity surcharge: 7% of CIT = 1.12%
+      - Municipal business tax (MBT): 6.75% (Luxembourg City rate)
+      - Total: 23.87%
+      MBT varies by municipality (e.g., 6.75% Lux City, ~7.5% other communes).
+      Small companies (<EUR 175k income) face ~20.33% combined rate.
+      Note: pre-2025 combined rate was 24.94% (with 17% CIT).
+
+  ip_box:
+    applies: true
+    rate: 4.77  # Effective rate in Lux City (80% exemption on 23.87%)
+    qualifying_ip:
+      - "Patents"
+      - "Utility models"
+      - "Supplementary protection certificates (pharma/phyto)"
+      - "Orphan drug designations"
+      - "Plant variety certificates"
+      - "Copyrighted software"
+    notes: >
+      80% exemption on net qualifying IP income, yielding ~4.77% effective
+      tax rate (Luxembourg City, 2025). BEPS-compliant modified nexus
+      approach: exemption proportional to qualifying R&D expenditure ratio.
+      Trademarks and marketing-related IP do NOT qualify. Capital gains on
+      qualifying IP also eligible for 80% exemption. Applies to both
+      created and acquired IP (subject to nexus ratio).
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10.0  # Or EUR 1.2M acquisition price for dividends, EUR 6M for gains
+    min_holding_period: "12 months (or commitment to hold 12 months)"
+    notes: >
+      SOPARFI (Societe de Participations Financieres) regime:
+      - 100% exemption on qualifying dividends, liquidation proceeds, and
+        capital gains from subsidiaries
+      - Minimum: 10% holding OR EUR 1.2M acquisition price (dividends/
+        liquidation) / EUR 6M (capital gains)
+      - Subsidiary must be: EU-resident company covered by Parent-Subsidiary
+        Directive, Luxembourg fully-taxable company, or non-EU company
+        subject to tax comparable to Luxembourg CIT (min ~8.5% effective)
+      - 12-month holding period (may be committed to rather than completed)
+      - From 2025: opt-out available when exemption applies solely based on
+        acquisition price criterion (exercised annually per holding)
+      - Full access to 88+ DTTs and EU Directives (Parent-Sub, Interest-
+        Royalties, Merger Directive)
+      - No WHT on dividends to qualifying parent companies
+      - SPF (family wealth management vehicle): separate regime, 0.25%
+        subscription tax, no CIT/MBT, restricted to private wealth
+
+  vat_gst:
+    standard_rate: 17.0  # Lowest in the EU
+    reduced_rates:
+      - { rate: 14.0, applies_to: "Wine, certain beverages, printed advertising, management/custody of securities" }
+      - { rate: 8.0, applies_to: "Heating fuel, gas, electricity, hairdressing, clothing/shoes" }
+      - { rate: 3.0, applies_to: "Food, non-alcoholic beverages, books, medicines, newspapers, accommodation, cultural services, children's clothing" }
+      - { rate: 0.0, applies_to: "Intra-EU and international transport, exports" }
+    registration_threshold: 50000  # EUR (increased from EUR 35k effective 1 Jan 2025)
+    digital_services: >
+      Digital/electronic services to consumers (B2C) follow EU One-Stop-Shop
+      (OSS) rules: taxed at destination. B2B reverse charge applies. SaaS to
+      Luxembourg consumers at 17%. Financial services generally VAT-exempt.
+      Fund management services exempt under EU case law (ATP ruling).
+    notes: >
+      Luxembourg has the lowest standard VAT rate in the EU at 17%.
+      Temporarily reduced rates (2023 reduction by 1pp) reverted to standard
+      levels. Registration threshold for residents increased to EUR 50,000
+      from 1 Jan 2025 (was EUR 35,000). No threshold for non-residents.
+      EU distance-selling threshold: EUR 10,000.
+
+  payroll_taxes:
+    employer_rate: 14.5  # Approximate total employer social security burden
+    notes: >
+      Employer pays: pension 8% (rising to 8.5% from 2026), health 3.05%,
+      accident insurance ~0.70%, mutualite des employeurs 0.25-2.65%
+      (industry-dependent). No separate payroll tax beyond social security.
+      Employer portion not capped for dependency contribution.
+
+  withholding_taxes:
+    dividends: 15.0  # Standard WHT on dividends
+    interest: 0.0    # No WHT on interest to non-residents
+    royalties: 0.0   # No WHT on royalties to non-residents
+    treaty_rates: >
+      88 DTTs in force (as of 1 Jan 2026; 94 signed total). Typical treaty
+      rates: dividends 0-15% (commonly 5% for substantial holdings, 15%
+      portfolio), interest 0%, royalties 0%. EU Parent-Subsidiary Directive
+      eliminates WHT on qualifying intra-EU dividends. EU Interest-Royalties
+      Directive eliminates WHT on qualifying intra-EU payments.
+    notes: >
+      Dividend WHT: 15% standard; 0% if participation exemption conditions
+      met (10%+ holding or EUR 1.2M acquisition, 12-month period, qualifying
+      subsidiary). Interest to non-residents: 0% WHT (20% WHT on interest
+      paid by Lux paying agents to Lux resident individuals). Royalties to
+      non-residents: 0% WHT. Liquidation proceeds: same treatment as
+      dividends.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Luxembourg has not implemented a unilateral digital services tax.
+      Supports OECD Pillar One multilateral approach instead. No DST
+      expected given Pillar Two implementation and EU-level coordination.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Luxembourg follows OECD Transfer Pricing Guidelines. Arm's length
+      principle enshrined in Art. 56 and 164 LITL. Substance-over-form and
+      economic reality principles applied. Three-tier documentation required
+      for large MNEs: master file, local file, CbCR (Country-by-Country
+      Reporting). Circular L.I.R. 56/1 - 56/4 provides detailed TP guidance
+      for intra-group financing. 2025 update: Circular L.I.R. 164/1 revised
+      for shareholder current accounts and intra-group financing, reinforcing
+      market-rate interest determination. APAs (Advance Pricing Agreements)
+      available, both unilateral and bilateral. No formal safe harbors but
+      administrative guidance on low-risk intra-group transactions.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true  # Foreign trusts recognized under Hague Convention
+    taxation: "transparent"  # Generally look-through for Luxembourg tax purposes
+    notes: >
+      Luxembourg does not have domestic trust legislation but recognises
+      foreign trusts under the Hague Convention of 1 July 1985 (ratified
+      2003). Foreign trusts are generally treated as transparent for
+      Luxembourg tax purposes, meaning income is attributed to the settlor
+      or beneficiaries depending on trust terms. Luxembourg fiduciary
+      contracts (fiducie) available since 2003 but rarely used.
+
+  foundations:
+    recognized: true
+    taxation: "opaque"
+    notes: >
+      Luxembourg private foundations (fondation patrimoniale) introduced
+      under 2013 law. Opaque entity subject to CIT and MBT but with
+      significant exemptions: income from movable capital, capital gains
+      on assets held >6 months, and life insurance income are exempt.
+      Cannot conduct commercial activities. Used for estate planning and
+      wealth structuring. Subject to minimum NWT.
+
+  llc_equivalents:
+    name: "S.a r.l. (Societe a responsabilite limitee)"
+    pass_through_available: false
+    notes: >
+      S.a r.l. is the most common entity for holding and operational
+      companies. Always opaque for tax purposes (no pass-through election).
+      Other forms: S.A. (societe anonyme), SCS/SCSp (limited partnerships,
+      tax transparent), S.C.A. (partnership limited by shares). SCSp
+      (special limited partnership) is the vehicle of choice for fund
+      structures due to tax transparency and contractual flexibility.
+
+  # Luxembourg-specific special vehicles
+  securitization_vehicles:
+    recognized: true
+    taxation: "tax neutral"
+    notes: >
+      Securitization vehicles (SVs) under the 2004 Securitization Law
+      (as amended 2024). Can be structured as company (SA, Sarl, SCA,
+      cooperative) or fund. Companies: fully subject to CIT/MBT at 23.87%
+      BUT commitments to investors are deductible as interest expense,
+      reducing taxable base to ~zero (tax neutral). Funds: transparent,
+      not subject to CIT/MBT. No WHT on payments to investors. No
+      subscription tax. No minimum capital requirement for unregulated
+      SVs. Regulated SVs supervised by CSSF. Widely used for CLOs,
+      CDOs, repackaging, and structured finance.
+
+  fund_structures:
+    raif:
+      name: "Reserved Alternative Investment Fund (RAIF)"
+      supervised: false  # Not CSSF-supervised (must appoint authorized AIFM)
+      tax_treatment: >
+        SIF-like RAIF: exempt from CIT/MBT, subject to 0.01% annual
+        subscription tax on NAV. No WHT on distributions. SICAR-like RAIF:
+        subject to CIT/MBT at standard rates but qualifying risk capital
+        income (dividends + capital gains) exempt. No subscription tax.
+        No WHT on distributions from either type.
+      notes: >
+        Fastest to market (no CSSF approval needed, only AIFM authorization
+        required). Available since 2016. Can adopt SIF or SICAR tax regime.
+        Must appoint authorized EU AIFM. Open to well-informed investors
+        only. Most popular new fund vehicle in Luxembourg.
+
+    sif:
+      name: "Specialised Investment Fund (SIF)"
+      supervised: true  # CSSF-supervised
+      tax_treatment: >
+        Exempt from CIT and MBT. Subject to 0.01% annual subscription tax
+        on NAV (exemptions available for certain sub-funds). No WHT on
+        distributions. Qualifying income generally exempt.
+      notes: >
+        Regulated by CSSF under 2007 SIF Law. Open to well-informed
+        investors. Broad investment scope, no significant restrictions on
+        eligible assets. Risk diversification requirements apply. Being
+        gradually superseded by RAIF for new launches.
+
+    sicar:
+      name: "Investment Company in Risk Capital (SICAR)"
+      supervised: true  # CSSF-supervised
+      tax_treatment: >
+        Subject to CIT/MBT at standard rates but income from qualifying
+        securities (dividends, capital gains) is fully exempt. No
+        subscription tax. No WHT on distributions. Participation
+        exemption available.
+      notes: >
+        Regulated by CSSF under 2004 SICAR Law. Must invest in risk
+        capital (PE, VC, development capital). Open to well-informed
+        investors. No diversification requirements. Full access to
+        DTT network and EU Directives.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 88  # In force as of 1 Jan 2026 (94 signed total)
+  crs_participating: true
+  fatca_iga: "Model 1"
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC rules apply when Luxembourg corporate taxpayer controls (directly
+      or indirectly) >50% of voting rights, capital, or profit entitlement
+      in a low-taxed entity. Low-tax test: effective tax rate less than
+      half of what would have been due in Luxembourg (<~12%).
+    notes: >
+      Luxembourg implemented ATAD CFC rules (Art. 164ter LITL) using the
+      transactional approach (Option B). Only non-genuine arrangements put
+      in place for tax advantage purposes are caught. Exempt if CFC carries
+      on substantive economic activity supported by staff, equipment,
+      assets, and premises. Key carve-out: does not apply if CFC is
+      resident in EEA and carries on genuine economic activity.
+  permanent_establishment:
+    definition: >
+      Fixed place of business through which business of an enterprise is
+      wholly or partly carried on. Domestic law definition broadly aligned
+      with OECD Model post-ATAD1 transposition (2019). Where a DTT exists,
+      PE definition construed solely based on treaty criteria (amended Art.
+      156 LITL).
+    digital_pe: false  # No unilateral digital PE concept
+    notes: >
+      No unilateral digital PE rules. OECD commentary followed. 2025 OECD
+      update on remote work PE (50% working time benchmark) may influence
+      future practice. Luxembourg has bilateral agreements with Belgium,
+      France, Germany on cross-border telework (25-34% thresholds before
+      PE risk).
+  substance_requirements: >
+    Critical for holding/financing/IP entities. Requirements include:
+    (1) Majority of board members must be Luxembourg residents or taxed on
+    50%+ of income in Luxembourg; (2) Qualified employees in Luxembourg
+    performing key functions; (3) Key decisions made in Luxembourg;
+    (4) Entity is tax resident only in Luxembourg; (5) No dual residence.
+    For intra-group financing: adequate equity, real decision-making on
+    risk assumption, arm's length remuneration. CSSF substance requirements
+    for regulated entities are separate and additional. Circular L.I.R.
+    56/1 provides detailed substance guidance for financing companies.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS -- SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"  # Treated as intangible movable property
+  mining_taxation: "income"  # Commercial mining = business income (CIT/PIT)
+  staking_taxation: "income at receipt"  # Taxable as miscellaneous income when received
+  defi_taxation: >
+    Each swap/exchange is a taxable disposal event. LP positions and yield
+    farming likely treated as generating miscellaneous income. No specific
+    DeFi guidance issued yet; general principles apply. Speculative (<6mo)
+    vs. long-term (>6mo) distinction applies to each token.
+  nft_taxation: >
+    No specific NFT guidance. Likely treated as intangible movable property.
+    Gains on disposal follow same speculative/long-term rules. Creation and
+    sale by artists may be professional income.
+  reporting_requirements: >
+    DAC 8 transposition: effective 1 Jan 2026, crypto-asset service providers
+    must report transactions to Luxembourg tax authorities for automatic
+    exchange. Individuals must maintain records: date, type, quantity, fiat
+    value, wallet addresses, transaction IDs. CRS extended to include crypto
+    assets.
+  travel_rule_implemented: true  # EU Transfer of Funds Regulation / MiCA
+  notes: >
+    Key advantage: gains on crypto held >6 months generally TAX-FREE for
+    individuals (treated as long-term movable property gains). Speculative
+    gains (<6 months) taxed at marginal PIT rate but EUR 500 annual
+    exemption applies. Corporate holders: crypto on balance sheet taxed at
+    standard CIT rates. Luxembourg has MiCA-compliant regulatory framework.
+    Professional/habitual trading may be reclassified as business income
+    regardless of holding period.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Lowest VAT in the EU (17%)"
+    impact: positive
+    relevance: >
+      Competitive advantage for any consumer-facing payment processing.
+      Relevant if the entity has Luxembourg-based end users or if digital
+      services are supplied from Luxembourg.
+
+  - description: "Minimum NWT cannot be reduced to zero for holding companies"
+    impact: negative
+    relevance: >
+      Even pure holding SOPARFIs pay EUR 535-4,815 minimum net wealth tax
+      annually. Minor cost but cannot be fully eliminated. Post-2025 reform
+      simplified the regime after Constitutional Court struck down old
+      EUR 4,815 fixed amount.
+
+  - description: "Pillar Two QDMTT effective from FY2024"
+    impact: negative
+    relevance: >
+      Luxembourg's low effective rates for IP box (~4.77%), securitization
+      vehicles (~0%), and fund structures may be impacted by Pillar Two
+      15% minimum for groups with >EUR 750M consolidated revenue. QDMTT
+      means Luxembourg itself tops up -- revenue stays in Luxembourg but
+      effective rate rises. GloBE filing due 30 Jun 2026 for CY2024.
+
+  - description: "No personal wealth tax"
+    impact: positive
+    relevance: >
+      Unlike Switzerland (cantonal wealth taxes) or Norway, Luxembourg
+      does not tax personal net wealth. Attractive for HNW founders/
+      principals relocating.
+
+  - description: "Crypto held >6 months = tax-free for individuals"
+    impact: positive
+    relevance: >
+      Significant for any crypto/stablecoin strategy. Individual holders
+      who hold >6 months pay zero CGT. Combined with no WHT on interest
+      and strong MiCA framework, Luxembourg is competitive for digital
+      asset businesses.
+
+  - description: "Securitization vehicles achieve near-zero taxation"
+    impact: positive
+    relevance: >
+      SVs can deduct all investor commitments as interest, reducing taxable
+      base to ~0%. Useful for structured finance, tokenized securities,
+      or payment flow structuring. Full DTT access maintained.
+
+  - description: "SPF regime tightened (2025)"
+    impact: neutral
+    relevance: >
+      Bill 8414 modernized SPF Law: higher compliance burden, new sanctions
+      for non-compliance, restricted statute of limitations. SPF remains
+      useful for private wealth but requires more careful management.
+
+  - description: "Interest deduction limitation (ATAD)"
+    impact: negative
+    relevance: >
+      Interest deduction capped at 30% of EBITDA or EUR 3M (whichever
+      higher). Affects leveraged holding structures. Securitization vehicles
+      and certain financial undertakings may be exempt.
+
+  - description: "2025 CIT rate cut: 17% to 16%"
+    impact: positive
+    relevance: >
+      Combined rate dropped from 24.94% to 23.87%. Signals continued
+      commitment to tax competitiveness despite Pillar Two pressures.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "EU (general)"
+    type: "info-exchange"
+    details: >
+      Full CRS/DAC participation. DAC6 mandatory disclosure of cross-border
+      arrangements. DAC7 platform reporting. DAC8 crypto reporting from
+      2026. CESOP payment data sharing. Automatic exchange with all EU/EEA.
+
+  - with: "United States"
+    type: "treaty"
+    details: >
+      DTT in force (1996, protocol 2009). WHT: dividends 5%/15%, interest
+      0%, royalties 0%. FATCA Model 1 IGA. Key for US-Luxembourg holding
+      structures. No US PE created by Luxembourg holding alone.
+
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      DTT in force. WHT: dividends 0-15%, interest 0%, royalties 0%.
+      Bilateral exchange of information. Relevant for the entity
+      cross-border structuring between Swiss operations and Luxembourg
+      holding.
+
+  - with: "Ireland"
+    type: "treaty"
+    details: >
+      DTT in force. Both EU members; Parent-Sub and Interest-Royalties
+      Directives apply. Often paired in fund/IP/holding structures.
+      Luxembourg SOPARFI + Irish operating company is common.
+
+  - with: "Germany"
+    type: "treaty"
+    details: >
+      DTT in force (2012). WHT: dividends 5%/15%, interest 0%, royalties
+      0%. Major economic relationship. Cross-border telework agreement
+      (19-day/34% threshold). Significant Lux-registered fund investor base.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      New UK-Luxembourg DTT signed 2022, entered into force 2024. WHT:
+      dividends 0-15%, interest 0%, royalties 0%. Post-Brexit: no longer
+      benefits from EU Directives. Treaty access critical for UK-Lux
+      structures.
+
+  - with: "Cayman Islands"
+    type: "CFC-risk"
+    details: >
+      Luxembourg CFC rules could apply to Cayman subsidiaries (zero tax =
+      clearly below 50% of Luxembourg rate). However, transactional
+      approach means only non-genuine arrangements caught. Genuine fund
+      management activities in Cayman should be safe.
+
+  - with: "Isle of Man"
+    type: "treaty"
+    details: >
+      TIEA (Tax Information Exchange Agreement) in place. No DTT. Relevant
+      for any LU-IoM structure -- payments from Luxembourg to IoM entities
+      lack treaty protection. Consider WHT implications.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries - Luxembourg (2025/2026)"
+    - "EY Global Tax Alerts - Luxembourg"
+    - "Norton Rose Fulbright - 2025 Luxembourg Tax Landscape"
+    - "Baker McKenzie - Luxembourg Key Tax Changes 2025"
+    - "Stibbe - Luxembourg Tax Measures 2025"
+    - "KPMG Luxembourg Tax Alert 2025-08"
+    - "Chambers Global Practice Guides - Corporate Tax / Transfer Pricing / Private Wealth 2025"
+    - "Loyens & Loeff - 2025 Tax Playbook"
+    - "Luxembourg Ministry of Finance / Guichet.lu"
+    - "DLA Piper - Luxembourg Crypto Asset Taxation (Nov 2025)"
+    - "Tax Foundation Europe - Patent Box / VAT / Pillar Two data"
+    - "Elvinger Hoss Prussen - SOPARFI / Securitisation memoranda"
+    - "Ogier - Luxembourg Tax Update 2026"
+    - "Damalion - SOPARFI / RAIF / SIF / SICAR guides"
+  confidence: "medium"
+  research_status: "partial"
+  notes: >
+    Rates and brackets are 2025 values (latest confirmed). 2026 changes
+    noted where announced (pension rate increase, DAC8, Pillar Two filing).
+    PIT brackets are approximate -- exact index-adjusted amounts should be
+    verified against official 2025 tax tables from Administration des
+    Contributions Directes. Carried interest regime (Draft Law 8590) not
+    yet enacted as of research date.
