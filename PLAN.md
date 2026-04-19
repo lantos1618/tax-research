@@ -17,7 +17,6 @@ This file captures the direction of the repo after a structured debate with Gemi
 
 ## Out of scope
 
-- **G7 behemoths in detail** — Germany, France, Japan, Italy: stub-only files with exit-tax pointers and a note "consult a local Big-4 country guide for current rates." Maintaining the full tax code in YAML is unrealistic.
 - **Volatile protectionist economies** — Argentina, Brazil: too much churn, low value to target audience.
 - **Indirect tax minutiae** — VAT mechanics, customs, excise: covered only at headline-rate level.
 - **State-level minutiae for low-relevance states** — every US state with no income tax that isn't FL/TX/WA stays out.
@@ -45,8 +44,15 @@ This file captures the direction of the repo after a structured debate with Gemi
 14. **New York** — statutory residency, 183-day trap
 15. **Washington** — capital gains tax (new), no income tax
 
-### Phase 4 — Stub G7 (out-of-scope, but pointer files)
-16. **Germany**, **France**, **Japan**, **Italy**, **Spain** — stub files (~2KB each) with: headline rates, exit-tax flag, "see Big-4 country guide" pointer. No deep maintenance promised.
+### Phase 4 — G7 + major economies (full coverage, not stubs)
+16. **Germany** — CIT + Gewerbesteuer split, KapEsT, Wegzugsteuer (§6 AStG), §23 EStG 1-year crypto rule
+17. **France** — IFI wealth tax, exit tax (Art. 167 bis CGI), impatriates regime, CFC (Art. 209 B)
+18. **Spain** — Beckham law, Mbappé reform, ETVE holding regime
+19. **Italy** — €200k flat tax for HNW residents, impatriate regime
+20. **Japan** — territorial-ish for non-permanent residents, complex CFC, 55% crypto
+21. **Canada** — departure tax, foreign affiliates regime
+
+We accept these are higher-maintenance than offshore jurisdictions. Mitigation: explicit `next_review_due` field forces annual re-verification, and the schema-validation CI catches missing temporal metadata. If the maintenance burden bites, individual G7 files can be downgraded to `research_status: stub` rather than removed.
 
 ### Phase 5 — Niche reference (Tier 4)
 17. **Israel** — startup-hub, 10-year new-resident exemption

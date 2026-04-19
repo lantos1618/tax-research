@@ -1,0 +1,673 @@
+# =============================================================================
+# Tax Reference — Germany
+# =============================================================================
+# Largest EU economy. Federal CIT (15%) is small; trade tax (Gewerbesteuer) and
+# Soli surcharge dominate the corporate burden. Personal income tax uses a
+# smooth formula, not brackets. The Wegzugsteuer (§6 AStG exit tax) is the
+# dominant cross-border planning issue for founders. Crypto enjoys an unusual
+# 1-year tax-free private-disposal rule. CIT reform underway: 1pp/year cut from
+# 2028 targeting 25% combined by 2032.
+# =============================================================================
+
+jurisdiction:
+  name: "Germany"
+  iso: "DE"
+  type: country
+  parent: null
+  currency: "EUR"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Residence (Wohnsitz) — physical dwelling continuously available — OR
+    habitual abode (gewöhnlicher Aufenthalt) — physical presence >6 consecutive
+    months. Either trigger creates unlimited tax liability on worldwide income.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: worldwide
+  notes: >
+    Germany taxes residents on worldwide income. Source-state and treaty rules
+    determine where double-taxation relief comes from. Non-residents are taxed
+    only on German-source income. Tax year is the calendar year.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 45
+    brackets:
+      - { from: 0,       to: 12348,  rate: 0,  note: "Grundfreibetrag (basic allowance) — single, 2026; doubled to €24,696 for jointly assessed couples" }
+      - { from: 12349,   to: 17443,  rate: "14 → 24",   note: "Linear-progressive zone 1 (smooth formula §32a EStG)" }
+      - { from: 17444,   to: 69878,  rate: "24 → 42",   note: "Linear-progressive zone 2" }
+      - { from: 69879,   to: 277825, rate: 42,          note: "Top normal rate" }
+      - { from: 277826,  to: null,   rate: 45,          note: "Reichensteuer (high-earner surcharge)" }
+    exempt_threshold: 12348           # 2026 Grundfreibetrag (single)
+    special_regimes: []
+    notes: >
+      Germany uses smooth mathematical formulas (§32a Einkommensteuergesetz) for
+      the first two zones, NOT step brackets — marginal rate rises continuously
+      from 14% to 42% across €12,348–€69,878. The "brackets" above are inflection
+      points, not flat steps.
+
+      ADD-ONS:
+      - Solidaritätszuschlag (Soli): 5.5% of income tax. Effectively abolished
+        for ~90% of taxpayers since 2021 — single payers exempt unless income
+        tax exceeds ~€20,350 (2026). Above that, partial sliding band; full
+        5.5% only on income tax >€36,260.
+      - Church tax (Kirchensteuer): 8% (Bavaria, Baden-Württemberg) or 9%
+        (other Länder) of income tax for registered church members. Optional
+        — formal church exit (Kirchenaustritt) eliminates it.
+      - Trade tax (Gewerbesteuer) on freelancers: most "freier Beruf" professionals
+        (lawyers, doctors, IT consultants under §18 EStG) are EXEMPT.
+        Tradespeople (Gewerbetreibende) pay it on top of income tax.
+
+  capital_gains_tax:
+    short_term_rate: 25                # Abgeltungsteuer (final WHT) — flat 25% + Soli + church
+    long_term_rate: 25                 # No long-term distinction for securities
+    holding_period_months: null
+    crypto_treatment: "1-year holding = TAX-FREE (private disposal under §23 EStG); see crypto section"
+    real_estate: >
+      Private real estate held >10 years: tax-free on disposal. Within 10 years:
+      gains taxed at marginal rate (up to 45%), but if used as own residence
+      throughout (or in year of sale + prior 2 calendar years), exempt regardless
+      of period. Commercial real estate: always taxed as business income.
+    exemptions:
+      - "€1,000 Sparerpauschbetrag (saver's allowance) per person, per year — first €1,000 of investment income tax-free"
+      - "Private real estate held >10 years"
+      - "Owner-occupied home (per §23 EStG conditions)"
+      - "Crypto held >1 year (private disposal under §23 EStG) — see crypto section"
+    loss_offset: >
+      Tight restrictions. Equity losses can only offset equity gains (separate
+      basket from interest/dividend income). Crypto losses offset only other
+      §23 EStG private disposal gains. Carryforward indefinite within basket.
+      Structured product / derivative losses capped at €20,000/year offset
+      (2024+ rule).
+    notes: >
+      Abgeltungsteuer (final withholding tax) of 25% + 5.5% Soli = 26.375%
+      effective on dividends, interest, capital gains from securities. Plus
+      church tax if applicable (~28% all-in). For substantial shareholders
+      (≥1% holding in past 5 years), the Teileinkünfteverfahren (partial-income
+      method) applies: 60% of gain/dividend taxed at marginal rate — usually
+      worse than Abgeltungsteuer for high earners.
+
+  wealth_tax:
+    applies: false
+    notes: >
+      Germany suspended wealth tax in 1997 after the Federal Constitutional
+      Court struck down the implementation. Has not been reintroduced.
+      Periodic political proposals to reinstate (most recently in the
+      2025 Bundestag debates) have not advanced.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 50                      # Klasse III on >€26M
+    exempt_threshold: null            # varies massively by Klasse
+    spouse_exempt: false              # spouse gets €500k allowance, not full exemption
+    lineal_rates:
+      - { rate: "7 → 30",  notes: "Klasse I (spouse, children, grandchildren, parents on inheritance only)" }
+    non_lineal_rates:
+      - { rate: "15 → 43", notes: "Klasse II (siblings, nieces/nephews, in-laws, divorced spouse, parents on gifts)" }
+      - { rate: "30 → 50", notes: "Klasse III (everyone else, including unmarried partners)" }
+    notes: >
+      Allowances per beneficiary, refresh every 10 years:
+        - Spouse / registered partner: €500,000 + up to €256,000 pension allowance
+        - Children / step-children: €400,000 each
+        - Grandchildren: €200,000 each (€400k if parent already deceased)
+        - Parents (on inheritance only): €100,000
+        - Klasse II beneficiaries: €20,000
+        - Klasse III beneficiaries: €20,000
+
+      Brackets (per Klasse, on amount above allowance):
+        Klasse I:   7% (≤€75k), 11%, 15%, 19%, 23%, 27%, 30% (>€26M)
+        Klasse II:  15%, 20%, 25%, 30%, 35%, 40%, 43%
+        Klasse III: 30%, 30%, 30%, 30%, 50%, 50%, 50%
+
+      Aggregation: gifts from same donor within prior 10 years are added back.
+      Family business relief: up to 100% exemption for qualifying business
+      assets if jobs preserved for 5–7 years (Lohnsumme test). Real estate:
+      family home transferred to spouse fully exempt if continuously used as
+      family home 10+ years post-transfer.
+
+  gift_tax:
+    applies: true
+    top_rate: 50
+    annual_exemption: null            # Same as inheritance — refresh every 10 years
+    lifetime_exemption: null
+    notes: >
+      Schenkungsteuer follows the same Klassen and allowances as
+      Erbschaftsteuer, refreshing every 10 years. Strategic lifetime giving
+      (e.g., €400k per child every 10 years tax-free) is the dominant
+      planning tool. Foreign donor + foreign donee + foreign asset: outside
+      German tax net unless donor or donee is a German resident at the time.
+
+  social_security:
+    employee_rate: 20.95              # Pension 9.3 + Health 7.55 (avg) + Care 1.8 + Unemp 1.3 + Soli (no) = ~20.95%
+    employer_rate: 20.95              # Mirrored, employee/employer split
+    self_employed_rate: 18.6          # Pension only, voluntary; private health insurance separate
+    cap: 96600                        # Pension cap 2026 (West) — varies by branch
+    notes: >
+      Six branches (Pension/Rente, Health/Krankenversicherung, Long-term
+      Care/Pflege, Unemployment/Arbeitslosen, Accident/Unfall, Insolvency).
+      Caps differ by branch. 2026 caps:
+        - Pension: €96,600 (West) / €96,600 (now unified)
+        - Health/Care: €66,150
+      Self-employed can opt into voluntary statutory pension or use private
+      pension. Private health insurance (PKV) generally cheaper for high
+      earners but a one-way decision.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      Termination of unlimited tax liability AND held ≥1% of shares in a
+      corporation (German or foreign) at any time in the prior 5 years AND
+      were a German tax resident for ≥7 years within the prior 12 years.
+    rate: 45                          # nominal max — partial-income method gives ~25-27% effective
+    deferral_available: true          # 7-year prorated payment with security (post-2022)
+    notes: >
+      §6 AStG (Außensteuergesetz) Wegzugsteuer is the single most important
+      cross-border planning issue for German founders.
+
+      Mechanism: deemed sale of qualifying shareholdings at fair market value
+      on the day before residency ends. Unrealised capital gain taxed at
+      marginal income tax rate via Teileinkünfteverfahren (60% of gain
+      taxable) — effective ~25–27% on the full unrealised gain (plus Soli
+      and church tax if applicable).
+
+      Big 2022 reform: the prior "permanent deferral" available for moves to
+      EU/EEA countries was abolished. New regime: prorated payment over 7
+      years on application, secured by collateral (typically a bank guarantee
+      or pledge of the shares themselves). Interest-free.
+
+      Post-departure events:
+        - Sale of shares within 7 years: balance becomes immediately due
+        - Distribution of substantial profits: balance becomes due
+        - Failure to provide annual residency proof: balance becomes due
+        - Return to Germany within 7 years: tax retroactively cancelled
+
+      Founder planning: structure equity holdings via foreign trusts,
+      partnerships, or below the 1% threshold BEFORE acquiring the
+      7-of-12-year residency footprint. Once Wegzugsteuer attaches,
+      restructuring is materially harder.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 15                  # Federal Körperschaftsteuer (KSt)
+    effective_rate_range: "22–33% combined CIT + trade tax + Soli (typical 28–32%)"
+    small_business_rate: null
+    brackets: []
+    notes: >
+      Federal Körperschaftsteuer (KSt) is a flat 15%. Add 5.5% Soli on the
+      KSt itself (no exemption for corporates) → 15.825% effective federal
+      rate. THEN add Gewerbesteuer (trade tax — see below). Combined
+      typically 28–32% depending on municipal Hebesatz.
+
+      REFORM 2028: Following 2025 legislation, KSt drops by 1 percentage
+      point per year from 2028 to 2032 (15% → 10%). Target combined CIT +
+      trade tax burden by 2032: ~25%. Soli on KSt may also be revisited.
+
+      Trade tax (Gewerbesteuer):
+        - Base rate: 3.5% (Steuermesszahl)
+        - Multiplied by municipal Hebesatz (200%–900%, set by each Gemeinde)
+        - Effective trade tax: 7%–31.5%
+        - Common rates: Munich 490% → 17.15%; Frankfurt 460% → 16.1%;
+          Berlin 410% → 14.35%; Hamburg 470% → 16.45%; small towns can be
+          much lower (Monheim 240% → 8.4%, Leverkusen 250% → 8.75%)
+        - Trade tax is partly creditable against personal income tax for
+          partnerships (pass-through) up to 4× the Steuermesszahl
+
+      Combined examples (2026):
+        - Munich GmbH: 15.825% + 17.15% = 32.98%
+        - Berlin GmbH: 15.825% + 14.35% = 30.18%
+        - Monheim GmbH: 15.825% + 8.4% = 24.23% (the German "Crypto Valley
+          imitator" — deliberately low Hebesatz to attract HQs)
+
+  ip_box:
+    applies: false
+    notes: >
+      No IP box regime. Germany has resisted introducing one despite EU
+      peers (NL, IE, LU) offering them. Federal R&D tax credit
+      (Forschungszulage) provides 25% credit on qualifying R&D wages,
+      capped at €1M/year (raised from €500k in 2024).
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10                # for dividends (income tax)
+    min_holding_period: "12 months for some treaty/EU benefits; no minimum for §8b KStG"
+    notes: >
+      §8b Körperschaftsteuergesetz: 95% participation exemption on
+      dividends and capital gains from corporate shareholdings (5% deemed
+      non-deductible expense). NO minimum shareholding for the dividend
+      exemption to apply (any holding qualifies). For capital gains, also
+      95% exempt regardless of holding %. Trade tax dividend exemption
+      requires 10% holding at start of year.
+
+      Combined effect: a German GmbH holding shares in a foreign sub
+      pays effectively ~1.5% tax on dividends received (5% × 30% combined
+      rate). Excellent for holding structures.
+
+      Drawback: trade tax on capital gains from share sales is fully
+      payable (no exemption at trade tax level for share sales) — adds
+      back the trade tax portion.
+
+  vat_gst:
+    standard_rate: 19
+    reduced_rates:
+      - { rate: 7, applies_to: "Food, books, newspapers, hotel accommodation, public transport" }
+      - { rate: 0, applies_to: "Solar panel installations on residential buildings (since 2023), exports, intra-EU supplies" }
+    registration_threshold: 25000      # Kleinunternehmer threshold (raised 2025 from €22,000)
+    digital_services: >
+      OSS / Mini-OSS for B2C digital services to EU consumers. Reverse charge
+      for B2B intra-EU supplies. Foreign suppliers selling B2C in DE above
+      €10,000/year EU-wide threshold must use OSS.
+    notes: >
+      Restaurant food at-table: 7% (extended through 2025/26 emergency
+      measure). VAT registration threshold (Kleinunternehmerregelung)
+      raised to €25,000 (prior year) and €100,000 (current year) from 2025.
+      Below thresholds, no VAT charged or collected, no VAT deduction.
+
+  payroll_taxes:
+    employer_rate: 20.95
+    notes: >
+      Mirrors employee social security. Plus minor employer-only contributions:
+      U1 (sick pay reimbursement, ~1%), U2 (maternity, ~0.4%), U3 (insolvency,
+      ~0.06%), accident insurance (varies by industry, 0.5%–8%). Total
+      employer cost: ~22% on top of gross salary.
+
+  withholding_taxes:
+    dividends: 26.375                  # 25% KapEsT + 5.5% Soli
+    interest: 0                        # generally no WHT on interest to non-residents (limited exceptions)
+    royalties: 15.825                  # 15% + 5.5% Soli (under §50a EStG)
+    treaty_rates: >
+      Extensive treaty network (~100 DTAs). Common treaty rates: dividends
+      5–15%, interest 0%, royalties 0–10%. EU Parent-Subsidiary Directive:
+      0% WHT on dividends to EU parent with ≥10% holding for ≥12 months.
+      EU Interest-Royalties Directive: 0% on intra-EU related-party
+      interest/royalties (≥25% holding for ≥2 years).
+    notes: >
+      §50a anti-treaty-shopping rule (substance requirement for treaty/EU
+      directive relief): foreign payee must demonstrate own economic
+      activity, not be a mere conduit. Materially tightened in 2021;
+      KPMG flagged December 2025 update applying to hybrid entities.
+
+  digital_services_tax:
+    applies: false
+    notes: >
+      Germany did NOT enact a unilateral DST. Strong proponent of OECD
+      Pillar One (Amount A) which Germany would prefer to a national DST.
+      Pillar Two (15% global minimum) implemented from 1 Jan 2024 via
+      Mindeststeuergesetz.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      OECD-aligned. Local file required if related-party transactions
+      >€6M (goods) or €600k (services). Master file: groups with revenue
+      ≥€100M. CbCR: groups ≥€750M. Stricter penalty regime than most EU
+      peers — non-compliance fines start at €5,000 and surcharges of
+      5–10% of adjustment routine.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    notes: >
+      Germany is civil-law and does not recognise common-law trusts as
+      separate legal persons. A German-resident settlor of a foreign trust
+      is treated for German tax purposes as if the trust did not exist
+      (transparent) OR as a controlled foreign subsidiary, depending on
+      structure. Distributions from foreign trusts to German beneficiaries
+      can trigger income tax AND gift/inheritance tax simultaneously.
+      Generally a poor jurisdiction for trust planning.
+
+  foundations:
+    recognized: true
+    notes: >
+      Stiftung — recognised legal person under §80 BGB. Two types:
+      (1) Family foundation (Familienstiftung) — taxed at corporate rates
+          plus 25-yr deemed-distribution Erbersatzsteuer (replacing every
+          30 years a generation would have paid IHT). Generally bad tax
+          treatment but irrevocable asset protection.
+      (2) Charitable foundation (gemeinnützige Stiftung) — fully tax-exempt.
+          Endowments to charitable foundations: €1M lifetime deduction
+          per spouse, distributable over 10 years.
+      Foreign-Familienstiftung (e.g., Liechtenstein Stiftung) historically
+      used to escape Erbersatzsteuer but post-2014 §15 AStG attribution
+      rules largely close the gap.
+
+  llc_equivalents:
+    name: "GmbH (limited liability) / UG (mini-GmbH) / AG (stock corp) / KG (limited partnership) / GmbH & Co. KG"
+    pass_through_available: true       # via Personengesellschaft (KG, GbR, OHG)
+    notes: >
+      GmbH: standard private limited company, €25,000 minimum capital,
+      opaque (CIT taxable). UG (Unternehmergesellschaft): mini-GmbH with
+      €1 minimum, must retain 25% of profits to build to €25k. AG: stock
+      corporation, €50,000 minimum.
+
+      Partnerships (KG, OHG, GbR): pass-through for income tax but still
+      pay trade tax at entity level. GmbH & Co. KG (limited partnership
+      with GmbH as general partner) is the German equivalent of an LLC —
+      limited liability + pass-through income tax + trade tax credit
+      against personal income tax for partners.
+
+      No US check-the-box. Foreign entities classified by German fiscal
+      authorities using a "Typenvergleich" (type comparison) — usually
+      US LLC = partnership for German tax purposes if member-managed.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 96
+  crs_participating: true              # First reporting 2017
+  fatca_iga: "Model 1 (signed 2013, in force 2014)"
+  cfc_rules:
+    applies: true
+    threshold: "Low-tax (effective <25%) AND passive income predominant AND >50% German shareholding"
+    notes: >
+      §§7-14 AStG (Hinzurechnungsbesteuerung) — significantly reformed by
+      ATAD-Umsetzungsgesetz effective 2022. Income of foreign subsidiaries
+      attributed to German shareholders if:
+        (a) German shareholders together hold >50% of voting rights or capital
+        (b) Foreign sub generates predominantly "passive" income (interest,
+            licensing, holding non-business assets, etc.)
+        (c) Foreign sub's effective tax burden is <25% (raised from <25%
+            under old rules; previously was a hard 25% threshold)
+
+      Substance defense: motive test for EU/EEA subsidiaries — if real
+      economic activity demonstrable, attribution disapplied. For
+      non-EU/EEA: no motive test, attribution applies even with substance
+      (this is harsher than the EU baseline).
+
+      Combined with low-tax foreign subs: a key driver of why German HNWs
+      historically avoided structures in BVI, Cayman, etc. CFC catches
+      most passive holding income.
+
+  permanent_establishment:
+    definition: >
+      Standard OECD model PE (fixed place + 6-month construction PE +
+      service PE in some treaties). German "Geschäftsleitungsbetriebsstätte"
+      (place of management PE) is broadly construed — board meetings or
+      key management decisions made in Germany can create PE for foreign
+      companies.
+    digital_pe: false
+    notes: >
+      No domestic digital significant economic presence rule. Germany
+      relies on OECD Pillar One outcomes (which it backs strongly).
+
+  substance_requirements: >
+    No general substance requirement, but specific rules for:
+    (a) §50d EStG anti-treaty-shopping requires substance for treaty WHT relief
+    (b) §50j EStG: hybrid mismatch rules
+    (c) §50a substance for royalty/license WHT exemption
+    (d) Family Foundation in low-tax jurisdiction: §15 AStG attribution
+    Substance generally means: own employees, own office, own decision-making,
+    economic rationale beyond tax savings.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Private money (Privatvermögen) under §23 EStG for individuals. Not
+    legal tender. Regulated as "crypto-assets" under MiCA (EU regulation,
+    fully applicable from 30 Dec 2024) plus German Krypto-Aufsichtsgesetz
+    (Crypto Custody Licence regime under §1 Abs.1a Nr.6 KWG since 2020).
+  mining_taxation: >
+    Business income at receipt (FMV in EUR). If hobbyist scale (<10
+    transactions, no profit motive), may be private/hobby income. Mining
+    rewards held >1 year after receipt: subsequent disposal tax-free under
+    §23 EStG (BMF clarification 2022).
+  staking_taxation: >
+    BMF clarification 2023: staking rewards taxable as "other income"
+    (sonstige Einkünfte) at receipt at FMV. Critically, the 1-year holding
+    period for the disposal exemption STILL applies to staked tokens
+    (earlier proposal to extend to 10 years was REJECTED in final BMF
+    guidance). Hold staked rewards >1 year before sale = tax-free disposal,
+    regardless of staking method (PoS, delegation, liquid staking).
+    €256/year allowance for "other income" applies.
+  defi_taxation: >
+    Each transaction analysed individually. Liquidity provision (LP token
+    receipt): potentially a taxable swap event. Yield from LP positions:
+    "other income" at receipt. Token swaps in DeFi: each leg a §23 EStG
+    disposal (1-year clock applies per asset). BMF guidance 2022/2023
+    addresses common scenarios but DeFi is under-regulated.
+  nft_taxation: >
+    Treated as digital assets for §23 EStG. Same 1-year holding rule.
+    Royalties received by NFT creators: business income or "other income"
+    depending on professional vs hobby characterization.
+  reporting_requirements: >
+    Self-reporting on Form Anlage SO (sonstige Einkünfte) for crypto gains
+    within 1 year. CRS-ready: from 2026 reporting year, German crypto-asset
+    service providers (CASPs) must report under DAC8 / OECD CARF.
+    Operators licensed in DE: BaFin-supervised, full KYC, automatic data
+    sharing with Bundeszentralamt für Steuern.
+  travel_rule_implemented: true        # EU TFR + MiCA
+  notes: >
+    THE 1-YEAR PRIVATE DISPOSAL EXEMPTION is unusual and valuable. Held
+    >12 months (calendar from acquisition), private crypto disposals are
+    100% tax-free for individuals — no rate, no cap, no annual limit.
+    This is one of the most generous regimes in the OECD.
+
+    Caveats:
+    - Applies only to PRIVATE holdings, not business assets
+    - Applies only to "Wirtschaftsgüter" — coins, NFTs, but probably not
+      yield-bearing receipts (staking, lending)
+    - Sales within 12 months: gains taxed at MARGINAL rate (up to 45% +
+      Soli + church) NOT the 25% Abgeltungsteuer rate — because crypto
+      is "private money" not securities
+    - €1,000/year Freigrenze (allowance, NOT exemption): if total private
+      §23 EStG gains in the year are ≤€1,000, fully tax-free; if >€1,000,
+      ENTIRE amount taxable (cliff edge, not progressive)
+    - FIFO method default; LIFO permitted with election
+    - Wallet-by-wallet vs portfolio-wide accounting: BMF allows pooling
+      across wallets per asset
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Wegzugsteuer (§6 AStG) — exit tax on departure with ≥1% shareholding"
+    impact: negative
+    relevance: >
+      The dominant cross-border issue for German founders. Triggered by
+      7-of-12-year residency + 1% shareholding in any corp (German or
+      foreign). Deemed disposal at FMV, ~25-27% effective tax on full
+      unrealised gain. EU/EEA deferral abolished 2022; now 7-year prorated
+      payment with security. Plan structure BEFORE the 7-year clock starts;
+      restructuring after triggers gain crystallisation.
+
+  - description: "Crypto held >1 year is 100% tax-free — generous but cliff-edged"
+    impact: positive
+    relevance: >
+      §23 EStG private disposal rule. No rate, no cap. But sales within
+      12 months are taxed at MARGINAL rate (up to 45% + Soli + church),
+      not the 25% Abgeltungsteuer. Combined with €1,000/year Freigrenze
+      (NOT a tax-free band — exceed it and entire gain becomes taxable),
+      makes Germany binary: HODL or get hit hard.
+
+  - description: "CIT reform 2028: 1pp/year cut for 5 years, target combined ~25% by 2032"
+    impact: positive
+    relevance: >
+      2025 legislation reduces Körperschaftsteuer from 15% to 10% over
+      2028–2032. With unchanged trade tax, combined rate targets ~25% by
+      2032 (down from current ~30%). First material CIT reduction since
+      2008. Improves Germany's competitive position vs. Ireland (12.5%),
+      Netherlands (25.8%), and UK (25%).
+
+  - description: "Trade tax (Gewerbesteuer) Hebesatz arbitrage — Monheim, Leverkusen"
+    impact: positive
+    relevance: >
+      Some German municipalities deliberately set very low Hebesatz
+      (Monheim am Rhein 240%, Leverkusen 250%) to attract corporate HQs.
+      Combined CIT can drop from ~30% (Munich) to ~24% (Monheim). Not as
+      flexible as Swiss canton choice but a real lever for new GmbH
+      formations.
+
+  - description: "Family foundation Erbersatzsteuer — 30-yr deemed IHT cycle"
+    impact: negative
+    relevance: >
+      German Familienstiftung pays Erbersatzsteuer every 30 years
+      (replacing the inheritance tax that would have been due on a
+      generation transfer). Combined with corporate-level taxation of
+      foundation income (15% + Soli + sometimes trade tax), German
+      foundations are tax-inefficient compared to Liechtenstein or
+      US Delaware structures. Used for asset protection, not tax savings.
+
+  - description: "No wealth tax — but periodic political proposals to reinstate"
+    impact: positive
+    relevance: >
+      Wealth tax suspended since 1997. SPD and Greens have proposed
+      reintroduction multiple times (most recently 2025); none have passed.
+      Substantial tail risk for HNWs but currently no live legislation.
+
+  - description: "Pillar Two QDMTT effective 1 Jan 2024 (Mindeststeuergesetz)"
+    impact: neutral
+    relevance: >
+      Germany was one of the first EU implementers. 15% global minimum
+      tax on MNE groups with consolidated revenue >€750M. QDMTT, IIR, and
+      UTPR all in force. Most German Mittelstand companies are below the
+      threshold but in-scope groups face complex top-up calculations.
+
+  - description: "Substantial shareholding (≥1%) triggers Teileinkünfteverfahren"
+    impact: negative
+    relevance: >
+      Holders of ≥1% in a corporation (held at any time in past 5 years)
+      cannot use the 25% Abgeltungsteuer for dividends/gains from those
+      shares. Instead, 60% of income taxed at marginal rate (up to 45% +
+      Soli). For 45% earners this is ~28% effective vs 26.375%
+      Abgeltungsteuer — modestly worse, but combined with the Wegzugsteuer
+      trigger at the same 1% threshold, this is the level above which
+      "founder" tax treatment kicks in.
+
+  - description: "Solidaritätszuschlag effectively phased out for personal income"
+    impact: positive
+    relevance: >
+      5.5% Soli on personal income tax was phased out in 2021 for ~90% of
+      taxpayers. Single filers: exempt unless income tax >~€20,350 (2026).
+      Sliding band up to ~€36,260 income tax. Full 5.5% only above. BUT
+      Soli still applies in full to corporate KSt (no corporate exemption)
+      and to capital gains/dividends taxed under Abgeltungsteuer.
+
+  - description: "Tax classes (Steuerklassen) for married couples — splitting calculation"
+    impact: positive
+    relevance: >
+      Joint assessment (Ehegattensplitting) treats married couples'
+      combined income as if earned equally — favours single-earner or
+      asymmetric-earner couples. Steuerklassen (I-VI) determine
+      monthly withholding; final assessment uses joint tariff regardless.
+      Significant tax saving vs. UK/US treatment of married filers.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      DE-CH DTA — extensively used. Dividends 0/15% (0% if 10%+ holding);
+      interest 0%; royalties 0%. Famous for the German "border commuter"
+      rule (Grenzgängerregelung): DE-resident workers commuting to CH
+      taxed primarily in DE with limited CH WHT. Wegzugsteuer on move to
+      CH: triggers under §6 AStG; CH does not have a reciprocal entry tax
+      but step-up basis available.
+
+  - with: "United States"
+    type: treaty
+    details: >
+      DE-US DTA — comprehensive. Dividends 0/5/15% (0% if 80%+ holding 12+
+      months); interest 0%; royalties 0%. US-Germany competent authority
+      arbitration available. US citizens in Germany face the worst of
+      both worlds: US worldwide taxation + German worldwide taxation +
+      complex FTC interactions. Germany does NOT recognise US C-Corp DRD
+      in its CFC analysis.
+
+  - with: "Austria"
+    type: treaty
+    details: >
+      DE-AT DTA. Common structure for German HNWs: relocate to AT (no
+      Wegzugsteuer trigger pre-departure if structured right; AT has step-up
+      basis on entry; lower personal rates above €1M earnings due to AT
+      flat rate cap). Be aware: AT has its own version of CFC rules and
+      a 27.5% KESt on capital gains.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      DE-UK DTA. Post-Brexit, EU directives no longer apply between DE
+      and UK — back to treaty rates. Dividends 0/5/10/15%, interest 0%,
+      royalties 0%. UK non-dom regime (FIG from 2025) interacts with
+      German Wegzugsteuer rules — UK resident-non-dom status does not
+      avoid German exit tax if German residency was held in the prior
+      7-of-12-year window.
+
+  - with: "Liechtenstein"
+    type: "CFC-risk + treaty"
+    details: >
+      DE-LI DTA in force since 2012. Anti-foundation §15 AStG
+      attribution rules are aggressive — Liechtenstein Stiftungen with
+      German-resident settlors/beneficiaries are largely transparent for
+      German tax. Pre-2012, LI was a German-tax black-hole; that arbitrage
+      is now closed.
+
+  - with: "Cayman Islands / BVI"
+    type: "CFC-risk"
+    details: >
+      No DTAs. Subject to §§7-14 AStG attribution if German shareholders
+      >50%, passive income predominant, effective rate <25%. CRS in force.
+      Combined effect: poor jurisdictions for German-resident HNW asset
+      holding. Used historically for CIT-favoured fund structures (still
+      common for Mittelstand PE) but personal use increasingly punished.
+
+  - with: "EU Member States"
+    type: "directive-coverage"
+    details: >
+      Parent-Subsidiary Directive: 0% WHT on intra-EU dividends with 10%
+      holding 12 months. Interest-Royalties Directive: 0% on intra-EU
+      related-party interest/royalties (25% holding 2 years). Mergers
+      Directive: cross-border restructuring tax-neutrality. DAC1-DAC8:
+      automatic information exchange on financial accounts, rulings,
+      CbCR, beneficial owners, crypto.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Germany: https://taxsummaries.pwc.com/germany"
+    - "Bundesministerium der Finanzen (BMF) — KSt and ESt 2026 figures"
+    - "Grant Thornton — Exit Tax Topic Hub: https://www.grantthornton.de/en/insights/exit-tax-topic-hub/"
+    - "BMF — Crypto guidance (Schreiben 10 May 2022, updates 2023)"
+    - "Mindeststeuergesetz (MinStG) — Pillar Two implementation"
+    - "Außensteuergesetz (AStG) — §§6, 7-14 (Wegzugsteuer + CFC)"
+    - "Einkommensteuergesetz (EStG) §§23, 32a, 50a, 50d"
+    - "ErbStG — Inheritance and Gift Tax Act"
+    - "GTAI (Germany Trade & Invest) — Corporate Taxation"
+    - "KPMG Tax News — Hybrid entity WHT (Dec 2025)"
+    - "Koinly / Blockpit / TokenTax — crypto guides 2026"
+  last_updated: "2026-04-19"
+  sources:
+    - "Einkommensteuergesetz (EStG)"
+    - "Körperschaftsteuergesetz (KStG)"
+    - "Gewerbesteuergesetz (GewStG)"
+    - "Außensteuergesetz (AStG)"
+    - "Erbschaftsteuer- und Schenkungssteuergesetz (ErbStG)"
+    - "Umsatzsteuergesetz (UStG)"
+    - "Mindeststeuergesetz (MinStG, 2024)"
+    - "Solidaritätszuschlaggesetz (SolZG)"
+    - "BMF Schreiben on crypto-assets (10 May 2022 and updates)"
+    - "BFH (Federal Fiscal Court) jurisprudence on §23 EStG and Wegzugsteuer"
+    - "Bundeszentralamt für Steuern — DAC reporting"
+    - "GTAI Investment Guide 2026"
+    - "BaFin Krypto-Verwahrgeschäft licensing guidance"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

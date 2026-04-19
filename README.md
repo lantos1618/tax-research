@@ -74,9 +74,9 @@ The bulk of the content was synthesised by an AI assistant from public sources (
 
 ## Out of scope
 
-This repo deliberately does **not** attempt to comprehensively cover G7 behemoths in detail (Germany, France, Japan, Italy). Their tax codes are too complex and volatile to maintain in YAML. For those jurisdictions, consult a Big-4 country tax guide. We may add stub files with exit-tax pointers for completeness — see [`PLAN.md`](PLAN.md).
+We avoid hyper-volatile protectionist regimes (Argentina, Brazil) that change with every political cycle and offer little value for cross-border structuring.
 
-We also avoid hyper-volatile protectionist regimes (Argentina, Brazil) that change with every political cycle.
+G7 economies (Germany, France, Japan, Italy, Spain) are *in* scope despite higher maintenance cost — see [`PLAN.md`](PLAN.md) Phase 4. Coverage may lag rate changes; PRs welcome.
 
 ## Contributing
 
