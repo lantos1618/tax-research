@@ -1,0 +1,708 @@
+# =============================================================================
+# Tax Reference — Italy
+# =============================================================================
+# G7 economy. Two dominant features for HNW inbounds: (1) Art. 24 bis TUIR
+# flat tax — €200k/year (€300k for applicants from 2026) covers ALL foreign
+# income for up to 15 years; (2) Lavoratori Impatriati regime — 50-60%
+# exemption on Italian employment income for 5 years. IRPEF capped at three
+# brackets; regional + municipal add-ons on top. Crypto substitute tax raised
+# to 33% from 2026 (26% only for euro EMTs under MiCA). Major IHT reform 2026:
+# gifts and inheritance now separate baskets (double €1M exemption per child).
+# =============================================================================
+
+jurisdiction:
+  name: "Italy"
+  iso: "IT"
+  type: country
+  parent: null
+  currency: "EUR"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Tax resident if for >183 days in calendar year (≥184 in a leap year):
+    (a) registered in the Anagrafe della Popolazione Residente; OR
+    (b) habitual abode (dimora abituale) in Italy; OR
+    (c) civil-law domicile in Italy (centre of family/economic interests).
+    From 1 Jan 2024 (Legislative Decree 209/2023): physical presence ≥184
+    days is itself sufficient — explicit day-count rule replaces older
+    domicile-only test.
+  residency_days_threshold: 184
+  territorial_vs_worldwide: worldwide
+  notes: >
+    Italy taxes residents on worldwide income (with flat-tax election
+    available for HNWs). Tax year is calendar year. Couples file
+    separately by default (no joint filing).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 43                       # National IRPEF; regional + municipal add-ons push effective top to ~47%
+    brackets:
+      - { from: 0,       to: 28000,  rate: 23, note: "First bracket — broad coverage" }
+      - { from: 28001,   to: 50000,  rate: 33, note: "Reduced from 35% to 33% by 2026 Budget Law (Law 199/2025)" }
+      - { from: 50001,   to: null,   rate: 43 }
+    exempt_threshold: 8500             # Effective via €1,955 employment tax credit (detrazione lavoro dipendente)
+    special_regimes:
+      - name: "Flat Tax for New Residents (Art. 24-bis TUIR — Neo-Residenti)"
+        description: >
+          Optional substitute tax for HNW inbounds. Annual flat substitute
+          tax in lieu of ordinary IRPEF on FOREIGN-SOURCE income only:
+          - €200,000/year for elections made before 1 Jan 2026
+          - €300,000/year for elections made from 1 Jan 2026 (raised by
+            2026 Budget Law)
+          Italian-source income remains taxed under ordinary IRPEF.
+
+          Family extension: €50,000/year per family member (raised from
+          €25,000 by 2026 Budget Law) — covers spouse, children, parents.
+
+          Conditions:
+          - Has not been Italian tax resident in ≥9 of the prior 10 years
+          - Available to ANY nationality (including returning Italians)
+          - Annual election; can opt out anytime
+
+          Duration: up to 15 tax years.
+
+          Coverage: ALL foreign-source income (employment, business,
+          dividends, interest, capital gains, royalties), foreign real
+          estate, foreign financial assets. EXCLUDED: Italian-source
+          income; capital gains on substantial foreign holdings (≥25%)
+          sold in first 5 years.
+
+          Exit conditions: failure to pay substitute tax, residence change,
+          or deliberate revocation.
+        rate: null                     # flat amount, not rate-based
+      - name: "Lavoratori Impatriati (Inbound Workers Regime)"
+        description: >
+          50% exemption on Italian-source employment, self-employment, and
+          business income for inbounds (60% with dependent child <18 or
+          birth/adoption during regime). Capped at €600,000 income/year.
+          Duration: 5 years.
+
+          Conditions (post-2024 reform — Decreto Crescita superseded):
+          - Has not been Italian tax resident in prior 3 years (was 2)
+          - Commits to be Italian resident for ≥4 years
+          - Work mainly performed in Italy
+          - Has minimum educational/professional qualifications
+            (laurea + 5 yrs experience, or specialised role)
+
+          Significantly less generous than pre-2024 regime (70-90%
+          exemption, 5 + 5-yr extension, location-based bonuses for
+          South/Sardinia). Grandfathering for those who registered
+          AIRE before 1 July 2023 and arrived by 31 Dec 2023.
+        rate: null
+      - name: "Pensioners' 7% flat tax (Southern Italy)"
+        description: >
+          7% flat tax on foreign-source income for foreign pensioners
+          relocating to municipalities of <20,000 inhabitants in 8
+          Southern regions (Sicily, Calabria, Campania, Puglia, Molise,
+          Abruzzo, Basilicata, Sardinia). 10-year duration. Foreign
+          pension income required.
+        rate: 7
+    notes: >
+      ON TOP of IRPEF, residents pay:
+        - Regional surcharge (Addizionale regionale): 1.23%–3.33%
+          (Lombardy, Lazio at top; lower in Veneto, FVG, Trentino).
+        - Municipal surcharge (Addizionale comunale): 0%–0.9%
+          (Rome 0.9%, Milan 0.8%, smaller comuni often 0.5-0.8%).
+
+      Combined effective top rate in major cities ~47%. With family
+      situation deductions and €1,955 employment credit, low-income
+      effective rate is much lower (zero up to ~€8,500 for employees).
+
+      Quoziente familiare: NOT used (unlike France) — Italy taxes
+      individuals separately. Limited family deductions for dependents.
+
+  capital_gains_tax:
+    short_term_rate: 26
+    long_term_rate: 26
+    holding_period_months: null
+    crypto_treatment: "33% from 2026 (was 26%); 26% only for euro EMTs under MiCA — see crypto"
+    real_estate: >
+      Sale of real estate held >5 years OR primary residence: EXEMPT.
+      Within 5 years (and not primary residence): gain taxed under
+      ordinary IRPEF (up to 43%) OR optional 26% substitute tax via
+      notary. Land subject to building permits: separate regime.
+    exemptions:
+      - "Real estate held >5 years"
+      - "Primary residence"
+      - "Listed shares <2% holding (substitutive 26% applies but no exemption)"
+      - "Foreign income under Art. 24-bis flat tax regime"
+    loss_offset: >
+      Capital losses carry forward 4 years against same-category gains
+      (capital gains separate from dividends). Distinction between
+      "redditi diversi" and "redditi di capitale" buckets — losses
+      cannot cross.
+    notes: >
+      26% substitute tax applies to most financial capital gains,
+      dividends, and interest for individuals. Withheld at source by
+      Italian intermediaries (regime amministrato), or self-declared
+      annually (regime dichiarativo) for foreign-held assets.
+
+  wealth_tax:
+    applies: true                      # IVAFE + IVIE for foreign assets (residents only)
+    rate: 0.4                          # IVAFE (2024+); IVIE 1.06% on foreign real estate
+    threshold: null
+    notes: >
+      Italy has no general wealth tax for Italian-situs assets but levies:
+
+      IVAFE (Imposta sul Valore delle Attività Finanziarie all'Estero):
+        - 0.2% on most foreign financial assets
+        - 0.4% on assets held in non-cooperative jurisdictions
+          (raised from 0.2% in 2024)
+        - €34.20 fixed for accounts (deposits/cash accounts)
+
+      IVIE (Imposta sul Valore degli Immobili all'Estero):
+        - 1.06% on foreign real estate (raised from 0.76% in 2024)
+        - Credit for foreign real estate taxes paid
+
+      Both apply to ITALIAN RESIDENTS holding foreign assets.
+      Beckham-equivalent flat-tax (Art. 24 bis) regime: EXEMPT from IVAFE
+      and IVIE on foreign assets.
+
+      Stamp duty (imposta di bollo): 0.2% per annum on Italian-held
+      financial assets (effective wealth tax on portfolios).
+
+  inheritance_tax:
+    applies: true
+    top_rate: 8
+    exempt_threshold: 1000000          # Per beneficiary, direct line — DOUBLED for gifts + inheritance from 2026
+    spouse_exempt: false               # Spouse: €1M exemption + 4% rate (not full exemption)
+    lineal_rates:
+      - { rate: 4, notes: "Spouse and direct line (parents, children, descendants) above €1M exemption per beneficiary" }
+    non_lineal_rates:
+      - { rate: 6, notes: "Siblings: 6% above €100,000 exemption per sibling" }
+      - { rate: 6, notes: "Other relatives to 4th degree: 6% with no exemption" }
+      - { rate: 8, notes: "Unrelated parties: 8% with no exemption" }
+    notes: >
+      Italy has one of the lowest IHT regimes in Western Europe.
+
+      MAJOR 2026 REFORM (Legislative Decree 139/2024, effective 1 Jan 2025):
+      - "Coacervo" (aggregation of lifetime gifts with inheritance) ELIMINATED
+      - Gifts and inheritance now treated as SEPARATE baskets
+      - Result: a child can receive €1M tax-free in lifetime gifts AND
+        €1M tax-free inheritance from same parent — total €2M tax-free
+      - First-time express trust treatment: transfers TO trusts and
+        distributions FROM trusts to beneficiaries now subject to
+        inheritance/gift tax if there is gratuitous enrichment
+
+      Disabled beneficiaries: additional €1.5M exemption.
+
+      Self-assessment: from 1 Jan 2025, taxpayer calculates IHT directly
+      in succession declaration; payment due within 90 days.
+
+      Compare France (60% non-relatives) and Spain (regional, up to 87%):
+      Italy is materially lower. Combined with the 15-year flat-tax
+      regime, Italy is the European HNW relocation winner on IHT.
+
+  gift_tax:
+    applies: true
+    top_rate: 8
+    annual_exemption: null
+    lifetime_exemption: 1000000
+    notes: >
+      Same scale as inheritance: 4% / 6% / 8%. Same exemptions. Post-2026
+      reform: gifts and inheritance are SEPARATE €1M baskets per
+      beneficiary — substantially better than pre-reform combined cap.
+
+  social_security:
+    employee_rate: 9.49                # Salaried (private sector); varies by category
+    employer_rate: 30                  # Salaried (private sector); varies 28-32% by sector
+    self_employed_rate: 26.07          # Gestione Separata INPS standard rate (2025)
+    cap: 119650                        # Pension contribution ceiling 2026 (massimale contributivo)
+    notes: >
+      Salaried employee SS ~9.49% (deducted from gross). Employer ~30%
+      on top (varies by sector). Self-employed (autonomi):
+        - Professionals registered with own Cassa: variable rates by
+          profession (3-25%)
+        - Gestione Separata (residual): 26.07% (rising), shared 1/3 with
+          client; full 26.07% paid by self-employed without Cassa
+      Massimale contributivo (pension contribution ceiling) 2026:
+      €119,650. Pension contributions above this not collected.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      Transfer of business assets abroad. For INDIVIDUALS: limited exit
+      tax — only on substantial holdings (≥25%) of "controlled" foreign
+      entities held by Art. 24 bis flat-tax regime users in first 5 years.
+      Generally individuals have no broad exit tax (contrast Germany,
+      France).
+    rate: 26
+    deferral_available: true
+    notes: >
+      Italy has CORPORATE exit tax (Art. 166 TUIR) on business assets
+      transferring abroad — payment in 5 annual instalments for EU/EEA
+      moves. Individual exit tax is much narrower than DE/FR/ES.
+
+      Significant planning advantage for founder-relocation: no broad
+      Wegzugsteuer-equivalent. Disposal of substantial foreign holding
+      within 5 years of acquiring Art. 24 bis status is the main trap.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 24                  # IRES
+    effective_rate_range: "~27.9% combined IRES + IRAP (24% + 3.9%); 17.5% effective on reinvested 2025 profits via IRES Premiale"
+    small_business_rate: null
+    brackets: []
+    notes: >
+      IRES (Imposta sul Reddito delle Società): flat 24% on corporate
+      taxable income.
+
+      IRAP (Imposta Regionale sulle Attività Produttive): 3.9% standard
+      (regional variation 0-1pp). Banks and insurers higher. Levied on
+      production value, not pure profits — labour cost partly deductible.
+
+      Combined IRES + IRAP: ~27.9% standard.
+
+      IRES Premiale (2025 only — 20% reduced rate on portion of profits
+      reinvested in qualifying capex/employment) — verify continuation
+      in 2026 Budget Law.
+
+      Pillar Two: implemented from FY2024 via D.Lgs 209/2023. QDMTT,
+      IIR, UTPR for MNE groups >€750M revenue.
+
+  ip_box:
+    applies: true
+    rate: null                         # 110% super-deduction on R&D, IP-related
+    qualifying_ip:
+      - "Patents, software protected by copyright, designs"
+      - "Plant variety rights, semiconductor topographies"
+    notes: >
+      Patent Box reformed 2021 (D.L. 146/2021): replaced original Patent
+      Box with 110% super-deduction on qualifying R&D expenses related
+      to qualifying IP (patents, software, designs). Effective benefit:
+      tax saving on additional 10% deduction. More restrictive than
+      former exemption-based regime but compliant with BEPS Action 5
+      Modified Nexus.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10                # FROM 1 Jan 2026 (was effectively 0 / lower thresholds before)
+    min_holding_period: "12 months prior to dividend"
+    notes: >
+      MAJOR 2026 REFORM (effective 1 Jan 2026): Participation exemption
+      tightened by 2026 Budget Law:
+        - 95% IRES exemption on dividends now requires 10% holding (was
+          effectively any)
+        - ALTERNATIVE: 5% holding + tax value ≥€500,000 also qualifies
+        - 12-month holding period
+
+      PEX (Participation Exemption — capital gains): 95% exempt for
+      qualifying holdings (≥10% capital, held ≥12 months, foreign sub
+      taxed at minimum, commercial activity).
+
+      Italy is solid but not best-in-class for holding structures.
+      Netherlands, Luxembourg, and Spain ETVE typically more attractive
+      for pure holding role due to broader treaty network and softer
+      substance requirements.
+
+  vat_gst:
+    standard_rate: 22
+    reduced_rates:
+      - { rate: 10, applies_to: "Restaurants, hotels, transport, certain food, energy for residential" }
+      - { rate: 5, applies_to: "Certain food, social services" }
+      - { rate: 4, applies_to: "Basic food, books, newspapers, medicines, social housing" }
+    registration_threshold: 85000      # Regime forfettario threshold (raised in 2023, may move)
+    digital_services: >
+      OSS / IOSS for B2C digital. Reverse charge B2B intra-EU.
+      Foreign B2C suppliers above €10k EU-wide threshold use OSS.
+    notes: >
+      Regime forfettario (simplified flat-tax for self-employed): 15%
+      flat tax (5% for first 5 years of new business) on revenue under
+      €85,000. Replaces IRPEF + IRAP + VAT. Hugely popular for
+      freelancers and digital nomads with self-employed status.
+
+  payroll_taxes:
+    employer_rate: 30
+    notes: >
+      Employer SS ~30% (varies 28-32% by sector). TFR (severance fund):
+      employer contributes ~7% to TFR account, paid out at end of
+      employment. Total employer cost ~37-40% on top of gross.
+
+  withholding_taxes:
+    dividends: 26                      # Domestic to non-residents
+    interest: 26                       # Domestic to non-residents (with exceptions for white-list jurisdictions)
+    royalties: 30                      # Domestic to non-residents (often reduced 22.5% on 75% base = effective ~22.5%)
+    treaty_rates: >
+      Extensive treaty network (~100 DTAs). Common treaty rates:
+      dividends 5-15%; interest 0-10%; royalties 0-10%. EU directives
+      apply standard intra-EU 0% with conditions.
+    notes: >
+      Italy has long maintained higher domestic WHT rates than EU peers
+      (26% on dividends, 30% on royalties). Treaty/EU relief routinely
+      claimed but documentation-heavy. White-list (cooperating
+      jurisdictions) and black-list distinctions affect interest WHT.
+
+  digital_services_tax:
+    applies: true
+    rate: 3
+    threshold: "€750M global revenue + €5.5M Italian revenue"
+    notes: >
+      Italian DST since 2020. 3% on advertising, intermediation, data
+      sales. Frame as transitional pending OECD Pillar One Amount A.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      OECD-aligned. Penalty protection via TP documentation:
+      master file + local file. CbCR for groups ≥€750M. DAC6 mandatory
+      disclosure of cross-border arrangements.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true                   # Italy ratified Hague Trust Convention 1992 — recognises foreign trusts
+    notes: >
+      Italy is a civil-law jurisdiction but RATIFIED the Hague Trust
+      Convention (1985) in 1992 — recognises foreign trusts under
+      foreign governing law. Italian "domestic" trusts can be created
+      but use foreign law (typically Jersey, England, Malta, San Marino).
+
+      Tax treatment (post-2024 clarification + 2026 reform):
+      - Trust transferred assets / distributions: subject to inheritance/
+        gift tax if gratuitous enrichment occurs (formalised by 2026
+        IHT reform — first time express in legislation)
+      - Trust income: opaque trust = trust pays IRES; transparent trust
+        = beneficiaries taxed on attributable income
+      - Settlor-revocable trust: income taxed on settlor
+
+      Italy is more trust-friendly than France/Spain/Germany among
+      civil-law jurisdictions but trust planning requires careful
+      structuring.
+
+  foundations:
+    recognized: true
+    notes: >
+      Fondazione — recognised legal person under Civil Code. Charitable
+      foundations (ETS — Enti del Terzo Settore) tax-exempt. Family
+      wealth foundations are limited; most Italian HNW families use
+      foreign trusts (Jersey, Malta, San Marino) or Italian holding
+      companies.
+
+  llc_equivalents:
+    name: "Srl / SpA / SS / SAS / SRLS / SRL semplificata"
+    pass_through_available: true       # SS, SAS partnerships
+    notes: >
+      Srl (Società a responsabilità limitata): standard limited, €10k
+      minimum capital. SRL semplificata (SRLS): simplified, €1 minimum
+      capital. SpA (Società per Azioni): stock corporation, €50k
+      minimum. Partnerships (SS, SAS, SNC) pass-through to partners.
+
+      Foreign LLCs classified case-by-case by Agenzia delle Entrate.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 100
+  crs_participating: true
+  fatca_iga: "Model 1 (in force 2014)"
+  cfc_rules:
+    applies: true
+    threshold: ">50% holding + foreign effective rate <50% of Italian rate (i.e., <12%)"
+    notes: >
+      Article 167 TUIR (Controllate Estere). Triggered when:
+      (a) Italian taxpayer (corporate or individual) controls (>50%)
+          foreign entity, alone or with related parties
+      (b) Foreign entity's effective tax rate <50% of Italian IRES
+          (i.e., <12% currently)
+      (c) >1/3 of foreign income is "passive"
+
+      Result: foreign entity's income attributed to Italian taxpayer
+      currently, regardless of distribution.
+
+      EU SAFE HARBOUR: doesn't apply to EU/EEA-located entities with
+      genuine economic activity (Cadbury Schweppes ECJ doctrine).
+
+      Substance defense: outside EU, taxpayer can demonstrate genuine
+      industrial/commercial activity in foreign jurisdiction.
+
+      Art. 24 bis flat-tax regime users: CFC rules NOT applied to
+      foreign-source income covered by the substitute tax — major
+      structural advantage.
+
+  permanent_establishment:
+    definition: >
+      Standard OECD model. Italian "stabile organizzazione" includes
+      dependent-agent PE. Court of Cassation jurisprudence has stretched
+      PE in some cases (notably Phillip Morris saga 2002, Dolce & Gabbana
+      Lux holding 2016) to include cross-border profit-stripping
+      arrangements.
+    digital_pe: false                  # Captured via DST instead
+    notes: "Italy follows OECD MLI; selectively supports Pillar One."
+
+  substance_requirements: >
+    Specific tests for participation exemption, EU directive WHT relief,
+    CFC safe harbour, and Art. 110 deduction limits for payments to
+    low-tax jurisdictions. No general substance rule.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Cripto-attività (digital assets) — defined in Art. 67(1)(c-sexies)
+    TUIR since 1 Jan 2023. Regulated under MiCA (EU-wide from 30 Dec
+    2024). CONSOB and Banca d'Italia oversee CASP licensing (OAM
+    register / MiCA passport).
+  mining_taxation: >
+    Business income (reddito d'impresa) if conducted habitually;
+    taxable at IRPEF marginal rate up to 43% + IRAP if applicable.
+    Casual mining: arguably outside scope but Agenzia delle Entrate
+    treats almost all mining as business activity.
+  staking_taxation: >
+    Substitute tax 33% (2026) — same as crypto disposal regime.
+    Was 26% previously. Centralized exchange staking treated as crypto
+    income; non-custodial validator operations may be business income.
+  defi_taxation: >
+    Each token-to-token swap is a TAXABLE disposal at FMV. LP token
+    receipt arguably a swap event. Yield/farming rewards: taxable at
+    receipt as miscellaneous income or, if professional, business income.
+  nft_taxation: >
+    Treated as digital assets under cripto-attività framework. Same
+    33% substitute tax on disposal. Creator-side: depending on
+    professionalisation, business income.
+  reporting_requirements: >
+    Quadro RW (annual foreign-asset disclosure) — required for foreign
+    held crypto (with non-Italian CASP) regardless of value (no
+    threshold for crypto). Italian-resident self-custodied crypto:
+    arguably reportable on RW too if held outside Italian CASP.
+    €258 fixed penalty + 3-15% of undeclared value per year.
+    DAC8 / OECD CARF reporting from 2026.
+  travel_rule_implemented: true        # EU TFR + MiCA
+  notes: >
+    Substantial 2026 changes:
+
+    RATE: substitute tax raised from 26% to 33% from 1 Jan 2026
+    (Law 207/2024 — Budget 2025). The previous €2,000 de minimis
+    threshold ELIMINATED — all gains taxable from first euro.
+
+    EXCEPTION at 26%: euro-denominated electronic money tokens (EMT)
+    that fully comply with MiCA — must be backed by EUR reserves at
+    EU-authorized entities. USDT, USDC and other USD-pegged stablecoins
+    do NOT qualify (subject to 33%).
+
+    Bitcoin/ETH ETPs and ETNs: remain at 26% as TUIR-regulated
+    instruments through supervised intermediaries.
+
+    Substitutive tax election under "regime amministrato" (intermediary
+    withholds) or "regime dichiarativo" (self-declared in Modello
+    Redditi). Most Italian CASPs default to amministrato.
+
+    Plus: €0.20 per €100 stamp duty on crypto holdings (treated as
+    financial assets) — applies to both Italian and foreign-held
+    crypto annually.
+
+    Art. 24 bis flat-tax users: foreign crypto disposals covered by
+    substitute tax (no separate Italian crypto tax). Major advantage.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Art. 24 bis flat tax — €200k (€300k from 2026) covers all foreign income for 15 years"
+    impact: positive
+    relevance: >
+      The single most-attractive HNW relocation regime in the EU. Annual
+      flat substitute tax replaces ordinary taxation on ALL foreign-source
+      income (employment, dividends, interest, capital gains, real estate,
+      crypto). Family extension €50k each. Combined with no broad exit
+      tax, no IVAFE/IVIE on foreign assets, low IHT (4-8%), and recently-
+      reformed €1M-each gift+inheritance baskets, Italy is competitive
+      with Switzerland lump-sum, Greek alternative, Portuguese IFICI for
+      ultra-high-net-worth individuals.
+
+      2026 hike to €300k reduces uptake (~50% expected drop) but remains
+      the lowest absolute commitment for >€10M earners.
+
+  - description: "Lavoratori Impatriati — 50-60% IT income exemption for 5 years"
+    impact: positive
+    relevance: >
+      Post-2024 reform less generous than predecessor (was 70-90%).
+      50% exemption (60% with child) on Italian-source employment income
+      capped at €600k for 5 years. Conditions tightened: 3-year prior
+      non-residency, qualifying credentials, 4-year residency commitment.
+      Useful for senior executives moving to Milan/Rome but worse than
+      Spanish Beckham (24% flat rate + 6 years).
+
+  - description: "IHT reform 2026 — gifts + inheritance = double €1M exemption per child"
+    impact: positive
+    relevance: >
+      D.Lgs 139/2024 effective 1 Jan 2025: "coacervo" eliminated. Each
+      child can receive €1M tax-free in lifetime gifts AND €1M tax-free
+      inheritance from same parent — total €2M tax-free. Combined with
+      4% rate above exemption, Italy remains one of the lowest IHT
+      regimes in Western Europe. Express trust treatment formalised.
+
+  - description: "No broad individual exit tax (unlike DE/FR/ES)"
+    impact: positive
+    relevance: >
+      Italy lacks a Wegzugsteuer-equivalent for individuals. Departure
+      from Italian residency does not deem-dispose private holdings.
+      The only exit-related trap is for Art. 24 bis users disposing
+      substantial holdings in first 5 years. Major founder-friendly
+      structural advantage vs. major EU peers.
+
+  - description: "Crypto substitute tax raised to 33% from 2026 (was 26%)"
+    impact: negative
+    relevance: >
+      Law 207/2024 (Budget 2025) raised substitute tax on crypto
+      disposals from 26% to 33% effective 1 Jan 2026. €2,000 de minimis
+      threshold ELIMINATED. Only euro EMTs under MiCA retain 26% rate.
+      Significantly worse for active crypto investors. Quadro RW
+      reporting threshold also tightened. Self-custodied wallets
+      arguably reportable.
+
+  - description: "IVAFE / IVIE — wealth tax on foreign assets for Italian residents"
+    impact: negative
+    relevance: >
+      0.2-0.4% on foreign financial assets (IVAFE); 1.06% on foreign
+      real estate (IVIE) — both raised in 2024. Annual recurring tax.
+      Combined with stamp duty 0.2% on Italian-held financial assets,
+      effectively wealth tax via the back door for international
+      portfolios. Art. 24 bis flat-tax users EXEMPT — major reason for
+      regime adoption.
+
+  - description: "IRPEF middle bracket cut from 35% to 33% from 2026"
+    impact: positive
+    relevance: >
+      2026 Budget Law (Law 199/2025) reduced middle bracket from 35%
+      to 33% on income €28k-€50k. Annual savings up to €440 for
+      middle-income earners. Modest reform, not transformative.
+
+  - description: "Regime forfettario — 15% flat for self-employed under €85k"
+    impact: positive
+    relevance: >
+      Simplified regime for self-employed/freelancers: 15% flat tax
+      (5% for first 5 years of new business) on revenue under €85,000.
+      Replaces IRPEF + IRAP + VAT. Hugely popular for freelancers and
+      digital nomads with self-employed status. Profitability
+      coefficient applied to revenue (typically 67-78% depending on
+      activity code).
+
+  - description: "Pensioners' 7% flat tax for Southern Italy relocations"
+    impact: positive
+    relevance: >
+      Foreign pensioners moving to qualifying small towns in 8 Southern
+      regions get 7% flat tax on foreign-source income for 10 years.
+      Niche but specifically targets retiree migration to depopulating
+      Southern areas. Combined with low cost of living, attractive for
+      €50k-€200k pension income range.
+
+  - description: "Pillar Two implemented from FY2024 (D.Lgs 209/2023)"
+    impact: neutral
+    relevance: >
+      QDMTT, IIR, UTPR. Affects MNE groups >€750M revenue. Most Italian
+      Mittelstand below threshold but Italy has many in-scope groups
+      (banks, energy, fashion conglomerates) facing top-up calculations.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: treaty
+    details: >
+      IT-US DTA. Dividends 5/15%; interest 10%; royalties 0-8%. US
+      citizens in Italy face dual worldwide tax + Italian IVAFE on US
+      brokerage accounts. Art. 24 bis flat-tax users: US citizens still
+      owe US tax on worldwide; flat tax doesn't help US compliance.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      IT-CH DTA. Dividends 0/15% (0% if 25%+ holding); interest 0/12.5%;
+      royalties 5%. Cross-border worker (frontalieri) accord: special
+      treatment for residents of Italian provinces near Swiss border
+      working in CH (recently revised 2023).
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      IT-UK DTA. Dividends 5/15%; interest 10%; royalties 8%. Post-
+      Brexit treaty governs. Italian nationals returning from UK
+      eligible for Lavoratori Impatriati if conditions met.
+
+  - with: "Monaco"
+    type: special
+    details: >
+      No IT-MC general DTA (limited agreements only). Italian residents
+      in Monaco taxed on Italian-source only; Italian-nationality
+      pre-1997 residency in Monaco grandfathered for some purposes.
+      Newer migrations: Italian-nationality test less binding than
+      France's Monaco rule.
+
+  - with: "San Marino"
+    type: treaty
+    details: >
+      IT-SM DTA in force. Italy treats SM as cooperative. SM low-tax
+      regime + close ties to Italian banking system makes SM a
+      historical wealth-management jurisdiction for Italians (now
+      heavily transparency-disclosed via CRS).
+
+  - with: "Vatican City"
+    type: special
+    details: >
+      Vatican is sovereign but Italian-located. Limited Italian source
+      taxation. Vatican IOR (bank) tightened anti-money-laundering
+      compliance post-2010s reforms.
+
+  - with: "Non-cooperative jurisdictions"
+    type: anti-abuse
+    details: >
+      Black-list jurisdictions face enhanced reporting (Quadro RW),
+      higher IVAFE (0.4% vs 0.2%), denied deductions for payments
+      from Italian entities (Art. 110 TUIR), and CFC override even with
+      substance.
+
+  - with: "EU Member States"
+    type: directive-coverage
+    details: >
+      Parent-Subsidiary, Interest-Royalties, Mergers Directives. DAC1-DAC8
+      automatic exchange. ATAD CFC framework integrated.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Italy: https://taxsummaries.pwc.com/italy"
+    - "Agenzia delle Entrate — agenziaentrate.gov.it"
+    - "TUIR (Testo Unico delle Imposte sui Redditi)"
+    - "Art. 24-bis TUIR (Neo-Residenti flat tax)"
+    - "Art. 16 D.Lgs 147/2015 + reform 2024 (Lavoratori Impatriati)"
+    - "Legge 207/2024 (Budget 2025) — crypto rate hike to 33%"
+    - "Legge 199/2025 (Budget 2026) — IRPEF middle bracket cut + flat tax raise"
+    - "D.Lgs 209/2023 — Pillar Two implementation"
+    - "D.Lgs 139/2024 — IHT reform (coacervo abolition + trust treatment)"
+    - "EY — Italy 2026 budget law tax measures"
+    - "Koinly / CryptoBooks — Italy crypto guides 2026"
+  last_updated: "2026-04-19"
+  sources:
+    - "TUIR (D.P.R. 917/1986)"
+    - "TUIVA (D.P.R. 633/1972)"
+    - "D.Lgs 446/1997 (IRAP)"
+    - "Art. 24 bis TUIR + Provvedimento Direttore AdE 47060/2017"
+    - "D.Lgs 209/2023 (Pillar Two + tax residency reform)"
+    - "D.Lgs 139/2024 (IHT/Gift reform)"
+    - "Legge 207/2024 (Budget 2025)"
+    - "Legge 199/2025 (Budget 2026)"
+    - "D.L. 146/2021 (Patent Box reform)"
+    - "Provv. Direttore AdE on crypto-attività (2023+)"
+    - "OAM register — Italian CASPs"
+    - "Hague Trust Convention 1985 + ratification Law 364/1989"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""
