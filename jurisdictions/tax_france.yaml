@@ -1,0 +1,749 @@
+# =============================================================================
+# Tax Reference — France
+# =============================================================================
+# G7 economy. Famously high social charges (CSG + CRDS) on top of progressive
+# income tax. Three dominant cross-border features: (1) Art. 167 bis exit tax
+# triggered at €800k securities or 50% holding; (2) Régime des impatriés (Art.
+# 155 B) — 8-year tax break for inbounds; (3) IFI real-estate wealth tax
+# (€1.3M+ net real estate). 2026 Finance Act raised PFU flat tax from 30% to
+# 31.4% via new CFA on capital income. Crypto: 31.4% flat for occasional, up
+# to 45% BNC for habitual.
+# =============================================================================
+
+jurisdiction:
+  name: "France"
+  iso: "FR"
+  type: country
+  parent: null
+  currency: "EUR"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Tax resident if ANY of: (a) main home (foyer) or principal place of stay in
+    France; (b) carries on professional activity in France (unless ancillary);
+    (c) centre of economic interests in France. Day-count not formally
+    decisive but >183 days creates strong presumption of foyer.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: worldwide
+  notes: >
+    France taxes residents on worldwide income. Couples are jointly assessed
+    by default (foyer fiscal) with quotient familial that softens
+    progressivity for families with dependants. Tax year is calendar year.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 45
+    brackets:
+      - { from: 0,       to: 11192,  rate: 0,  note: "Tax-free band (per part of foyer fiscal) — 2026" }
+      - { from: 11193,   to: 28524,  rate: 11 }
+      - { from: 28525,   to: 81576,  rate: 30 }
+      - { from: 81577,   to: 177106, rate: 41 }
+      - { from: 177107,  to: null,   rate: 45 }
+    exempt_threshold: 11192
+    special_regimes:
+      - name: "Régime des impatriés (Art. 155 B CGI)"
+        description: >
+          Up to 8-year tax break for inbounds taking up French employment after
+          a 5-year non-residency period. Three exemptions stack:
+          (1) Impatriation bonus (prime d'impatriation) — actual or 30% flat
+              of total compensation, fully income-tax-free
+          (2) Foreign workdays — salary attributable to days worked abroad in
+              employer's exclusive interest, exempt
+          (3) 50% exemption on foreign-source passive income (interest,
+              dividends, capital gains) — requires DTA with anti-avoidance
+              clause with the source country
+          Combined cap: total exempt amount limited to 50% of total
+          compensation OR foreign-workday salary cap of 20%. Available
+          regardless of nationality (including returning French nationals).
+        rate: null
+      - name: "Contribution exceptionnelle sur les hauts revenus (CEHR)"
+        description: >
+          Surcharge on top of normal income tax for very-high earners
+          (Art. 223 sexies CGI):
+          - 3% on revenu fiscal de référence between €250k and €500k (single)
+          - 4% above €500k (single)
+          - Doubled thresholds for jointly-assessed couples
+        rate: 4
+    notes: >
+      Quotient familial: divide household taxable income by number of "parts"
+      (typically 1 per adult, 0.5 per dependant child, 1 from third child),
+      apply scale, multiply tax back by parts. Substantially reduces effective
+      rate for families. Capped: maximum benefit per half-part is €1,791 (2026).
+
+      ON TOP of income tax (and CEHR if applicable), residents pay social
+      charges:
+      - Employment income: CSG 9.2% (6.8% deductible) + CRDS 0.5% + various
+        ~~9.7% effective
+      - Pension: CSG 8.3% (5.9% deductible) + CRDS 0.5% + CASA 0.3% = 9.1%
+      - Investment income: CSG 9.2% + CRDS 0.5% + prélèvement de solidarité
+        7.5% = 17.2% (2025); RAISED TO 18.6% in 2026 via new CFA 1.4%
+
+  capital_gains_tax:
+    short_term_rate: 31.4              # 2026 PFU including new CFA contribution
+    long_term_rate: 31.4
+    holding_period_months: null        # PFU has no holding period; abattements available under barème option
+    crypto_treatment: "31.4% PFU flat (2026) for occasional; up to 45% BNC for habitual — see crypto section"
+    real_estate: >
+      Separate regime. Plus-values immobilières: 19% income tax + 17.2% social
+      (2025; 18.6% from 2026 with new CFA) = 36.2% headline. Reductions for
+      holding period: 0% income tax after 22 years, 0% social charges after
+      30 years. Primary residence: fully exempt.
+    exemptions:
+      - "Primary residence on disposal: fully exempt"
+      - "Real estate held >30 years: exempt from both income tax and social charges"
+      - "Listed securities under Plan d'Épargne en Actions (PEA) after 5 years: exempt from income tax (social charges still apply)"
+    loss_offset: >
+      Securities losses carry forward 10 years against same-category gains.
+      Real estate losses generally non-deductible against ordinary income
+      (except certain rental). Crypto losses (occasional regime) can offset
+      same-year crypto gains only.
+    notes: >
+      PFU (Prélèvement Forfaitaire Unique) introduced 2018 — flat tax on
+      most investment income (dividends, interest, securities gains).
+      Composition: 12.8% income tax + social charges (17.2% in 2025,
+      18.6% in 2026). Total: 30% (2025) → 31.4% (2026).
+
+      Election to use barème (progressive scale) instead is available on
+      annual basis — generally favourable only for very-low earners or
+      where dividend abattement (40%) creates lower effective rate.
+
+  wealth_tax:
+    applies: true                      # IFI — real estate only since 2018
+    rate: 1.5                          # top marginal
+    threshold: 1300000                 # €1.3M net real estate value
+    notes: >
+      Impôt sur la Fortune Immobilière (IFI) — real-estate-only wealth tax
+      since 2018 (replaced general ISF). Net real estate value worldwide
+      for residents; French real estate only for non-residents.
+
+      Brackets:
+        €0–€800k:        0%
+        €800k–€1.3M:     0.5% (decote applies €1.3M–€1.4M)
+        €1.3M–€2.57M:    0.7%
+        €2.57M–€5M:      1%
+        €5M–€10M:        1.25%
+        Above €10M:      1.5%
+
+      Threshold for filing is €1.3M, but the scale begins at €800k —
+      i.e., liability calculated from €800k once you cross €1.3M.
+
+      Primary residence: 30% abatement on value. Mortgage debts deductible
+      (with cap on related-party / consumption loans). Cap: total income
+      tax + IFI cannot exceed 75% of prior year income.
+
+      2026 PROPOSED REPLACEMENT: PLF 2026 includes a proposal to replace
+      IFI with "Impôt sur la fortune improductive" (IFI-i) — would
+      broaden base to include unproductive assets (yachts, jets, gold,
+      cryptos held passively). Status uncertain; monitor primary
+      legislation.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 60
+    exempt_threshold: null
+    spouse_exempt: true                # Spouse/PACS: fully exempt (since TEPA law 2007)
+    lineal_rates:
+      - { rate: "5–45", notes: "Direct line (parent-child) on taxable amount above €100,000 abattement per parent-child link" }
+    non_lineal_rates:
+      - { rate: 35, notes: "Sibling-to-sibling on first €24,430" }
+      - { rate: 45, notes: "Sibling-to-sibling above €24,430" }
+      - { rate: 55, notes: "Nephew/niece (after €7,967 abattement); collaterals to 4th degree (after €1,594)" }
+      - { rate: 60, notes: "Non-relatives, including unmarried partners (after €1,594 abattement)" }
+    notes: >
+      France has one of the harshest IHT regimes in Europe. Key allowances:
+        - Spouse / PACS partner: 100% exempt
+        - Children (per parent): €100,000 abattement, then 5%-45% scale
+        - Grandchildren (donations only): €31,865
+        - Step-children: €15,932 (raised from €1,594 by Loi de Finances 2026)
+        - Disabled beneficiaries: additional €159,325
+        - Sibling: €15,932
+        - Nephew/niece: €7,967
+        - Non-relatives: €1,594
+
+      Abattements REFRESH every 15 years for gifts (donations).
+      Lifetime gift planning is the dominant tool — €100k tax-free per
+      child per parent every 15 years.
+
+      Direct-line scale (children/parents) on amount above abattement:
+        Up to €8,072:    5%
+        Up to €12,109:   10%
+        Up to €15,932:   15%
+        Up to €552,324:  20%
+        Up to €902,838:  30%
+        Up to €1,805,677: 40%
+        Above €1,805,677: 45%
+
+      Life insurance (assurance-vie): €152,500 abattement per beneficiary
+      for premiums paid before age 70 (across all contracts), then 20%/31.25%
+      tax. Premiums paid after 70: €30,500 total abattement, then standard
+      IHT scale.
+
+      Foreign-situs assets transferred between non-French residents:
+      generally outside French scope (subject to DTAs). But a French
+      beneficiary can pull foreign assets into French scope.
+
+  gift_tax:
+    applies: true
+    top_rate: 60
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      Schenkungsteuer-equivalent: same scale and abattements as inheritance,
+      refreshing every 15 years. Unique to France: "don familial de sommes
+      d'argent" — additional €31,865 cash-gift abattement to children/
+      grandchildren, refreshing every 15 years, requires donor <80 and
+      donee >18.
+
+  social_security:
+    employee_rate: 22                  # employee share, varies by income tier
+    employer_rate: 42                  # employer share — among highest in OECD
+    self_employed_rate: 45             # self-employed (TNS) total rate, varies
+    cap: 47100                         # PASS (Plafond annuel de la sécurité sociale) 2026
+    notes: >
+      Employer charges in France are notoriously high — total employer cost
+      typically ~40-45% on top of gross salary for high earners (and even
+      higher for low earners due to URSSAF reductions favouring low wages).
+      Employee charges ~22-23%.
+
+      Components include: AGIRC-ARRCO (retirement), URSSAF (general),
+      CSG/CRDS (deducted from gross), unemployment, mandatory health
+      complementary (mutuelle), workplace accident.
+
+      Self-employed under TNS regime: ~45% total but on lower base. Auto-
+      entrepreneur (micro): simplified 22-23% but capped at €77,700
+      (services) or €188,700 (sales) revenue.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      Termination of French tax residency AND held (alone or with family)
+      either:
+      (a) ≥50% of profits of any company; OR
+      (b) total securities portfolio value ≥€800,000
+    rate: 31.4                         # PFU rate as of 2026 — IT 12.8% + social charges 18.6%
+    deferral_available: true
+    notes: >
+      Article 167 bis CGI. Deemed disposal of qualifying portfolio at FMV on
+      day before residency ends. Tax assessed at PFU rate (or barème option).
+
+      Deferral (sursis de paiement):
+        - Move to EU/EEA or treaty state with administrative assistance:
+          AUTOMATIC deferral, no security required
+        - Move to non-cooperative state: deferral only on application,
+          security required (typically share pledge or bank guarantee)
+
+      Cancellation (dégrèvement) — the key feature:
+        - Hold qualifying securities for 2 years (if portfolio <€2.57M) OR
+          5 years (if portfolio ≥€2.57M) post-departure WITHOUT selling
+          → tax permanently cancelled
+        - Death of taxpayer: tax cancelled (no claw-back on heirs)
+        - Return to France: tax cancelled
+        - Donation of securities: cancellation if donee in EU/EEA
+
+      PLF 2026 PROPOSED CHANGES: Senate amendment I-1497 proposes
+      tightening (longer hold periods or removal of cancellation for
+      certain departures). Status uncertain at time of writing; monitor.
+
+      Planning: most departing founders use the deferral + 2-year/5-year
+      hold to permanently cancel. Pre-departure dilution below 50% +
+      portfolio below €800k can avoid the trigger entirely but is
+      operationally hard for genuine founders.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25
+    effective_rate_range: "15% (SME first €42,500) to 25% standard; 25%+ surtaxes for very large groups"
+    small_business_rate: 15
+    brackets:
+      - { from: 0,         to: 42500,  rate: 15, note: "SME rate (revenue <€10M, fully paid-up capital, 75%+ held by individuals)" }
+      - { from: 42501,     to: null,   rate: 25, note: "Standard IS rate" }
+    notes: >
+      Standard rate held at 25% from 2022 (down from 33.33% in 2017).
+      No Macron-era plans for further cuts; PLF 2026 introduces a
+      contribution exceptionnelle on very large groups (€1B+ French
+      turnover) for FY 2025-2026.
+
+      SME reduced rate (15% on first €42,500): requires (i) revenue <€10M;
+      (ii) share capital fully paid up; (iii) ≥75% held by natural persons
+      (or other qualifying SMEs).
+
+      Large-group surtaxes:
+      - Contribution sociale on IS: 3.3% × (IS - €763k) for groups with
+        revenue >€7.63M
+      - Contribution exceptionnelle (PLF 2026): additional surtax on
+        groups with French turnover >€1B for FY 2025-2026
+
+  ip_box:
+    applies: true
+    rate: 10                           # Reduced 10% rate on qualifying IP income
+    qualifying_ip:
+      - "Patents and patentable inventions"
+      - "Industrial-process software (with strict OECD nexus)"
+    notes: >
+      Article 238 CGI — reduced 10% IS rate on net income from licensing
+      or selling qualifying IP. Modified Nexus approach (OECD BEPS Action 5
+      compliant) — only proportion of income tied to in-house R&D
+      qualifies. Election by entity, not by income type.
+
+      Combined with the Crédit d'Impôt Recherche (CIR — 30% R&D tax
+      credit on first €100M of qualifying expenditure, 5% above), France
+      offers one of the most generous R&D regimes in the EU.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 5
+    min_holding_period: "2 years"
+    notes: >
+      Régime mère-filles (Art. 145 + 216 CGI): 95% participation exemption
+      on dividends from qualifying subsidiaries (5% deemed non-deductible
+      expenses for FY ≥2016, was 1% for some intra-group). Conditions:
+      ≥5% holding in nominal value AND held for ≥2 years.
+
+      Régime des plus-values long terme (Art. 219-I-a quinquies CGI):
+      88% exemption on capital gains from qualifying participations
+      (titres de participation) held >2 years — 12% effective rate band.
+
+      Régime intégration fiscale (tax consolidation): groups can elect
+      consolidation if parent owns ≥95% directly or indirectly.
+
+      France's holding regime is solid but the IP box + CIR combination
+      makes France strong for IP-heavy, R&D-active groups specifically.
+
+  vat_gst:
+    standard_rate: 20
+    reduced_rates:
+      - { rate: 10, applies_to: "Restaurants, hotel accommodation, transport, certain home renovations" }
+      - { rate: 5.5, applies_to: "Food (basic), books, gas/electricity for residential, certain medical equipment, cinema tickets" }
+      - { rate: 2.1, applies_to: "Newspapers, certain medicines, theatrical performances" }
+    registration_threshold: 91900     # B2B services (2026); €36,800 for some service categories; €37,500 generic
+    digital_services: >
+      OSS / IOSS for B2C digital services to EU consumers. Reverse charge
+      for B2B intra-EU. Foreign suppliers selling B2C in FR above €10,000
+      EU-wide threshold must use OSS.
+    notes: >
+      VAT thresholds 2026: €91,900 (sales of goods); €36,800 (services).
+      Below threshold, no VAT charged or reclaimed. Corsica and
+      Overseas departments have separate rates (lower in some cases).
+      Auto-entrepreneur (micro) regime: VAT-exempt below thresholds with
+      simplified flat-rate IT scheme.
+
+  payroll_taxes:
+    employer_rate: 42
+    notes: >
+      One of the highest payroll burdens in OECD. Includes social security
+      (URSSAF), pension (AGIRC-ARRCO), unemployment (UNEDIC), workplace
+      accidents (AT/MP), training (CFP, taxe d'apprentissage), housing
+      (FNAL), transport (versement mobilité), and the Forfait Social.
+      URSSAF reductions (Réduction Fillon) significantly reduce charges
+      on wages near minimum wage (SMIC).
+
+  withholding_taxes:
+    dividends: 25                      # Domestic to non-residents (treaty rates much lower)
+    interest: 0                        # Generally 0% to non-residents (limited exceptions for non-cooperative jurisdictions)
+    royalties: 25                      # Domestic; treaty/EU directive reductions apply
+    treaty_rates: >
+      Extensive treaty network (~120 DTAs). Common treaty rates:
+      dividends 5–15% (often 0% for substantial holdings); interest 0–10%;
+      royalties 0–10%. EU Parent-Subsidiary Directive: 0% WHT on
+      qualifying intra-EU dividends. EU Interest-Royalties Directive: 0%
+      on qualifying intra-EU related-party flows.
+    notes: >
+      Significantly higher punitive WHT (75%) on payments to "non-
+      cooperative states or territories" (ETNC list — currently includes
+      Anguilla, BVI, Panama, Seychelles, Vanuatu, etc.). 75% WHT
+      applies regardless of treaty.
+
+  digital_services_tax:
+    applies: true
+    rate: 3
+    threshold: "€750M global revenue + €25M French revenue"
+    notes: >
+      France's "GAFA tax" — 3% on advertising and digital intermediation
+      revenues from French users by groups exceeding the thresholds.
+      Effective since 2019. Originally framed as transitional pending
+      OECD Pillar One; remains in force as Pillar One Amount A stalls.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      OECD-aligned. Documentation required for groups with revenue ≥€50M
+      (entity-level) or ≥€400M (master file). CbCR for ≥€750M groups.
+      DAC6/MDR mandatory disclosure of cross-border arrangements.
+      Strict penalties: €50,000 minimum or 5% of adjustment for
+      non-compliance.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    notes: >
+      France does NOT recognise common-law trusts. Foreign trusts with
+      French-resident settlors, beneficiaries, or French situs assets must
+      be DECLARED annually to the French tax authorities (Art. 1649 AB CGI).
+      Penalties for failure to declare: €20,000 per year per omission.
+
+      Tax treatment: trust income generally attributed to French-resident
+      settlor (transparent); distributions to French-resident beneficiaries
+      can trigger income tax + IHT/gift tax simultaneously. France is
+      among the worst jurisdictions for trust planning.
+
+  foundations:
+    recognized: true
+    notes: >
+      Fondation reconnue d'utilité publique — recognised legal person,
+      but requires Conseil d'État authorisation and very strict charitable
+      purpose. Fondation d'entreprise — corporate foundation, simpler
+      but limited duration. Tax-exempt for charitable activities.
+
+      Family wealth foundations are NOT a viable structure under French
+      law. French HNW families typically use Société Civile (SCI for real
+      estate), démembrement (split usufruct/nue-propriété), or
+      assurance-vie wrappers.
+
+  llc_equivalents:
+    name: "SARL / SAS / SA / SCA / EURL / SCI"
+    pass_through_available: true       # SARL family option, partnerships, SCI
+    notes: >
+      SARL: standard private limited, flexible. SAS: most popular for
+      startups (single-shareholder SASU also common). SA: full corporate
+      form, ≥2 shareholders, €37,000 minimum capital. EURL: single-member
+      SARL.
+
+      SCI (Société Civile Immobilière): family real estate vehicle, by
+      default pass-through to IT (option for IS available). Not a
+      commercial entity — cannot trade.
+
+      Foreign LLCs (US LLCs in particular) classified by French
+      authorities case-by-case. Default: opaque (CIT-taxable) unless
+      structurally similar to a French partnership.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 121
+  crs_participating: true
+  fatca_iga: "Model 1 (in force 2014)"
+  cfc_rules:
+    applies: true
+    threshold: ">50% holding AND foreign effective tax rate <50% of French rate"
+    notes: >
+      Article 209 B CGI. Triggered when:
+      (a) French corporate taxpayer holds >50% (capital or voting or
+          financial rights) of a foreign entity, alone or with related
+          parties
+      (b) Foreign entity benefits from a "privileged tax regime" — i.e.,
+          effective tax rate <50% of what it would have been in France
+          (currently <12.5% effective)
+
+      EU SAFE HARBOUR: Art. 209 B doesn't apply to EU-located
+      subsidiaries unless the holding is an "artificial arrangement to
+      circumvent French tax law" (Cadbury Schweppes ECJ doctrine).
+
+      NON-EU SAFE HARBOUR: Art. 209 B can be disapplied if French
+      taxpayer demonstrates:
+      (i) the principal purpose and effect of operations is not transfer
+          of profits to tax-privileged jurisdiction; OR
+      (ii) the foreign entity has a genuine industrial or commercial
+           activity in its jurisdiction.
+
+      Conseil d'État (March 2025, Sté Rubis) confirmed Art. 209 B
+      compatible with treaty obligations — closes long-running judicial
+      challenges to the regime.
+
+      ATAD-compliant CFC rules (Art. 209 B-bis) apply in parallel for
+      passive income; rarely used given Art. 209 B's broader scope.
+
+  permanent_establishment:
+    definition: >
+      Standard OECD model PE in most treaties. France's domestic concept
+      ("établissement stable") includes a PE through a dependent agent
+      with authority to conclude contracts. Service PE in some treaties.
+    digital_pe: false                  # Captured via DST instead
+    notes: >
+      Conseil d'État jurisprudence on digital business models has been
+      narrowing the PE scope (notably the Google Ireland case 2017
+      finding no PE for sales activity). DST partly fills the gap.
+
+  substance_requirements: >
+    No general substance requirement, but specific anti-abuse provisions:
+    (a) Art. 119 ter CGI — substance test for EU dividend WHT exemption
+    (b) Art. 145 CGI — minimum activity for participation exemption
+    (c) Art. 209 B CFC safe harbours (above) require substance evidence
+    (d) Loi sur la lutte contre la fraude fiscale (2018) — abuse of law
+        rule with strict penalties
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Actif numérique (digital asset) under Art. 150 VH bis CGI for
+    individuals. Regulated under MiCA (EU-wide from 30 Dec 2024) plus
+    French PSAN regime (Prestataire de Services sur Actifs Numériques)
+    administered by AMF. PSAN registration mandatory; transition to MiCA
+    CASP licensing through 2026.
+  mining_taxation: >
+    BNC (Bénéfices Non Commerciaux) — taxed as professional income
+    regardless of scale. Marginal rate up to 45% + social charges on
+    self-employed (~20-25%). De minimis: very small-scale hobbyist
+    activity may escape but Bercy guidance is strict.
+  staking_taxation: >
+    Variable. Passive delegated staking: arguably falls under Art. 150
+    VH bis (PFU treatment) — but DGFiP guidance unclear. Active validator
+    operations: BNC. Conservative practice: declare as BNC.
+  defi_taxation: >
+    No specific DeFi guidance from DGFiP. Each transaction analysed
+    individually. Token swaps within DeFi: each leg potentially a taxable
+    crypto-to-crypto swap (a major change from the prior crypto-to-crypto
+    deferral that ended 1 Jan 2023).
+  nft_taxation: >
+    Treated as digital assets generally, but the DGFiP has signalled NFTs
+    representing artwork may be treated as art (different IT regime).
+    Active selling of NFTs by creators: BNC.
+  reporting_requirements: >
+    Form 2086 — declaration of all crypto disposals during the year.
+    Form 3916-bis — declaration of foreign crypto accounts (anything
+    held outside French PSAN), penalties €750-€10,000 per undeclared
+    account per year. Failure to file is the dominant compliance trap.
+    DAC8 / OECD CARF reporting from 2026.
+  travel_rule_implemented: true        # EU TFR + MiCA
+  notes: >
+    Two-tier regime under Art. 150 VH bis CGI:
+
+    OCCASIONAL TRADERS (most individuals): PFU flat tax —
+      30% (2025) → 31.4% (2026, via new CFA contribution).
+      = 12.8% income tax + 17.2% (2025) / 18.6% (2026) social charges.
+      Election to use barème (progressive scale) available annually.
+
+    HABITUAL/PROFESSIONAL TRADERS: BNC (non-commercial profits) —
+      Marginal income tax rate (up to 45%) + social charges (~20-25%
+      self-employed). Total effective: up to 65-70%.
+
+    Test for habitual: NOT volume or frequency (post-2023 Conseil
+    d'État doctrine). Instead: use of professional infrastructure,
+    sophisticated tools, indicia of organised business activity.
+    Day-traders using bots, multiple exchanges, market-making: BNC.
+    Buy-and-hold investors selling occasionally: PFU.
+
+    Crypto-to-crypto swaps: TAXABLE EVENT since 1 Jan 2023 (prior
+    deferral ended). PCVT cost-basis method mandatory:
+      Gain = Sale price - (total acquisition costs × sale value /
+             total portfolio value).
+    This portfolio-method makes accurate record-keeping hard but
+    generally favourable to active traders (averaging effect).
+
+    Annual de minimis: €305 in total disposals — below this, fully
+    exempt. Above this, ALL gains for the year taxable.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Exit tax (Art. 167 bis) — €800k/50% trigger but cancellable after 2/5 years"
+    impact: negative
+    relevance: >
+      Triggered at low thresholds (€800k portfolio OR 50% holding) compared
+      to Germany's 1% rule. But automatic deferral for moves to EU/treaty
+      states + permanent cancellation if shares held 2 years (<€2.57M) or
+      5 years (≥€2.57M) post-departure makes France actually one of the
+      MORE workable European exits. PLF 2026 amendments may tighten;
+      monitor before relying.
+
+  - description: "Régime des impatriés — 8-year tax break for inbounds"
+    impact: positive
+    relevance: >
+      Article 155 B CGI. New residents (5+ years non-resident) get up to
+      30% income tax exemption (impatriation bonus) + foreign workdays
+      exempt + 50% exemption on foreign passive income. 8-year duration.
+      Combined with France's lifestyle and EU base, materially
+      competitive vs. UK FIG, Italy €200k flat tax, or Spain Beckham law
+      for high earners moving to Europe.
+
+  - description: "IFI real-estate wealth tax from €1.3M net real estate"
+    impact: negative
+    relevance: >
+      Annual recurring tax on net real estate value, worldwide for
+      residents. 30% abatement on primary residence. Top rate 1.5% above
+      €10M. Cap of 75% (income tax + IFI ≤ 75% prior-year income) is the
+      saving grace for HNWs with low cash income. PLF 2026 proposed
+      "IFI-i" replacement could broaden base to non-real-estate
+      unproductive assets — material tail risk.
+
+  - description: "60% IHT rate on non-relatives + unmarried partners"
+    impact: negative
+    relevance: >
+      France treats unmarried partners as strangers for IHT (60% rate
+      after €1,594 abattement). PACS (civil partnership) confers full
+      exemption — strong incentive for unmarried couples to PACS-up.
+      Children get €100k abattement per parent every 15 years. Strategic
+      lifetime gifting essential for wealth transfer.
+
+  - description: "Crypto: PFU 30% → 31.4% from 2026 via new CFA contribution"
+    impact: negative
+    relevance: >
+      2026 Finance Act introduced "Contribution Financière pour
+      l'Autonomie" (CFA) — adds 1.4 percentage points to social charges
+      on capital income (9.2% → 10.6% CSG portion), pushing overall PFU
+      from 30% to 31.4%. Affects dividends, interest, securities gains,
+      crypto. Assurance-vie and unfurnished rental excluded. Annual base
+      of social charges on investment income: 17.2% → 18.6%.
+
+  - description: "Crypto-to-crypto swap is taxable since Jan 2023"
+    impact: negative
+    relevance: >
+      Pre-2023, crypto-to-crypto trades were deferred until conversion to
+      fiat. This is GONE. Each swap is a taxable disposal at FMV.
+      Combined with PCVT portfolio-method cost-basis (not lot-by-lot),
+      makes active DeFi/trading recordkeeping painful.
+
+  - description: "75% punitive WHT on payments to ETNC (non-cooperative jurisdictions)"
+    impact: negative
+    relevance: >
+      Royalties, interest, dividends to ETNC list jurisdictions
+      (Anguilla, BVI, Panama, Seychelles, Vanuatu, etc. — list updated
+      annually) face 75% WHT regardless of treaty. Effectively prohibits
+      direct payments to these jurisdictions from French entities.
+
+  - description: "GAFA tax (DST) 3% — still in force pending OECD Pillar One"
+    impact: neutral
+    relevance: >
+      Targets digital giants (>€750M global + €25M French revenues from
+      qualifying activities). Frame as transitional but increasingly
+      permanent as OECD Pillar One Amount A stalls. Not relevant for
+      sub-threshold operations.
+
+  - description: "Quotient familial — meaningful tax break for families"
+    impact: positive
+    relevance: >
+      France's quotient familial halves household income for tax-rate
+      purposes for each "part" (1 per adult, 0.5 per dependent child,
+      1 from third child). Capped at €1,791 benefit per half-part (2026)
+      but materially favours families with multiple children vs. single
+      filers — almost unique in OECD.
+
+  - description: "Pillar Two implemented from FY 2024 (Loi de Finances 2024)"
+    impact: neutral
+    relevance: >
+      QDMTT, IIR, UTPR all in force. Affects MNE groups with consolidated
+      revenue >€750M. Most French Mittelstand below threshold. In-scope
+      groups must compute jurisdictional ETR vs. 15% floor.
+
+  - description: "PEA — 5-year tax-favoured stock account"
+    impact: positive
+    relevance: >
+      Plan d'Épargne en Actions: hold EU stocks/funds in a PEA wrapper for
+      5+ years and gains are exempt from income tax (social charges still
+      apply). Cap: €150k contributions. PEA-PME variant for SMEs adds
+      €75k cap. Combined €225k tax-favoured equity capacity. Underused by
+      expats but legitimate planning tool for permanent residents.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      FR-CH DTA — extensively used. Dividends 0/15% (0% if 10%+ holding
+      for 12 months); interest 0%; royalties 5%. Special border-commuter
+      rules (Genève canton: bilateral accord, special tax-sharing with
+      neighbouring French départements). Wegzugsteuer-equivalent: France
+      has Art. 167 bis on departure to CH; CH offers step-up basis on
+      arrival under most cantonal rules.
+
+  - with: "United States"
+    type: treaty
+    details: >
+      FR-US DTA. Dividends 0/5/15% (0% if 80%+ holding); interest 0%;
+      royalties 0/5%. US citizens in France face dual worldwide
+      taxation; FTC and FEIE mitigate. France respects US Roth/IRA
+      treatment under treaty (rare for European treaties).
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      FR-UK DTA. Dividends 0/15%; interest 0%; royalties 0%. Post-Brexit:
+      EU directives lapsed, treaty becomes binding on intra-FR-UK flows.
+      Common structure pre-Brexit: UK holdco over French OpCo for
+      Anglophone management — now subject to standard treaty WHT.
+
+  - with: "Belgium"
+    type: treaty
+    details: >
+      FR-BE DTA. Dividends 0/10/15%; interest 0%; royalties 0%. Brussels
+      and Luxembourg/Belgium border zones host meaningful French expat
+      population due to lower personal tax. Anti-abuse provisions tightened.
+
+  - with: "Monaco"
+    type: "treaty + special status"
+    details: >
+      Monaco has zero personal income tax — but FR-Monaco bilateral
+      convention (1963) requires FRENCH NATIONALS resident in Monaco to
+      remain liable for French income tax as if French residents (with
+      limited exceptions for those resident in Monaco before 1957).
+      Effectively closes Monaco as a tax escape for French citizens.
+
+  - with: "Belgium / Luxembourg / Spain (border)"
+    type: special
+    details: >
+      Border commuter regimes: FR residents working in BE/LU/ES can be
+      taxed primarily in FR with credit for foreign tax. Specific to
+      départements adjacent to those borders.
+
+  - with: "Non-cooperative jurisdictions (ETNC)"
+    type: anti-abuse
+    details: >
+      75% WHT on payments to ETNC list (Anguilla, BVI, Panama, Seychelles,
+      Vanuatu, etc.). Stricter substance rules for entities in these
+      jurisdictions. Effectively bars direct French source payments.
+
+  - with: "EU Member States"
+    type: directive-coverage
+    details: >
+      Parent-Subsidiary, Interest-Royalties, Mergers Directives. DAC1-DAC8
+      automatic information exchange. ATAD-compliant CFC and exit-tax
+      framework integrated.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — France: https://taxsummaries.pwc.com/france"
+    - "Direction Générale des Finances Publiques (DGFiP) — impots.gouv.fr"
+    - "Service Public — IFI threshold and rates 2026"
+    - "Légifrance — Article 167 bis CGI (exit tax)"
+    - "Légifrance — Article 209 B CGI (CFC)"
+    - "Légifrance — Article 155 B CGI (impatriate regime)"
+    - "Légifrance — Article 150 VH bis CGI (crypto)"
+    - "Loi de Finances pour 2026 (PLF 2026)"
+    - "Conseil d'État — Sté Rubis (March 2025, CFC compatibility with treaties)"
+    - "Blevins Franks — France's 2026 budget and taxation"
+    - "Koinly / Blockpit — France crypto guides 2026"
+  last_updated: "2026-04-19"
+  sources:
+    - "Code Général des Impôts (CGI)"
+    - "Code de la Sécurité Sociale"
+    - "Bulletin Officiel des Finances Publiques (BOFiP)"
+    - "Loi de Finances pour 2026 (LF 2026)"
+    - "Loi TEPA 2007 (spouse/PACS IHT exemption)"
+    - "Décret d'application — PSAN regime"
+    - "AMF — MiCA implementation guidance"
+    - "URSSAF — social security contribution rates 2026"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""
