@@ -1,0 +1,713 @@
+# =============================================================================
+# Tax Reference — Spain
+# =============================================================================
+# G7-adjacent (G20). Distinctive features: (1) IRPF split between state and
+# autonomous community — total rate varies by region; (2) Beckham Law (Art. 93
+# LIRPF) — 24% flat tax for inbounds up to €600k Spanish-source income for
+# 6 years; (3) Wealth tax (IP) is regional but circumvented at the top by the
+# national Solidarity Tax (ITSGF, made permanent 2025); (4) ETVE holding
+# regime — 95% participation exemption on foreign subs.
+# =============================================================================
+
+jurisdiction:
+  name: "Spain"
+  iso: "ES"
+  type: country
+  parent: null
+  currency: "EUR"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Tax resident if ANY of: (a) >183 days in Spain in calendar year (counted
+    cumulatively, sporadic absences count as presence); (b) centre of economic
+    or vital interests in Spain; (c) presumption: spouse and dependent
+    children habitually reside in Spain.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: worldwide
+  notes: >
+    Spain taxes residents on worldwide income. Non-residents: IRNR
+    (Impuesto sobre la Renta de No Residentes) at flat rates (19% EU
+    residents on most income, 24% non-EU). Residents file IRPF.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 47                       # National combined; regional add-ons can push higher (e.g., ~50% in Catalonia)
+    brackets:
+      - { from: 0,       to: 12450,   rate: 19, note: "National 9.5% + regional ~9.5% (varies)" }
+      - { from: 12451,   to: 20200,   rate: 24 }
+      - { from: 20201,   to: 35200,   rate: 30 }
+      - { from: 35201,   to: 60000,   rate: 37 }
+      - { from: 60001,   to: 300000,  rate: 45 }
+      - { from: 300001,  to: null,    rate: 47, note: "National 24.5% + regional ~22.5% (varies)" }
+    exempt_threshold: 5550             # Personal allowance (single, under 65)
+    special_regimes:
+      - name: "Beckham Law (Régimen Impatriados, Art. 93 LIRPF)"
+        description: >
+          Optional regime for inbounds. Tax as if non-resident (IRNR rules)
+          on Spanish-source employment income at 24% flat up to €600,000;
+          47% above. Foreign-source income GENERALLY EXEMPT (with caveats).
+          No worldwide reporting on Modelo 720/721.
+
+          Conditions:
+          - Has not been Spanish tax resident in prior 5 years (was 10
+            pre-2023 reform; reduced by Startups Law 2022)
+          - Move to Spain triggered by employment, board appointment,
+            digital nomad activity, or qualifying entrepreneur visa
+          - Spousal extension available since 2023 reform
+
+          Duration: year of arrival + 5 subsequent years (6 years total).
+
+          Excluded: professional athletes (since 2010 reform, when David
+          Beckham's namesake regime was tightened). Professional sports
+          income falls outside.
+        rate: 24
+      - name: "Mbappé Law (Madrid only — regional Beckham-equivalent for athletes)"
+        description: >
+          NOT a national regime. Madrid Community regional IRPF deduction:
+          20% credit on the cost of investments in qualifying corporate
+          debt instruments issued by entities domiciled in Madrid.
+          Targeted at high-income inbounds (notably professional athletes
+          excluded from Beckham). Conditions include 6-year holding period.
+          Limited to Madrid IRPF portion only — does not affect state IRPF.
+        rate: null
+    notes: >
+      IRPF total rate = state rate + autonomous community rate. Regions set
+      their own scale on top of state minimums. Material variance:
+        - Madrid:        ~45% top combined (lowest)
+        - Andalusia:     ~47%
+        - Catalonia:     ~50% top combined (highest, includes own scale)
+        - Valencia:      ~~54% top (with regional surtax above €300k)
+        - País Vasco:    Foral (Provincial) systems — separate IRPF
+                          schedules, generally lower than common-territory
+
+      For HNWs, region selection is the dominant personal-tax decision.
+      Combined with wealth tax variation (below), Madrid is typically
+      €100k-€500k/year cheaper than Catalonia for €1M+ earners.
+
+  capital_gains_tax:
+    short_term_rate: 19                # Saving income base — same as long-term
+    long_term_rate: 28                 # Top rate above €300k
+    holding_period_months: null        # No long-term distinction
+    crypto_treatment: "Savings income 19-28% (occasional); General income up to 47% (mining, staking, salary) — see crypto"
+    real_estate: >
+      Same savings-income scale (19-28%). Reductions for assets acquired
+      before 31 Dec 1994 (transitional regime). Primary residence exempt
+      if reinvested in another primary residence within 2 years (any age),
+      OR fully exempt if seller is ≥65 and held primary residence 3+ years.
+    exemptions:
+      - "Reinvestment in primary residence (rollover)"
+      - "Sale of primary residence by seller ≥65 years old"
+      - "Long-term annuity reinvestment by seller ≥65 (capped €240,000)"
+      - "ETVE participation exemption (corporate level)"
+    loss_offset: >
+      Capital losses offset capital gains in savings income base.
+      Excess: up to 25% can offset general income in same year (raised
+      from 15% in 2026 — verify in primary source). 4-year carryforward.
+    notes: >
+      Savings income base scale (state + autonomous combined):
+        €0–€6,000:        19%
+        €6,001–€50,000:   21%
+        €50,001–€200,000: 23%
+        €200,001–€300,000: 27%
+        Above €300,000:   28%
+
+      Brackets and rates above the top €300k may vary slightly post-2024
+      hike — verify against AEAT primary source for exact effective rate.
+
+  wealth_tax:
+    applies: true                      # Regional + national solidarity tax
+    rate: 3.5                          # ITSGF (national) top rate
+    threshold: 700000                  # State-default IP threshold; varies by region
+    notes: >
+      TWO-LAYER STRUCTURE:
+
+      (1) IP — Impuesto sobre el Patrimonio (regional wealth tax)
+          State default: threshold €700,000; primary residence additional
+          €300,000 abatement. Rates 0.2%–3.5% (state default scale).
+          REGIONAL VARIATION:
+          - Madrid:        100% bonification (effectively zero IP)
+          - Andalusia:     100% bonification (since 2022)
+          - Galicia:       50% bonification
+          - Catalonia:     full IP, top 2.75%, threshold €500k (lower)
+          - Valencia:      full IP, threshold €500k
+          - Extremadura:   100% bonification
+          - País Vasco:    Foral (provincial) systems — own rules
+
+      (2) ITSGF — Impuesto Temporal de Solidaridad de las Grandes
+          Fortunas (Solidarity Tax on Large Fortunes)
+          National. Introduced 2022 as "temporary" through 2024;
+          MADE PERMANENT in late 2024. Designed to circumvent regional
+          IP bonifications.
+          Threshold: €3,000,000 net wealth (€700k personal allowance
+          subtracted, plus €300k primary residence → effective ~€4M).
+          Rates:
+            €3M–€5.35M:     1.7%
+            €5.35M–€10.7M:  2.1%
+            Above €10.7M:   3.5%
+          CRITICAL: Regional IP paid is CREDITED against ITSGF.
+          → Catalonia residents pay regional IP (offsetting ITSGF) →
+            effectively no extra national tax.
+          → Madrid residents pay zero regional IP → full ITSGF applies
+            on amounts above €3M.
+          → Net result: Madrid still wins for HNWs because the cap
+            (60% of taxable income, applied jointly to IRPF + IP +
+            ITSGF) prevents extreme aggregate burden.
+
+      Cap: combined IRPF + IP + ITSGF cannot exceed 60% of taxable
+      income; floor is 80% of standalone wealth-tax liability if cap
+      triggers reduction.
+
+      Beckham Law regime users: EXEMPT from worldwide IP/ITSGF reporting
+      (taxed only on Spanish-situs assets) for the regime duration.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 87                       # Theoretical top in some regions with Class IV multiplier; effective max usually <40%
+    exempt_threshold: null
+    spouse_exempt: false               # No automatic exemption; varies by region
+    lineal_rates:
+      - { rate: "7.65–34", notes: "Common-territory state scale (regions modify substantially)" }
+    non_lineal_rates:
+      - { rate: "7.65–87", notes: "Multiplied by relationship coefficient (1.0 to 2.4) and pre-existing wealth coefficient" }
+    notes: >
+      ISD (Impuesto sobre Sucesiones y Donaciones) — fully regional with
+      huge variation. Same gift = wildly different tax bill by region.
+
+      Regional posture:
+        - Madrid:        99% bonification (Class I/II) — effectively zero
+        - Andalusia:     99% bonification (Class I/II)
+        - Galicia:       Substantial reductions in direct line
+        - Cantabria:     99% bonification
+        - Catalonia:     Lower bonifications, especially over €600k
+        - Valencia:      Lower bonifications
+        - Asturias:      Among highest IHT in Spain
+
+      Class I (descendants <21): largest reductions
+      Class II (descendants ≥21, spouse, ascendants): material reductions
+      Class III (siblings, nephews, in-laws): few reductions
+      Class IV (unrelated): coefficient 2.0× — punitive
+
+      Spouse/PACS partner: NO automatic state exemption (contrast France).
+      Some regions effectively exempt via Class II bonification.
+
+      Foreign residents: post-2018 reform, EU/EEA non-residents can elect
+      regional rules of the region where assets located; non-EU non-
+      residents face state default rules only.
+
+  gift_tax:
+    applies: true
+    top_rate: 87                       # Same scale as IHT
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      Same regional ISD framework as IHT. Lifetime gift planning is highly
+      region-dependent. Madrid: gifts to children effectively tax-free.
+      Catalonia/Valencia: meaningful tax. Aggregation rules: gifts within
+      4 years prior to death are added back to estate.
+
+  social_security:
+    employee_rate: 6.45                # general regime
+    employer_rate: 30.40               # general regime; varies by sector
+    self_employed_rate: 31.0           # autónomos: progressive 2023+ reform
+    cap: 56646                         # Annual max base 2026 (cotización máxima)
+    notes: >
+      Employee SS deducted from gross. Employer SS on top — ~30%+
+      adds material cost. Self-employed (autónomos) since 2023 reform pay
+      based on tiered net-earnings declaration (€230-€590/month minimum
+      contribution depending on tier). Cap raised modestly each year.
+
+      MEI (Mecanismo de Equidad Intergeneracional): 0.7% (0.58 employer
+      + 0.12 employee) added since 2023 to fund pensions; rises to ~1.2%
+      by 2050.
+
+      Beckham regime users: still subject to Spanish SS if employed by
+      Spanish entity. EU posted-worker rules can preserve home-country SS.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      Loss of Spanish tax residency AND BOTH:
+      (a) Spanish tax resident in ≥10 of prior 15 years
+      (b) Either: total securities portfolio market value >€4,000,000;
+          OR ≥25% holding in any entity AND market value of that
+          holding >€1,000,000
+    rate: 28                           # Top savings-income rate
+    deferral_available: true
+    notes: >
+      Article 95 bis LIRPF. Deemed disposal of qualifying portfolio at
+      FMV; gain taxed in last Spanish IRPF return.
+
+      Deferral:
+        - Move to EU/EEA with admin assistance: deferral on application
+          with annual reporting; tax becomes due on actual sale,
+          5-year reporting cycle
+        - Move to non-EU/EEA: tax due immediately; deferral only with
+          security (bank guarantee or share pledge)
+        - Temporary relocation for work (max 5 years): full deferral
+          available with election
+
+      Cancellation: if shares sold within 5 years AND prior gain less
+      than current gain, the lower gain becomes taxable. If no sale
+      within timeframe: tax remains deferred indefinitely (until sale).
+      Return to Spanish residency: tax cancelled.
+
+      Compare France: Spain's threshold (€4M / 25%+€1M) is higher and
+      excludes more founders. Beckham regime users: 6-year regime
+      doesn't count toward 10-year residency requirement, providing
+      planning window.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25
+    effective_rate_range: "0% (SOCIMI) to 25% standard; 15% for new companies first 2 profitable years; effectively ~1.25% (ETVE on foreign dividends)"
+    small_business_rate: 23            # SMEs revenue <€1M: 23% (2026 onwards)
+    brackets: []
+    notes: >
+      Standard IS rate 25%. Reduced rates:
+        - New companies (startups): 15% in first profitable year + following
+        - SMEs (revenue <€1M from 2026): 23% on full base
+        - Cooperatives: 20%
+        - SOCIMI (REIT): 0% (with strict distribution requirements)
+        - Investment funds (FII, SICAV): 1%
+
+      Minimum tax: 15% effective rate for groups with revenue ≥€20M
+      (since 2022, IRPF Article 30 bis) — applies to base after credits.
+
+      Pillar Two: implemented from FY2024 via QDMTT, IIR, and UTPR
+      (Real Decreto-ley 4/2024).
+
+  ip_box:
+    applies: true
+    rate: 10                           # Effective ~10% after exemption
+    qualifying_ip:
+      - "Patents, utility models, registered software"
+      - "Industrial designs, plant variety certificates"
+      - "Supplementary protection certificates (SPCs) for medicines/phytosanitary"
+    notes: >
+      Article 23 LIS — partial exemption (60%) on qualifying IP income
+      → effective ~10% on qualifying portion. Modified Nexus approach
+      (BEPS Action 5 compliant) — only proportion of income tied to
+      in-house qualifying R&D qualifies. Applies to licensing income
+      AND capital gains on IP sales.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 5
+    min_holding_period: "1 year prior to dividend"
+    notes: >
+      ETVE — Entidad de Tenencia de Valores Extranjeros (Art. 107-108 LIS).
+      Dividends and capital gains from foreign subsidiaries 95% exempt
+      (Art. 21 LIS general participation exemption applies + ETVE-specific
+      election). 5% deemed non-deductible expense.
+
+      Conditions:
+        (a) ETVE elects regime in articles of incorporation
+        (b) Owns ≥5% in foreign sub OR cost basis ≥€20M
+        (c) Held for ≥12 months (or commitment to hold for 12 months
+            following the dividend)
+        (d) Foreign sub subject to a tax similar to Spanish IS at
+            ≥10% nominal rate (taxes-paid test relaxed in some cases)
+        (e) Dividends do not arise from passive income (substance test
+            for low-tax jurisdictions)
+
+      Combined with Spain's 100+ DTAs and EU directives, makes Spain a
+      competitive holding location. Used by Latin American groups to
+      access EU + Spanish DTA network with LatAm.
+
+      Drawback: Spain does not exempt foreign branch profits at source
+      (PE exemption regime is more limited than NL/LU).
+
+  vat_gst:
+    standard_rate: 21
+    reduced_rates:
+      - { rate: 10, applies_to: "Restaurants, hotel accommodation, transport, certain food, agriculture" }
+      - { rate: 4, applies_to: "Basic food (bread, milk, fruit, vegetables), books, newspapers, medicines, social housing" }
+      - { rate: 0, applies_to: "Exports, intra-EU supplies, certain financial services" }
+    registration_threshold: null       # No threshold — all economic activities require IVA registration
+    digital_services: >
+      OSS / IOSS for B2C digital services. Reverse charge for B2B intra-EU.
+      Foreign suppliers selling B2C in Spain above EU-wide €10,000 must
+      use OSS.
+    notes: >
+      Canary Islands: separate IGIC (7% standard) instead of IVA.
+      Ceuta/Melilla: separate IPSI. These are not EU VAT territories.
+
+  payroll_taxes:
+    employer_rate: 30.40
+    notes: >
+      Employer SS rate ~30.4% includes contingencias comunes (23.6%),
+      desempleo (5.5%), FOGASA (0.2%), formación profesional (0.6%),
+      AT/EP (varies by sector). Plus MEI 0.58% (2026). Total
+      employer cost ~32-35% on top of gross salary.
+
+  withholding_taxes:
+    dividends: 19                      # Domestic to non-residents (EU)
+    interest: 19                       # Domestic to non-residents (EU)
+    royalties: 24                      # Domestic to non-residents (24% non-EU; 19% EU)
+    treaty_rates: >
+      Extensive treaty network (~100 DTAs). Common treaty rates:
+      dividends 5–15% (often 0% for substantial holdings); interest 0–10%;
+      royalties 5–10%. EU Parent-Subsidiary and Interest-Royalties
+      Directives apply standard intra-EU 0% with conditions.
+    notes: >
+      Punitive WHT applies to payments to non-cooperative jurisdictions
+      (lista de paraísos fiscales — currently includes Anguilla, Bahrain,
+      Barbados, BVI, Vanuatu, etc.): higher WHT and substance scrutiny.
+
+  digital_services_tax:
+    applies: true
+    rate: 3
+    threshold: "€750M global revenue + €3M Spanish revenue"
+    notes: >
+      Spanish DST (Impuesto sobre Determinados Servicios Digitales) since
+      2021. 3% on advertising, intermediation, and data sales revenues.
+      Frame as transitional pending OECD Pillar One.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      OECD-aligned. Local file required for related-party transactions
+      ≥€250k same-related-party in fiscal year. Master file: groups with
+      revenue ≥€45M. CbCR: groups ≥€750M. DAC6 mandatory disclosure.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    notes: >
+      Spain does NOT recognise common-law trusts. Foreign trusts with
+      Spanish-resident settlors/beneficiaries: usually treated as
+      transparent (settlor-attributed) for IRPF; distributions to
+      Spanish-resident beneficiaries can trigger gift tax.
+
+  foundations:
+    recognized: true
+    notes: >
+      Fundación — recognised legal person under Ley 50/2002. Charitable
+      purpose required; tax-exempt status under Ley 49/2002. Family
+      wealth foundations: Spanish law does not facilitate them; family
+      structuring uses Sociedad Patrimonial or Holding SL.
+
+  llc_equivalents:
+    name: "SL (Sociedad Limitada) / SA (Sociedad Anónima) / Sociedad Civil"
+    pass_through_available: true       # Sociedad Civil + some IRPF imputation
+    notes: >
+      SL: standard private limited, €3,000 minimum capital. SA: stock
+      corporation, €60,000 minimum, more reporting. Sociedad Civil with
+      commercial purpose: now subject to IS (since 2016 reform) — pass-
+      through largely closed. Comunidad de Bienes: simple co-ownership,
+      pass-through to members but not a separate legal person.
+
+      Sociedad Patrimonial (passive holding company): subject to IS but
+      special anti-avoidance: cannot use participation exemption on
+      passive income. Used historically for family wealth, now less
+      attractive.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 102
+  crs_participating: true
+  fatca_iga: "Model 1 (in force 2014)"
+  cfc_rules:
+    applies: true
+    threshold: ">50% holding AND foreign tax <75% of Spanish tax"
+    notes: >
+      Article 100 LIS (Transparencia Fiscal Internacional). Triggered
+      when:
+      (a) Spanish corporate or individual taxpayer holds >50% of foreign
+          entity (alone or with related parties)
+      (b) Foreign entity's effective tax rate <75% of what Spanish IS
+          would be (i.e., <18.75% currently)
+      (c) Income is "passive" (interest, dividends, capital gains,
+          IP licensing without substance, etc.)
+
+      EU SAFE HARBOUR: Doesn't apply if foreign entity is in EU/EEA
+      AND has genuine economic activity (Cadbury Schweppes ECJ).
+
+      Personal-level CFC rules also exist (Art. 91 LIRPF) for individual
+      Spanish residents — same logic.
+
+      ATAD-compliant CFC rules apply in parallel with broader scope
+      for passive income.
+
+  permanent_establishment:
+    definition: >
+      Standard OECD model. Spanish "establecimiento permanente" includes
+      dependent-agent PE with authority to conclude contracts. Service
+      PE in some treaties (notably with LatAm).
+    digital_pe: false                  # Captured via DST instead
+    notes: "No domestic significant economic presence rule. Pillar One stalls."
+
+  substance_requirements: >
+    No general substance rule, but multiple specific tests:
+    - Art. 21 LIS participation exemption requires foreign sub to have
+      "minimum activity" if from low-tax jurisdiction
+    - ETVE regime requires Spain-resident management
+    - DAC6 disclosure of cross-border arrangements with substance gaps
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Digital asset (criptoactivo) — not legal tender. Regulated under
+    MiCA (EU-wide from 30 Dec 2024). CNMV supervises CASP licensing.
+    Banco de España oversees crypto-payment service providers.
+  mining_taxation: "General income (rendimientos de actividades económicas) — marginal rate up to 47%"
+  staking_taxation: >
+    General income (rendimientos del capital mobiliario for passive;
+    actividad económica for active). Variable treatment by AEAT — DGT
+    consultas suggest passive staking via centralized exchange = capital
+    income; active validator = business income.
+  defi_taxation: >
+    No comprehensive DGT guidance. Each transaction analysed.
+    Liquidity provision/swaps treated as crypto-to-crypto disposals
+    (taxable). Yield/farming rewards: capital income at receipt FMV.
+  nft_taxation: >
+    Generally treated as digital assets (savings income on disposal).
+    Creator royalties: business income or capital income depending on
+    professionalisation. VAT analysis still developing.
+  reporting_requirements: >
+    Modelo 721 — annual declaration of crypto held abroad (with foreign
+    CASP) where total value at 31 Dec exceeds €50,000. Filed Jan 1 –
+    Mar 31 each year. Penalties for non-filing: €5,000 minimum per
+    omission.
+    Modelo 100 (annual IRPF): crypto gains in Box 0300, mining/staking
+    in Box 0072.
+    DAC8 / OECD CARF reporting from 1 Jan 2026 — Spanish CASPs report
+    transactions to AEAT.
+  travel_rule_implemented: true        # EU TFR + MiCA
+  notes: >
+    Disposals (sales, swaps, payments-with-crypto): SAVINGS INCOME base.
+    Rates 19% / 21% / 23% / 27% / 28% per existing scale (above).
+    Crypto-to-crypto swap is a TAXABLE disposal at FMV.
+
+    Mining, staking yield, salary in crypto: GENERAL INCOME — taxed at
+    marginal rate up to 47% + regional surcharges. Significantly worse
+    treatment than savings income.
+
+    Modelo 721 is the dominant compliance trap. Self-custodied wallets
+    where the individual controls keys: GENERALLY OUTSIDE the reporting
+    perimeter (only foreign CASP-held crypto requires Modelo 721).
+    Hardware wallets and metal seed plates remain outside scope —
+    important planning point for HNWs.
+
+    Beckham regime users: foreign crypto exempt from worldwide
+    reporting + worldwide IRPF for the regime duration. Substantially
+    softens Spain's otherwise harsh crypto compliance burden.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Beckham Law (Art. 93 LIRPF) — 24% flat for inbounds, 6 years"
+    impact: positive
+    relevance: >
+      One of Europe's most attractive impatriate regimes. 24% flat on
+      Spanish-source employment income up to €600k (47% above), foreign
+      income generally exempt, no worldwide reporting. Reformed 2022
+      (Startups Law): non-residency requirement reduced 10→5 years,
+      digital nomad and entrepreneur visa categories added. Athletes
+      excluded since 2010 reform — leading to "Mbappé Law" workaround
+      in Madrid.
+
+  - description: "Mbappé Law (Madrid only) — 20% IRPF deduction on Madrid investments"
+    impact: positive
+    relevance: >
+      NOT a national regime. Madrid Community regional IRPF deduction:
+      20% credit on cost of investments in qualifying corporate debt
+      (Madrid-domiciled entities, 6-year hold). Designed for ultra-high
+      earners who don't qualify for Beckham (notably professional
+      athletes). Limited to Madrid IRPF portion only — modest impact
+      vs. Beckham but stackable with low Madrid IRPF + zero IP.
+
+  - description: "Region selection is the dominant HNW tax decision"
+    impact: positive
+    relevance: >
+      Madrid: lowest IRPF + 100% IP bonification + 99% ISD bonification.
+      Catalonia: highest combined IRPF (~50% top), full IP, lower ISD
+      bonification. Difference for a €5M HNW: easily €100k-€500k/year
+      in IP/ISD savings + €30k-€50k IRPF savings. Region change requires
+      183+ days physical presence — well-monitored by inspectors.
+
+  - description: "Solidarity Tax (ITSGF) made permanent in 2025"
+    impact: negative
+    relevance: >
+      National wealth tax 1.7-3.5% above €3M, designed to circumvent
+      Madrid/Andalusia regional bonifications. Made permanent late 2024
+      (originally framed as 2-year temporary). Regional IP paid is
+      credited — Madrid residents pay full ITSGF; Catalonia residents
+      offset entirely with regional IP. 60% income cap remains the
+      saving grace for asset-rich, income-poor HNWs.
+
+  - description: "ETVE — 95% participation exemption on foreign subs"
+    impact: positive
+    relevance: >
+      Mature holding regime. 5% holding + 1-year hold + foreign sub
+      taxed ≥10% nominal → 95% exemption on dividends and capital gains.
+      Combined with extensive LatAm DTA network and EU directives, Spain
+      is the natural EU gateway for LatAm groups (and vice versa).
+
+  - description: "Modelo 721 — €50k crypto threshold + foreign-CASP only"
+    impact: neutral
+    relevance: >
+      Annual declaration if foreign-held crypto exceeds €50,000 at 31 Dec.
+      Self-custodied wallets (private keys held by user) explicitly
+      OUTSIDE scope per AEAT guidance. Foreign exchange-held crypto
+      (Coinbase, Binance, Kraken from outside Spain) inside scope.
+      €5,000 per omission penalty makes this a significant compliance
+      trap for HNWs.
+
+  - description: "Crypto split: savings income (occasional) vs. general income (mining/staking)"
+    impact: negative
+    relevance: >
+      Disposals taxed at savings scale (19-28%). But mining, staking
+      yield, and crypto received as salary fall in GENERAL income at
+      marginal rate up to 47%. DeFi yield grey area but conservative
+      treatment is general income. Bad for active crypto operators
+      compared to Germany (1-year exemption) or Portugal (post-2023
+      regime still favourable for HODL).
+
+  - description: "VAT (IVA) 21% standard but 4% on bread/milk/fruit/books"
+    impact: neutral
+    relevance: >
+      Standard 21% VAT. Reduced 10% on hospitality/transport. Super-
+      reduced 4% on basic food, books, medicines — among lowest in EU
+      for those categories. Canary Islands operate IGIC (7%) outside EU
+      VAT territory.
+
+  - description: "DST 3% threshold €3M Spanish revenue (low compared to FR)"
+    impact: negative
+    relevance: >
+      Spanish DST captures more sub-€100M businesses than French DST
+      (€25M Spanish threshold). 3% on advertising, intermediation, data
+      sales revenues. Notable for ad-tech and platform businesses with
+      Spanish reach.
+
+  - description: "Wealth tax cap (60% of income) protects asset-rich, income-poor HNWs"
+    impact: positive
+    relevance: >
+      Combined IRPF + IP + ITSGF cannot exceed 60% of taxable income;
+      reduction floored at 80% of standalone wealth-tax liability.
+      Critical for retirees and family office structures where wealth
+      vastly exceeds annual income.
+
+  - description: "Pillar Two implemented FY2024 (RDL 4/2024)"
+    impact: neutral
+    relevance: >
+      QDMTT, IIR, UTPR all in force. 15% global minimum on MNE groups
+      with revenue >€750M. Most Spanish PYMEs below threshold.
+      Combined with the existing 15% effective minimum tax on €20M+
+      groups (Art. 30 bis LIS), Spain has multiple stacking minimum
+      tax regimes for in-scope groups.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: treaty
+    details: >
+      ES-US DTA (modernised 2013, in force 2019). Dividends 0/5/15%
+      (0% if 80%+ holding 12 months); interest 0%; royalties 0/5%.
+      Substantial holding test (≥10% / 50%) for benefits. Spain accepts
+      US LLC as transparent in most cases.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      ES-UK DTA. Dividends 0/10/15%; interest 0%; royalties 0%.
+      Post-Brexit: EU directives lapsed; treaty governs. Spanish-resident
+      Brits make heavy use of treaty for pension and rental income
+      sourcing.
+
+  - with: "Latin America"
+    type: treaty + holding
+    details: >
+      Spain has DTAs with all major LatAm economies (Mexico, Brazil,
+      Argentina, Chile, Colombia, Peru, Uruguay, etc.). Combined with
+      ETVE and Spain's status as EU gateway, makes ES the dominant
+      EU holding location for LatAm operations and vice versa.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      ES-CH DTA. Dividends 0/15% (0% if 25%+ holding); interest 0%;
+      royalties 5%. Common for Swiss-resident HNWs with Spanish real
+      estate or family ties.
+
+  - with: "Andorra"
+    type: treaty
+    details: >
+      ES-AD DTA in force since 2016. Dividends 5/15%; interest 5%;
+      royalties 5%. Andorran low-tax regime + ES-AD treaty = popular
+      relocation target for high-earning Spaniards (notably YouTubers,
+      poker players). 183-day rule strictly monitored by AEAT.
+
+  - with: "Portugal"
+    type: treaty
+    details: >
+      ES-PT DTA. Dividends 10/15%; interest 15%; royalties 5%.
+      Combined with Portuguese NHR (or successor IFICI), ES residents
+      relocating to PT historically saw 0% tax on Spanish-source
+      dividends — narrowing under NHR successor regime.
+
+  - with: "Non-cooperative jurisdictions (Lista de paraísos fiscales)"
+    type: anti-abuse
+    details: >
+      Punitive WHT on payments, substance scrutiny, denied participation
+      exemption. List periodically updated by Hacienda; current list
+      includes Anguilla, Bahrain, BVI, Vanuatu, etc.
+
+  - with: "EU Member States"
+    type: directive-coverage
+    details: >
+      Parent-Subsidiary, Interest-Royalties, Mergers Directives. DAC1-DAC8
+      automatic exchange. ATAD CFC framework integrated.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Spain: https://taxsummaries.pwc.com/spain"
+    - "Agencia Estatal de Administración Tributaria (AEAT) — agenciatributaria.gob.es"
+    - "Ley 35/2006 IRPF (Art. 93 Beckham, Art. 95 bis exit tax)"
+    - "Ley 27/2014 LIS (ETVE, participation exemption, CFC)"
+    - "Ley 38/2022 (ITSGF — Solidarity Tax on Large Fortunes; made permanent late 2024)"
+    - "RDL 4/2024 — Pillar Two implementation"
+    - "Vialto Partners — Mbappé Law vs Beckham Law"
+    - "Koinly / Kryptos / TokenTax — Spain crypto guides 2026"
+    - "JURO Spain — Madrid vs Andalusia vs Basque Country comparison 2026"
+  last_updated: "2026-04-19"
+  sources:
+    - "Ley 35/2006 del IRPF"
+    - "Ley 27/2014 LIS"
+    - "Ley 19/1991 IP"
+    - "Ley 38/2022 ITSGF"
+    - "Ley 29/1987 ISD"
+    - "Ley 37/1992 IVA"
+    - "Ley 4/2008 / RDL 13/2010 SOCIMI"
+    - "Ley 49/2002 charitable foundations"
+    - "Reglamento del IRPF (RD 439/2007)"
+    - "RDL 4/2024 Pillar Two"
+    - "AEAT consultas (DGT)"
+    - "Foral systems: País Vasco (Diputaciones Forales), Navarra (Hacienda Foral)"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""
