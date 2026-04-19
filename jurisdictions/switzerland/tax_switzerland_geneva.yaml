@@ -1,0 +1,777 @@
+# =============================================================================
+# Tax Reference — Switzerland, Canton of Geneva (GE)
+# =============================================================================
+# Geneva is Switzerland's second-largest canton by population, the French-
+# speaking banking / wealth management capital, and host to the European UN
+# office, WTO, ILO, WHO, ICRC and ~40 other international organisations.
+#
+# It is a materially higher-tax canton than Zug/Schwyz/Nidwalden:
+#   - Combined top personal marginal rate ~45-46% in the City of Geneva,
+#     falling to ~36-39% in Cologny / Vandoeuvres (low-tax communes).
+#   - Combined effective CIT post-TRAF reform (2020): ~14% in Geneva city,
+#     ~13.4-13.7% in low-tax communes — competitive by international standards
+#     but ~2 points higher than Zug.
+#   - Lump-sum (forfait fiscal) ABOLISHED cantonally by 2014 referendum —
+#     federal lump-sum still possible but unattractive without cantonal relief.
+#
+# Federal-level fields reference "see switzerland_federal" where applicable.
+# =============================================================================
+
+jurisdiction:
+  name: "Switzerland — Canton of Geneva"
+  iso: "CH-GE"
+  type: canton
+  parent: "switzerland"
+  currency: "CHF"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Cantonal tax residency follows domicile (domicile fiscal / Wohnsitz) —
+    habitual residence with intention to remain — in a Geneva commune, or
+    habitual abode: 30+ consecutive days with gainful employment, or 90+
+    consecutive days without. Assessed by commune of residence on Dec 31
+    (principle of unity of the tax period). Cross-border commuters from
+    neighbouring French departements are taxed at source under the 1973
+    Franco-Swiss frontalier agreement (see international.bilateral).
+  residency_days_threshold: 30
+  territorial_vs_worldwide: "worldwide"
+  notes: >
+    Three-tier system: federal (see switzerland_federal) + cantonal + communal.
+    Geneva has 45 communes. The cantonal tax (impot cantonal de base, ICC) is
+    computed from the cantonal scale in the Loi sur l'imposition des personnes
+    physiques (LIPP) and Loi sur l'imposition des personnes morales (LIPM).
+    Each commune adds "centimes additionnels communaux" (communal surcharge)
+    — City of Geneva 45.5 centimes, Cologny 27 centimes — on top of the
+    cantonal tax. The canton itself levies 47.5 centimes additionnels
+    cantonaux on the base tax for personal income. Church tax ("contribution
+    ecclesiastique") is voluntary in Geneva (unlike most other cantons).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 19.0   # cantonal base (barème A) top marginal rate before communal/cantonal centimes
+    # Combined top marginal effective rate (federal 11.5% + cantonal ICC + communal):
+    #   City of Geneva: ~45.5-46.0%
+    #   Cologny / Vandoeuvres / Collonge-Bellerive: ~36-39%
+    # Geneva has one of the most progressive cantonal scales in Switzerland —
+    # kicks in quickly, tops out at high rates, relatively few deductions vs Zurich.
+    brackets:
+      # Cantonal base tariff (bareme A, single taxpayer), 2025/2026.
+      # Rates apply to the TRANCHE (bracket) — these are marginal rates on
+      # taxable income after deductions. Multiply the resulting base tax by
+      # the cantonal centimes (47.5%) and the communal centimes to get the
+      # total cantonal + communal burden. Barème B applies to married/couples.
+      - { from: 0,       to: 18079,   rate: 0.00, note: "minimum vital — exempt" }
+      - { from: 18079,   to: 21881,   rate: 8.00 }
+      - { from: 21881,   to: 24097,   rate: 9.00 }
+      - { from: 24097,   to: 26314,   rate: 10.00 }
+      - { from: 26314,   to: 28530,   rate: 11.00 }
+      - { from: 28530,   to: 32430,   rate: 12.00 }
+      - { from: 32430,   to: 36329,   rate: 13.00 }
+      - { from: 36329,   to: 47140,   rate: 14.00 }
+      - { from: 47140,   to: 76375,   rate: 14.50 }
+      - { from: 76375,   to: 125693,  rate: 15.00 }
+      - { from: 125693,  to: 171127,  rate: 15.50 }
+      - { from: 171127,  to: 186055,  rate: 16.00 }
+      - { from: 186055,  to: 269888,  rate: 17.00 }
+      - { from: 269888,  to: 289080,  rate: 18.00 }
+      - { from: 289080,  to: 397168,  rate: 18.50 }
+      - { from: 397168,  to: 615484,  rate: 19.00 }
+      - { from: 615484,  to: null,    rate: 19.00, note: "top marginal — no further progression above this band" }
+    exempt_threshold: 18079   # CHF — cantonal minimum vital for single; ~CHF 36,000 for married barème B
+    special_regimes:
+      - name: "Lump-sum taxation (imposition d'apres la depense / forfait fiscal)"
+        status: "ABOLISHED at cantonal level (2014 referendum, ~68% in favour)"
+        description: >
+          Geneva abolished cantonal lump-sum taxation via popular vote on
+          28 Nov 2014 (confirmed in the Loi sur l'imposition des personnes
+          physiques). Existing forfait residents had a transitional period
+          to switch to ordinary taxation. Federal lump-sum still legally
+          available (federal minimum CHF 434,700 tax base) but without
+          cantonal relief the product is unattractive — HNWIs seeking
+          lump-sum typically choose Vaud, Valais, Ticino, Berne, Lucerne.
+      - name: "Quasi-residents (quasi-residents) election"
+        description: >
+          Non-resident cross-border workers earning >=90% of worldwide
+          income in Geneva can elect ordinary assessment to claim the same
+          deductions as residents (post-2021 reform of source taxation).
+          Frontaliers taxed at source under the 1973 Franco-Swiss agreement
+          pay Swiss source tax of 4.5% — Geneva then retrocedes 3.5% of
+          total frontalier salary mass to the French treasury (see
+          international.bilateral).
+    notes: >
+      Formula for City of Geneva resident:
+        taxable_income -> base_tax (bareme A)
+        cantonal_tax  = base_tax * 47.5%   (centimes additionnels cantonaux)
+        communal_tax  = base_tax * 45.5%   (City of Geneva centimes; varies by commune)
+        total_GE_tax  = base_tax * (1 + 0.475 + 0.455) = base_tax * 1.930
+      Plus federal direct tax (up to 11.5% average / 13.2% marginal).
+      Indicative combined effective rates (City of Geneva, 2026):
+        CHF 100K taxable income -> ~26% effective
+        CHF 250K -> ~36% effective
+        CHF 500K -> ~41% effective
+        CHF 1M+  -> ~44-45% effective, approaching 46% marginal
+      Geneva's scale is one of the three most progressive in Switzerland
+      (with Vaud and Basel-Stadt) — materially higher than Zurich, and
+      roughly 2x Zug at the top end. Below CHF 50K taxable income, Geneva
+      is actually competitive thanks to the large minimum vital.
+
+  capital_gains_tax:
+    short_term_rate: 0   # private movable capital gains: exempt (gestion de fortune privee / PMV)
+    long_term_rate: 0
+    holding_period_months: null
+    crypto_treatment: "exempt for private investors; income for professional traders"
+    real_estate: >
+      Cantonal real estate capital gains tax (impot sur les benefices et
+      gains immobiliers, IBGI). Highly progressive by holding period:
+        <2 years holding:  50% of gain (flat)
+        2-4 years:         40%
+        4-6 years:         30%
+        6-8 years:         20%
+        8-10 years:        15%
+        10-25 years:       10%
+        >=25 years holding: 0% (total exemption)
+      Applies to non-professional real estate transactions. Geneva's 25-year
+      complete exemption is relatively generous; the short-term surcharge
+      is among the steepest in Switzerland.
+    exemptions:
+      - "Private movable capital gains (shares, crypto, bonds, funds) exempt — gestion de fortune privee"
+      - "Primary residence rollover (report d'imposition) on reinvestment into new principal residence"
+      - "Real estate held >=25 years: full exemption from IBGI"
+    loss_offset: >
+      Private capital losses on movable assets NOT deductible (symmetrical
+      to the gains exemption). Real estate losses can offset real estate
+      gains in the same canton, 7-year carry-forward. Professional traders:
+      losses offset against business income, 7-year carry-forward.
+    notes: >
+      The critical distinction is private investor (gestion de fortune
+      privee, PMV / Vermoegensverwaltung) vs professional securities dealer
+      (commercant professionnel de titres). Geneva follows federal Circular
+      No. 36 five-criteria test (holding period >=6 months, no significant
+      leverage, turnover <5x portfolio balance, realised gains <50% of net
+      income, derivatives used only for hedging). Breach any of the five
+      and the Administration fiscale cantonale (AFC-GE) may reclassify as
+      a professional trader — gains then taxed as self-employment income
+      AND subject to AVS/AHV social charges.
+
+  wealth_tax:
+    applies: true
+    rate: "0.175% to 1.0%+ (combined cantonal + communal + supplementary tax) — among the highest in Switzerland"
+    threshold: 82200   # CHF exempt for single (2025); approx CHF 164,400 for married
+    brackets:
+      # Cantonal base scale on taxable net wealth (single filer). These are
+      # the "impot de base" rates; multiply by cantonal + communal centimes.
+      # Geneva ALSO levies an "impot supplementaire sur la fortune"
+      # (supplementary wealth tax) — effectively a surtax that pushes the
+      # combined effective rate above 1% for large estates.
+      - { from: 0,        to: 82200,    rate: 0.0,    note: "exempt threshold (single); ~CHF 164,400 married" }
+      - { from: 82200,    to: 112800,   rate: 0.175 }
+      - { from: 112800,   to: 225400,   rate: 0.225 }
+      - { from: 225400,   to: 338100,   rate: 0.275 }
+      - { from: 338100,   to: 450800,   rate: 0.300 }
+      - { from: 450800,   to: 902000,   rate: 0.325 }
+      - { from: 902000,   to: 1353000,  rate: 0.350 }
+      - { from: 1353000,  to: 1804000,  rate: 0.375 }
+      - { from: 1804000,  to: null,     rate: 0.450, note: "top cantonal base rate" }
+    bouclier_fiscal:
+      applies: true
+      cap_pct: 60
+      description: >
+        Geneva's "bouclier fiscal" (tax shield): total cantonal/communal
+        income + wealth tax cannot exceed 60% of taxable income. Any excess
+        is refunded. Designed to prevent confiscatory outcomes where wealth
+        tax exceeds investment yield in low-yield environments (critical
+        for HNWIs with large illiquid or low-yielding portfolios). The
+        shield does NOT cover federal tax.
+    notes: >
+      Effective wealth tax in City of Geneva on large estates:
+        base_rate * (1 + 47.5% cantonal centimes + 45.5% communal centimes)
+        + supplementary wealth tax (impot supplementaire)
+      Combined effective rate approaches ~1.00-1.02% on net wealth above
+      CHF 3M in City of Geneva before applying the bouclier fiscal — among
+      the highest wealth tax burdens in Switzerland (vs Zug ~0.17-0.21%,
+      Zurich ~0.30-0.46%, Nidwalden ~0.13%).
+      The 60% bouclier fiscal is the critical escape valve for HNWIs: in
+      years with low portfolio yield, the cap prevents the wealth tax from
+      eating into capital. Crypto holdings valued at FTA year-end rates;
+      unlisted token valuations self-assessed. Pillar 3a and occupational
+      pension assets excluded from wealth tax base.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 54.6   # worst-case surcharged rate for distant/unrelated heirs (base ~26% * surcharges)
+    exempt_threshold: null   # depends on relationship
+    spouse_exempt: true
+    lineal_rates:
+      - { relation: "spouse / registered partner", rate: 0.0, note: "fully exempt since 2004" }
+      - { relation: "direct descendants (children, grandchildren)", rate: 0.0, note: "fully exempt since 2004 — children, grandchildren, stepchildren" }
+      - { relation: "direct ancestors (parents, grandparents)", rate: 0.0, note: "fully exempt since 2004" }
+    non_lineal_rates:
+      # Geneva uses a multi-category schedule with degree-of-kinship classes.
+      # Within each class, rates are progressive by amount and surcharged
+      # by the "centimes additionnels" (cantonal + communal), so published
+      # base rates understate the final burden.
+      # Class 2 — siblings and descendants of siblings (nephews/nieces)
+      - { class: 2, relation: "siblings / nephews / nieces", base_rate_range: "6% - 11%", effective_top_rate: 21.4 }
+      # Class 3 — uncles, aunts, grandparents' siblings
+      - { class: 3, relation: "uncles, aunts, great-aunts/uncles", base_rate_range: "7.5% - 14%", effective_top_rate: 27.0 }
+      # Class 4 — cousins and more distant relatives
+      - { class: 4, relation: "cousins and more distant relatives", base_rate_range: "10% - 18%", effective_top_rate: 34.8 }
+      # Class 5 — unrelated persons, step-relations (unless covered by Class 1 spouse/descendant)
+      - { class: 5, relation: "unrelated persons, non-lineal step-relatives", base_rate_range: "12% - 26%", effective_top_rate: 54.6 }
+    notes: >
+      Geneva levies a CANTONAL inheritance tax (impot sur les successions
+      et donations). Direct lineal relatives (spouse, children, parents)
+      have been fully exempt since the 2004 reform — Geneva matches Zurich
+      and Zug on this front. However, for collateral and unrelated heirs,
+      Geneva has one of the HIGHER effective rate ceilings in Switzerland:
+      a distant relative or unrelated heir can face 50%+ combined after
+      centimes surcharges. This is a material trap for HNWIs leaving
+      estates to long-term partners not in a registered partnership, or
+      to beneficiaries outside the direct line.
+      Same regime applies to lifetime gifts (see gift_tax).
+      Note: a 2025-2026 parliamentary proposal to introduce a federal
+      inheritance tax on estates >CHF 50M was rejected in June 2025 —
+      cantonal inheritance tax remains the only layer.
+
+  gift_tax:
+    applies: true
+    top_rate: 54.6   # mirrors inheritance tax schedule
+    annual_exemption: null   # no separate annual exemption; "customary occasional gifts" out of scope
+    lifetime_exemption: null
+    notes: >
+      Gift tax mirrors the inheritance tax regime exactly: same class-based
+      progressive schedule, same full exemptions for spouse, registered
+      partner, direct descendants, and direct ancestors. Customary
+      occasional gifts (birthdays, weddings) are not subject to gift tax
+      by practice. Gifts aggregated with inheritance in a 5-year look-back
+      for recipients inheriting from the same donor. Manual gifts below
+      CHF 5,000 typically not declared by practice.
+
+  social_security:
+    employee_rate: 6.4    # AHV/IV/EO 5.30% + ALV 1.1% (federal, uniform across cantons)
+    self_employed_rate: 10.0  # AHV/IV/EO sliding scale up to 10.0%
+    cap: 148200    # CHF — ALV cap; AHV/IV/EO uncapped
+    notes: >
+      Social security rates are federal, not cantonal — see switzerland_federal.
+      AHV/IV/EO: 5.30% employee + 5.30% employer (no ceiling). ALV: 1.1%
+      each up to CHF 148,200 (no contribution above cap since Jan 2023
+      abolition of the solidarity surcharge). Geneva-specific: cantonal
+      family allowance (allocations familiales) ~2.45% employer-only,
+      higher than most cantons; mandatory maternity/paternity supplementary
+      scheme (assurance maternite cantonale) 0.076% each. Total Geneva
+      employer burden typically 14-18% of gross salary including all
+      pillars, UVG, and cantonal add-ons — meaningfully higher than Zug.
+
+  exit_tax:
+    applies: false
+    trigger: "n/a"
+    rate: null
+    deferral_available: false
+    notes: >
+      Switzerland has no exit tax — see switzerland_federal. Moving abroad
+      ends Swiss tax residency with no deemed-disposal. Pillar 2/3a
+      withdrawals on departure taxed at reduced rate (federal + cantonal
+      separate lump-sum scale). Geneva applies its own reduced lump-sum
+      scale for pension capital withdrawals — among the middle-of-pack
+      cantons on pension exit taxation.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 14.0    # combined effective (federal + cantonal + communal) in City of Geneva, 2026
+    effective_rate_range: "13.4% - 14.0%"   # varies by commune: Meyrin / Plan-les-Ouates low, City of Geneva slightly higher
+    small_business_rate: null
+    brackets: []   # flat cantonal rate for legal entities since TRAF 2020
+    notes: >
+      Post-TRAF reform (2020), Geneva unified the previously-bifurcated
+      cantonal CIT — cantonal + communal statutory rate is now ~11.5%,
+      combined with the federal 8.5% (effective ~7.83% pre-tax due to
+      circular deduction) gives a total effective CIT of ~14.0% in the
+      City of Geneva. This was a major reduction from the pre-TRAF 24.2%
+      headline rate (which mainly affected ordinarily-taxed companies).
+      Low-tax communes with business parks:
+        Plan-les-Ouates:  ~13.4% effective
+        Meyrin:            ~13.5% (CERN / Campus Biotech neighbour)
+        Satigny:           ~13.5%
+        City of Geneva:    ~14.0%
+      Geneva's post-TRAF rate is competitive internationally (below Paris,
+      London, New York, Frankfurt) but ~2 points above Zug (~11.85%) and
+      ~3 points above Nidwalden (~11.97%). Capital tax: ~0.4% effective
+      on taxable equity, creditable against CIT up to CHF 8,500 per year.
+
+  ip_box:
+    applies: true
+    rate: null   # effective rate depends on qualifying income and the 9% relief cap (Geneva implementation)
+    qualifying_ip:
+      - "Patents (Swiss and foreign)"
+      - "Comparable rights (SPCs, topographies, plant variety rights, first-regulatory-approval drug protection)"
+      - "Software protected by copyright (where based on qualifying R&D)"
+    notes: >
+      Geneva implements the federal TRAF patent box: up to 90% of qualifying
+      net IP income excluded from the cantonal/communal tax base (federal
+      8.5% still applies). Additionally, Geneva offers a 50% R&D
+      super-deduction on qualifying Swiss R&D expenses. Combined relief
+      cap: the TOTAL reduction from patent box + R&D super-deduction +
+      NID (notional interest deduction — see next) + other tax holidays
+      cannot reduce the Geneva cantonal taxable profit by more than 9%.
+      This 9% cap — set by Geneva law — is among the lower caps in
+      Switzerland (Zug allows up to 70% reduction, Zurich 70%). In
+      practice this means Geneva's patent box delivers less savings than
+      headline 90% exclusion suggests.
+      Effective combined rate with full patent box relief and the 9% cap
+      bottoms out around ~13.0% (vs ~14.0% plain CIT) — a meaningful but
+      modest reduction.
+
+  notional_interest_deduction:
+    applies: true
+    notes: >
+      Geneva is one of only TWO cantons (with Zurich until 2024; Geneva
+      remains) that elected to implement the TRAF notional interest
+      deduction (NID / deduction pour financement propre, DFP). Companies
+      with higher-than-required equity can deduct an imputed interest on
+      the "security equity" portion. Designed to encourage capitalisation
+      of Geneva-based treasury / finance companies. Must be combined within
+      the 9% total relief cap. Useful primarily for large Geneva-based
+      financial treasury vehicles; rarely optimal for operating tech SMEs.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10   # or CHF 1M fair market value
+    min_holding_period: "1 year (for capital gains on participations)"
+    notes: >
+      See switzerland_federal for the full participation exemption (Beteiligungsabzug /
+      reduction pour participations) rules. Qualifying dividends and
+      capital gains on >=10% / >=CHF 1M holdings are effectively exempt
+      via proportional tax reduction. The old "regime fiscal special pour
+      societes holding" was ABOLISHED by TRAF 2020 — all Swiss companies
+      (including Geneva) now use the single participation exemption
+      mechanism. Geneva hosts ~15% of Swiss pure holding companies, mostly
+      for financial/wealth management groups.
+
+  vat_gst:
+    standard_rate: null    # see switzerland_federal — 8.1% (federal)
+    reduced_rates: []
+    registration_threshold: null    # see switzerland_federal — CHF 100,000 global turnover
+    digital_services: "see switzerland_federal"
+    notes: "VAT is a federal tax only — see switzerland_federal. No cantonal VAT."
+
+  payroll_taxes:
+    employer_rate: 6.4   # federal AHV/IV/EO + ALV; plus BVG, UVG, FAK-GE
+    notes: >
+      Federal social security rates apply — see switzerland_federal. Geneva
+      adds: FAK-GE (caisse cantonale d'allocations familiales) ~2.45%
+      employer-only (vs ~1.2-1.8% in other cantons); LAMat-GE (assurance
+      maternite/paternite) ~0.076% each; reinforced UVG rates for the
+      banking/services-heavy economy. Total Geneva employer social burden
+      typically 14-18% of gross salary — notably above Zug (12-14%).
+
+  withholding_taxes:
+    dividends: null    # federal — see switzerland_federal (35% Verrechnungssteuer / impot anticipe)
+    interest: null     # federal — 35% on bonds and bank deposits
+    royalties: null    # federal — 0% domestic WHT
+    treaty_rates: "see switzerland_federal"
+    notes: >
+      Withholding taxes are federal (Verrechnungssteuer / impot anticipe).
+      See switzerland_federal. Switzerland has 100+ DTAs. Geneva is the
+      operational headquarters of many wealth management DTA-relief claims
+      given its private banking concentration.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Switzerland does not levy a digital services tax. No cantonal DST in Geneva."
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: false
+    safe_harbors: []
+    notes: >
+      Federal arm's-length principle applies — see switzerland_federal.
+      No specific cantonal TP rules. Geneva's AFC-GE has significant
+      experience with TP issues given the concentration of commodity
+      trading houses (Glencore, Trafigura, Vitol, Mercuria, Gunvor) and
+      banks — historically the subject of federal and OECD scrutiny on
+      commodity trading profit allocation. Advance pricing agreements
+      (APAs) available via federal/cantonal ruling process.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false    # Swiss domestic law has no trust concept
+    taxation: "transparent"
+    notes: >
+      Switzerland recognises foreign trusts under the Hague Trust Convention
+      (ratified 2007) but has no domestic trust law. A Swiss domestic
+      trust law is in the parliamentary pipeline (2024-2026 federal
+      consultation). Until then, Geneva applies federal circular 20 (2007)
+      on trust taxation: revocable trusts = transparent (settlor taxed);
+      irrevocable discretionary trusts = typically opaque with beneficiary
+      distributions taxed. Geneva is home to >20% of Switzerland's
+      professional trustee population (largest concentration in the
+      country), given the private banking ecosystem.
+
+  foundations:
+    recognized: true
+    taxation: "opaque — taxed as separate legal entity (charitable foundations exempt)"
+    notes: >
+      Swiss foundations (fondations / Stiftungen) under Art. 80 ff. CC are
+      taxed as legal entities at corporate CIT rates unless granted
+      charitable/public-benefit exemption by the AFC-GE. Geneva hosts
+      Switzerland's largest concentration of international charitable
+      foundations (ICRC, GAVI, Global Fund, WEF, Wellcome Trust Europe).
+      Charitable status grants exemption from CIT, capital tax, and
+      federal direct tax — but requires genuine public-benefit activity
+      and compliant governance. Family foundations heavily restricted
+      under Swiss law (only education/maintenance purposes allowed).
+
+  llc_equivalents:
+    name: "Sarl (Societe a responsabilite limitee) / SA (Societe anonyme)"
+    pass_through_available: false
+    notes: >
+      Sarl (equivalent to GmbH in German Switzerland): minimum capital
+      CHF 20,000 fully paid up, 1+ member. SA (equivalent to AG):
+      minimum capital CHF 100,000, >=CHF 50,000 paid up. Both are
+      taxed as corporations — no pass-through election. For pass-through
+      treatment: entreprise individuelle (sole proprietorship) or societe
+      en nom collectif (general partnership). Geneva's commercial register
+      (Registre du commerce de Geneve, RC-GE) is one of the busiest in
+      Switzerland — heavy SA/Sarl formation volume given banking and
+      commodity trading concentration.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: null    # federal — see switzerland_federal (100+ DTAs)
+  crs_participating: true     # federal
+  fatca_iga: "Model 2"        # federal
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: "No CFC rules in Switzerland. See switzerland_federal."
+  permanent_establishment:
+    definition: "see switzerland_federal"
+    digital_pe: false
+    notes: "PE follows DTAs and federal domestic law. No digital PE concept. See switzerland_federal."
+  substance_requirements: >
+    AFC-GE expects genuine substance for Geneva tax residency and for
+    claiming cantonal benefits (patent box, NID, participation exemption):
+    office space in Geneva, local employees, board meetings in Geneva,
+    real decision-making on-canton. For wealth management and commodity
+    trading houses specifically, AFC-GE has been increasingly assertive
+    on profit-allocation substance since 2017 (post-BEPS). Federal QDMTT
+    (2024) and IIR (2025) apply equally in Geneva — groups >EUR 750M
+    revenue face 15% minimum effective rate.
+  bilateral:
+    - name: "Franco-Swiss frontalier agreement (1973)"
+      description: >
+        Special cross-border worker regime unique to Geneva (and covering
+        neighbouring Vaud/Jura for similar French departements). French
+        residents employed in Geneva are taxed AT SOURCE in Switzerland
+        (4.5% Swiss source tax on gross salary). Canton of Geneva then
+        RETROCEDES 3.5% of the total annual frontalier salary mass to the
+        French treasury, which redistributes to French departements of
+        Ain and Haute-Savoie for local infrastructure / services (they
+        absorb the commuters' service demand). Annual retrocession is
+        ~CHF 350-400M (2024). This is a structural feature of Geneva's
+        labour market: ~100,000 French frontaliers commute daily, ~40%
+        of Geneva's private-sector workforce. Post-2023 teleworking
+        amendments allow up to 40% remote work from France without
+        triggering French tax residency reallocation.
+    - name: "International organisations — Geneva host state regime"
+      description: >
+        Geneva hosts the UN Office at Geneva (UNOG), WTO, ILO, WHO, WIPO,
+        ITU, UNHCR, UNCTAD, ICRC, IFRC, Global Fund, GAVI, IOM, and
+        ~40 other international organisations. Under host-state agreements
+        (Swiss Host State Act, LEH 2007), IO officials benefit from:
+          - Full exemption from cantonal/communal income tax on salary
+            (IO salary paid to the official is treated as IO sovereign act)
+          - Federal direct tax also waived per agreement
+          - Wealth tax applies to the official's non-IO assets
+          - Diplomatic staff: full tax immunity per Vienna Convention
+          - Short-term consultants (missionnaires): case-by-case
+        Does NOT extend to Swiss nationals employed by IOs (they are
+        taxed in Geneva like any other resident). Roughly 30,000-35,000
+        IO officials resident in Geneva benefit from this regime.
+    - name: "Italian frontalier / cross-border tax 2020 update"
+      description: >
+        Less relevant to Geneva specifically (covers Ticino / Grigioni),
+        but the 2020 Italy-Switzerland frontalier agreement signalled
+        federal willingness to modernise cross-border worker regimes
+        — a model that may eventually update the 1973 French agreement.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property (valeur patrimoniale mobiliere)"
+  mining_taxation: >
+    Private occasional mining: generally not taxed as income but mined
+    coins are wealth at FMV. Self-employed / business mining: ordinary
+    income at FMV on receipt, subject to AVS/AHV. AFC-GE reviews case-by-case.
+  staking_taxation: >
+    AFC-GE follows federal practice (FTA circular + cantonal conference
+    guidance). Staking rewards for private holders: taxed as income at
+    FMV on receipt (treated akin to interest). Delegated staking through
+    a provider: same treatment. Stake in own validator / heavy-operation
+    staking may be reclassified as self-employment. Wealth tax applies
+    regardless.
+  defi_taxation: >
+    Limited AFC-GE-specific guidance. Swaps between crypto assets:
+    generally not taxable for private investors (treated as asset-for-asset
+    exchange akin to stock swap). LP provision / yield farming: income
+    component (fees, new token rewards) taxable on receipt; capital gains
+    component exempt for private investors. AFC-GE has shown willingness
+    to reclassify high-frequency DeFi activity as professional trading.
+  nft_taxation: >
+    Treated as movable digital property. Private capital gains exempt
+    (same as other crypto). Creator primary sale income taxable as
+    self-employment. Wealth tax applies on year-end FMV; unlisted NFT
+    valuations self-assessed by taxpayer.
+  reporting_requirements: >
+    All crypto holdings declared in the annual tax return (declaration
+    d'impot) at FTA-published year-end valuations for major tokens;
+    unlisted tokens self-assessed. CRS 2.0 / CARF (Crypto-Asset Reporting
+    Framework) — Swiss crypto service providers begin reporting in 2026
+    for first international exchange in 2027 (AEOI-crypto with 74
+    jurisdictions).
+  travel_rule_implemented: true    # federal — FINMA has enforced since Jan 2023
+  notes: >
+    GENEVA-SPECIFIC: Geneva is NOT a crypto hub in the Zug sense — there
+    is no "Crypto Valley" equivalent. However, Geneva hosts major
+    institutional crypto players: Sygnum Bank's Geneva branch, SEBA/AMINA
+    Geneva presence, institutional OTC desks (Bitcoin Suisse Geneva
+    office), and the world's largest concentration of crypto-native
+    family offices inside traditional private banks (Pictet, Lombard
+    Odier, Mirabaud, UBP, REYL all have meaningful digital asset
+    propositions). The combination of private-investor CGT exemption,
+    deep private banking infrastructure, and proximity to IOs /
+    geopolitical relevance makes Geneva attractive to crypto-native HNWIs
+    who want institutional custody and traditional wealth management
+    alongside their self-custody. Key drawback vs Zug: Geneva does NOT
+    accept crypto for tax payments, and AFC-GE is less experienced than
+    Zug's Steuerverwaltung in complex DeFi / staking assessments.
+
+# ---------------------------------------------------------------------------
+# COMMUNES — GENEVA CANTON (Centimes additionnels communaux)
+# ---------------------------------------------------------------------------
+communes:
+  cantonal_centimes: 47.5    # centimes additionnels cantonaux applied on base tax
+  notable_communes_2026:
+    - { name: "Geneve (ville)", centimes: 45.5, total_multiplier_personal: 0.930, note: "cantonal capital; mid-range commune multiplier despite concentration of wealth" }
+    - { name: "Cologny", centimes: 27.0, total_multiplier_personal: 0.745, note: "LOWEST communal rate — 'Beverly Hills of Geneva', lake shore, HNWI enclave. ~8 percentage points off City of Geneva effective top rate." }
+    - { name: "Vandoeuvres", centimes: 25.0, total_multiplier_personal: 0.725, note: "among lowest — small HNWI commune on Geneva's right bank" }
+    - { name: "Collonge-Bellerive", centimes: 29.0, total_multiplier_personal: 0.765, note: "lakeshore, low tax, wealthy" }
+    - { name: "Anieres", centimes: 35.0, total_multiplier_personal: 0.825, note: "lakeshore, mid-low" }
+    - { name: "Chene-Bougeries", centimes: 32.0, total_multiplier_personal: 0.795, note: "upscale, low-mid tax" }
+    - { name: "Genthod", centimes: 25.0, total_multiplier_personal: 0.725, note: "among the lowest; leafy right-bank residential" }
+    - { name: "Bellevue", centimes: 41.0, total_multiplier_personal: 0.885, note: "mid-range; UN-adjacent" }
+    - { name: "Plan-les-Ouates", centimes: 44.0, total_multiplier_personal: 0.915, note: "industrial / watchmaking hub (Rolex, Patek, Piaget)" }
+    - { name: "Meyrin", centimes: 45.0, total_multiplier_personal: 0.925, note: "CERN, Campus Biotech; mid-high" }
+    - { name: "Carouge", centimes: 39.0, total_multiplier_personal: 0.865, note: "trendy urban commune south of Geneva" }
+    - { name: "Lancy", centimes: 47.0, total_multiplier_personal: 0.945, note: "high - largest suburb" }
+    - { name: "Vernier", centimes: 50.0, total_multiplier_personal: 0.975, note: "among the HIGHEST — working-class suburb" }
+    - { name: "Onex", centimes: 50.0, total_multiplier_personal: 0.975, note: "among the highest" }
+    - { name: "Avully", centimes: 51.0, total_multiplier_personal: 0.985, note: "highest rural commune" }
+  notes: >
+    Communal "centimes additionnels" are expressed as centimes per franc
+    of base tax (i.e. percentages). Total personal tax multiplier =
+    (1 + cantonal_centimes + communal_centimes) — so for City of Geneva
+    the base tax is multiplied by 1.930 to get total cantonal+communal.
+    The spread between Cologny (1.745) and Vernier (1.975) is ~13
+    percentage points on cantonal base tax — a major lever.
+    For a taxpayer at CHF 1M taxable income, relocating within Geneva
+    from City of Geneva to Cologny saves roughly CHF 35-45K per year in
+    combined cantonal+communal tax — which is why Cologny real estate
+    commands a material premium. Business tax (taxe professionnelle)
+    communale applies separately to corporations — generally low.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Lump-sum taxation (forfait fiscal) ABOLISHED cantonally in 2014 referendum"
+    impact: negative
+    relevance: >
+      HNWIs historically drawn to Geneva for forfait can no longer use
+      it at cantonal level. Federal forfait alone is unattractive. HNWIs
+      seeking lump-sum must choose Vaud (next door), Valais, Ticino,
+      Berne, Lucerne, or Grisons. This drove material outflow of forfait
+      residents from Geneva to Vaud in 2015-2018.
+  - description: "60% bouclier fiscal (tax shield) caps combined cantonal income + wealth tax"
+    impact: positive
+    relevance: >
+      For HNWIs with large wealth but modest investment yield, Geneva's
+      tax shield — unique in its calibration — prevents confiscatory
+      outcomes. Total cantonal/communal income + wealth tax cannot exceed
+      60% of taxable income; excess refunded. Critical planning tool for
+      illiquid HNWIs (e.g. founders with large equity stakes, low cash yield).
+  - description: "Geneva has the second-highest cantonal wealth tax in Switzerland"
+    impact: negative
+    relevance: >
+      Combined effective wealth tax approaches 1.0% for large estates in
+      City of Geneva. For CHF 10M net wealth yielding 3%, wealth tax
+      alone consumes ~33% of yield before any income tax. Vs Zug (~0.20%
+      effective), this is ~5x more expensive. Bouclier fiscal partially
+      offsets but only for lower-yield years.
+  - description: "Commune selection is a major optimisation lever (City of Geneva vs Cologny)"
+    impact: neutral
+    relevance: >
+      Cologny's communal centimes (27) vs City of Geneva (45.5) represent
+      ~13 percentage points on cantonal base tax — roughly CHF 35-45K
+      annual savings for a CHF 1M income HNWI. Real estate premium in
+      Cologny / Vandoeuvres / Collonge-Bellerive reflects this capitalised
+      tax arbitrage.
+  - description: "International organisation officials: full cantonal/federal income tax exemption"
+    impact: positive
+    relevance: >
+      UN, WTO, ILO, WHO, ICRC, WIPO officials (~30-35K residents) benefit
+      from a unique host-state tax regime: salary fully exempt from Swiss
+      direct tax. Not available to Swiss nationals employed by IOs.
+      Creates a significant tax-free expat sub-economy in Geneva and
+      distorts real estate / service prices upward.
+  - description: "1973 Franco-Swiss frontalier agreement — 3.5% of salary mass retroceded to France"
+    impact: neutral
+    relevance: >
+      Unique cross-border labour tax regime. ~100K French frontaliers
+      commute into Geneva daily. 4.5% source tax in Switzerland; 3.5%
+      of gross frontalier salary mass retroceded annually to the French
+      treasury (CHF 350-400M/year). Structural feature, not a disadvantage,
+      but relevant for employers hiring from the French side.
+  - description: "Geneva implemented the NID (notional interest deduction) — one of only two cantons"
+    impact: positive
+    relevance: >
+      Geneva is one of two Swiss cantons (with Zurich) that adopted TRAF's
+      optional notional interest deduction. Useful for Geneva-based
+      treasury / financing entities with high equity ratios. Niche benefit,
+      subject to the 9% overall relief cap.
+  - description: "Distant-relative and unrelated-heir inheritance tax exceeds 50% effective"
+    impact: negative
+    relevance: >
+      For HNWIs leaving estates to long-term unregistered partners,
+      step-relatives, charities outside the tax-exempt framework, or
+      distant relatives, Geneva's inheritance tax is among the harshest
+      in Switzerland. Registered partnership, formal adoption, or
+      tax-exempt foundation routing are key planning responses.
+  - description: "Geneva CIT post-TRAF: ~14% — materially above Zug but below EU G7 peers"
+    impact: neutral
+    relevance: >
+      For operating companies, Geneva's ~14% effective CIT is ~2 points
+      above Zug and ~3 above Nidwalden, but still ~8-14 points below
+      Paris (25.8%), London (25%), Madrid (25%), New York (27.5%).
+      Geneva trades off slightly higher CIT vs Zug for deep financial
+      infrastructure, French-language talent, and IO ecosystem.
+  - description: "No cantonal church tax — voluntary contribution only"
+    impact: positive
+    relevance: >
+      Unlike Zurich and most other cantons, Geneva does NOT levy a
+      mandatory church tax on registered members or on corporations.
+      Any church contribution is voluntary. A minor but notable difference
+      for corporate domiciliation (Zurich corporates cannot avoid the
+      mandatory juridical-person church tax).
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "switzerland_federal"
+    type: "parent jurisdiction"
+    details: >
+      All federal taxes (direct federal tax up to 11.5%, CIT 8.5%, WHT 35%,
+      VAT 8.1%, social security) apply in addition to Geneva cantonal +
+      communal. The file focuses on cantonal/communal specifics.
+  - with: "switzerland_vaud"
+    type: "adjacent canton / taxpayer mobility"
+    details: >
+      Vaud (Lausanne) is the immediate neighbour — 40 min by train — and
+      offers: (a) cantonal lump-sum taxation (Geneva abolished), (b) a
+      similar French-language ecosystem, (c) materially lower wealth tax
+      ceilings. Many HNWIs weigh Geneva vs Vaud; HNWIs prioritising
+      forfait typically choose Vaud.
+  - with: "france"
+    type: "treaty / frontalier agreement"
+    details: >
+      DTA in force plus the 1973 frontalier agreement (unique to Geneva
+      /Vaud/Jura with French neighbouring departements). 4.5% Swiss source
+      tax on French frontaliers; 3.5% retrocession of gross salary mass
+      to French treasury. Post-2023 teleworking rules: up to 40% remote
+      work from France without residency reallocation. French exit tax
+      (Art. 167 bis CGI) applies to HNWIs moving from France to Geneva
+      with equity stakes; Geneva has no reciprocal entry exemption.
+  - with: "international_organisations"
+    type: "host-state immunity"
+    details: >
+      Swiss Host State Act (LEH 2007) + ~30 individual host-state
+      agreements. IO officials exempt from Swiss direct tax on IO salary;
+      diplomatic personnel full immunity. Creates distinct tax-exempt
+      sub-population in Geneva.
+  - with: "european_union"
+    type: "info-exchange"
+    details: >
+      CRS / AEOI active with all EU states. Switzerland not EU but
+      bilateral agreements (Bilaterals III 2025 package) cover extensive
+      cooperation. AEOI for crypto begins 2026, first exchange 2027.
+  - with: "united_states"
+    type: "FATCA / info-exchange"
+    details: >
+      FATCA Model 2 IGA. US persons in Geneva still file US returns —
+      significant cluster of US persons given IO concentration. Swiss
+      banks report US accounts. US-CH DTA dividend: 15% portfolio / 5%
+      substantial / 0% pension.
+  - with: "united_kingdom"
+    type: "treaty"
+    details: >
+      DTA in force including inheritance tax treaty (one of ~8 Swiss IHT
+      treaties). Relevant for UK-dom HNWIs relocating to Geneva post-2025
+      UK non-dom reform.
+  - with: "liechtenstein"
+    type: "treaty"
+    details: >
+      DTA in force (2017). Liechtenstein foundations used alongside
+      Geneva holding structures for wealth planning, particularly for
+      non-direct-lineage succession where Geneva's inheritance tax rates
+      on collateral/unrelated heirs bite.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "https://www.ge.ch/dossier/payer-impots/baremes-impots"
+    - "https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income"
+    - "https://taxsummaries.pwc.com/switzerland/corporate/taxes-on-corporate-income"
+    - "https://www.ge.ch/document/bareme-2026-personnes-physiques"
+    - "https://www.estv.admin.ch/estv/fr/accueil/impot-federal-direct.html"
+    - "https://www.ge.ch/legislation/rsg/f/s/rsg_D3_08.html"
+    - "https://www.admin.ch/gov/fr/accueil/documentation/communiques.msg-id-97600.html"
+  last_updated: "2026-04-19"
+  sources:
+    - "Administration fiscale cantonale de Geneve (AFC-GE) — ge.ch/impots"
+    - "Loi sur l'imposition des personnes physiques (LIPP) — RSG D 3 08"
+    - "Loi sur l'imposition des personnes morales (LIPM) — RSG D 3 15"
+    - "Loi sur les droits de succession — RSG D 3 25"
+    - "PwC Tax Summaries — Switzerland Individual / Corporate / WHT (2026)"
+    - "KPMG Switzerland — Cantonal Tax Rate Comparison 2025/2026"
+    - "Deloitte — Swiss Tax Reform (TRAF) cantonal implementation — Geneva"
+    - "EY Switzerland — Geneva corporate tax post-TRAF"
+    - "Fiduciaire Genevoise — Bareme cantonal d'imposition 2025/2026"
+    - "Centro Law — Swiss Inheritance Tax by Canton"
+    - "Koinly / Blockpit — Swiss Crypto Tax Guides 2026"
+    - "Swiss Host State Act (LEH 2007) — fdfa.admin.ch"
+    - "Accord franco-suisse frontaliers 1973 — fedlex.admin.ch"
+    - "Federal Tax Administration (ESTV/FTA) — estv.admin.ch"
+    - "Geneva Chamber of Commerce (CCIG) — Guide fiscal 2026"
+  confidence: "medium"
+  research_status: "complete"
+  corrections: ""
+  next_review_due: "2027-01-31"

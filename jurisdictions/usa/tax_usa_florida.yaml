@@ -1,0 +1,823 @@
+# =============================================================================
+# Tax Reference — Florida (State Level)
+# =============================================================================
+# Federal taxes (income, estate, gift, FATCA, CFC, etc.) are separate.
+# See tax_usa_federal.yaml for federal-level obligations.
+#
+# Florida is the #1 inbound state for HNW relocations from high-tax states
+# (NY, CA, NJ, IL). It is one of nine US states with no individual income tax;
+# the prohibition is written into the Florida Constitution (Art. VII, Sec. 5),
+# making it effectively permanent. Revenue depends on sales tax, property tax,
+# documentary stamp tax, and corporate income tax (5.5% on C-corps only).
+#
+# Why this file matters: per the tax-research project's sourcing analysis,
+# "Sourcing rules for NY vs FL are the entire ballgame for US-connected
+# individuals." Florida is the canonical destination jurisdiction for ex-NY,
+# ex-CA, and ex-NJ high earners, and the battleground for residency audits.
+# =============================================================================
+
+jurisdiction:
+  name: "United States — Florida"
+  iso: "US-FL"
+  type: state
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Domicile-based — physical presence in Florida with the intent to make it
+    your true, fixed, and permanent home. Florida does NOT use a 183-day rule
+    to GRANT domicile; it is purely intent-based. However, leaving a high-tax
+    state (NY, CA, CT, NJ) requires severing domicile there AND satisfying
+    that state's statutory-residency tests (typically <=183 days of presence
+    AND no "permanent place of abode"). Florida residents formally claim
+    domicile by filing a Declaration of Domicile (Fla. Stat. 222.17) with the
+    clerk of the circuit court in their Florida county.
+  residency_days_threshold: null  # no state-level day-count test; domicile-based
+  territorial_vs_worldwide: "n/a — no state income tax, so the question is moot"
+  notes: >
+    Florida's tax competitiveness sits on five constitutional pillars:
+    (1) no individual income tax (Art. VII, Sec. 5);
+    (2) no state estate/inheritance tax (pickup tax sunset with 2005 federal reform);
+    (3) unlimited homestead creditor exemption (Art. X, Sec. 4) — no dollar cap;
+    (4) tenancy by the entireties for married-couple asset protection;
+    (5) strong statutory protections for retirement accounts, annuities, life insurance.
+    Corporate income tax (5.5%) applies only to C-corps and entities taxed as
+    C-corps federally; S-corps, partnerships, and LLCs taxed as pass-throughs
+    owe no Florida income tax. Florida is territorial for entities (only
+    Florida-apportioned income is taxed).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []  # no state income tax
+    exempt_threshold: null
+    special_regimes: []
+    notes: >
+      Florida imposes no state income tax on any form of individual income —
+      wages, investment income, retirement distributions, capital gains,
+      crypto gains, business pass-through income, rental income. The
+      prohibition is constitutional (Art. VII, Sec. 5), requiring a
+      constitutional amendment (60% voter approval) to change. Federal
+      income tax still applies — see usa_federal.
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null
+    crypto_treatment: "no state tax — see usa_federal for federal property treatment"
+    real_estate: "no state capital gains tax; federal taxes still apply"
+    exemptions: []
+    loss_offset: "n/a — no state income tax"
+    notes: >
+      Zero state-level capital gains tax. Makes Florida particularly attractive
+      for founders anticipating a liquidity event: establishing Florida domicile
+      before a sale can eliminate 10.9% (NY top), 13.3% (CA top, plus 1% mental-
+      health surtax), or similar state-level drag. Watch CA source rules on
+      deferred compensation and QSBS: California "claws back" some post-
+      departure income if the economic event occurred while CA resident (see
+      interdependencies). Federal capital gains taxes still apply — see
+      usa_federal.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No state wealth tax. Florida repealed its annual Intangible Personal
+      Property Tax (a quasi-wealth tax on stocks/bonds) effective Jan 1, 2007.
+      Prior rate was $0.50 per $1,000 of intangible value ($500 per $1M).
+      Repeal was a key driver of HNW inflows.
+
+  inheritance_tax:
+    applies: false
+    top_rate: 0
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Florida has NO state estate tax, NO inheritance tax, NO generation-
+      skipping transfer tax. The state's former "pickup" (sponge) estate tax
+      was tied to the federal state-death-tax credit under IRC §2011, which
+      was sunset as part of EGTRRA (fully phased out by 2005). Florida's
+      constitutional prohibition on estate tax above the federal credit
+      (Art. VII, Sec. 5) means there is no state death-tax exposure
+      regardless of federal changes. Federal estate tax (top 40%) applies —
+      see usa_federal.
+
+  gift_tax:
+    applies: false
+    top_rate: 0
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No state gift tax. Federal gift tax applies — see usa_federal."
+
+  social_security:
+    employee_rate: null  # see usa_federal
+    self_employed_rate: null  # see usa_federal
+    cap: null
+    notes: "see usa_federal — FICA/Medicare are federal, not state."
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No state exit tax. Florida does not claw back income after departure.
+      (Contrast: California has no formal exit tax but asserts source-based
+      taxing jurisdiction over deferred compensation and stock-option income
+      earned while a CA resident — see interdependencies:usa_california.)
+      Federal expatriation tax (IRC §877A) separate — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 5.5
+    effective_rate_range: "0% – 5.5%"
+    small_business_rate: 0  # entities with net income at or below the $50K exemption
+    brackets: []
+    notes: >
+      Florida Corporate Income Tax (CIT) — Fla. Stat. Ch. 220:
+      - Headline rate: 5.5% of Florida-apportioned net income
+      - Applies to: C-corporations, entities taxed as C-corps federally,
+        associations, and certain entities doing business in Florida
+      - Does NOT apply to: S-corps, partnerships, LLCs taxed as partnerships
+        or disregarded entities, sole proprietorships (these are pass-throughs
+        and FL does not tax the individual layer)
+      - $50,000 exemption: each corporation may subtract $50,000 from taxable
+        income before computing tax (one exemption per controlled group of
+        corporations under IRC §1563 — cannot be multiplied across subsidiaries)
+      - Piggyback: Florida taxable income starts from federal taxable income
+        (Line 30, Form 1120) with state-specific addbacks and subtractions
+      - Apportionment: three-factor formula with double-weighted sales —
+        (property + payroll + 2 x sales) / 4. Moving toward single-sales-factor
+        is a recurring legislative proposal but has not passed as of 2026.
+      - Annual return: Form F-1120, due on the 1st day of the 5th month
+        following the close of the taxable year (May 1 for calendar-year filers)
+      - Estimated tax required if annual liability > $2,500
+      - 2026 change: Florida conforms to the IRC as of Jan 1, 2026 (annual
+        piggyback-date update; confirms OBBBA bonus depreciation conformity
+        for certain additions — check SB/HB conformity bill passage annually)
+
+      Example: C-corp with $150,000 FL-apportioned net income
+      ($150,000 - $50,000) x 5.5% = $5,500 Florida CIT
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "No IP box regime. Florida does not offer patent-box or innovation-box preferences."
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No specific holding-company regime. Florida provides a 100% dividends-
+      received deduction for dividends from subsidiaries in which the recipient
+      owns at least 20% of voting stock (Fla. Stat. §220.13). Federal
+      participation rules apply via the IRC piggyback.
+
+  vat_gst:
+    standard_rate: 6.0
+    reduced_rates:
+      - category: "Groceries (unprepared food)"
+        rate: 0
+      - category: "Prescription drugs"
+        rate: 0
+      - category: "Commercial real estate rental"
+        rate: 0
+        notes: "Repealed effective Oct 1, 2025 — previously 2% state, phased down from 6% since 2018"
+      - category: "Electricity (residential)"
+        rate: 0
+      - category: "New mobile homes"
+        rate: 3.0
+      - category: "Amusement machine receipts"
+        rate: 4.0
+    registration_threshold: 100000  # USD gross retail sales to FL customers, prior calendar year
+    digital_services: >
+      SaaS is generally NOT subject to Florida sales tax — classified as a
+      non-taxable service, not tangible personal property. However, sales of
+      prewritten computer software delivered as tangible media, or as an
+      electronic download for permanent use, MAY be taxable; case-by-case
+      analysis under Florida DOR technical assistance advisements (TAAs).
+      Data processing and information services are generally non-taxable.
+      Digital products (music/video/ebook downloads) are NOT taxable in
+      Florida — one of the few states to take this position post-SSUTA.
+    notes: >
+      State sales tax: 6% on most tangible personal property and certain
+      services (admissions, transient rentals, commercial pest control,
+      detective/security, non-residential cleaning, communications — see
+      separate CST).
+
+      Discretionary Sales Surtax (DSS): counties may levy 0.5%–2.5% on top
+      of the 6% state rate. Combined rates range from 6% (no-surtax counties)
+      to 8.5% (max). The DSS applies only to the first $5,000 of a single
+      tangible-personal-property sale (per transaction cap); no cap on
+      services or admissions.
+
+      Economic nexus (post-Wayfair): Florida enacted economic nexus on
+      July 1, 2021 (SB 50). Threshold: $100,000 in taxable remote sales to
+      Florida customers during the PRIOR calendar year. NO transaction-count
+      threshold (FL is revenue-only). Marketplace facilitator legislation
+      also enacted July 1, 2021 — Amazon, eBay, Etsy, etc. collect on behalf
+      of third-party sellers. Registration obligation triggers Jan 1 of the
+      year AFTER threshold is crossed.
+
+      Key exemptions: groceries (unprepared), prescription drugs, medical
+      devices, agricultural supplies, manufacturing machinery, R&D equipment.
+      Back-to-school and disaster-prep sales-tax holidays recur annually.
+
+  # Florida-specific tax not in standard template
+  documentary_stamp_tax:
+    applies: true
+    deed_rate: 0.70  # % — $0.70 per $100 of consideration, most counties
+    miami_dade_single_family_rate: 0.60  # % — $0.60 per $100, single-family only
+    miami_dade_other_rate: 1.05  # % — $0.60 + $0.45 surtax = $1.05 per $100
+    promissory_note_rate: 0.35  # % — $0.35 per $100 on notes/mortgages, capped $2,450 on unsecured
+    notes: >
+      Florida imposes a documentary stamp tax on transfers of real property
+      and on written obligations to pay money. This is the largest transaction-
+      level tax most HNW movers encounter on a Florida home purchase.
+
+      Real-property deeds (Fla. Stat. §201.02):
+      - Most of Florida: $0.70 per $100 of consideration (0.70%)
+      - Miami-Dade County: $0.60 per $100 (0.60%) on single-family residences
+      - Miami-Dade County: $0.60 + $0.45 surtax = $1.05 per $100 (1.05%)
+        on non-single-family transfers (condos, commercial, raw land)
+
+      Notes, bonds, other written obligations (Fla. Stat. §201.08):
+      - $0.35 per $100 of face value; cap of $2,450 on unsecured notes
+      - Applies to mortgages recorded in Florida
+
+      Who pays: by custom, seller pays deed stamps (except in Miami-Dade,
+      where seller pays the $0.60 rate and buyer typically pays the $0.45
+      surtax). Mortgage doc stamps are paid by the borrower.
+
+      Non-sale transfers (gift deeds between natural persons) may be exempt
+      or subject only to a minimum tax. Transfers from an individual to a
+      wholly-owned entity may trigger full stamp tax at the fair-market-
+      value consideration — this is a common trap for wealth-planning moves.
+
+  # Florida-specific tax not in standard template
+  communications_services_tax:
+    applies: true
+    state_rate: 4.92
+    gross_receipts_rate: 2.52
+    local_rate_range: "0.1% – 7.44%"
+    notes: >
+      Communications Services Tax (CST) — Fla. Stat. Ch. 202 — applies to
+      voice/data/video/audio communications sold at retail to a Florida
+      service address. Replaces state sales tax on these services.
+
+      Components:
+      - State CST: 4.92%
+      - Gross-receipts tax (on CST base): 2.52%
+      - Local CST: 0.1%–7.44%, levied by municipalities/counties
+      - Effective combined rate: typically 12%–15% on bills
+
+      Covers: wireless/wireline phone, VoIP, cable TV, satellite TV, video
+      streaming, direct-broadcast satellite (DBS). Satellite TV is taxed at
+      a higher state-only rate (no local) to comply with the federal
+      Telecommunications Act. Internet access is exempt under the federal
+      Internet Tax Freedom Act.
+
+  # Florida-specific tax not in standard template
+  tourist_development_tax:
+    applies: true
+    rate_range: "1% – 6%"
+    typical_combined_burden: "10% – 13%"
+    notes: >
+      Local-option Tourist Development Tax (TDT) — Fla. Stat. §125.0104 —
+      levied by counties on short-term rentals (6 months or less). Funds
+      tourism promotion, convention centers, beach maintenance. Rates vary:
+      - Most counties: 4%–5%
+      - Orange (Orlando), Broward (Ft. Lauderdale), Palm Beach, Miami-Dade:
+        6% (the statutory maximum for most counties)
+
+      Combined with 6% state sales tax + county DSS, the all-in transient
+      rental tax burden is typically 10%–13%. Collection and remittance is
+      now handled by marketplace platforms (Airbnb, VRBO) under 2021
+      marketplace-facilitator law for the state portion; county TDT
+      collection varies — some counties require host to remit separately.
+      HNWs with FL vacation rentals should confirm county-by-county.
+
+  payroll_taxes:
+    employer_rate: null  # no state income tax withholding
+    notes: >
+      No state income tax withholding. Employers must pay:
+
+      (1) State Reemployment Tax (Florida's name for UI/SUTA):
+      - Taxable wage base: $7,000 per employee per year (low)
+      - New employer rate: 2.70%
+      - Experienced employer rate range: 0.10%–5.40%
+      - Minimum annual per-employee liability: $7 (0.10% x $7,000)
+      - Maximum: $378 (5.40% x $7,000)
+
+      (2) Workers' compensation: MANDATORY for most employers (not optional
+      like Texas). Thresholds: construction — coverage required from 1st
+      employee; non-construction — required at 4+ employees. Rates vary by
+      industry class code.
+
+      Federal payroll taxes (FICA, FUTA) apply separately — see usa_federal.
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: "see usa_federal"
+    notes: "No state-level withholding on dividends, interest, or royalties. Federal rules apply — see usa_federal."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No state digital services tax. SaaS and digital downloads generally non-taxable under FL sales tax (one of the more favorable states for digital goods)."
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: false
+    safe_harbors: []
+    notes: >
+      Florida adopts federal transfer-pricing principles by conforming to IRC
+      §482 via the CIT piggyback. No separate state-level TP documentation
+      regime. Florida DOR has authority to adjust inter-company transactions
+      to reflect arm's-length results. Federal TP documentation (§6662(e))
+      and country-by-country reporting apply via federal conformity.
+
+  # Florida-specific R&D credit
+  rd_tax_credit:
+    applies: true
+    rate: 10.0  # % of qualifying research expenses over base
+    cap: "Capped program — $9M annual statewide cap; first-come applications"
+    notes: >
+      Florida R&D Tax Credit — Fla. Stat. §220.196 — 10% of qualifying
+      Florida research expenses over the base amount, capped at 50% of the
+      corporation's Florida CIT liability after all other credits. Only
+      targeted industries qualify (life sciences, IT, aviation/aerospace,
+      homeland security/defense, marine sciences, clean energy, financial
+      services). Annual program cap ~$9M; first-come applications open each
+      March; historically oversubscribed, so awards often prorated. Unused
+      credit carries forward 5 years.
+
+# ---------------------------------------------------------------------------
+# PROPERTY TAX
+# ---------------------------------------------------------------------------
+property_tax:
+  applies: true
+  assessment_basis: "Just value (fair market value) as of Jan 1 of tax year"
+  state_average_effective_rate: 0.82  # % of market value; near national median
+  rate_range: "0.6%–1.3% effective, depending on county/municipality/school district"
+  homestead_exemptions:
+    - type: "General homestead"
+      amount: 50000
+      notes: "First $25,000 exempts from all ad valorem; additional $25,000 (applied to assessed value between $50K and $75K) exempts from non-school millage. Fla. Const. Art. VII, Sec. 6."
+    - type: "Save Our Homes (SOH) cap"
+      amount: null
+      notes: "Annual assessment-value increase on homestead capped at 3% or CPI, whichever is lower. Creates significant long-term savings for long-term homeowners; 'portability' allows transfer of up to $500,000 of SOH differential to a new Florida homestead within 3 tax years. Fla. Const. Art. VII, Sec. 4(d)."
+    - type: "Senior (age 65+) additional homestead"
+      amount: 50000
+      notes: "Local-option additional exemption up to $50,000 for low-income seniors; adopted by county/city individually."
+    - type: "Widow/widower, blind, disabled"
+      amount: 5000
+      notes: "Additional $5,000 exemption each category."
+    - type: "Veteran with combat-related disability"
+      amount: null
+      notes: "Percentage discount on homestead ad valorem equal to disability rating; 100% disabled veterans may be fully exempt."
+  asset_protection:
+    unlimited_homestead_creditor_exemption: true
+    notes: >
+      UNLIMITED dollar-value creditor exemption on homestead (Fla. Const.
+      Art. X, Sec. 4) — no cap on home value. Size limits instead: 0.5 acre
+      within municipality, 160 acres outside municipality. A $50M Florida
+      home and a $300K Florida home receive identical constitutional
+      protection from judgment creditors. Exceptions: federal tax liens,
+      mortgages, mechanics' liens, property taxes, homeowner-association
+      assessments. Bankruptcy domicile requirement: must have owned the
+      homestead for 1,215 days (approx. 3.3 years) for unlimited state
+      exemption in bankruptcy (11 USC §522(p) cap of $214,000 adjusts for
+      inflation otherwise). This is the single biggest asset-protection
+      draw for Florida relocators.
+  notes: >
+    Property tax is levied by counties, municipalities, school districts, and
+    special taxing districts; no state property tax. Millage rates vary widely
+    — Miami-Dade ~2.0% combined, Collier (Naples) ~0.7%, St. Johns (Ponte
+    Vedra) ~0.85%. Save Our Homes is the key long-term advantage: assessment
+    cap at 3%/CPI means a homeowner who has held a primary residence for 15+
+    years may have an assessed value far below market, creating massive
+    effective-rate divergence from "new money" arrivals. Tangible Personal
+    Property tax (business assets) also applies, with $25,000 per-return
+    exemption.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent — no state income tax on trust income"
+    notes: >
+      Florida recognizes trusts under the Florida Trust Code (Fla. Stat.
+      Ch. 736). No state income tax on trust income regardless of structure
+      (grantor, non-grantor, simple, complex). Florida allows dynasty trusts
+      for up to 360 years (Rule Against Perpetuities, Fla. Stat. §689.225).
+
+      Asset-protection trusts: Florida does NOT have a Domestic Asset
+      Protection Trust (DAPT) statute — self-settled spendthrift trusts are
+      generally NOT creditor-protected in Florida. HNWs seeking DAPT
+      protection typically use Wyoming, South Dakota, Nevada, or Delaware
+      trusts (with Florida or foreign trustees/situs carefully considered
+      for conflicts analysis). Third-party spendthrift trusts ARE strongly
+      protected.
+
+      Tenancy-by-the-entireties (TBE): available for all asset classes
+      owned by married couples (real property, personal property, securities,
+      bank accounts, LLC membership). TBE property is not reachable by
+      creditors of only one spouse. Major planning tool unique to a handful
+      of states.
+
+      Qualified personal residence trusts (QPRT), grantor-retained annuity
+      trusts (GRAT), charitable remainder trusts (CRT): all available and
+      untouched by state income tax.
+
+  foundations:
+    recognized: true
+    taxation: "exempt if qualifying 501(c)(3)"
+    notes: >
+      Florida recognizes nonprofit corporations (Fla. Stat. Ch. 617). No
+      state income tax. Federal §501(c)(3) rules govern charitable tax-
+      exempt status. Private-foundation excise taxes federal only.
+
+  llc_equivalents:
+    name: "LLC (Florida Revised Limited Liability Company Act, Ch. 605)"
+    pass_through_available: true
+    notes: >
+      Florida LLC formed via Articles of Organization filed with the Division
+      of Corporations (Sunbiz). Key features:
+      - Formation fee: $125 ($100 filing + $25 registered agent designation)
+      - Annual report fee: $138.75; due May 1 (late fee $400 after May 1)
+      - No franchise or capital-stock tax
+      - Pass-through by default (disregarded for single-member; partnership
+        for multi-member); can elect corporate tax treatment
+      - Members/managers disclosed in annual report (less privacy than Wyoming)
+
+      Charging-order protection (the critical asset-protection point):
+      - MULTI-MEMBER LLCs: charging order is the SOLE creditor remedy
+        (Fla. Stat. §605.0503). Strong protection — 2011 "Olmstead patch."
+      - SINGLE-MEMBER LLCs: creditor may foreclose on the member's interest
+        if a charging order does not satisfy the judgment in a reasonable
+        time — per Olmstead v. FTC (Fla. 2010) and the post-Olmstead statute.
+        Single-member Florida LLCs DO NOT provide charging-order protection.
+        This is a material trap for HNW structuring — Wyoming or Delaware
+        single-member LLCs are commonly used instead.
+
+      Series LLC: NOT recognized in Florida (as of 2026). Use Delaware or
+      Nevada series LLCs if series segregation is needed.
+
+      Professional LLCs (PLLCs) available for licensed professionals.
+      Foreign (non-FL) LLCs doing business in FL must register as foreign
+      LLCs and file the same annual report.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: "see usa_federal"
+  crs_participating: "see usa_federal"
+  fatca_iga: "see usa_federal"
+  cfc_rules:
+    applies: "see usa_federal"
+    threshold: "see usa_federal"
+    notes: "CFC/GILTI/Subpart F operate at federal level. Florida conforms to federal taxable income starting point, so GILTI is included (with a 100% deduction per Fla. Stat. §220.13) and Subpart F is subject to the FL dividends-received deduction where applicable."
+  permanent_establishment:
+    definition: "see usa_federal"
+    digital_pe: false
+    notes: >
+      PE concept operates at federal/treaty level. For Florida CIT nexus:
+      economic-nexus thresholds apply for sales tax ($100K) and for CIT
+      ("doing business" — property/payroll/sales in FL). No digital-PE rule
+      at state level.
+  substance_requirements: >
+    No formal state-level substance requirements. Florida LLCs/corps require
+    a registered agent with a Florida address. No in-state employees, office,
+    or directors required. Federal substance rules for treaty benefits —
+    see usa_federal.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "No specific state classification; follows federal treatment (property under Notice 2014-21). Florida does not require a money transmitter license for pure peer-to-peer crypto transactions (Espinoza v. State, Fla. 3d DCA 2019)."
+  mining_taxation: "No state income tax on mining revenue. Federal rules apply — see usa_federal."
+  staking_taxation: "No state income tax on staking rewards. Federal rules apply — see usa_federal."
+  defi_taxation: "No state income tax on DeFi activity. Federal treatment applies — see usa_federal."
+  nft_taxation: "No state income tax on NFT gains. Florida sales tax generally does NOT apply to digital-only NFT transactions (FL does not tax digital products). Physical NFT delivery (art, collectibles with a physical redemption) could trigger 6% sales tax."
+  reporting_requirements: "No state-level crypto reporting. Federal Form 8949 and §6045 broker reporting apply — see usa_federal."
+  travel_rule_implemented: "see usa_federal"
+  notes: >
+    Florida is generally crypto-friendly with a light-touch regulatory posture:
+
+    - No state income tax on crypto gains — effectively means federal is the
+      only tax layer for FL residents on capital gains, staking, mining,
+      airdrops, DeFi yield, NFT sales.
+
+    - Money-transmitter exemption: in Espinoza (2019), the Florida 3rd DCA
+      held that selling Bitcoin peer-to-peer is NOT money transmission,
+      setting a favorable precedent. Florida's Office of Financial Regulation
+      (OFR) has since clarified that certain crypto-custody and exchange
+      activity DOES require MT licensing.
+
+    - Sales tax on crypto-funded purchases: CRITICAL POINT. When a buyer pays
+      for a taxable good or service in crypto, Florida sales tax applies to
+      the USD-equivalent fair market value of the crypto at the moment of
+      the sale. The sales tax treatment follows the underlying purchase —
+      the crypto is not itself the taxable item. Merchants accepting crypto
+      must collect/remit sales tax in USD regardless of how payment is made.
+
+    - DeSantis-era legislation (HB 273, 2022): allowed Florida-chartered
+      financial institutions to provide qualified custody for digital assets
+      under specific conditions, anticipating eventual federal clarity.
+
+    - No state CBDC: Florida explicitly prohibits the use of a federal CBDC
+      as money within Florida UCC Article 9 (Fla. Stat. §679.1021, 2023 amd.).
+      A political-signaling move, but creates a unique state-law posture.
+
+    - Property tax: crypto holdings are intangible and not subject to FL
+      property tax (intangibles tax repealed 2007).
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Constitutional prohibition on state income tax (Art. VII, Sec. 5)"
+    impact: positive
+    relevance: >
+      The #1 driver of HNW in-migration. Repeal would require a
+      constitutional amendment (60% voter approval) — effectively permanent.
+      Combined with no CGT, no estate tax, no wealth tax, this is the
+      cleanest zero-income-tax story in the US for individual relocators.
+
+  - description: "Unlimited homestead creditor exemption (Art. X, Sec. 4)"
+    impact: positive
+    relevance: >
+      Florida is the #1 US state for post-judgment asset protection via
+      homestead. No dollar cap — a $20M Florida home is fully shielded from
+      (most) creditors. Pair with tenancy-by-entireties on non-homestead
+      assets for near-total couple-level asset protection. 1,215-day
+      bankruptcy-domicile lookback for unlimited federal bankruptcy use.
+
+  - description: "Single-member LLCs lack charging-order protection"
+    impact: negative
+    relevance: >
+      Post-Olmstead (Fla. 2010), a creditor of a single-member FL LLC can
+      foreclose on the LLC interest and take control of its assets. HNWs
+      structuring for asset protection should use multi-member FL LLCs,
+      or form LLCs in Wyoming/Delaware/Nevada/South Dakota for single-
+      member structures. This is a frequently-missed trap.
+
+  - description: "Save Our Homes 3%/CPI assessment cap with portability"
+    impact: positive
+    relevance: >
+      Long-term residents build huge unrealized tax savings as assessed
+      value diverges from market value. Portability (up to $500K of SOH
+      differential, 3-year window) allows downsizing or moving within FL
+      without losing the accumulated benefit. Does NOT transfer to
+      out-of-state moves.
+
+  - description: "Commercial rent sales tax REPEALED effective Oct 1, 2025"
+    impact: positive
+    relevance: >
+      Florida was the only US state taxing commercial real estate leases
+      (down from 6% in 2018 to 2% in 2024); full repeal Oct 1, 2025 removes
+      a major friction for business relocations. Effective immediately,
+      office/retail/industrial leases carry zero FL sales tax.
+
+  - description: "Documentary stamp tax on real-estate transfers (0.7% / 1.05% Miami-Dade non-SFR)"
+    impact: negative
+    relevance: >
+      On a $5M Florida home purchase: $35,000 deed stamps (non-Miami-Dade)
+      or up to $52,500 (Miami-Dade non-single-family). Significant
+      transaction friction; often overlooked in relocation cost modeling.
+      Transfers from individual to wholly-owned entity can inadvertently
+      trigger full stamp tax at FMV — plan entity-holding structures
+      BEFORE property acquisition.
+
+  - description: "Corporate income tax applies ONLY to C-corps (and federal C-corp elections)"
+    impact: positive
+    relevance: >
+      S-corps, LLCs taxed as partnerships, and disregarded entities owe NO
+      Florida income tax. $50K exemption plus 5.5% rate makes FL middling
+      for C-corps (vs. zero-CIT Wyoming/Nevada/Texas), but excellent for
+      pass-through operating companies.
+
+  - description: "No DAPT statute — self-settled spendthrift trusts not protected"
+    impact: negative
+    relevance: >
+      HNWs seeking self-settled asset-protection trusts must use Wyoming
+      (WQST/DAPT), South Dakota, Nevada, Delaware, or offshore (Cook
+      Islands, Nevis) situs. Third-party spendthrift trusts ARE strongly
+      protected in Florida.
+
+  - description: "Tenancy by the entireties for ALL asset classes (married couples)"
+    impact: positive
+    relevance: >
+      Florida is among the most generous TBE states — applies to real
+      estate, personal property, bank accounts, securities accounts, and
+      LLC membership interests held by spouses. Creditors of only one
+      spouse cannot reach TBE property. Combined with unlimited homestead
+      and retirement-account protections, creates a robust asset-protection
+      stack without needing offshore structures.
+
+  - description: "SaaS and digital goods generally exempt from sales tax"
+    impact: positive
+    relevance: >
+      Unlike Texas (SaaS taxable at 80% of charge), Florida does not tax
+      SaaS, digital downloads, streaming, or data-processing services.
+      Platform-as-a-service business models face minimal sales-tax friction.
+      Communications services ARE separately taxed via CST (different regime).
+
+  - description: "Central Florida Tourism Oversight District (ex-Reedy Creek) — 2023 reform"
+    impact: neutral
+    relevance: >
+      The former Reedy Creek Improvement District (Disney's self-governing
+      special district since 1967) was reconstituted in Feb 2023 as CFTOD,
+      with board members appointed by the Governor. Not a direct tax
+      impact for non-Disney parties, but a signal of Florida's willingness
+      to use special-district governance as political leverage —
+      worth noting for businesses relying on special-district status.
+
+  - description: "No state CBDC recognition (Fla. Stat. §679.1021, 2023)"
+    impact: neutral
+    relevance: >
+      Florida amended its UCC Article 9 to exclude federally-issued CBDCs
+      from the definition of "money." Largely symbolic, but positions
+      Florida against hypothetical future federal digital-dollar adoption.
+      Does not affect stablecoins (which are property/securities, not CBDC).
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "usa_federal"
+    type: "tax-credit"
+    details: >
+      All federal taxes apply in full — income tax, capital gains, estate tax
+      ($14M+ individual exemption under OBBBA 2026), gift tax, FICA, FATCA,
+      CFC/GILTI, etc. Florida's zero state-income-tax means federal is the
+      only income-tax layer. SALT cap ($40,000 under OBBBA) is effectively
+      moot for Florida residents with no state income tax to deduct (property
+      and sales taxes alone rarely exceed the cap).
+
+  - with: "usa_federal"
+    type: "info-exchange"
+    details: >
+      Florida conforms to the IRC via annual piggyback-date legislation
+      (typically updated each spring to adopt the IRC as of Jan 1 of the
+      current year). FinCEN BOI/CTA reporting applies federally; Florida
+      does not duplicate at state level. Florida DOR exchanges information
+      with IRS under standard federal-state agreements.
+
+  - with: "usa_new_york"
+    type: "residency-conflict"
+    details: >
+      THE pivotal cross-state relationship. NY applies an aggressive
+      statutory-residency test: (1) maintains a "permanent place of abode"
+      in NY for > 10.5 months, AND (2) physically present in NY for 184+
+      days in the tax year -> full NY income tax on worldwide income,
+      regardless of domicile. "Permanent place of abode" includes a long-
+      term lease, a parent's home where you have access, or any residence
+      maintained for your use.
+
+      NY's Department of Taxation is the most aggressive US tax authority
+      on residency audits; burden is on the taxpayer to prove by "clear and
+      convincing evidence" that they did not exceed 183 days or did not
+      maintain a PPA. Best practice for ex-NY to FL movers:
+      - Sell or fully-rent NY property to unrelated third parties
+      - Move personal effects, vehicles, pets to FL
+      - File FL Declaration of Domicile (Fla. Stat. §222.17)
+      - Register to vote in FL; get FL driver's license; register cars
+      - Change all mail forwarding, bank statements, physician of record
+      - Document day-count with apps (Monaeo, TaxBird) — cell tower, credit
+        card, EZ-Pass data are all used in NY audits
+      - Avoid NY days in the first year post-move
+      "Any part of a day in NY counts as a full day" for the 184-day test
+      (with narrow airport-transit and medical-treatment exceptions).
+
+  - with: "usa_california"
+    type: "source-tax-continuing"
+    details: >
+      California has no formal exit tax but applies source-based rules that
+      can follow a former resident:
+      - Deferred compensation earned while a CA resident remains CA-source
+        income even after departure (FTB Pub 1005)
+      - Stock-option gains: ISO/NSO/RSU attributable to CA workdays between
+        grant and vest are CA-source regardless of where sold
+      - QSBS (§1202): no CA conformity; CA taxes the full gain even if
+        federal §1202 excludes 100%
+      - Trust/partnership interests created while CA resident may retain
+        CA tax exposure
+      Moving to Florida BEFORE a vesting or sale event, and carefully
+      documenting workdays, is essential to minimize CA carry-over.
+
+  - with: "usa_wyoming"
+    type: "comparison"
+    details: >
+      Wyoming: zero personal AND corporate income tax, $60/yr LLC fee, single-
+      member LLC charging-order protection, DAPT via WQST, dynasty trusts to
+      1,000 years, strong privacy (no manager/member disclosure), DAO LLC,
+      SPDI bank charter. Better for entity formation and trust situs.
+      Florida: zero personal income tax but 5.5% corporate income tax
+      (C-corps only), unlimited homestead exemption, TBE for all assets,
+      but no DAPT, no single-member LLC protection, no series LLC.
+      Typical HNW structure: reside in FL (personal), form operating
+      entities in WY/DE, hold DAPT in WY/SD for self-settled protection.
+
+  - with: "usa_texas"
+    type: "comparison"
+    details: >
+      Both have zero individual income tax. Texas: no CIT but franchise
+      (margin) tax on entities >$2.65M revenue; SaaS taxable at 80%;
+      property taxes ~1.63% (high); homestead capped at $140K
+      ($200K for seniors) vs. Florida's unlimited. Florida: 5.5% C-corp
+      tax; SaaS exempt; property tax ~0.82% (moderate); homestead
+      unlimited. Climate, culture, and industry mix differ significantly —
+      Texas for energy/tech/manufacturing; Florida for finance, retirees,
+      international wealth flows.
+
+  - with: "usa_delaware"
+    type: "entity-formation"
+    details: >
+      Common pairing: domicile in Florida (for personal income tax zero),
+      incorporate operating or holding entities in Delaware (for corporate
+      law certainty, Court of Chancery, series LLCs). Delaware has 8.7%
+      CIT but it applies only to Delaware-source income — holding entities
+      with no DE operations pay zero DE CIT, just the $300/yr franchise tax
+      or $450/yr LLC tax. Florida's lack of series-LLC recognition is a
+      common reason to use Delaware for multi-entity structures.
+
+  - with: "usa_puerto_rico"
+    type: "alternative"
+    details: >
+      For crypto founders and capital-gains-heavy individuals, Puerto Rico's
+      Act 60 (former Act 20/22) offers 0% capital gains on PR-sourced
+      gains accrued after bona-fide residency, plus 4% CIT on export
+      services. Requires PR residency (183-day rule, closer connection),
+      primary-home purchase, $10K annual charitable donation. Florida is
+      the "soft" alternative: zero state tax without the PR compliance
+      burden, but you keep full federal tax exposure (PR is federally
+      non-taxed for PR-source income to bona-fide PR residents).
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "Florida Department of Revenue — Tax and Interest Rates: https://floridarevenue.com/taxes/taxesfees/Pages/tax_interest_rates.aspx"
+    - "Florida Department of Revenue — Corporate Income Tax: https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx"
+    - "Florida Department of Revenue — Documentary Stamp Tax: https://floridarevenue.com/taxes/taxesfees/Pages/doc_stamp.aspx"
+    - "Florida Department of Revenue — Communications Services Tax: https://floridarevenue.com/taxes/taxesfees/Pages/communications.aspx"
+    - "Florida Department of Revenue — Sales and Use Tax: https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx"
+    - "Florida Department of Revenue — Reemployment Tax: https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx"
+    - "Florida Department of Revenue — TIP 25A01-04 (Commercial Rent Repeal): https://floridarevenue.com/taxes/tips/Documents/TIP_25A01-04.pdf"
+    - "Florida Department of Revenue — Local Option TDT Rates (DR-15TDT): https://floridarevenue.com/Forms_library/current/dr15tdt.pdf"
+    - "Florida Constitution — Art. VII (Finance and Taxation): https://www.flsenate.gov/Laws/Constitution"
+    - "Florida Constitution — Art. X, Sec. 4 (Homestead Exemption)"
+    - "Florida Statutes Ch. 220 (Corporate Income Tax)"
+    - "Florida Statutes Ch. 201 (Documentary Stamp Tax)"
+    - "Florida Statutes Ch. 202 (Communications Services Tax)"
+    - "Florida Statutes Ch. 605 (Revised LLC Act)"
+    - "Florida Statutes Ch. 736 (Florida Trust Code)"
+    - "Florida Statutes §222.17 (Declaration of Domicile)"
+    - "Olmstead v. FTC, 44 So.3d 76 (Fla. 2010)"
+    - "Tax Foundation — Florida State Tax Profile: https://taxfoundation.org/location/florida"
+    - "Tax Foundation — 2026 State Tax Changes: https://taxfoundation.org/research/all/state/2026-state-tax-changes/"
+    - "NY Department of Taxation — Nonresident Audit Guidelines (statutory residency, 184-day rule)"
+    - "California FTB Pub 1005 — Pension and Annuity Guidelines (source rules for former residents)"
+    - "Florida Bar Journal — Moving from NY to FL: Perfecting Domicile"
+    - "Florida Bar Journal — Florida's Unlimited Homestead Exemption (limits discussion)"
+    - "Central Florida Tourism Oversight District (ex-Reedy Creek) — HB 9B (2023)"
+    - "Espinoza v. State, 264 So.3d 1055 (Fla. 3d DCA 2019) — money transmitter/crypto"
+  last_updated: "2026-04-19"
+  sources:
+    - "Florida Department of Revenue (all divisions)"
+    - "Florida Division of Corporations — Sunbiz: https://dos.fl.gov/sunbiz/"
+    - "Florida Office of Financial Regulation (crypto MT guidance)"
+    - "Avalara — Florida Sales Tax Guide 2026"
+    - "Alper Law — Florida Asset Protection Guides"
+    - "Moffa, Sutton & Donnini — Florida Sales and Use Tax Compliance"
+    - "Florida Bar — Real Property, Probate and Trust Law Section publications"
+    - "Kiplinger, SmartAsset — Florida tax overviews"
+    - "Bloomberg Tax — Florida State Tax Navigator"
+  confidence: "medium"
+  research_status: "complete"
+  corrections: ""
+  next_review_due: "2027-01-31"

@@ -1,0 +1,963 @@
+# =============================================================================
+# Tax Reference — New York (State Level, incl. NYC + Yonkers layers)
+# =============================================================================
+# Federal taxes (income, estate, gift, FATCA, CFC, etc.) are separate.
+# See tax_usa_federal.yaml for federal-level obligations.
+#
+# New York is the second-most aggressive US state on residency enforcement
+# after California. Combined NYS + NYC top marginal personal rate reaches
+# ~14.78% on income above $25M — the highest sub-federal personal income
+# tax rate in the United States. NYC residents face three simultaneous
+# income-tax layers (federal, state, city). NY DTF is notorious for
+# "domicile audits" that can run years and demand teddy-bear-level
+# evidence of physical presence (EZ-Pass records, cellphone tower pings,
+# credit card swipes, dentist appointments).
+#
+# THE classic "183-day trap" originates here: statutory residency under
+# Tax Law §605(b)(1)(B) can snare a non-domiciliary who merely maintains
+# a "permanent place of abode" in NY AND spends more than 183 days of the
+# year in the state — with partial-day presence often counted as full.
+# =============================================================================
+
+jurisdiction:
+  name: "United States — New York"
+  iso: "US-NY"
+  type: state
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Two independent tests, either triggers NY resident taxation on worldwide income:
+    (1) DOMICILE — NY is your permanent home. Extremely sticky; "leave and stay gone"
+    is the DTF auditor's mantra. Five primary factors (home, active business, time,
+    near-and-dear, family), plus secondary factors. Burden of proof is on the
+    taxpayer to show domicile has CHANGED (clear and convincing evidence).
+    (2) STATUTORY RESIDENCY — you are NOT domiciled in NY BUT (a) maintain a
+    "permanent place of abode" in NY for substantially all of the tax year AND
+    (b) spend more than 183 days of the tax year in NY. Any part of a day
+    generally counts as a full day under 20 NYCRR §105.20(c), with narrow
+    exceptions for pure transit and medical stays.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide (for residents); NY-source only (for nonresidents)"
+  notes: >
+    NY is a dual-test residency state. Domicile alone makes you a resident even if
+    you spend zero days in NY; statutory residency can make you a resident even if
+    NY is not your home. NYC piggybacks: anyone who is a NY State resident AND a
+    NYC resident owes NYC personal income tax on top of state tax. Yonkers
+    residents pay an additional surcharge equal to 16.75% of their state tax
+    liability. NYC has NO separate 183-day statutory residency test of its own —
+    it uses the state's definitions via Admin. Code §11-1705.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 10.9          # state only; NYC adds up to 3.876% on top
+    brackets:
+      # 2026 figures (single filer). Joint filers roughly 2x thresholds
+      # on lower brackets, merging into the same top brackets >$1M.
+      - { from: 0,        to: 8500,     rate: 4.0  }
+      - { from: 8500,     to: 11700,    rate: 4.5  }
+      - { from: 11700,    to: 13900,    rate: 5.25 }
+      - { from: 13900,    to: 80650,    rate: 5.5  }
+      - { from: 80650,    to: 215400,   rate: 6.0  }
+      - { from: 215400,   to: 1077550,  rate: 6.85 }
+      - { from: 1077550,  to: 5000000,  rate: 9.65 }
+      - { from: 5000000,  to: 25000000, rate: 10.3 }
+      - { from: 25000000, to: null,     rate: 10.9 }
+    exempt_threshold: null  # no zero bracket; filing threshold ~$4,000 (standard deduction)
+    special_regimes: []
+    notes: >
+      Nine brackets, 4.0% to 10.9%. The "millionaire's tax" (top three brackets at
+      9.65% / 10.3% / 10.9%) was enacted in 2021 and originally scheduled to sunset
+      after 2027; FY2026 Executive Budget (A.3009/S.3009) extended it through
+      tax year 2032. NYC residents stack an additional 3.078% to 3.876% on top
+      (see below). Yonkers residents add a 16.75% surcharge on their NYS tax.
+
+      COMBINED TOP MARGINAL RATES (NY resident, 2026):
+      - NYS only (upstate, non-NYC, non-Yonkers): 10.9%
+      - NYS + Yonkers surcharge: ~12.73% (10.9 × 1.1675)
+      - NYS + NYC: ~14.776% (10.9 + 3.876)
+      - NYS + NYC + Yonkers: not applicable (can't reside in both)
+      Plus federal 37% + NIIT 3.8% → all-in top effective rate ≈ 52-53% at $25M+.
+
+      NYC ADDITIONAL INCOME TAX (Admin. Code §11-1701):
+        - Bracket 1: 3.078% up to ~$12,000 (single)
+        - Bracket 2: 3.762% up to ~$25,000
+        - Bracket 3: 3.819% up to ~$50,000
+        - Bracket 4: 3.876% above ~$50,000
+      NYC tax applies to NYC residents only. Part-year residents prorate.
+      There is no NYC nonresident earnings tax (repealed 1999).
+
+      YONKERS SURCHARGE:
+        - Residents: 16.75% of NYS tax liability (rate set annually; 16.75% is the
+          long-standing figure reaffirmed for 2025-2026)
+        - Nonresidents earning wages in Yonkers: 0.5% of wages/self-employment
+          income sourced to Yonkers
+
+      FILING: Form IT-201 (resident), IT-203 (nonresident/part-year). Same
+      deadline as federal (April 15). Electronic filing mandatory above thresholds.
+
+  capital_gains_tax:
+    short_term_rate: "as ordinary income (up to 10.9% state + 3.876% NYC = ~14.78%)"
+    long_term_rate: "as ordinary income — NO preferential long-term capital gains rate"
+    holding_period_months: null  # no state-level distinction
+    crypto_treatment: "property — follows federal treatment; gains taxed at ordinary income rates"
+    real_estate: >
+      No separate CGT regime, but see real_estate_transfer_taxes section below:
+      NY State 0.4% RETT, NYC 1-2.625% RPTT, plus "mansion tax" 1-3.9% on
+      residential >$1M. Non-resident sellers of NY real estate face mandatory
+      estimated tax withholding at top rate under Tax Law §663 (Form IT-2663).
+    exemptions: []
+    loss_offset: >
+      Capital losses flow through from federal return (net capital losses capped
+      at $3,000 against ordinary income per year; excess carries forward
+      indefinitely, tracking federal treatment).
+    notes: >
+      NY does NOT provide a preferential rate for long-term capital gains — all
+      gains are taxed as ordinary income at the graduated brackets above. A
+      NYC resident selling a long-held asset faces a combined state+city rate
+      of up to ~14.78%, vs. the federal 20% + 3.8% NIIT = 23.8%. Total all-in
+      top rate on LTCG for a NYC resident ≈ 38.58% (federal 23.8% + NY 14.78%,
+      ignoring SALT deduction interplay).
+
+      Non-resident nonresidents are generally NOT taxed on capital gains from
+      intangible property (stocks, crypto) UNLESS connected to a NY trade or
+      business. But carried interest earned by NY-based fund managers is
+      NY-source. Real estate gains are always NY-source if the property is in NY.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No NY State wealth tax. A "pied-à-terre tax" (annual levy on non-primary
+      residences >$5M in NYC) has been repeatedly proposed in the Legislature
+      (2019, 2021, 2024) and consistently failed. A "mark-to-market" unrealized
+      capital gains tax on billionaires (S.2782, "Billionaire-Mark-to-Market")
+      has also been introduced but not passed.
+
+  inheritance_tax:
+    applies: false
+    top_rate: 0
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      New York has NO inheritance tax (tax on beneficiaries). But it DOES have a
+      separate state-level ESTATE TAX that is famously punitive due to its
+      "cliff" — see next entry.
+
+  estate_tax:
+    applies: true
+    top_rate: 16.0
+    exempt_threshold: 7160000   # 2025 "basic exclusion amount"; 2026 figure indexed annually by Comptroller
+    exempt_threshold_2026: "TBD — Dept. of Taxation publishes by Dec 15 prior year; expected ~$7.3-7.5M"
+    spouse_exempt: true         # unlimited marital deduction (mirrors federal)
+    portability_available: false  # NY does NOT recognize portability of unused exclusion between spouses
+    notes: >
+      THIS IS THE INFAMOUS NY ESTATE TAX CLIFF. The basic exclusion amount is
+      $7,160,000 for deaths in 2025 (indexed annually; 2026 figure TBD but
+      expected ~$7.3-7.5M per typical CPI adjustment). Rates graduate from
+      3.06% to 16% on taxable estates.
+
+      THE CLIFF: If the taxable estate exceeds 105% of the basic exclusion
+      amount, the exclusion is COMPLETELY LOST. There is no phase-out — you
+      either get the full exclusion or none of it. An estate $1 over 105% of
+      the exemption pays NY estate tax on the ENTIRE estate from dollar one,
+      not just the amount above the exemption. This creates catastrophic
+      marginal rates at the cliff edge (can exceed 100% of the incremental dollar).
+
+      WORKED EXAMPLE (using $7.16M exclusion):
+      - Estate of $7.518M (105% of $7.16M): full exclusion preserved, $0 NY tax
+      - Estate of $7.519M (105.01%): exclusion vanishes, NY tax ≈ $740,000
+      - One additional dollar of estate value → $740,000 of additional tax
+      Charitable bequests of "just enough to clear the cliff" ("Santa Clause"
+      or "cliff-buster" clauses) are a standard NY estate planning technique.
+
+      NY has NO portability of unused exclusion between spouses (unlike
+      federal). A widowed NY decedent who failed to use a credit shelter
+      trust loses the first spouse's exclusion permanently.
+
+      Three-year gift add-back: gifts made within 3 years of death are
+      pulled back into the NY taxable estate (Tax Law §954(a)(3)), unless
+      made before Jan 1, 2019 or after Jan 1, 2026 (sunset provision). This
+      limits deathbed gifting strategies.
+
+      No NY GST (generation-skipping transfer) tax separately — federal GST
+      rules apply.
+
+  gift_tax:
+    applies: false
+    top_rate: 0
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      NY has NO gift tax (Connecticut is the only US state with one). HOWEVER,
+      see the 3-year gift add-back under estate_tax above — gifts made within
+      3 years of death are pulled back into the NY taxable estate, which is a
+      de facto gift-on-death tax. Lifetime gifts outside the 3-year window
+      escape NY estate tax entirely. Federal gift tax applies — see usa_federal.
+
+  social_security:
+    employee_rate: null  # see usa_federal (FICA)
+    self_employed_rate: null
+    cap: null
+    notes: >
+      FICA (Social Security + Medicare) is federal — see usa_federal. NY does
+      NOT tax Social Security benefits at the state level (fully exempt
+      regardless of income). Pension income from NY State, NY local govt, and
+      federal government service is also fully exempt. Private-sector pension
+      income up to $20,000 is exempt for NY residents age 59½+.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      NY does NOT have a formal departure/exit tax like CA's proposals or
+      Germany's Wegzugsteuer. HOWEVER, changing domicile OUT of NY is
+      notoriously difficult in practice because the burden of proof is on
+      the taxpayer. NY DTF routinely audits "last-year" NY returns of
+      departing high earners and can challenge the domicile change years
+      later, retroactively reclaiming tax. See oddities: "NY domicile audit".
+
+      Non-residents remain liable for NY tax on NY-source income
+      indefinitely (wages earned in NY while non-resident; gain on NY real
+      estate; carried interest sourced to NY-based fund activity; retirement
+      distributions attributable to NY-source deferred compensation under
+      the "NY source retirement trap" — Form IT-225).
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 7.25       # on business-income base above $5M
+    effective_rate_range: "6.5% - 7.25% state; NYC adds 8.85% GCT/BCT for NYC-active corps"
+    small_business_rate: 6.5  # general C-corp rate for business income ≤ $5M
+    brackets:
+      - { base: "business income ≤ $5M",  rate: 6.5  }
+      - { base: "business income > $5M",  rate: 7.25 }
+      - { base: "qualified NY manufacturers (all levels)", rate: 0.0 }
+      - { base: "qualified emerging-technology / small business (rate varies)", rate: "6.5% typical" }
+    notes: >
+      Article 9-A — general business corporation franchise tax. Post-2015 reform
+      eliminated the capital base tax phase-out; MCTMT and bank tax also reformed.
+      C-corps compute tax under multiple bases and pay the HIGHEST of:
+
+      (1) Business Income Base — 6.5% (or 7.25% on portion above $5M business income)
+      (2) Business Capital Base — 0.1875% on NY-allocated capital, capped at $5M
+          per taxpayer (reinstated 2021, was scheduled for full repeal)
+      (3) Fixed Dollar Minimum (FDM) — sliding scale $25 (receipts <$100K) up to
+          $200,000 (receipts >$1B). Even dormant NY corps pay at least $25.
+
+      Qualified NY Manufacturers: 0% rate on business income base (one of the
+      most generous in the US); 0.132% reduced capital base; reduced FDM.
+
+      Apportionment: single-sales-factor formula (market-based sourcing) since 2015.
+      A company with NO NY physical presence but selling into NY customers can be
+      subject to Article 9-A if it exceeds the economic-nexus threshold
+      (receipts ≥ $1,283,000 from NY customers, 2024 figure; indexed).
+
+      NYC GENERAL CORPORATION TAX / BUSINESS CORPORATION TAX (NYC Admin. Code Title 11):
+        - 8.85% on NYC-allocated business income (9% for financial corps)
+        - Applies on TOP OF state Article 9-A — NOT a credit against state tax
+        - Combined statutory NYS+NYC C-corp rate ≈ 16.1% (7.25% + 8.85%) on
+          income apportioned to NYC, above federal 21%. All-in effective rate
+          for a NYC-active C-corp ≈ 37-38% combined federal + NY + NYC.
+        - NYC does NOT follow NY State's PTET — must elect separately (see PTET below).
+
+      S-corporations: NY recognizes federal S-election BUT requires a separate
+      NY S-election (Form CT-6). S-corps pay the FDM at the Article 9-A entity
+      level; shareholder income flows to personal return. NYC does NOT recognize
+      S-corp status — NYC taxes S-corps as C-corps under GCT/BCT.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "No IP box regime at NY State or NYC level."
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No specific NY holding company regime. NY does provide an "investment
+      capital" carve-out from apportionment: stock held for >6 consecutive
+      months that is not held for sale to customers may qualify as investment
+      capital, the income from which is exempt from NY tax. Tight definitional
+      rules apply (Tax Law §208.5 as amended 2015).
+
+  vat_gst:
+    standard_rate: 4.0  # NY STATE sales tax only
+    combined_nyc_rate: 8.875
+    reduced_rates:
+      - category: "Groceries (unprepared food)"
+        rate: 0
+      - category: "Prescription drugs, OTC medicines"
+        rate: 0
+      - category: "Clothing/footwear under $110 per item"
+        rate: "state-exempt (still subject to some local tax unless locality elects exemption)"
+      - category: "Residential energy"
+        rate: "state-exempt; local tax varies"
+      - category: "SaaS / pre-written software"
+        rate: "taxable at full combined rate (8.875% NYC)"
+    registration_threshold: 500000  # USD, for economic nexus (Wayfair threshold; NY uses $500K AND 100 transactions, BOTH required)
+    digital_services: >
+      Pre-written (canned) software delivered electronically is TAXABLE as
+      tangible personal property under Tax Law §1101(b)(6) — one of the older
+      state positions, affirmed by TSB-M-93(3)S and reaffirmed repeatedly.
+      SaaS is likewise taxable as a license to use pre-written software
+      (TSB-A-08(62)S, TSB-A-15(2)S). Custom software (designed for a single
+      customer) is NOT taxable. Digital products (ebooks, streaming) are
+      generally NOT taxable under current NY law — a notable gap vs. other states.
+    notes: >
+      NY STATE base rate: 4%.
+      NYC combined rate: 4% state + 4.5% city + 0.375% MCTD (Metropolitan
+      Commuter Transportation District surcharge) = 8.875%. Long Island and
+      Westchester: 4% state + county (3-4.75%) + 0.375% MCTD.
+
+      Economic nexus: per Tax Law §1101(b)(8)(iv), a vendor without physical
+      presence in NY must register if in the preceding 4 sales tax quarters it
+      had BOTH (a) >$500,000 of cumulative gross receipts from NY sales of
+      tangible personal property AND (b) more than 100 separate transactions.
+      Both prongs must be met (AND test, unlike most states' OR test).
+
+      Marketplace facilitators: required to collect on behalf of third-party
+      sellers since June 2019 (Tax Law §1101(e)).
+
+      Commercial Rent Tax (NYC only — see commercial_rent_tax section below).
+
+  payroll_taxes:
+    employer_rate: null  # see breakdown below
+    notes: >
+      (1) STATE UNEMPLOYMENT INSURANCE (SUI/UI):
+          - Taxable wage base: $12,800 (2025); typically indexed annually
+          - New employer rate: 4.025% (2026)
+          - Experienced rate range: 2.025% - 9.825% (2026; includes subsidiary
+            + reemployment services fund contributions)
+          - Interest Assessment Surcharge (IAS) levied through 2025 to retire
+            federal Title XII loan balance — zeroed out for 2026
+
+      (2) NY PAID FAMILY LEAVE (NYPFL):
+          - 0.388% of gross wages (2025), capped at ~$354/year/employee
+          - Funded 100% by employee payroll deduction; no employer contribution
+          - 12 weeks of paid leave, 67% wage replacement
+
+      (3) NY STATE DISABILITY INSURANCE (SDI):
+          - Employee: 0.5% of first $120/week ($31.20/yr max)
+          - Employer: balance of premium (typical $1-3/employee/week)
+
+      (4) METROPOLITAN COMMUTER TRANSPORTATION MOBILITY TAX (MCTMT):
+          - Payroll tax on employers AND self-employed operating in the 12-county
+            MTA region (NYC 5 boroughs + Nassau, Suffolk, Westchester, Rockland,
+            Orange, Putnam, Dutchess)
+          - Employer rates (2025, effective for MCTD Zone 1 = NYC):
+            - Payroll expense ≤ $375K/qtr: 0% (exempt)
+            - $375K-$437.5K/qtr: 0.11%
+            - $437.5K-$562.5K/qtr: 0.23%
+            - > $562.5K/qtr: 0.60% (Zone 1 / NYC); 0.34% (Zone 2 / suburbs)
+          - Self-employed: 0.47% (Zone 1) / 0.34% (Zone 2) on net earnings
+            from self-employment allocated to the MCTD, if >$50K/yr
+          - Rate for NYC was INCREASED from 0.34% to 0.60% effective July 1, 2023
+            (Part Q, Ch. 59, L.2023) to fund MTA capital plan. Highest effective
+            rate in decades.
+
+      (5) WORKERS' COMPENSATION: Mandatory; rates set by NY WCB by industry
+          classification. Not a payroll % tax but a separate premium.
+
+      (6) NYC COMMUTER BENEFITS ORDINANCE: Employers with 20+ full-time NYC
+          employees must offer pre-tax commuter benefit program.
+
+      Federal payroll taxes (FICA, FUTA) apply separately — see usa_federal.
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: "see usa_federal"
+    notes: >
+      NY does NOT impose state-level withholding on dividends, interest, or
+      royalties paid to non-residents (federal withholding on US-source
+      payments to foreign persons applies — see usa_federal).
+
+      BUT: NY DOES require withholding in two notable cases:
+      (a) Wages: NYS income tax withholding on wages earned in NY; NYC withholding
+          on wages of NYC residents AND on NYC-sourced wages of non-residents
+          who meet the "convenience of the employer" test (see oddities).
+      (b) Real estate sales by non-residents: Tax Law §663 requires a transferor
+          who is a non-resident individual/estate/trust to pay estimated personal
+          income tax at the top bracket rate on the gain at closing (Form IT-2663).
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No DST at NY State or NYC level. Digital advertising services tax
+      proposals (mirroring Maryland's) have been introduced in the NY
+      Legislature but not enacted.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: false  # no explicit NY TP documentation rule; relies on federal
+    safe_harbors: []
+    notes: >
+      NY generally conforms to federal IRC §482 for transfer pricing. The
+      Department of Taxation and Finance may audit related-party transactions
+      for distortion of NY income and has asserted "forced combination" under
+      Tax Law §211.5 in egregious cases. Combined reporting is MANDATORY for
+      commonly-owned corporations with substantial intercorporate transactions
+      (>50% ownership + unitary business; post-2015 reform).
+
+      An addback regime applies to royalties/interest paid to related parties
+      (Tax Law §208.9(o)) unless a recognized exception applies (treaty,
+      subject-to-tax, unrelated-third-party conduit).
+
+# ---------------------------------------------------------------------------
+# PASS-THROUGH ENTITY TAX (PTET) — SALT CAP WORKAROUND
+# ---------------------------------------------------------------------------
+# Not in standard template — critical for NY high-income pass-through owners.
+pass_through_entity_tax:
+  ny_ptet:
+    applies: true
+    elective: true
+    rates:
+      - { bracket: "PTE taxable income ≤ $2M",      rate: 6.85 }
+      - { bracket: "$2M - $5M",                      rate: 9.65 }
+      - { bracket: "$5M - $25M",                     rate: 10.3 }
+      - { bracket: "> $25M",                         rate: 10.9 }
+    election_deadline: "March 15 of the tax year (annual, irrevocable)"
+    notes: >
+      NY PTET (Tax Law Article 24-A, enacted 2021 via S2509-C) allows partnerships
+      and NY S-corps to elect to pay NY state income tax at the entity level. The
+      entity gets a federal deduction for the NY tax paid (bypassing the $10K SALT
+      cap); electing owners get a refundable NY PTET credit against their
+      individual NY liability. Net economic effect: high-earning NY pass-through
+      owners can restore most of the federal SALT deduction they lost post-TCJA.
+
+      Election is ANNUAL and IRREVOCABLE after March 15 of the tax year. Must be
+      made by an authorized person (GP, managing member, or corporate officer).
+      Quarterly estimated PTET payments required.
+
+      IMPORTANT: NYC has its OWN separate PTET (NYC PTET — NYC Admin. Code §11-1902),
+      enacted 2022, rate 3.876%. Must be ELECTED SEPARATELY. An NYC-active PTE
+      with NYC-resident owners must make BOTH elections to capture the full
+      federal deduction. NYC PTET applies to S-corps and partnerships whose
+      owners include at least one NYC resident individual.
+
+      IRS Notice 2020-75 blessed PTET SALT workarounds, but the OBBBA (2025)
+      raised the SALT cap to $40,000 with phase-out above $500K AGI —
+      diminishing but not eliminating the value of PTETs for ultra-high-income
+      NY residents.
+
+# ---------------------------------------------------------------------------
+# REAL ESTATE TRANSFER TAXES & MANSION TAX
+# ---------------------------------------------------------------------------
+real_estate_transfer_taxes:
+  ny_state_rett:
+    rate: 0.4            # 0.4% (0.004) of consideration
+    additional_high_value: 0.25  # additional 0.25% on residential > $3M (since April 2019)
+    notes: "Tax Law §1402. Paid by seller (grantor). Effective rate on $3M+ residential: 0.65%."
+  nyc_rptt:
+    residential:
+      - { price: "≤ $500,000",   rate: 1.0 }
+      - { price: "> $500,000",   rate: 1.425 }
+    commercial:
+      - { price: "≤ $500,000",   rate: 1.425 }
+      - { price: "> $500,000",   rate: 2.625 }
+    notes: "NYC Admin. Code §11-2102. Paid by seller. Applies to transfers within NYC 5 boroughs."
+  mansion_tax:
+    applies_to: "residential sales ≥ $1,000,000 in NYC (paid by BUYER)"
+    brackets:
+      - { price: "$1M - $2M",        rate: 1.00 }
+      - { price: "$2M - $3M",        rate: 1.25 }
+      - { price: "$3M - $5M",        rate: 1.50 }
+      - { price: "$5M - $10M",       rate: 2.25 }
+      - { price: "$10M - $15M",      rate: 3.25 }
+      - { price: "$15M - $20M",      rate: 3.50 }
+      - { price: "$20M - $25M",      rate: 3.75 }
+      - { price: "≥ $25M",           rate: 3.90 }
+    notes: >
+      Tax Law §1402-a ("additional tax") was expanded from flat 1% to graduated
+      scale effective July 1, 2019 for NYC. Applies per unit, not per transaction
+      (so splitting into multiple condo units can cross or avoid thresholds).
+      Paid by BUYER (unlike RETT/RPTT which are seller's). Stacks on top of
+      NYS RETT and NYC RPTT: total transfer tax burden on a $25M NYC condo
+      can reach ~8.4% (seller 0.65% + 2.625% = 3.275%; buyer 3.9%).
+  combined_nyc_example:
+    case: "$5M NYC condo sale (residential)"
+    seller_pays: "NYS RETT 0.65% + NYC RPTT 1.425% = 2.075% = $103,750"
+    buyer_pays: "Mansion tax 2.25% = $112,500"
+    total_tax: "4.325% of price = $216,250"
+
+# ---------------------------------------------------------------------------
+# NYC COMMERCIAL RENT TAX (CRT)
+# ---------------------------------------------------------------------------
+# Peculiar NYC-only tax — not in standard template.
+commercial_rent_tax:
+  applies: true
+  jurisdiction: "Manhattan ONLY, south of 96th Street"
+  nominal_rate: 6.0
+  effective_rate: 3.9  # after 35% statutory rent reduction
+  small_business_credit: "full credit if annualized base rent < $250K AND total NYC income ≤ $5M"
+  notes: >
+    NYC Admin. Code §11-702. Commercial tenants paying ≥ $250K annualized base
+    rent for premises in Manhattan south of 96th Street pay CRT at a 6% nominal
+    rate, reduced to effective 3.9% after the 35% rent reduction and applicable
+    credits. Exempt: residential, non-profit, theatrical, retail food under
+    certain conditions. Quarterly filing (CR-Q). Unique to Manhattan — no
+    Brooklyn / Queens / Bronx / Staten Island equivalent.
+
+# ---------------------------------------------------------------------------
+# TAX CREDITS & INCENTIVES
+# ---------------------------------------------------------------------------
+tax_credits:
+  excelsior_jobs_program:
+    description: "Refundable credits for jobs, investment, R&D, and real property in strategic industries"
+    rates:
+      - { component: "Jobs tax credit",       rate: "6.85% of gross wages per new job" }
+      - { component: "Investment tax credit", rate: "2% of qualified investments" }
+      - { component: "R&D tax credit",        rate: "50% of federal R&D credit (up to 6% of R&D expenses)" }
+      - { component: "Real property credit",  rate: "up to 5% in qualifying regions" }
+    notes: "ESD-administered. 10-year benefit period. Job creation/retention minimums vary by industry."
+  empire_zone:
+    status: "Closed to new applicants since 2010; legacy credits continue to run out"
+  nyc_relocation_employment_assistance_program:
+    description: "REAP — credit for NYC employers relocating jobs from outside NYC to eligible NYC locations"
+    credit: "$3,000 per employee/year for 12 years"
+  film_production_credit:
+    rate: 30  # 30% of qualified production costs; up to 40% for post-production outside NYC
+    notes: "Among the most generous film credits in US. $700M+/year program. Funded through 2034."
+  research_development_credit:
+    state_rate: "50% of federal §41 credit; alternative simplified 3% of QREs over base"
+    notes: "Non-refundable for most corps; refundable for qualified emerging tech companies up to certain limits."
+  nyc_biotech_credit:
+    description: "Refundable credit for qualified biotech R&D expenditures in NYC"
+    rate: "up to 18% of qualified expenses"
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid — NY-resident trusts taxed on worldwide income; some exemptions for trusts with no NY trustee/beneficiary/assets"
+    notes: >
+      A trust is "NY resident" if the GRANTOR was a NY domiciliary at creation
+      (for inter vivos trusts) or the DECEDENT was a NY resident (for testamentary
+      trusts). Tax Law §605(b)(3). HOWEVER, a NY resident trust is EXEMPT from
+      NY tax in a given year if ALL of three conditions are met (the "exempt
+      resident trust" rules):
+        (1) No NY trustee
+        (2) No NY-source income (in that year)
+        (3) No NY-situs intangible assets (in that year)
+      This creates planning opportunities: a NY grantor can create an irrevocable
+      trust with a non-NY trustee (e.g., Delaware, Nevada, South Dakota) holding
+      non-NY-situs intangibles, and the trust's income escapes NY state tax even
+      though the grantor is a NY resident. Commonly called "NY ING" or "NING"
+      trusts (NV/DE/WY Incomplete Non-Grantor trusts).
+
+      NY subjects ING trust beneficiaries to anti-abuse rules under Tax Law
+      §612(b)(40)/(41), which tax NY-resident beneficiaries on undistributed
+      accumulation income from DINGs/NINGs unless exceptions apply.
+
+      NY does NOT recognize Dynasty Trusts longer than its Rule Against
+      Perpetuities (lives in being + 21 years; EPTL §9-1.1). Use DE, SD, NV,
+      or WY situs for multi-generation dynasty planning.
+
+  foundations:
+    recognized: true
+    taxation: "federal 501(c)(3) rules govern; NY recognizes federal exempt status"
+    notes: >
+      NY recognizes nonprofit corporations under the Not-for-Profit Corporation
+      Law. Private foundations must file Form 990-PF federally and register with
+      NY Attorney General's Charities Bureau (CHAR500). NY Executive Law §172
+      requires most 501(c)(3)s operating in NY to register and file audited
+      financials above certain thresholds ($250K gross revenue requires CPA
+      review; $1M requires audit).
+
+  llc_equivalents:
+    name: "LLC"
+    pass_through_available: true
+    notes: >
+      NY LLC formed under the NY LLC Law (Article 2). Key features and pain points:
+      - Formation: Articles of Organization filed with NY Dept. of State, $200 fee
+      - PUBLICATION REQUIREMENT: within 120 days of formation, the LLC must
+        publish a notice of formation in TWO newspapers (one daily, one weekly)
+        designated by the county clerk of the LLC's office-county, for 6
+        consecutive weeks, and file a Certificate of Publication ($50 fee).
+        NYC county publication costs: $1,500-$2,500 typical. Albany/other
+        counties: $80-$200. Failure to publish SUSPENDS the LLC's authority
+        to conduct business in NY but does not dissolve it.
+      - Biennial Statement: every 2 years, $9 fee
+      - NO state annual franchise-style tax on standalone LLCs treated as
+        partnerships/disregarded for federal purposes (but they do pay an
+        annual "filing fee" of $25-$4,500 based on NY-source gross income,
+        Tax Law §658(c)(3))
+      - Series LLC: NOT recognized in NY
+      - Publication requirement drives founders to form in DE or WY and
+        register as foreign LLC in NY (same publication requirement applies
+        to foreign LLCs qualifying to do business in NY — no escape)
+      - Charging order protection: generally the exclusive remedy for
+        single-member LLCs, but NY courts have pierced the charging-order
+        limitation in SMLLC contexts (In re Albright analog concerns)
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: "see usa_federal"
+  crs_participating: "see usa_federal (US does not participate in CRS; uses FATCA)"
+  fatca_iga: "see usa_federal"
+  cfc_rules:
+    applies: "see usa_federal"
+    threshold: "see usa_federal"
+    notes: >
+      CFC/GILTI/Subpart F rules are federal. NY State conforms to federal
+      Subpart F income in the corporate business-income base, with decoupling
+      from certain provisions: NY allows 95% exclusion of GILTI (Tax Law
+      §208.6-a), making effective NY GILTI rate ≈ 0.36% (7.25% × 5%).
+      NY previously allowed 100% IRC §965 transition tax exclusion as well.
+  permanent_establishment:
+    definition: "see usa_federal for treaty-based PE; NY State uses 'doing business' and economic-nexus tests for state tax"
+    digital_pe: false
+    notes: >
+      NY does not have a separate "digital PE" concept but DOES assert economic
+      nexus for both corporate franchise tax ($1.283M receipts, 2024) and sales
+      tax ($500K + 100 transactions). A foreign (non-US) entity selling into NY
+      with no US physical presence could be treated as having NY nexus even if
+      shielded from federal income tax by treaty.
+  substance_requirements: >
+    NY does not impose substance requirements per se, but its combined reporting
+    regime and forced-combination authority (Tax Law §211.5) target sham
+    related-party structures lacking economic substance.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Federal-aligned: property for tax purposes; separately, NY DFS BitLicense regime governs virtual currency business activity"
+  mining_taxation: "Ordinary income at state + NYC rates on fair market value at receipt. No preferential treatment."
+  staking_taxation: "Ordinary income at receipt, consistent with Rev. Rul. 2023-14. Combined NY+NYC rate up to ~14.78% at top bracket."
+  defi_taxation: "Follows federal property treatment; swaps are taxable dispositions. No NY-specific DeFi guidance."
+  nft_taxation: >
+    Property for income tax. Potential sales tax exposure if treated as
+    sale of a digital product (unclear under current NY guidance, given NY
+    generally doesn't tax digital products). Collector NFTs may be
+    "collectibles" for federal purposes (28% rate); NY does not adopt
+    collectibles surtax but taxes at ordinary rates anyway.
+  reporting_requirements: "Follows federal Form 8949 / Schedule D / Form 1099-DA reporting; no NY-specific crypto return."
+  travel_rule_implemented: true  # via NY DFS BitLicense, 23 NYCRR Part 200
+  notes: >
+    NEW YORK DEPARTMENT OF FINANCIAL SERVICES (NY DFS) BITLICENSE:
+    The most restrictive crypto licensing regime in the US. 23 NYCRR Part 200.
+    Any person/entity conducting "virtual currency business activity"
+    involving NY OR a NY Resident must hold a BitLicense OR a NY limited-purpose
+    trust charter under Banking Law §102-a (the Gemini/itBit/Paxos path).
+
+    Covered activities:
+      (1) Receiving/transmitting virtual currency (custody or transfer)
+      (2) Storing/holding/maintaining custody of virtual currency on behalf of others
+      (3) Buying/selling virtual currency as a customer business
+      (4) Performing exchange services for customers
+      (5) Controlling/administering/issuing a virtual currency
+
+    Not covered: software developers not holding customer funds; merchants
+    accepting VC as payment; individual users; certain regulated banks.
+
+    Application fee: $5,000 (non-refundable). Capital requirement: amount
+    DFS deems sufficient (typically $500K+ initial). Annual assessment fee.
+    Greenlist of approved coins: Bitcoin, Ether, Litecoin, and ~40 others
+    (DFS greenlist + self-certification framework post-2020).
+
+    Many crypto firms REFUSE to serve NY residents rather than comply
+    (Binance.US, Kraken's advanced products, various DeFi frontends) — NY
+    IP/residency geofencing is standard industry practice. This creates
+    strong incentives for NY residents to establish non-NY domicile for
+    crypto participation.
+
+    NY State and NYC do NOT impose any crypto-specific tax — all crypto
+    taxation flows from federal-conformity rules at ordinary state income
+    rates (up to 14.78% combined with NYC). Sales tax on crypto PURCHASES
+    of tangible goods is paid by the buyer at the USD-equivalent value
+    using the conversion rate at transaction time.
+
+    Crypto mining: NY imposed a 2-year moratorium (2022-2024) on new
+    behind-the-meter fossil-fueled crypto mining operations (Env. Cons. Law
+    §24-1005). The moratorium EXPIRED November 22, 2024 and has not been
+    renewed as of 2026-04. Renewable-powered mining was never prohibited.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "The 183-day statutory residency trap — partial days count as full days"
+    impact: negative
+    relevance: >
+      A non-domiciliary who (a) maintains a NY apartment ("permanent place of
+      abode") AND (b) is physically present in NY for any part of 184 days is
+      a statutory resident and taxed on WORLDWIDE income. A single EZ-Pass ping,
+      a 10-minute LGA layover, a cellphone tower handshake from across the
+      bridge — each can count as a "day" (20 NYCRR §105.20(c)). Narrow
+      exceptions: pure transit (never leaving airport/station), medical
+      hospitalization, and the 2014 Gaied carve-out (abode must be actually
+      used as a residence, not merely owned — In re Gaied v. NY State Tax
+      Appeals Trib., 22 NY3d 592). Auditors demand EZ-Pass records, credit
+      card statements, phone records, calendar exports, gym swipes, and
+      affidavits to disprove days present.
+
+  - description: "NY domicile audit — presumed guilty until proven otherwise"
+    impact: negative
+    relevance: >
+      NY DTF routinely audits the "last NY return" of departing high earners,
+      often 2-3 years after the fact. The taxpayer bears the burden of proving
+      domicile change by "clear and convincing evidence." Five primary factors:
+      home (did you sell the NY home? downsize?), active business (did you
+      genuinely relocate the job?), time (where did you actually spend days?),
+      near-and-dear items (where are the heirlooms, photo albums, pets?), and
+      family (where is the spouse/dependents?). Secondary factors: driver's
+      license, voter registration, club memberships, physicians, dentists,
+      religious affiliations. Standard advice: "leave and stay gone" — a
+      quick return visit in the months after a purported domicile change
+      can be fatal. The Florida swap (NY → FL) is the most audited pattern.
+
+  - description: "Combined top marginal personal tax ~14.78% (NYS+NYC, above $25M)"
+    impact: negative
+    relevance: >
+      Highest sub-federal personal income tax rate in the United States.
+      Combined with federal 37% + NIIT 3.8%, all-in rate on ordinary income
+      above $25M for a NYC resident reaches ~52.5% before SALT-cap effects
+      and ~55%+ effective for entrepreneurs unable to fully deduct state tax.
+      LTCG for NYC resident: federal 23.8% + NYS+NYC 14.78% = ~38.6%.
+
+  - description: "The NY estate tax cliff — $1 over 105% of exemption can cost $740K"
+    impact: negative
+    relevance: >
+      If taxable estate exceeds 105% of the basic exclusion amount
+      (~$7.16M × 1.05 = ~$7.518M in 2025), the ENTIRE exclusion is lost and
+      the estate pays NY tax from the first dollar. Cliff-buster charitable
+      bequests (give the excess to charity to land under 105%) are the
+      standard workaround. No portability between spouses — use credit
+      shelter trusts. The 3-year gift add-back (Tax Law §954(a)(3)) limits
+      deathbed gifting to escape the cliff.
+
+  - description: "Convenience of the employer rule — remote workers still owe NY tax"
+    impact: negative
+    relevance: >
+      A non-resident working remotely for a NY-based employer is deemed to
+      have NY-source wages for ALL days worked outside NY, UNLESS the
+      employer required the remote work for the employer's convenience
+      (not merely permitted it). Telecommuting "because I prefer it" = NY
+      tax. Telecommuting "because there's no NY office seat for me / my
+      role requires the other state" = arguably not NY tax. Post-COVID DTF
+      guidance (TSB-M-06(5)I, still in force) is employer-unfriendly; many
+      high-earning remote workers owe NY tax on 100% of wages despite
+      never setting foot in NY during the year. CT and NJ residents have
+      litigated this (Zelinsky et al.) without success.
+
+  - description: "Statutory residency + domicile = potential double-state residency"
+    impact: negative
+    relevance: >
+      A taxpayer domiciled in FL but keeping a NY pied-à-terre and working
+      184 days in NY can be a NY statutory resident AND a FL domiciliary
+      simultaneously. Both states can claim worldwide taxing rights. FL has
+      no income tax so no conflict, but the same pattern with CA or CT
+      creates double taxation that credits may only partially relieve. In
+      Wynne v. Comptroller of Maryland (135 S. Ct. 1787, 2015), the Supreme
+      Court required states to offer credits for out-of-state taxes paid by
+      dual residents; NY offers a "resident credit" for taxes paid to
+      another state on the same income, but subject to limits.
+
+  - description: "NY LLC publication requirement — $1,500-$2,500 in NYC counties"
+    impact: negative
+    relevance: >
+      Within 120 days of NY LLC formation, publish notice in two newspapers
+      for 6 weeks. NYC publication costs run $1,500-$2,500 due to designated-
+      newspaper monopoly pricing (NY Law Journal, etc.). Founders commonly
+      form in DE or WY to avoid this — but then must register as a foreign
+      LLC to do business in NY, which ALSO triggers the publication
+      requirement. The only real escape is: don't do business in NY (then
+      form anywhere), or use an NY county with cheaper newspapers (Albany,
+      Erie) as the LLC's designated office county.
+
+  - description: "NYC has its own separate PTET — elect both State AND City"
+    impact: neutral
+    relevance: >
+      NY PTET (state, up to 10.9%) and NYC PTET (city, 3.876%) are independent
+      elections. A partnership with NYC-resident owners should consider both.
+      Both must be elected by March 15 of the tax year and are irrevocable.
+      Federal SALT cap workaround value is ~$14.78% of PTE income for a
+      top-bracket NYC resident partner.
+
+  - description: "MCTMT rate doubled in NYC in 2023 — quiet payroll tax increase"
+    impact: negative
+    relevance: >
+      The Metropolitan Commuter Transportation Mobility Tax on NYC employers
+      jumped from 0.34% to 0.60% effective July 1, 2023 (Part Q, L.2023), to
+      fund the MTA capital plan. Payroll tax increase hit virtually all NYC
+      employers with payroll > $562.5K/qtr. Self-employed MCTD residents pay
+      0.47%. Suburbs (Zone 2) remained at 0.34%. Effectively creates a
+      "NYC payroll surtax" on employers in the five boroughs.
+
+  - description: "Exempt resident trust rules — NINGs survive for NY grantors"
+    impact: positive
+    relevance: >
+      A NY resident grantor can create a Nevada/Delaware/Wyoming Incomplete
+      Non-Grantor Trust ("NING" / "DING") with non-NY trustee, no NY-source
+      income, and no NY-situs intangibles; the trust's income is EXEMPT from
+      NY state tax even though the grantor is a NY resident (Tax Law §605(b)(3)).
+      Widely used for capital gains deferral/acceleration planning, especially
+      pre-IPO liquidity events. Beneficiary accumulation rules (Tax Law
+      §612(b)(40)/(41)) apply when NY-resident beneficiaries eventually
+      receive distributions.
+
+  - description: "NY DFS BitLicense — the most restrictive crypto regime in the US"
+    impact: negative
+    relevance: >
+      Any business touching NY users must hold a BitLicense or NY trust charter
+      — a multi-year, multi-million-dollar compliance undertaking. Many crypto
+      firms geofence NY rather than comply. NY residents are shut out of large
+      parts of the crypto ecosystem. Strong incentive for founders and active
+      crypto users to establish non-NY residency (NY does NOT tax former
+      residents on crypto gains realized after departure, assuming domicile
+      properly changed).
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "usa_federal"
+    type: "tax-credit"
+    details: >
+      All federal taxes apply in full. NY State income tax and property tax are
+      itemized deductions on federal Schedule A, subject to the SALT cap
+      ($10,000 through 2024 under TCJA; raised to $40,000 with phase-out above
+      $500K AGI under OBBBA effective 2025). For NY PTET elections, the
+      entity-level NY tax is federally deductible at the entity level without
+      SALT-cap limitation — preserving the deduction for pass-through owners.
+
+  - with: "usa_federal"
+    type: "info-exchange"
+    details: >
+      NY DTF shares information with IRS under routine agreements. Federal
+      audit adjustments flow through to NY via Form IT-558/CT-3.4 (amended
+      NY returns required within 180 days of final federal determination).
+      NY's combined reporting regime imports federal taxable income as the
+      starting point before NY-specific modifications.
+
+  - with: "usa_florida"
+    type: "residency-shift"
+    details: >
+      The classic NY→FL domicile shift is the most-audited residency change in
+      the US. FL has no state income tax, no estate tax. Successful FL change
+      requires: sell or rent out the NY home (don't just keep it as a pied-à-
+      terre), obtain FL driver's license and voter registration, file a FL
+      Declaration of Domicile, move near-and-dear items, establish FL
+      physicians/dentists/religious affiliation, and CRITICALLY spend <184
+      days in NY going forward. If a NY pied-à-terre is retained, statutory
+      residency risk persists. Relevant case law: Matter of Campaniello
+      (2018 NY Tax App. Trib.), Matter of Patrick (2018), In re Barker (2011).
+
+  - with: "usa_connecticut"
+    type: "commuter"
+    details: >
+      CT residents working in NY owe NY nonresident tax on NY-source wages;
+      CT provides a credit for NY tax paid (up to CT rate on same income).
+      Post-COVID remote work disputes: CT sued NY in SCOTUS (dismissed 2021)
+      over the convenience rule. CT residents working 100% from CT for a NY
+      employer still owe NY tax under the convenience rule.
+
+  - with: "usa_new_jersey"
+    type: "commuter"
+    details: >
+      NJ residents working in NY owe NY nonresident tax; NJ provides a credit
+      (up to NJ rate on same income). Because NY rates exceed NJ rates at
+      most income levels, NJ residents effectively pay NY rates. NJ is
+      considering repealing its credit for NY convenience-rule-sourced income
+      as retaliation; not enacted as of 2026-04.
+
+  - with: "usa_delaware"
+    type: "comparison"
+    details: >
+      Delaware is the preferred incorporation state for NY-operating companies
+      (Court of Chancery, well-developed corporate law). Foreign qualification
+      in NY still triggers the LLC publication requirement. Delaware has NO
+      sales tax and a gross receipts tax on in-state sellers only, so pure
+      incorporation in DE without DE operations does not create DE sales/
+      income tax exposure.
+
+  - with: "usa_wyoming"
+    type: "comparison"
+    details: >
+      Wyoming has no income tax, no franchise tax, dramatically lower LLC
+      maintenance ($60/yr), and no publication requirement. Many NY-based
+      founders form operating entities in NY but hold equity / IP / liquid
+      assets in WY LLCs. WY DAPTs and dynasty trusts offer asset protection
+      and multi-generational planning that NY cannot match (NY has no DAPT
+      statute; NY Rule Against Perpetuities limits dynasty trusts).
+
+  - with: "ny_city"
+    type: "stacked-layer"
+    details: >
+      NYC is not a separate jurisdiction file but an additional layer on top of
+      NY State. NYC personal income tax (3.078%-3.876%), NYC GCT/BCT (8.85%),
+      NYC PTET (3.876%), NYC Mansion Tax (1%-3.9%), NYC RPTT (1%-2.625%), and
+      NYC Commercial Rent Tax (effective 3.9% in Manhattan) all operate in
+      parallel with state-level equivalents. NYC residency follows NY State
+      statutory residency definitions but is applied separately — a person
+      can be a NY State resident but NOT a NYC resident (e.g., Westchester
+      commuter) and avoid the city layer.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "NY Dept. of Taxation and Finance — 2025 IT-201 Instructions: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm"
+    - "NY Dept. of Taxation and Finance — Income Tax Rates: https://www.tax.ny.gov/pit/file/tax_tables.htm"
+    - "NY Dept. of Taxation and Finance — Estate Tax: https://www.tax.ny.gov/pit/estate/etidx.htm"
+    - "NY Dept. of Taxation and Finance — PTET: https://www.tax.ny.gov/bus/ptet/"
+    - "NY Dept. of Taxation and Finance — Corporate Franchise Tax (Article 9-A)"
+    - "NY Dept. of Taxation and Finance — Nonresident Audit Guidelines (2014 + updates)"
+    - "NY Dept. of Taxation and Finance — TSB-M-06(5)I Telecommuters (convenience rule)"
+    - "NY State Tax Law §§605, 612, 631, 632, 658, 663, 954, 1101, 1402, 1402-a"
+    - "NY Codes, Rules & Regulations — 20 NYCRR §§105.20, 132, 200"
+    - "NYC Administrative Code — Title 11 (NYC taxes), §§11-1701, 11-1705, 11-1902, 11-2102, 11-702"
+    - "NY DFS — BitLicense, 23 NYCRR Part 200: https://www.dfs.ny.gov/virtual_currency_businesses"
+    - "MTA — MCTMT rates 2025-2026: https://www.tax.ny.gov/bus/mctmt/"
+    - "In re Gaied v. NY State Tax Appeals Tribunal, 22 NY3d 592 (2014)"
+    - "Empire State Development — Excelsior Jobs Program: https://esd.ny.gov/excelsior-jobs-program"
+    - "Tax Foundation — New York State Tax Profile 2025: https://taxfoundation.org/location/new-york"
+  last_updated: "2026-04-19"
+  sources:
+    - "NY Senate — S.3009/A.3009 FY2026 Executive Budget (millionaire's tax extension)"
+    - "NY Senate — S.2509-C (PTET enactment, 2021)"
+    - "NY City Council — Int. 0437-2022 (NYC PTET, 2022)"
+    - "Ballotpedia — NY Proposition 1 (Equal Rights Amendment, 2024)"
+    - "CCH, Bloomberg Tax, RIA Checkpoint — NY state tax treatises"
+    - "PwC / EY / Deloitte / KPMG — State & Local Tax bulletins 2025-2026"
+    - "Paul Weiss, Cleary Gottlieb, Skadden — client alerts on NY domicile audits"
+    - "Hodgson Russ LLP — Noonan's Notes Blog (residency audit practice)"
+    - "ITEP — Who Pays? 7th Edition (state tax incidence analysis)"
+    - "Avalara, TaxJar, Anrok — NY sales tax and SaaS taxability guides"
+    - "Kiplinger, SmartAsset, NY Post — mansion tax and real estate transfer coverage"
+    - "CoinCenter, Chamber of Digital Commerce — BitLicense commentary"
+  confidence: "medium"
+  research_status: "complete"
+  next_review_due: "2027-01-31"
+  corrections: ""
+  methodology: >
+    Cross-referenced NY Tax Law and NYC Admin. Code against DTF instructional
+    materials, Hodgson Russ Noonan's Notes practitioner blog, and Big 4 state
+    tax bulletins. Rate figures are 2026 nominal where finalized; estate tax
+    exclusion shown at 2025 value pending NY Comptroller's 2026 announcement.
+    Cliff math verified against TSB-A-17(3)M and NY ET-706 instructions.

@@ -1,0 +1,757 @@
+# =============================================================================
+# Tax Reference — Costa Rica
+# =============================================================================
+# High-mobility Central American hub: strict territorial system, generous
+# retiree/rentista/digital-nomad visa slate, no wealth tax, no inheritance tax.
+# The dominant 2023–2024 development is the EU grey-list response: Law 10.381
+# (Sep 2023) narrowed the territorial exemption for certain passive income of
+# "non-domiciled" multinational entities, lifting Costa Rica off Annex I in
+# Feb 2024. Personal territorial treatment and nomad/rentista foreign-income
+# exemption remain intact. No US tax treaty; FATCA Model 1 IGA + CRS in force.
+# =============================================================================
+
+jurisdiction:
+  name: "Costa Rica"
+  iso: "CR"
+  type: country
+  parent: null
+  currency: "CRC"                        # Colón (USD widely accepted; ~CRC 530 = USD 1 as of Apr 2026)
+  fiscal_year: "calendar"                # Since FY 2020; previously Oct–Sep. Fully aligned to Jan–Dec since Law 9635 "Ley de Fortalecimiento de las Finanzas Públicas"
+  residency_rule: >
+    Individuals: tax resident if physically present in Costa Rica for more
+    than 183 days (continuous or cumulative) in the fiscal year, OR if the
+    individual has their centre of economic/vital interests in Costa Rica,
+    OR holds a government post abroad. Migratory residency (pensionado,
+    rentista, inversionista, DNV) does not by itself create tax residency —
+    only Costa-Rica-source income is taxed regardless of residency status,
+    so residency status is far less consequential than in worldwide regimes.
+    Companies: tax resident if incorporated under Costa Rican law or having
+    effective management in Costa Rica.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: >
+    Territorial (strict). Only income from a Costa-Rican source — activities
+    performed, capital invested, or services rendered within Costa Rican
+    territory — is subject to tax. Foreign-source salary, dividends, interest,
+    royalties, capital gains, pensions, and rental income are completely
+    exempt for individuals and domestic corporations.
+
+    IMPORTANT 2023 carve-out: Law 10.381 (Sep 2023, effective 2024) created a
+    "non-domiciled entity" passive-income rule for multinational groups to
+    exit the EU Annex I grey list. Passive income (interest, dividends,
+    royalties, capital gains) earned abroad by a Costa-Rican entity that is
+    part of a multinational group AND lacks economic substance in Costa Rica
+    is now taxed at 15% on that passive income. Active-business foreign
+    income and individual foreign income remain exempt. Costa Rica was
+    removed from the EU Annex I list on 20 February 2024.
+  notes: >
+    Costa Rica abolished its prior bifurcated October–September fiscal year
+    under Law 9635 (2018, "Ley de Fortalecimiento de las Finanzas Públicas")
+    and aligned all taxpayers to calendar-year reporting. The 2019 reform was
+    the most significant tax overhaul in 30+ years — it replaced the old
+    sales tax with a modern VAT (IVA), introduced a 15% flat capital gains
+    tax, tightened transfer pricing, and added a general anti-avoidance
+    rule. The 2023 Law 10.381 response to EU pressure preserved the
+    territorial system for individuals and purely domestic companies while
+    narrowly addressing cross-border passive-income structures.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 25
+    brackets:
+      # Employment income — "Impuesto sobre los ingresos del trabajo dependiente"
+      # Withheld via PAYE; salary-only employees generally have no filing obligation.
+      # CRC values update annually by executive decree; figures below are FY 2026.
+      - { from: 0,         to: 4845000,   rate: 0,  note: "Monthly basis: up to ~CRC 941k/month exempt. Annualised ~CRC 4.845M (~USD 9,140)." }
+      - { from: 4845001,   to: 7094000,   rate: 10, note: "Employment income band 2" }
+      - { from: 7094001,   to: 12430000,  rate: 15, note: "Employment income band 3" }
+      - { from: 12430001,  to: 24895000,  rate: 20, note: "Employment income band 4" }
+      - { from: 24895001,  to: null,      rate: 25, note: "Employment income top marginal rate" }
+    exempt_threshold: 4845000              # Annualised CRC equivalent (~USD 9,140); exempt threshold indexed annually
+    special_regimes:
+      - name: "Self-employed / independent professionals"
+        description: >
+          Separate progressive scale applied to net annual self-employed
+          income: 0% up to ~CRC 4.094M, 10% to ~CRC 6.118M, 15% to ~CRC
+          10.212M, 20% to ~CRC 20.470M, 25% above. Thresholds indexed
+          annually. Filing required (Form D-101) — no PAYE mechanism.
+      - name: "Foreign-source income — universal exemption"
+        description: >
+          Costa Rica's territorial system exempts ALL foreign-source income
+          for individuals: foreign salary, dividends, interest, capital
+          gains, pensions, rental income. No remittance test, no CFC
+          rules for individuals. This is the dominant planning feature and
+          applies regardless of migratory status.
+      - name: "Pensionado Visa (retiree)"
+        description: >
+          Requires proof of lifetime pension ≥ USD 1,000/month from a
+          government or qualifying private source. Grants temporary
+          residency (renewable; path to permanent after 3 years) and
+          allows import of household goods/one vehicle duty-free. Pension
+          income remains tax-exempt under territoriality.
+      - name: "Rentista Visa"
+        description: >
+          Requires demonstration of stable foreign income of USD 2,500/month
+          for at least 2 years (or USD 60,000 deposit in an approved Costa
+          Rican bank). Aimed at remote workers and investors. Foreign
+          income remains exempt.
+      - name: "Inversionista (Investor) Visa"
+        description: >
+          Minimum investment of USD 150,000 (reduced from USD 200,000 by
+          Law 9996 of 2021) in Costa Rican real estate, registered
+          businesses, shares, or qualifying securities. Path to permanent
+          residency.
+      - name: "Digital Nomad Visa — Ley 10.008 (Estancia, 2022)"
+        description: >
+          Law 10.008 of Aug 2021 (regulated 2022) creates a 1-year remote-
+          worker visa (renewable once for a further year), requiring
+          USD 3,000/month individual income (USD 4,000/month for family).
+          Expressly EXEMPTS foreign income from Costa Rican income tax and
+          waives import duties on work equipment. Holders can use a foreign
+          driver's licence for the visa duration. Roughly 2,000–3,000
+          issued per year. Does NOT by itself create tax residency.
+    notes: >
+      Employment income of salary-only employees is taxed PAYE-style
+      ("impuesto único sobre las rentas del trabajo") and employees with no
+      other income generally have no filing obligation. Self-employed use a
+      separate progressive scale. Costa Rica has no alternative minimum tax,
+      no surtaxes, and no local/municipal income tax. Bracket thresholds
+      are indexed annually by Ministerio de Hacienda decree — verify current
+      CRC figures each year.
+
+  capital_gains_tax:
+    short_term_rate: 15                    # Flat; introduced by Law 9635 (2019)
+    long_term_rate: 15
+    holding_period_months: null            # No long-term/short-term distinction
+    crypto_treatment: "unclear — generally treated as movable property; active trading income-taxed, occasional sales potentially within 15% CGT regime"
+    real_estate: >
+      Sale of immovable property by individuals: 15% flat on gain, OR a
+      one-time election to apply 2.25% on gross sale price (useful for
+      pre-2019 acquisitions where basis is uncertain). Primary residence is
+      NOT separately exempt but habitual-sale vs capital-sale distinction
+      matters — frequent sellers are re-characterised to ordinary income.
+      3% withholding applies if seller is a non-resident.
+    exemptions:
+      - "Sale of listed shares on Costa Rican stock exchange (BNV): 8% WHT, final — considered separate regime"
+      - "Transfer of principal residence: not separately exempt, but one-time 2.25%-on-gross election usually available"
+      - "Gains on assets held before 1 Jul 2019 (pre-reform): one-time 2.25%-on-gross grandfather election"
+      - "Habitual/business-character gains are re-characterised into ordinary income, escaping the 15% rate but losing favourable treatment"
+    loss_offset: >
+      Capital losses can offset capital gains in the same fiscal year.
+      No general carryforward of capital losses for individuals (limited
+      carryforward available for business losses in specific sectors).
+    notes: >
+      Capital gains on Costa-Rica-situs assets were largely untaxed before
+      the 2019 reform (Law 9635) unless the gain was habitual/business in
+      character. The new flat 15% regime is codified in articles 27 bis–31
+      of the Income Tax Law. Foreign-source capital gains remain EXEMPT
+      under territoriality — this is a major planning feature for HNWs
+      holding foreign portfolios.
+
+  wealth_tax:
+    applies: false
+    notes: >
+      No net wealth tax. The closest equivalent is the Solidarity Tax on
+      luxury homes (see oddities) which is a narrow residential-property
+      surtax, not a net-wealth levy.
+
+  inheritance_tax:
+    applies: false
+    notes: >
+      No inheritance or estate tax. A small real-estate transfer tax
+      (~1.5% of assessed value) applies to lifetime transfers and on
+      death, and a separate 2.5% tax applies to motor vehicle transfers.
+      Otherwise succession passes tax-free. This is a material advantage
+      vs most OECD jurisdictions and combines well with the lack of
+      wealth tax for multi-generational planning.
+
+  gift_tax:
+    applies: false
+    notes: >
+      No separate gift tax. Gifts of Costa Rican real estate trigger the
+      ~1.5% property transfer tax; gifts of registered vehicles trigger
+      the 2.5% motor vehicle transfer tax. Gifts of cash, shares, or
+      movable property are generally tax-neutral.
+
+  social_security:
+    employee_rate: 10.67                   # CCSS + INS + banca workers' asociación rate — employee portion
+    employer_rate: 26.67                   # Employer portion (EBAIS health + IVM pension + FODESAF + INA + IMAS + Banco Popular + INS risks)
+    self_employed_rate: 18.62              # Independent workers — total (scaled by income bracket)
+    cap: null                              # No contribution cap on employed worker base; small floor
+    notes: >
+      Costa Rica has one of the highest social-security burdens in Latin
+      America. Employer statutory contributions total ~26.67% on gross
+      salary (covering CCSS health, IVM pension, INA training levy,
+      FODESAF family allowance, IMAS anti-poverty, Banco Popular, INS
+      occupational risk); employee contributes ~10.67%. Self-employed
+      workers contribute on a graduated scale (~18.62% at median incomes).
+      INS occupational risk insurance is additional. Foreigners on
+      pensionado/rentista/DNV visas are NOT required to contribute on
+      their foreign income but must enrol in CCSS health for a monthly
+      contribution (~7–11% of declared income, minimum ~USD 50–80/month)
+      as a condition of residency.
+
+  exit_tax:
+    applies: false
+    notes: >
+      No exit tax. Tax residency simply ceases when the 183-day threshold
+      and centre-of-interests tests are no longer met. Unrealised gains on
+      Costa-Rica-situs assets remain within Costa Rica's territorial
+      scope regardless of residency — foreign residents remain taxable on
+      Costa-Rica-source income.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 30
+    effective_rate_range: "5–30% depending on gross income tier; 0% for qualifying Zona Franca companies during incentive period"
+    small_business_rate: 5
+    brackets:
+      # Companies with gross income below ~CRC 122.145M (~USD 230k) use a tiered scale
+      # on NET income; all others pay the flat 30% rate. Figures below are FY 2026.
+      - { from: 0,         to: 5761000,    rate: 5,  note: "Micro-SME tier — net income to ~CRC 5.76M" }
+      - { from: 5761001,   to: 8643000,    rate: 10, note: "Micro-SME tier 2" }
+      - { from: 8643001,   to: 11524000,   rate: 15, note: "Small company tier 3" }
+      - { from: 11524001,  to: null,       rate: 20, note: "Top SME tier (only for companies with gross income ≤ ~CRC 122M)" }
+      - { from: 0,         to: null,       rate: 30, note: "Standard rate — companies with gross income > ~CRC 122M" }
+    notes: >
+      The 5–20% tiered scale is available ONLY to companies whose total
+      GROSS income for the year does not exceed ~CRC 122.145M (~USD 230k,
+      indexed annually). Companies above this threshold pay the flat 30%
+      on all net income. First three years of operation: further reduced
+      tiered rates apply to qualifying new SMEs registered with MEIC.
+
+      Dividends paid to resident individuals: 15% final WHT. Inter-company
+      dividends within Costa Rica (corporate-to-corporate): generally
+      exempt if the recipient itself pays CIT on operational income.
+
+      Pillar Two: Costa Rica has NOT enacted QDMTT or IIR as of Apr 2026.
+      Consultation papers published by the Ministry of Finance in 2024
+      but no draft bill in the Asamblea Legislativa. Pillar Two exposure
+      for CR-headquartered MNEs remains via parent-jurisdiction IIR/UTPR.
+
+  ip_box:
+    applies: false
+    notes: >
+      No IP box regime. Qualifying IP-development activities can obtain
+      Zona Franca benefits if structured as export services, but there is
+      no standalone reduced IP rate and no patent-box.
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    notes: >
+      No formal participation exemption or qualifying holding company
+      regime. Territorial taxation effectively achieves the same result
+      for foreign-source dividends received by a Costa-Rican holding
+      company UNLESS the new 2024 non-domiciled entity rule applies:
+      if the holding is part of a multinational group AND lacks local
+      substance, foreign passive income (incl. dividends) is taxed at
+      15%. Domestic inter-company dividends: generally exempt for the
+      recipient if paid out of already-taxed corporate profits.
+
+  vat_gst:
+    standard_rate: 13                     # IVA — Impuesto al Valor Agregado
+    reduced_rates:
+      - { rate: 4, applies_to: "Private health services, private education (primary/secondary/tertiary)" }
+      - { rate: 2, applies_to: "Medicines, private insurance premiums, private school uniforms" }
+      - { rate: 1, applies_to: "Basic food basket (canasta básica), agricultural inputs" }
+      - { rate: 0.5, applies_to: "Certain agricultural and fishing activities in transition" }
+      - { rate: 0, applies_to: "Exports, international transport, exempt financial services" }
+    registration_threshold: null           # No threshold — virtually all businesses must register for IVA
+    digital_services: >
+      Cross-border digital services provided to Costa Rican consumers:
+      13% IVA applies since Oct 2020 (Decree 41.779). Collected via
+      credit card acquirer withholding (DGT resolution DGT-R-13-2020)
+      rather than direct registration — a distinctive mechanic that
+      shifts compliance onto local banks/card networks. Non-resident
+      digital providers generally cannot register directly; the
+      acquirer-withholding model is mandatory for B2C flows.
+    notes: >
+      IVA replaced the old general sales tax (IGV) on 1 Jul 2019 under
+      Law 9635. Unlike its predecessor, IVA applies to nearly all
+      services (not just goods), with the reduced-rate ladder cushioning
+      essentials. Financial services (except fees) are exempt. Rental
+      of residential property ≤ 1.5 base salaries/month is exempt.
+
+  payroll_taxes:
+    employer_rate: 26.67                   # Total statutory employer social-contribution burden
+    notes: >
+      Costa Rican employer payroll burden is among the highest in Latin
+      America: CCSS health (~9.25%), IVM pension (~5.42%), FODESAF
+      (~5%), INA (1.5%), IMAS (0.5%), Banco Popular (0.5%), plus INS
+      workplace-risk insurance (~1–5% depending on sector) and
+      mandatory aguinaldo (13th-month bonus, ~8.33% effective). Total
+      fully-loaded cost is ~38–42% above gross salary depending on
+      sector. A key consideration for remote-work structuring — many
+      foreign companies use Costa Rican EOR/PEO vs direct payroll.
+
+  withholding_taxes:
+    dividends: 15                          # Domestic rate for non-resident shareholders
+    interest: 15                           # Domestic rate (8% on deposits with Costa Rican banks to residents)
+    royalties: 25                          # Domestic rate for non-resident royalties
+    treaty_rates: >
+      Very limited treaty network (~5 DTAs in force). Spain DTA:
+      dividends 5/12%, interest 5/10%, royalties 10%. Mexico DTA:
+      dividends 5/12%, interest 10%, royalties 10%. Germany DTA
+      (effective 2017): dividends 5/15%, interest 5%, royalties 10%.
+      UAE DTA (signed 2017, in force 2022): dividends 5/15%,
+      interest 5/10%, royalties 12%. No DTA with the United States,
+      the United Kingdom, Canada, France, Italy, the Netherlands, or
+      most other major economies — default domestic WHT rates apply.
+    notes: >
+      The 25% royalty rate is one of the highest in Latin America and
+      applies by default to technical-assistance and licensing payments
+      to non-residents. Combined with the near-absence of DTAs, this
+      makes IP licensing INTO Costa Rica costly absent Zona Franca
+      shelter. 10% flat WHT on payments to non-residents for services
+      rendered within Costa Rica. Reinsurance premiums: 5.5%.
+
+  digital_services_tax:
+    applies: false
+    notes: >
+      No unilateral DST. Cross-border digital B2C services captured via
+      13% IVA acquirer-withholding (see vat_gst.digital_services).
+      Costa Rica has not implemented Pillar One Amount A.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Transfer pricing codified in Law 9635 (2019) and Executive Decree
+      37.898-H. Arm's-length principle aligned with OECD TP Guidelines.
+      Local file required for related-party transactions exceeding
+      1,000 base salaries (~USD 1.5M+). Master file required for groups
+      exceeding 1,000 base salaries. CbCR applicable to groups with
+      consolidated revenue ≥ EUR 750M. Annual TP informative return
+      (Form D-151 / D-162) due in certain cases. Five-year documentation
+      retention. Advance Pricing Agreements (APAs) available since 2019
+      reform but uptake has been slow.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent / hybrid — depending on structure"
+    notes: >
+      Costa Rica is a civil-law jurisdiction that recognises the
+      fideicomiso (commercial trust) under the Commercial Code
+      (articles 633–662) and the Ley Reguladora del Mercado de Valores
+      for securities trusts. Fideicomisos are widely used as a
+      real-estate title-holding vehicle (often displacing direct
+      corporate ownership for foreign buyers) and for project finance /
+      escrow. Tax treatment is generally transparent — income is
+      attributed to the beneficiaries. Fideicomisos are NOT a useful
+      private wealth / asset-protection vehicle for foreigners seeking
+      common-law-style discretionary trust features; for that, Panama
+      or offshore alternatives are typically used.
+
+  foundations:
+    recognized: true
+    taxation: "exempt if registered charitable; otherwise opaque at corporate rates"
+    notes: >
+      Costa Rican law recognises asociaciones (Ley 218 of 1939) and
+      fundaciones (Ley 5338 of 1973). Fundaciones must have a
+      non-profit purpose; tax-exempt status requires DGT registration
+      and strict ongoing compliance. Unlike Panama's Private Interest
+      Foundations, Costa Rican fundaciones are NOT suited as private
+      wealth/succession vehicles — the charitable-purpose requirement
+      is enforced.
+
+  llc_equivalents:
+    name: "Sociedad Anónima (S.A.) / Sociedad de Responsabilidad Limitada (S.R.L.)"
+    pass_through_available: false
+    notes: >
+      S.A. (public-style, bearer-share abolished 2012) and S.R.L. (LLC-
+      style, membership units) are the two main corporate forms. Both
+      are opaque entities subject to CIT. No US-style check-the-box
+      pass-through election is available — Costa Rican entities are
+      always separately taxable. Minimum capital requirements are
+      nominal (CRC 10,000 paid-in). All legal entities must file the
+      annual RTBF (Registro de Transparencia y Beneficiarios Finales)
+      beneficial-ownership declaration via the Banco Central
+      electronic platform — failure carries fines of 2–100 base
+      salaries. Corporate entities also pay an annual luxury-license
+      fee ("impuesto a las personas jurídicas", Law 9428) of
+      ~CRC 70k–230k depending on status (active/inactive) and size.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 5
+  crs_participating: true                  # First exchanges 2018; Costa Rica is an early CRS adopter
+  fatca_iga: "Model 1 IGA (signed 26 Nov 2013, in force since 2014)"
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      Costa Rica has NO classical CFC rules for individuals or
+      corporations. Foreign subsidiaries' undistributed profits are not
+      attributed to Costa Rican parents. However, the 2023 Law 10.381
+      "non-domiciled entity" rule functions as a CFC-lite: passive
+      income (interest, dividends, royalties, capital gains) earned
+      abroad BY a Costa-Rican entity that is part of a multinational
+      group AND lacks local substance is taxed at 15%. This is an
+      entity-level rule, not an attribution rule — foreign subsidiary
+      profits retained offshore are still not attributed. Individuals
+      are entirely outside this rule.
+  permanent_establishment:
+    definition: >
+      PE defined in article 2 of the Income Tax Law and aligned with
+      OECD Model in the handful of DTAs Costa Rica has signed.
+      Domestic law "doing business" standard is broader than OECD PE
+      and can capture dependent-agent / service PE patterns even
+      absent a fixed place of business. Construction / assembly
+      projects exceeding 6 months create PE by default.
+    digital_pe: false
+    notes: >
+      No domestic significant-economic-presence (SEP) or digital-PE
+      rule. Costa Rica has not signed the OECD Pillar One MLC. Digital
+      services captured via IVA acquirer-withholding rather than a
+      digital PE.
+  substance_requirements: >
+    Economic substance requirements were introduced for "non-domiciled"
+    multinational entities by Law 10.381 (2023). To continue exempting
+    foreign passive income from the new 15% levy, such entities must
+    demonstrate: (i) adequate number of qualified employees in Costa
+    Rica, (ii) adequate physical premises, (iii) relevant operating
+    expenses incurred locally, and (iv) core income-generating
+    activities actually performed in Costa Rica. The rule targets
+    letter-box structures that were the EU's grey-list concern.
+    Standard Costa-Rican operating companies and Costa-Rica-domiciled
+    entities (whose management and operations are in-country) are
+    unaffected. Zona Franca companies have their own statutory
+    substance minimums (employment, investment, local spend).
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Unregulated as legal tender — Central Bank (BCCR) 2017 advisory
+    states crypto is NOT legal tender and carries no state backing, but
+    transactions are lawful between consenting parties. No dedicated
+    crypto statute as of Apr 2026 (draft "Ley de Criptoactivos" in the
+    Asamblea Legislativa since 2022 has not advanced). SUGEF and
+    SUGEVAL supervise crypto only where activities cross into
+    securities or regulated financial intermediation. Employers can
+    legally pay employees in crypto under BCCR guidance, and several
+    Costa Rican firms do so.
+  mining_taxation: >
+    Income at receipt at fair market value if mining amounts to a
+    Costa-Rica-source business activity (using local electricity /
+    premises). Foreign-sourced mining income (e.g. cloud mining with
+    no local nexus) remains exempt under territoriality for individuals.
+  staking_taxation: >
+    No specific guidance. By analogy to interest income: treated as
+    ordinary income at receipt if Costa-Rica-source. Foreign-source
+    staking (validator nodes abroad, foreign exchanges) not taxed for
+    individuals under territoriality.
+  defi_taxation: >
+    No specific guidance. General principles: (a) if activity is
+    Costa-Rica-source and habitual/business → ordinary income at
+    15–30%; (b) if foreign-source → exempt for individuals under
+    territoriality. DGT has issued no binding rulings on swaps, LPs,
+    or yield farming. Conservative practice treats each token swap as
+    a disposal potentially within the 15% CGT regime.
+  nft_taxation: >
+    Treated as digital/movable property. Same source-based analysis:
+    Costa-Rica-source creator/trading income → ordinary; foreign-source
+    → exempt for individuals.
+  reporting_requirements: >
+    No crypto-specific domestic reporting regime yet. CRS amendments
+    to include crypto-asset reporting framework (CARF) have been
+    signalled but not legislated. Costa Rican banks apply AML/KYC
+    (Law 8204) on crypto-related fiat flows. Individuals must
+    self-declare Costa-Rica-source crypto income on Form D-101 if
+    taxable; foreign-source gains remain exempt and unreported.
+  travel_rule_implemented: false
+  notes: >
+    Costa Rica is crypto-friendly by default (permissive regulation,
+    strong nomad inflow, dollarised secondary economy, territorial
+    exemption on foreign-source gains) but is NOT a crypto policy
+    innovator like El Salvador or Switzerland. The draft "Ley de
+    Mercado de Criptoactivos" would bring VASPs under SUGEF
+    supervision and introduce a licensing regime; monitor legislative
+    progress. For individual crypto holders, the relevant planning is
+    simple: foreign-exchange / foreign-wallet / foreign-counterparty
+    transactions generate no Costa Rican tax for residents, while
+    Costa-Rica-nexus activities can be taxed as ordinary business
+    income OR within the 15% CGT regime depending on character.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Strict territorial system — foreign income fully exempt for individuals"
+    impact: positive
+    relevance: >
+      The dominant planning feature. Unlike Thailand (remittance-based)
+      or Panama (territorial but with anti-abuse rules tightening),
+      Costa Rica's territorial system is clean for individuals: no
+      remittance test, no CFC for individuals, no source-re-
+      characterisation. A Costa-Rican-resident individual holding
+      foreign portfolio assets, foreign rental property, foreign
+      pension, and foreign-exchange-traded crypto pays ZERO Costa
+      Rican tax on that income regardless of whether/when repatriated.
+
+  - description: "EU grey-list exit — Law 10.381 (Sep 2023, effective 2024) & Feb 2024 delisting"
+    impact: neutral
+    relevance: >
+      Costa Rica was added to EU Annex I (non-cooperative jurisdictions)
+      in Feb 2023 over concerns about passive-income treatment within
+      its territorial system. Law 10.381 introduced a 15% levy on
+      foreign passive income earned by Costa-Rican entities that (a)
+      are part of a multinational group and (b) lack local economic
+      substance. This surgical fix narrowly addresses letter-box MNE
+      structures while preserving territoriality for individuals,
+      purely domestic companies, and CR-domiciled operating entities.
+      Costa Rica was removed from Annex I on 20 Feb 2024. A
+      structural watchpoint for anyone using CR entities as IP or
+      treasury holding vehicles within a broader group.
+
+  - description: "Digital Nomad Visa (Ley 10.008, 2022) — 1-year visa, foreign income tax-exempt"
+    impact: positive
+    relevance: >
+      Law 10.008 creates a fast-track remote-worker visa (1 year
+      renewable once): USD 3,000/month income threshold, explicit
+      foreign-income exemption, duty-free import of work equipment,
+      foreign driver's licence valid. ~2–3k issued per year. Does NOT
+      trigger Costa Rican tax residency by itself — but even if the
+      holder stays >183 days and becomes tax-resident, the territorial
+      system means foreign employment income remains untaxed. Among
+      the cleanest nomad visas globally; pairs well with US-LLC /
+      foreign-employer income for US expats.
+
+  - description: "No US tax treaty — unusual for a Central American hub"
+    impact: negative
+    relevance: >
+      Costa Rica has NO income tax treaty with the United States
+      (treaty negotiations have stalled since the 1980s). Consequences
+      for US persons: (a) no treaty tie-breaker for dual residency —
+      must rely on facts-and-circumstances and substantial-presence
+      test; (b) no treaty WHT reductions — default 10–25% Costa Rican
+      WHT applies on Costa-Rican-source income paid to US persons;
+      (c) no exchange-of-information article — though FATCA Model 1
+      IGA and CRS partially fill the gap; (d) US citizens in Costa
+      Rica cannot escape the 30.4% US self-employment tax via
+      totalisation (no totalisation agreement either). FEIE
+      (~USD 130k for 2025) and FTC remain the key US-side tools.
+
+  - description: "Solidarity Tax on luxury homes (Ley 8683) — annual, ~0.25–0.55%"
+    impact: negative
+    relevance: >
+      Annual tax on residential properties whose CONSTRUCTION value
+      exceeds the indexed threshold (~CRC 148M / USD 280k for 2026,
+      adjusted annually). Only the construction value counts (not
+      land), and the rate scales from 0.25% to 0.55% on the combined
+      (construction + land) value once the construction threshold is
+      crossed. Designed to fund low-income housing ("Ley del
+      Impuesto Solidario para el Fortalecimiento de Programas de
+      Vivienda"). Affects most expat beach-area purchases but is
+      modest in absolute terms; sometimes mistaken for a wealth
+      tax — it is not.
+
+  - description: "Zonas Francas (Free Trade Zones) — 0% CIT for up to 12 years"
+    impact: positive
+    relevance: >
+      Law 7210 (1990, substantially amended 2010/2021) grants
+      qualifying export-oriented manufacturing, services, and R&D
+      companies: 100% CIT exemption for 8 years inside GAM (Greater
+      Metropolitan Area) / 12 years outside GAM, followed by reduced
+      rates for a further 4–6 years; 100% import/export duty
+      exemption; 100% IVA exemption; 10-year municipal tax
+      exemption; 100% exemption on repatriated dividends; no
+      Zonas-Francas-specific substance rule below statutory
+      employment (8–100 FTE depending on category) and investment
+      (USD 150k–2M+) minimums. Pillar Two MNEs should note that
+      these benefits no longer reduce effective rate below 15% for
+      in-scope groups via parent jurisdiction IIR. Costa Rica's
+      Zona Franca regime hosts Intel, HP, DHL, P&G, Amazon,
+      Microsoft, and most Costa Rican medical-device exporters.
+
+  - description: "Immediate tax residency is hard to avoid for real migrants — 183 days OR centre of economic interests"
+    impact: neutral
+    relevance: >
+      Centre-of-interests test is a genuine second leg, not pro-forma:
+      holding a Costa Rican home, Costa Rican bank accounts, and a
+      Costa Rican income source can establish residency even <183
+      days, especially if no clearly-dominant other residence exists.
+      However, because foreign income is exempt anyway, triggering
+      residency is often NEUTRAL or slightly POSITIVE (access to
+      CCSS healthcare, path to permanent residency after 3 years).
+
+  - description: "High social-security burden (~38% employer + employee combined) — anomaly for the region"
+    impact: negative
+    relevance: >
+      Costa Rica's CCSS-funded universal healthcare / pension system
+      is excellent but expensive. Employer fully-loaded cost is
+      ~38–42% above gross wages. For remote-work structuring, this
+      means direct CR payroll is meaningfully more expensive than
+      EOR/PEO arrangements in Panama, Mexico, or Colombia. For
+      pensionados/rentistas/DNV holders, CCSS enrollment is mandatory
+      (~USD 50–150/month depending on declared income) but provides
+      full healthcare access — often cheaper than international
+      private insurance.
+
+  - description: "No wealth tax + no inheritance tax — unusual combination"
+    impact: positive
+    relevance: >
+      Costa Rica has neither a net wealth tax nor an inheritance /
+      estate tax (unlike most OECD jurisdictions and, increasingly,
+      Spain/Portugal regionally). Only a small real-estate transfer
+      tax (~1.5%) applies to lifetime/death transfers. Combined with
+      territoriality and the absence of exit tax, this makes Costa
+      Rica attractive for multi-generational wealth planning for
+      HNWs who want a Latin American home base without the
+      complexity of Panama's private-interest-foundation regime.
+
+  - description: "Real-estate ownership via corporation — legacy structure now less useful post-RTBF"
+    impact: negative
+    relevance: >
+      Historically, foreign buyers held Costa Rican real estate
+      through a single-purpose S.A. for transfer-tax optimisation
+      (transfer the shares, not the land). Post-2017 reforms
+      increasingly treat share transfers of real-estate-holding
+      companies as dutiable transfers; post-2019 RTBF beneficial-
+      ownership disclosure + annual luxury-license fee have further
+      eroded the advantages. Direct ownership (or fideicomiso title)
+      is often now simpler. Verify with local counsel before
+      replicating legacy S.A. structures.
+
+  - description: "Pillar Two not yet implemented — CR entities of large MNEs face foreign-jurisdiction top-up"
+    impact: neutral
+    relevance: >
+      As of Apr 2026, Costa Rica has NOT enacted QDMTT, IIR, or UTPR.
+      Consequence: CR Zona Franca tax holidays remain at 0% locally
+      for MNEs >EUR 750M consolidated revenue, but parent-
+      jurisdiction IIR (in the Netherlands, Germany, UK, etc.) will
+      impose top-up tax on the under-taxed CR profits — meaning the
+      0% rate benefits the parent jurisdiction's fisc, not the MNE.
+      This erodes the competitive value of the Zona Franca regime
+      for in-scope groups and is accelerating pressure on Costa Rica
+      to adopt at least a QDMTT to capture the top-up for itself.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: info-exchange
+    details: >
+      NO income tax treaty. NO totalisation (social security) agreement.
+      FATCA Model 1 IGA in force since 2014 — Costa Rican banks report
+      US account holders to IRS via DGT. Default domestic WHT rates
+      apply to US-source / US-destination payments. US citizens in CR
+      remain subject to US worldwide taxation; primary shelter is FEIE
+      (~USD 130k for 2025) plus FTC for CR tax paid. Notably, US
+      self-employed expats cannot use totalisation to avoid US SE tax
+      (15.3% on first ~USD 170k + 2.9% Medicare on excess). For the
+      CR-US corridor this is the single biggest friction point.
+
+  - with: "Spain"
+    type: treaty
+    details: >
+      Spain–Costa Rica DTA in force since 2011. WHT: dividends 5/12%
+      (5% for qualifying holdings ≥20%), interest 5/10%, royalties
+      10%. Spain is one of only ~5 DTA partners. Common structure:
+      Spanish SOCIMI / ETVE parent with Costa-Rican operating
+      company; useful for Latin American private-equity flows.
+
+  - with: "Mexico"
+    type: treaty
+    details: >
+      Mexico–Costa Rica DTA in force since 2014. WHT: dividends 5/12%,
+      interest 10%, royalties 10%. Combined with Mexico's extensive
+      treaty network makes Mexico a common holding layer for Central
+      American investors accessing Costa Rica.
+
+  - with: "Germany"
+    type: treaty
+    details: >
+      Germany–Costa Rica DTA in force since 2017. WHT: dividends 5/15%,
+      interest 5%, royalties 10%. German-headquartered Zona Franca
+      investors (pharma, medical devices) use this structure.
+
+  - with: "United Arab Emirates"
+    type: treaty
+    details: >
+      UAE–Costa Rica DTA signed 2017, in force since 2022. WHT:
+      dividends 5/15%, interest 5/10%, royalties 12%. Most recent
+      treaty addition; supports UAE-based HNWs diversifying into
+      Latin American real estate / tourism assets.
+
+  - with: "European Union"
+    type: info-exchange
+    details: >
+      CRS: Costa Rica is an early adopter (first exchanges 2018).
+      EU Annex I grey list: added Feb 2023; removed 20 Feb 2024
+      following Law 10.381 reforms. Remains on Annex II (cooperative
+      with outstanding commitments) as of early 2026. Pillar Two:
+      EU parent-company IIR captures any under-taxed Costa Rican
+      profits of in-scope MNE groups.
+
+  - with: "Panama"
+    type: CFC-risk
+    details: >
+      Historically, HNWs combined Costa Rican residence with Panamanian
+      holding companies to benefit from dual territoriality. Post-2024
+      Law 10.381 and Panama's own ESR/Annex II status mean double-
+      territorial structures face increasing substance requirements.
+      Pure letter-box Panama-holding-above-Costa-Rica-operating
+      structures are no longer reliably tax-efficient for MNEs.
+
+  - with: "El Salvador / Nicaragua / Guatemala / Honduras / CARICOM"
+    type: info-exchange
+    details: >
+      Regional free-trade relationships via SICA and CAFTA-DR. No
+      DTAs in force with any Central American neighbour as of Apr
+      2026, despite decades of negotiation. Cross-border payments
+      to these jurisdictions incur default CR WHT.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Costa Rica: https://taxsummaries.pwc.com/costa-rica"
+    - "Deloitte Costa Rica Tax Highlights 2025"
+    - "EY Costa Rica — Law 10.381 on Passive Income (Sep 2023)"
+    - "KPMG — Costa Rica removed from EU Annex I (Feb 2024)"
+    - "Ministerio de Hacienda — Dirección General de Tributación (DGT): https://www.hacienda.go.cr/"
+    - "Banco Central de Costa Rica — cryptocurrency advisory (2017, reiterated 2021)"
+    - "Procomer — Zona Franca regime overview: https://www.procomer.com/"
+    - "Dirección General de Migración — Digital Nomad Visa (Ley 10.008): https://www.migracion.go.cr/"
+    - "IMF Article IV Consultation — Costa Rica 2025"
+    - "OECD — Costa Rica Peer Review Report (2024 update, MAP & Action 14)"
+  last_updated: "2026-04-19"
+  sources:
+    - "Ley del Impuesto sobre la Renta — Ley 7092 (1988, as amended by Ley 9635 of 2018)"
+    - "Ley de Fortalecimiento de las Finanzas Públicas — Ley 9635 (Dec 2018)"
+    - "Ley del Impuesto al Valor Agregado (Título I de Ley 9635)"
+    - "Ley 10.381 de Impuesto sobre las Rentas Pasivas de Capital de Entidades No Domiciliadas (Sep 2023)"
+    - "Ley 10.008 — Ley para Atraer Trabajadores y Prestadores Remotos de Servicios (Digital Nomad Visa, 2021)"
+    - "Ley 9996 — Reducción del umbral de inversionista (2021)"
+    - "Ley 7210 — Régimen de Zonas Francas (1990, reformed 2010/2021)"
+    - "Ley 9428 — Impuesto a las Personas Jurídicas (annual corporate licence fee, 2017)"
+    - "Ley 8683 — Impuesto Solidario para el Fortalecimiento de Programas de Vivienda (2009)"
+    - "Ley 9068 — Transparencia Fiscal (2012) + RTBF via BCCR"
+    - "Executive Decree 41.779 — cross-border digital services IVA (2020)"
+    - "DGT Resolution DGT-R-13-2020 — IVA acquirer-withholding mechanic"
+    - "OECD Transfer Pricing Guidelines (incorporated by reference via Art. 81 bis ITL)"
+    - "FATCA Model 1 IGA — Costa Rica & United States (signed 26 Nov 2013)"
+    - "Spain–Costa Rica DTA (2011); Mexico–Costa Rica DTA (2014); Germany–Costa Rica DTA (2017); UAE–Costa Rica DTA (2022)"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

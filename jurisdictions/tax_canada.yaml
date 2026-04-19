@@ -1,0 +1,1065 @@
+# =============================================================================
+# Tax Reference — Canada (Federal)
+# =============================================================================
+# G7 economy. Worldwide taxation on residents, with residency determined by
+# common-law "significant residential ties" test + 183-day deemed residence
+# backstop. Federal + provincial stack: top combined marginal rates 48-54.8%
+# (Alberta lowest, Newfoundland highest). Capital gains: 50% INCLUSION RATE
+# (retained — proposed 66.67% increase CANCELLED March 2025). Headline
+# founder trap: Section 128.1 DEPARTURE TAX — deemed disposition of almost
+# all property at FMV on emigration. No federal estate/gift tax (deemed
+# disposition on death substitutes). Crypto = commodity per CRA: capital
+# gains for investors, business income for active traders. FAPI (Foreign
+# Accrual Property Income) rules under ITA §§91-95 are the CFC regime.
+# T1135 reporting on foreign assets >CAD 100k (low threshold). Pillar Two
+# substantively enacted via Bill C-69 (GMTA); first returns due June 2026.
+# US-Canada treaty is the most-used cross-border treaty globally.
+# =============================================================================
+
+jurisdiction:
+  name: "Canada — Federal"
+  iso: "CA"
+  type: country
+  parent: null
+  currency: "CAD"
+  fiscal_year: "calendar (individuals); corporations may elect non-calendar FY"
+  residency_rule: >
+    Two tests stacked:
+
+    (1) FACTUAL RESIDENCY (common law): an individual "ordinarily resident"
+        in Canada is factually resident. CRA evaluates RESIDENTIAL TIES —
+        Folio S5-F1-C1 is the guiding authority. Ties are ranked:
+
+        PRIMARY (almost always significant):
+          - Dwelling place in Canada (owned or rented, available for use)
+          - Spouse/common-law partner in Canada
+          - Dependants in Canada
+
+        SECONDARY (considered collectively):
+          - Personal property (furniture, vehicles) in Canada
+          - Social ties (memberships, professional bodies)
+          - Economic ties (Canadian employment, bank accounts, credit cards)
+          - Landed immigrant / work-permit / health-card status
+          - Driver's licence, provincial insurance
+
+        No single day-count threshold — severing ALL primary ties usually
+        required for emigration to stick.
+
+    (2) DEEMED RESIDENCE (statutory backstop, ITA §250(1)(a)): even without
+        factual ties, >=183 days of physical presence ("sojourning") in a
+        calendar year → deemed resident for the entire year.
+
+    Provincial residency is determined on DECEMBER 31 of the tax year —
+    this fixes which province's rates/credits apply to that full year.
+    Material for mid-year interprovincial moves (Quebec ↔ Alberta differ
+    by >20 percentage points at top bracket).
+
+    Treaty tiebreakers (esp. US-Canada) can override domestic residency
+    findings via permanent home / centre of vital interests / habitual
+    abode / nationality sequence.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: worldwide
+  notes: >
+    Residents taxed on worldwide income. Non-residents taxed only on
+    Canadian-source income + Part XIII withholding on passive payments.
+    "Deemed resident" (183-day) status has no provincial component —
+    such persons pay federal surtax in lieu of provincial tax.
+
+    Spousal joint filing NOT used (like US); spouses file separately but
+    many credits/benefits are computed on combined family income.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 33                       # Federal only; provincial stacks on top
+    brackets:
+      - { from: 0,       to: 58523,  rate: 14,   note: "Reduced from 15% to 14% effective July 1, 2025 (full-year effective 14.5% for 2025; 14% for 2026). Indexed +2% for 2026." }
+      - { from: 58524,   to: 117045, rate: 20.5 }
+      - { from: 117046,  to: 181440, rate: 26 }
+      - { from: 181441,  to: 258482, rate: 29 }
+      - { from: 258483,  to: null,   rate: 33,   note: "Top federal rate; threshold indexed annually" }
+    exempt_threshold: 16129            # Basic Personal Amount (BPA) 2026 — phases down for top-bracket earners to ~14,538
+    special_regimes:
+      - name: "Newcomer step-up in cost base (ITA §128.1(1))"
+        description: >
+          On becoming a Canadian tax resident, most capital property is
+          DEEMED REACQUIRED at fair market value — a cost-base step-up
+          that insulates pre-arrival unrealized gains from Canadian tax.
+          Excludes taxable Canadian property (TCP) and inventory. This is
+          the closest Canada has to a tax-favoured inbound regime —
+          procedural, not a rate concession.
+        rate: null
+      - name: "Non-resident / Part XIII regime"
+        description: >
+          Non-residents pay flat 25% Part XIII WHT on Canadian-source
+          passive income (dividends, rents, royalties, RRSP/RRIF
+          withdrawals, pensions) — reduced by treaty (typically 5-15%).
+          Employment/business income in Canada taxed under Part I at
+          graduated rates but ONLY on Canadian-source amounts.
+        rate: 25
+      - name: "Immigration Trust (ABOLISHED 2014)"
+        description: >
+          Previously: 5-year tax holiday on foreign-source income held in
+          a properly-structured non-resident trust for new immigrants.
+          Eliminated by 2014 federal budget. No modern equivalent exists —
+          Canada has NO Beckham/NHR/Art. 24-bis-style inbound regime.
+        rate: null
+    notes: >
+      FEDERAL rates are only half the picture. Provincial surtaxes stack
+      on top — each province sets its own brackets and rates:
+
+      PROVINCIAL TOP RATES (2026, on top of 33% federal):
+        - Alberta:            15.0% (flat-ish; kicks in at $355,845)
+        - British Columbia:   20.5% (>$259,829)
+        - Ontario:            13.16% + surtaxes → effective ~20.53%
+        - Quebec:             25.75% (separate provincial return)
+        - Saskatchewan:       14.5%
+        - Manitoba:           17.4%
+        - New Brunswick:      19.5%
+        - Nova Scotia:        21.0% (top reached at $150,000)
+        - Newfoundland & Lab: 21.8% (>$1,103,478 — highest in Canada)
+        - PEI:                18.75%
+        - Yukon:              15.0%
+        - NWT:                14.05%
+        - Nunavut:            11.5%
+
+      COMBINED TOP MARGINAL RATES (federal + provincial, 2026):
+        - Newfoundland:       ~54.80%   (highest)
+        - Nova Scotia:        ~54.00%
+        - Quebec:             ~53.31%
+        - Ontario:            ~53.53%
+        - PEI:                ~51.75%
+        - New Brunswick:      ~52.50%
+        - British Columbia:   ~53.50%
+        - Manitoba:           ~50.40%
+        - Saskatchewan:       ~47.50%
+        - Alberta:            ~48.00%
+        - Yukon:              ~48.00%
+        - Northwest Terr.:    ~47.05%
+        - Nunavut:            ~44.50%   (lowest)
+
+      Quebec files a SEPARATE provincial return (TP-1) — all other
+      provinces piggyback on the federal T1. Quebec retains ~16.5%
+      federal abatement in lieu.
+
+      The 14% (was 15%) bottom federal bracket kicked in 1 July 2025
+      (Budget 2025), blended rate for 2025 ~14.5%, clean 14% from 2026.
+
+  capital_gains_tax:
+    short_term_rate: "as income"       # No holding-period distinction
+    long_term_rate: "as income"
+    holding_period_months: null
+    crypto_treatment: "commodity — capital gains (50% inclusion) OR business income (100%) depending on intent/activity"
+    real_estate: >
+      PRIMARY RESIDENCE EXEMPTION: principal residence designation can
+      shelter all gain on one home per family unit per year. Formula
+      based on years designated. Anti-flipping rule (2023+): residential
+      property held <365 days fully taxed as BUSINESS INCOME (100%) with
+      narrow life-event exceptions (death, divorce, job move >=40km).
+      Non-residents selling Canadian real estate: 25% withholding on
+      sale proceeds (or 50% for commercial) absent §116 clearance.
+    exemptions:
+      - "Principal residence (one per family per year)"
+      - "Lifetime Capital Gains Exemption (LCGE): $1.25M (2024+) on qualifying small business corp shares + qualifying farm/fishing property"
+      - "Transfers to spouse at ACB (automatic rollover, s.73)"
+    loss_offset: >
+      Net capital losses: carryback 3 years, carryforward INDEFINITELY
+      against capital gains only (not ordinary income — cannot cross
+      buckets). Superficial loss rule (30-day wash-sale equivalent)
+      denies losses on repurchase within ±30 days.
+
+      Allowable Business Investment Loss (ABIL) — loss on small business
+      corp shares/debt: 50% of loss deductible against ORDINARY income
+      (rare cross-over benefit).
+    notes: >
+      INCLUSION RATE — CURRENT STATUS (verified 2026-04-19):
+
+      50% of realized capital gains is included in taxable income
+      (effective max rate ~26.76% Ontario / 26.65% BC / 27.4% Quebec).
+
+      THE JUNE 2024 PROPOSAL TO RAISE TO 66.67% (on individual gains
+      >$250k/year and all corporate/trust gains) WAS:
+        - Originally announced Budget 2024 (Apr 2024)
+        - Never passed — Parliament prorogued Dec 2024
+        - Deferred 31 Jan 2025 (Trudeau government)
+        - CANCELLED 21 Mar 2025 (Carney government)
+
+      Inclusion rate therefore REMAINS 50% for 2025, 2026, and going
+      forward. Capital gains income continues to enjoy structural ~2x
+      preference over ordinary income.
+
+      No distinction between short/long term — all gains taxed at
+      inclusion-rate-discounted ordinary rates regardless of holding
+      period (except anti-flipping rule on residential real estate).
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No federal or provincial wealth tax. Periodic political proposals
+      (NDP 1-3% on >$10M nets) have not advanced. Annual property taxes
+      are municipal (real estate only). No tax on financial-asset stocks.
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Canada has NO estate, inheritance, or succession tax at any level
+      (federal or provincial) — abolished federally in 1972 when capital
+      gains were introduced.
+
+      SUBSTITUTE: DEEMED DISPOSITION ON DEATH (ITA §70(5)). On death,
+      the deceased is deemed to have disposed of all capital property
+      at FMV immediately before death. Accrued gains taxed on the final
+      (terminal) T1 return at ordinary capital gains rates (50%
+      inclusion). RRSPs/RRIFs collapsed and fully taxed unless rolled
+      to spouse/disabled child. This is economically an estate tax on
+      GAINS (not total wealth) but affects estate liquidity planning
+      significantly.
+
+      SPOUSAL ROLLOVER: property passing to resident spouse / spousal
+      trust rolls at ACB (no deemed disposition). Defers tax until
+      surviving spouse's death.
+
+      PROBATE FEES (provincial): Ontario 1.5% over $50k (Estate
+      Administration Tax); BC ~1.4%; Alberta capped at $525; Quebec
+      notarial wills pay nominal. Not income tax but relevant to
+      estate planning. OMNIBUS STRUCTURES: joint ownership, alter-ego
+      trusts (age 65+), multiple wills (ON/BC) used to reduce probate.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      No gift tax. BUT: gifts of appreciated property between anyone
+      other than spouses trigger DEEMED DISPOSITION at FMV to the donor
+      — so donor pays capital gains tax on unrealized appreciation.
+
+      Attribution rules (ITA §§74.1-74.5): income and (limited) gains
+      on property gifted to spouse or minor children attributed back to
+      donor for tax purposes. Prescribed-rate loans the main workaround.
+
+  social_security:
+    employee_rate: 5.95                # CPP 2026: 5.95% on YMPE, +4% on YAMPE tier
+    self_employed_rate: 11.9           # CPP: self-employed pays both halves
+    cap: 81200                         # CPP YMPE 2026 (approx, indexed); YAMPE ~$91,800 for enhanced CPP2
+    notes: >
+      CPP (Canada Pension Plan) — federal except Quebec (which runs QPP
+      separately at slightly higher rates):
+        - CPP base: 5.95% employee + 5.95% employer on Year's Maximum
+          Pensionable Earnings (YMPE ~$71,300 in 2025, rising in 2026)
+        - CPP2 enhanced (2024+): additional 4% on earnings between YMPE
+          and YAMPE (~$81,200 in 2025, ~$91,800 in 2026 — "second
+          earnings ceiling")
+        - Self-employed pays both halves (~11.9% + 8% on CPP2 band)
+
+      EI (Employment Insurance): 1.66% employee + 2.32% employer (2026)
+      on max insurable earnings ~$67,700.
+
+      Quebec: QPP 6.4% + QPIP (parental insurance) separate. Plus
+      Quebec has own health service fund contributions.
+
+      TOTAL PAYROLL BURDEN (employee + employer): ~15-18% on mid-band
+      wages, significantly lower than EU peers (~35-45%). This is a
+      structural Canadian competitiveness advantage vs. W. Europe.
+
+  exit_tax:
+    applies: true
+    trigger: "Ceasing to be a Canadian tax resident (emigration)"
+    rate: null                         # Tax at ordinary capital gains rates (50% inclusion × marginal)
+    deferral_available: true
+    notes: >
+      SECTION 128.1(4) ITA — "DEPARTURE TAX" (major founder issue):
+
+      On ceasing Canadian residency, the emigrant is DEEMED TO HAVE
+      DISPOSED OF most capital property at FMV immediately before
+      departure, and to have reacquired it at FMV. Accrued gains taxed
+      on final (departure-year) T1 return.
+
+      PROPERTY CAPTURED:
+        - Shares (including private company shares — VALUATION TRAP)
+        - Partnership interests
+        - Crypto-assets
+        - Options, derivatives
+        - Mutual funds, most foreign investments
+        - Most personal-use property >$10k
+
+      PROPERTY EXCLUDED ("taxable Canadian property" — TCP):
+        - Canadian real estate & resource property
+        - Canadian business assets at a PE
+        - RRSPs, RRIFs, TFSAs, FHSAs, RESPs, RDSPs (deferred)
+        - Rights under pension plans
+        - Employee stock options (usually)
+
+      FORM T1161 (List of Properties by an Emigrant): required if total
+      FMV of property owned at departure >$25,000. PENALTIES: $25/day,
+      min $100, max $2,500 per unreported property + strict liability
+      (applies even if no tax owed).
+
+      DEFERRAL ELECTION (§220(4.5)): can elect to defer payment of
+      departure tax until actual disposition, by posting ACCEPTABLE
+      SECURITY with CRA (government bonds, letter of credit, etc.).
+      No deferral on first $100,000 of gain — this must be paid at
+      departure. Interest does NOT accrue on deferred amount (rare
+      win vs. equivalents like French exit tax).
+
+      PLANNING OPPORTUNITIES:
+        - Crystallize losses before departure to offset deemed gains
+        - Use LCGE ($1.25M) on qualifying small business shares before exit
+        - Stay non-resident ≥5 years — returning residents can UNWIND
+          deemed disposition on property still held (election under
+          §128.1(6)), which erases the Canadian tax entirely
+        - Avoid triggering the deemed disposition by transferring
+          appreciated assets to spouse pre-departure (at ACB rollover)
+
+      Canadian departure tax is WIDE (almost all property) but WEAKER
+      than German Wegzugsteuer (24%/60% with no step-up abroad) or
+      French Art. 167 bis (no deferral without EU security) in that
+      deferral without interest is available. Still materially worse
+      than Italy (no individual exit tax) or Switzerland (no exit tax).
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 15                  # Federal net rate (after 10% abatement + 13% general rate reduction)
+    effective_rate_range: "23-31% combined federal + provincial (general); 9-12.2% combined small business (CCPC, first $500k)"
+    small_business_rate: 9             # Federal SBD rate on first $500k active business income
+    brackets: []
+    notes: >
+      CANADIAN CORPORATE TAX STACK:
+
+      Federal general: 38% statutory - 10% provincial abatement -
+      13% general rate reduction = 15% NET.
+
+      Provincial general rates (2026):
+        - Alberta:            8%     → combined 23%
+        - Ontario:            11.5%  → combined 26.5%
+        - BC:                 12%    → combined 27%
+        - Quebec:             11.5%  → combined 26.5%
+        - Manitoba:           12%    → combined 27%
+        - Saskatchewan:       12%    → combined 27%
+        - NB / NS / NL:       14-16% → combined 29-31%
+        - PEI:                16%    → combined 31%
+
+      SMALL BUSINESS DEDUCTION (SBD) — only CCPCs (Canadian-Controlled
+      Private Corporations):
+        - Federal: 9% on first $500,000 active business income
+        - Provincial: 0-3.2% (most 2-3%, trending down)
+        - Combined: ~9-12.2%
+
+      CCPC status requires NO non-resident or public-corp control.
+      Critical: single foreign shareholder with de facto control
+      eliminates CCPC status — huge cliff-edge for founders with
+      US VC investors (loss of SBD, loss of SR&ED refundability,
+      investment income taxed at general rate without RDTOH).
+
+      SBD GRIND: SBD phases out between $10M-$50M taxable capital
+      (associated-group basis). Also grinds on passive investment
+      income >$50k ($5 SBD reduction per $1 passive income over $50k,
+      eliminated at $150k).
+
+      INTEGRATION: Canadian corporate tax system designed to be
+      approximately integrated — total tax on active income earned
+      via corporation + distributed = total tax on same income earned
+      directly. Operates via RDTOH (Refundable Dividend Tax On Hand)
+      on passive income + eligible vs. non-eligible dividend regimes
+      + Capital Dividend Account (CDA) for tax-free capital gains
+      portion. Integration generally works within ±2-3 percentage
+      points but imperfect across provinces.
+
+      RDTOH: refundable Part IV tax (38.33%) on portfolio dividends
+      received by CCPC + refundable portion (30.67%) of Part I tax on
+      investment income; refunded at $1 per $2.61 of taxable dividends
+      paid to shareholders.
+
+  ip_box:
+    applies: true                      # Quebec IDI box; no federal equivalent
+    rate: 2                            # Quebec IDI effective combined rate on qualifying IP income
+    qualifying_ip:
+      - "Patents, plant breeders' rights (Quebec IDI)"
+      - "Protected computer programs (Quebec IDI)"
+    notes: >
+      NO FEDERAL IP BOX. Closest federal analog is SR&ED (tax credits
+      on R&D inputs, not on IP income).
+
+      QUEBEC INNOVATIVE DEVELOPMENT INCENTIVE (IDI): effective ~2% rate
+      on qualifying income from patents/software developed in Quebec
+      (replaced former Quebec IP Deduction in 2021; nexus-compliant).
+
+      Canada competes for IP via SR&ED refundable credits, not a
+      preferential output regime. This is a known structural weakness
+      vs. UK Patent Box (10%), Netherlands Innovation Box (9%),
+      Ireland KDB (6.25%).
+
+  holding_company_regime:
+    applies: true                      # Canadian Holdco + participation exemption via exempt surplus
+    participation_exemption: true
+    min_holding_pct: 10                # Roughly — foreign affiliate = ≥1% owned + ≥10% with related party
+    min_holding_period: ""             # No minimum; surplus-classification-based
+    notes: >
+      Canada has a surplus-based exemption system for foreign affiliates
+      (not a flat participation exemption).
+
+      FOREIGN AFFILIATE (FA): ≥1% equity + ≥10% held with related
+      parties. Dividends from an FA classified into surplus pools:
+
+        - EXEMPT SURPLUS: active business income from a treaty/TIEA
+          country. Dividends received 100% DEDUCTIBLE (no tax in Canada).
+        - HYBRID SURPLUS: 50% of capital gains on shares of FA's own
+          affiliates, partial deduction.
+        - TAXABLE SURPLUS: passive income or non-treaty country active
+          income. Dividends taxable but with foreign tax credit.
+        - PRE-ACQUISITION SURPLUS: capital return, reduces ACB.
+
+      So Canadian Holdco of UK/US/NL active op gets dividends fully
+      tax-exempt. Combined with network of 90+ treaties and no WHT on
+      outbound dividends to non-treaty country (reduced to 0-5% by
+      most treaties to resident parent), Canada is a SOLID holding
+      jurisdiction for outbound investment — less famous than NL/LUX
+      but functionally competitive for US-parent groups.
+
+      CCPC status (closed to non-resident control) creates tension
+      for cross-border structures.
+
+  vat_gst:
+    standard_rate: 5                   # Federal GST
+    reduced_rates:
+      - { rate: 0,   applies_to: "Basic groceries, prescription drugs, medical devices — zero-rated" }
+      - { rate: 0,   applies_to: "Exports — zero-rated" }
+    registration_threshold: 30000      # CAD "small supplier" threshold (4-quarter rolling)
+    digital_services: >
+      Since 1 July 2021, non-resident vendors supplying digital products
+      / services to Canadian consumers (B2C) must register for a
+      simplified GST/HST regime if Canadian taxable supplies >CAD 30k.
+      B2B: reverse charge via recipient self-assessment.
+    notes: >
+      CANADIAN SALES TAX IS A PATCHWORK:
+
+      GST (federal, 5%) applies everywhere. On top:
+
+        HST (Harmonized — GST + provincial combined):
+          - Ontario:             13% (5+8)
+          - Nova Scotia:         14% (5+9) — reduced from 15% in Apr 2025
+          - New Brunswick:       15% (5+10)
+          - Newfoundland & Lab:  15% (5+10)
+          - PEI:                 15% (5+10)
+
+        GST + PST (separate provincial):
+          - British Columbia:    5% GST + 7% PST = 12%
+          - Saskatchewan:        5% GST + 6% PST = 11%
+          - Manitoba:            5% GST + 7% RST = 12%
+
+        GST + QST (Quebec, separately administered by Revenu Québec):
+          - Quebec:              5% GST + 9.975% QST = 14.975%
+
+        GST only (no provincial sales tax):
+          - Alberta, Yukon, NWT, Nunavut: 5%
+
+      QUEBEC QST is administered by Revenu Québec (separate from
+      CRA) — dual registration for Québec-active businesses.
+
+      Small-supplier exemption: <CAD 30k taxable supplies in 4
+      consecutive calendar quarters. Above threshold: mandatory
+      registration.
+
+  payroll_taxes:
+    employer_rate: 7                   # Approx combined CPP + EI + WCB employer share on median wage
+    notes: >
+      Employer share of payroll burden:
+        - CPP: 5.95% on YMPE + 4% on CPP2 band
+        - EI:  2.32% on max insurable earnings
+        - WCB (provincial workers' comp): 0.5-3% industry-dependent
+        - Ontario EHT: 1.95% on payroll >$1M
+        - Quebec FSS (health services fund): 1.25-4.26% graduated
+        - Manitoba HET, Newfoundland HAPSET: province-specific
+
+      TOTAL EMPLOYER COST ON TOP OF GROSS: ~10-13% typical — among
+      LOWEST in G7. Major structural competitiveness vs. France (~45%),
+      Italy (~30%), Germany (~20%).
+
+  withholding_taxes:
+    dividends: 25                      # Part XIII domestic rate to non-residents; treaty typically 5-15%
+    interest: 25                       # Most arm's-length interest to non-residents EXEMPT (§212(1)(b)(vii)); participating debt taxable
+    royalties: 25                      # Copyright royalties on literary/artistic works usually treaty-exempt
+    treaty_rates: >
+      90+ treaties in force (one of largest networks globally).
+      Typical treaty reductions:
+        - Dividends: 5% (corporate parent ≥10% holding) / 15% (portfolio)
+        - Interest: 0-10%
+        - Royalties: 0-10% (often 0 for copyright, 10 for know-how)
+    notes: >
+      PART XIII (non-resident tax) headline: 25% on most passive
+      Canadian-source payments. Major exceptions:
+
+        - Arm's-length interest (other than participating debt) — EXEMPT
+          domestically under §212(1)(b)(vii) regardless of treaty
+        - Dividends to non-resident parent ≥10% voting (treaty) — 5%
+        - Copyright royalties for literary/artistic works (treaty) — 0%
+
+      US-CANADA TREATY IS THE WORKHORSE:
+        - Dividends: 5% (≥10% holding) / 15% (portfolio)
+        - Interest: 0% (arm's-length)
+        - Royalties: 0% (most) / 10% (equipment leasing, know-how)
+        - Limitation on Benefits: stringent (owned/base erosion test,
+          derivative benefits, public company, active business)
+
+      Branch tax: 25% on after-tax profits of Canadian branch of
+      non-resident corporation (treaty-reduced typically to 5%).
+
+  digital_services_tax:
+    applies: false                     # Canada's DSA was ENACTED but REPEALED
+    rate: null
+    threshold: null
+    notes: >
+      Canada's Digital Services Tax Act (DSTA): legislated June 2024,
+      3% on digital revenues (marketplace, advertising, social media,
+      user data) with €750M global + $20M Canadian thresholds. WOULD
+      HAVE applied retroactively from Jan 2022.
+
+      REPEALED in July 2025 as part of US-Canada trade negotiations
+      (trump admin's retaliation threat on DST). Canada also refunded
+      the 2024 DST collections. No DST currently in force.
+
+      Canada committed (in principle) to OECD Pillar One but hedges
+      pending US ratification — Pillar One remains effectively stalled.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      ITA §247 — OECD-aligned arm's-length principle. Contemporaneous
+      documentation required (due by T2 filing deadline, 6 months
+      post-FYE) for transactions >$1M aggregate. Penalty: 10% of TP
+      adjustment if no contemporaneous docs.
+
+      COUNTRY-BY-COUNTRY REPORTING (CbCR): MNEs with consolidated
+      revenue ≥€750M file CbCR via parent or designated reporting
+      entity. Automatic exchange under BEPS Action 13.
+
+      Canada actively litigates TP — recent losses for CRA (Cameco,
+      Glencore Canada) constrained its approach to economic-substance
+      recharacterization.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid (graduated rate estates + qualified disability trusts transparent-ish; all other trusts flat top rate)"
+    notes: >
+      Canada is a common-law jurisdiction — trusts natively recognised.
+
+      TAX TREATMENT:
+        - Most inter-vivos and testamentary trusts taxed at the FEDERAL
+          TOP MARGINAL RATE (33% + provincial) on UNDISTRIBUTED income.
+          No graduated brackets.
+        - Graduated Rate Estate (GRE): first 36 months post-death,
+          estate gets graduated rates. Only ONE GRE per deceased.
+        - Qualified Disability Trust (QDT): graduated rates for trusts
+          with electing disabled beneficiaries.
+        - Income distributed to beneficiaries deductible to trust,
+          taxable to beneficiary (partial flow-through via §104-108).
+
+      21-YEAR RULE (§104(4)): most personal trusts deemed to dispose
+      of all capital property at FMV on 21st anniversary of creation,
+      and every 21 years thereafter. Major wealth-planning trigger —
+      forces crystallisation of unrealized gains. Workarounds:
+      distribute capital to beneficiaries pre-21 (rollover under
+      §107(2)); but rollover DENIED to non-resident beneficiaries.
+
+      NON-RESIDENT TRUSTS (§94): a trust with a "resident contributor"
+      or "resident beneficiary" is DEEMED RESIDENT in Canada —
+      eliminating the historical offshore-trust strategy. FAPI-like
+      attribution applies to trust's worldwide income.
+
+      TRUST REPORTING (post-2023): expanded T3 filing required even
+      for most bare trusts with no income (though bare-trust rules
+      have been repeatedly deferred/revised). Beneficial ownership
+      disclosure.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: >
+      Canada does NOT recognise Liechtenstein-style private foundations.
+      Foundations formed abroad treated as trusts (if found to have
+      beneficiaries) or as corporations for Canadian tax purposes —
+      classification by analogy. Registered charities are the only
+      "foundation" concept in Canadian law, governed by CRA
+      Charities Directorate.
+
+  llc_equivalents:
+    name: "Corporation / ULC (Unlimited Liability Corporation) / Partnership / LP"
+    pass_through_available: true       # Partnerships + ULCs (for US tax purposes)
+    notes: >
+      Canadian entity options:
+
+        - CORPORATION (federal CBCA or provincial BCA): opaque, taxed
+          at corporate level.
+        - ULC (Unlimited Liability Corporation — AB, BC, NS): Canadian
+          opaque for Canadian tax BUT disregarded/partnership for US
+          tax — hugely popular for US-inbound investment as US-tax
+          flow-through with Canadian corporate legal form (treaty
+          benefits curtailed by 5th Protocol §IV(7) anti-hybrid).
+        - GENERAL / LIMITED PARTNERSHIP: pass-through for Canadian tax.
+        - LIMITED PARTNERSHIP from US investors INTO Canadian LP with
+          Canco GP is a standard US→CA inbound structure.
+
+      Canadian LLCs (in the US sense) DO NOT EXIST. US LLCs investing
+      into Canada face treaty access issues unless elected corporate
+      under IRS check-the-box — the §IV(7) anti-hybrid limitation in
+      the 5th Protocol denies treaty benefits for hybrid entities in
+      many fact patterns. Standard workaround: US C-corp → Canadian
+      Corp / ULC.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 95
+  crs_participating: true              # Since 2018
+  fatca_iga: "Model 1 (in force 2014)"
+  cfc_rules:
+    applies: true
+    threshold: ">50% owned by ≤5 Canadian residents (controlled foreign affiliate); FA threshold ≥10% with related parties"
+    notes: >
+      FAPI REGIME — FOREIGN ACCRUAL PROPERTY INCOME (ITA §§91-95).
+
+      ARCHITECTURE:
+        - FOREIGN AFFILIATE (FA): ≥1% direct + ≥10% (including related
+          parties) equity in non-resident corporation.
+        - CONTROLLED FOREIGN AFFILIATE (CFA): FA that is controlled
+          in fact/law by the taxpayer alone OR together with ≤4 other
+          Canadian residents (≤5 total).
+
+      FAPI INCLUSION: Canadian shareholder of a CFA must include
+      its pro-rata share of CFA's FAPI in income ACCRUAL BASIS
+      (regardless of distribution). FAPI = passive income (dividends,
+      interest, rents, royalties, most capital gains on portfolio
+      assets) + certain "income from a business other than active".
+
+      FOREIGN ACCRUAL TAX (FAT) DEDUCTION (§91(4)): FAPI reduced by
+      foreign taxes × Relevant Tax Factor (~RTF 1.9 for individuals
+      = 1/top rate). Result: if foreign effective rate is high (>~25%),
+      no Canadian tax on FAPI.
+
+      DIVIDEND RESET: on actual distribution from CFA, surplus pools
+      clear — no double tax on FAPI-taxed amounts.
+
+      EXCEPTIONS (§95(2)): "active business income" exclusion:
+        - Regulated financial institution carve-outs
+        - Trading with related parties in same treaty country
+        - Manufacturing / processing carve-outs
+        - Base-erosion rules reverse some of these
+
+      ANTI-AVOIDANCE: §17 (deemed interest on non-interest-bearing
+      loans to non-residents), §18(4) thin cap (1.5:1 debt/equity),
+      §212.3 Foreign Affiliate Dumping (below).
+
+      FORM T1134: annual information return for each FA/CFA; very
+      detailed (distinguish active/passive, exempt surplus calc).
+      Filing deadline: 10 months post-FYE (recently tightened).
+
+      FAPI REGIME IS COMPREHENSIVE BUT NOT PUNITIVE on properly-
+      substanced foreign active business — comparable to US Subpart F
+      (without GILTI-equivalent) in scope, more generous than UK/DE
+      CFC rules in safe harbours.
+
+  permanent_establishment:
+    definition: >
+      Treaty-based (typically OECD Art. 5 language). Includes fixed
+      place of business, dependent-agent PE, services PE (most
+      treaties) at 183-day threshold. Construction PE usually 12 months.
+    digital_pe: false
+    notes: >
+      Canada does NOT have a unilateral digital PE rule (DST was the
+      workaround until repealed July 2025). Standard treaty PE only.
+      CRA has been litigating "virtual" PE positions inconsistently.
+
+  substance_requirements: >
+    §95(2) active business income exemption requires genuine commercial
+    activity (employees, premises). §212.3 FAD rules require
+    demonstrable non-tax purpose for foreign affiliate investment.
+    No general SUBSTANCE TEST — rules are transaction-specific.
+
+    Foreign Affiliate Dumping (§212.3, applies from 2012+, tightened
+    2019): when a Canadian Corp "controlled" by non-resident (CRIC)
+    invests in a foreign affiliate, deemed dividend to parent +
+    reduced PUC + Part XIII WHT. Anti-abuse against using Canco as
+    conduit for offshore expansion. More closely connected business
+    exception (MCCB) requires genuine operational nexus.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    COMMODITY per CRA (not legal tender, not currency). Individual
+    crypto-assets (BTC, ETH, etc.) treated as property. Per
+    CRA's Guide to Cryptocurrency and Taxation. Cryptoasset service
+    providers regulated by FINTRAC (money-services business) + CSA
+    securities framework for crypto investment products. Canada has
+    the world's first spot Bitcoin ETF (Feb 2021) and Ether ETF.
+  mining_taxation: >
+    BUSINESS INCOME (100% inclusion) if conducted commercially
+    (mining rig rentals, electricity agreements, scale). Hobby mining
+    at cost — taxable on disposal under adjusted cost base from FMV
+    at mining. CRA has consistently treated mining as business.
+  staking_taxation: >
+    Unclear — CRA has not issued definitive guidance. Common
+    interpretations:
+      - Rewards taxable as income at FMV upon receipt (like mining)
+      - Active validators: business income
+      - Passive delegated staking: likely income at receipt;
+        arguments for capital characterisation are weak
+    Liquid staking tokens (LSTs): token-for-token swap = disposal.
+  defi_taxation: >
+    Swap = disposal event (capital or business, per usual test).
+    LP token receipt = two dispositions (deposits of both tokens).
+    Yield farming rewards: income at receipt. Lending protocols:
+    interest as ordinary income; possibly capital if collateral
+    liquidated. Limited specific CRA guidance — treat conservatively.
+  nft_taxation: >
+    Capital gains if investor (50% inclusion); business income if
+    creator/trader (100%). Creator royalties: ordinary income.
+    GST/HST may apply to NFT sales if vendor is a GST registrant
+    (treated as digital supply).
+  reporting_requirements: >
+    T1135 (Foreign Income Verification Statement) required if total
+    cost of SPECIFIED FOREIGN PROPERTY (including crypto held on
+    non-Canadian exchanges or in wallets controlled by non-resident
+    custodians) >$100,000 CAD at any time in the year. Part A (simplified)
+    for $100k-$250k; Part B (detailed) for >$250k.
+
+    Crypto ON Canadian-resident exchanges (Bitbuy, Newton, etc.):
+    NOT reportable on T1135. Self-custodied crypto: analysis depends
+    on whether wallet is "located" in Canada — ambiguous; conservative
+    position is to report.
+
+    CARF (Crypto-Asset Reporting Framework, OECD): Canada committed
+    to implementation; expected 2026-2027 for first reporting period.
+  travel_rule_implemented: true        # FINTRAC rule in force
+  notes: >
+    NO CAPITAL GAINS RATE HIKE: the proposed 66.67% inclusion for
+    crypto gains over $250k (part of June 2024 Budget) was CANCELLED
+    March 2025. Crypto capital gains remain at 50% inclusion.
+
+    HOBBY VS BUSINESS TEST: CRA applies traditional "badges of trade"
+    — frequency, commercial systems, advertising, nature of asset,
+    holding period, financing, time spent. ACTIVE TRADERS should
+    expect business-income treatment.
+
+    NO CRYPTO-SPECIFIC WASH SALE: superficial loss rule applies
+    (±30 days). Sale + buyback strategy fails.
+
+    GST/HST: SUPPLIES OF VIRTUAL PAYMENT INSTRUMENTS (defined to include
+    most cryptocurrencies) are EXEMPT FINANCIAL SUPPLIES since 2022 —
+    no GST on buying/selling BTC, ETH, etc. But NFTs and service
+    tokens may be taxable. Mining: not a taxable supply to the
+    miner themselves but inputs may be ITC-restricted.
+
+    GIFTING CRYPTO: deemed disposition at FMV (donor pays cap gains).
+    Charitable donation of crypto: still deemed disposition + donation
+    tax credit at FMV.
+
+    PROVINCIAL SECURITIES: crypto exchanges require CSA registration;
+    most major platforms now operate under Restricted Dealer +
+    Pre-Registration Undertaking regime. Coinbase, Kraken, others
+    registered; Binance exited Canada May 2023.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Departure tax (§128.1): deemed disposition of almost all property on emigration — major founder trap"
+    impact: negative
+    relevance: >
+      The single biggest tax issue for Canadian founders with private
+      company shares. On ceasing Canadian residency, DEEMED DISPOSITION
+      at FMV — requires valuation (often contentious for pre-revenue
+      startups), triggers real tax liability on illiquid paper gains.
+      Deferral without interest is available against acceptable
+      security — unusually generous vs. peer exit taxes. First
+      $100k of gain not deferrable. Taxable Canadian property (real
+      estate, Canadian business assets) excluded; RRSPs/TFSAs/FHSAs
+      deferred. Strategic planning window: 5-year-plus non-residency
+      triggers §128.1(6) unwind option on return.
+
+  - description: "Capital gains inclusion rate STAYS at 50% — June 2024 hike to 66.67% was CANCELLED"
+    impact: positive
+    relevance: >
+      The most-watched Canadian tax story of 2024-2025. Trudeau
+      government's Budget 2024 proposed raising inclusion rate from
+      50% to 66.67% on individual gains >$250k/year + ALL corporate/
+      trust gains. Never enacted (Parliament prorogued Dec 2024);
+      deferred Jan 2025; fully CANCELLED by Carney government March
+      2025. Refunded any 2024 collections under administrative
+      announcement. Capital gains continue to enjoy ~50% effective
+      rate preference over ordinary income — MATERIAL structural
+      advantage for equity-rich founders and HNW investors.
+
+  - description: "No federal estate/inheritance/gift tax — deemed disposition on death instead"
+    impact: positive
+    relevance: >
+      Canada abolished federal estate tax in 1972. No provincial
+      inheritance tax anywhere. Substitute: deemed disposition at
+      death triggers capital gains tax on final T1. Spousal rollover
+      available. Economically a gains tax, not a wealth tax — a US$50M
+      estate with ACB = $50M has ZERO Canadian tax at death. Combined
+      with no wealth tax and relatively low probate fees, Canada is
+      surprisingly intergenerationally efficient once you survive
+      departure tax risk or never emigrate.
+
+  - description: "FAPI / CFC regime accrual-based on passive offshore income"
+    impact: negative
+    relevance: >
+      ITA §§91-95: Canadian residents controlling offshore corps
+      (CFAs) taxed currently on FAPI (passive income + certain
+      non-active business income) of the CFA, with Foreign Accrual
+      Tax credit. §95(2) "active business" carve-outs extensive but
+      base-erosion rules reverse many of them. Result: offshore IP
+      holding / treasury / financing sub structures face FAPI drag.
+      Genuine offshore operations (mfg, sales with arm's-length
+      customers) typically clear. Form T1134 reporting burden is
+      heavy. More generous than US Subpart F+GILTI; more binding
+      than UK CFC.
+
+  - description: "CCPC status (Canadian-Controlled Private Corp) as lynchpin of small-business tax benefits"
+    impact: positive
+    relevance: >
+      CCPCs enjoy: 9-12% combined tax rate on first $500k active
+      business income (SBD); refundable SR&ED tax credits (35% vs.
+      15% non-refundable for non-CCPCs); $1.25M Lifetime Capital
+      Gains Exemption on sale of qualifying shares; 50% employee stock
+      option deduction. SINGLE foreign VC investor with de facto
+      control can eliminate CCPC status — huge cliff. Safeguarded
+      via voting rights structures; some founders use double-voting
+      common shares. "SIFIC" (Substantive CCPC) rules (2022+) catch
+      some inversions via non-resident shell parents.
+
+  - description: "T1135 foreign property reporting: CAD 100k cost-base threshold (low by international standards)"
+    impact: negative
+    relevance: >
+      Canadian residents with specified foreign property >$100k CAD
+      cost at any time in the year must file T1135 annually.
+      Foreign shares, foreign bank accounts, foreign real estate not
+      producing rental income, crypto on foreign exchanges. $100k
+      CAD (~US$73k) is LOW — much lower than UK/DE thresholds.
+      Penalties: $25/day, $100 min, $2,500 max (standard); up to
+      $12k willful; up to $24k + 5% FMV repeat gross negligence.
+      CRA has 3-year reassessment extension for unreported foreign
+      income from T1135-in-scope property (§152(4)(b.2)).
+
+  - description: "SR&ED — one of the world's most generous R&D tax credit regimes, expanded 2024/2025"
+    impact: positive
+    relevance: >
+      Scientific Research & Experimental Development credit: 35%
+      REFUNDABLE for CCPCs on first $6M (raised from $3M, Dec 2024)
+      of qualifying expenditure; 15% non-refundable for non-CCPCs
+      above. Capital expenditures re-added (reversing 2012 removal).
+      Cloud computing explicitly eligible. Single largest federal
+      R&D support (>$3B/year). Combined with provincial top-ups
+      (BC 10%, Ontario 8%, Quebec 14-30%), effective credit on
+      qualifying R&D can exceed 50%. HEAVY AUDIT ACTIVITY —
+      documentation burden material.
+
+  - description: "Lifetime Capital Gains Exemption (LCGE): CAD 1.25M on qualifying small business shares"
+    impact: positive
+    relevance: >
+      Individuals can exempt up to CAD $1.25M (2024+) of capital
+      gains on sale of QUALIFYING SMALL BUSINESS CORPORATION (QSBC)
+      shares or qualifying farm/fishing property. QSBC: CCPC with
+      ≥90% of assets used in active Canadian business + 24-month
+      look-back. Major founder exit benefit — often combined with
+      family trust freeze/crystallization for multiplied LCGE across
+      family members (kids, spouse). Under review periodically;
+      survived 2024 budget cycle intact.
+
+  - description: "US-Canada Treaty is the most-used bilateral tax treaty globally; LoB is tight"
+    impact: neutral
+    relevance: >
+      Given integrated economy + mobile workforce, US-Canada treaty
+      is the single most-litigated tax treaty. Article XV employment
+      (183-day / $10k thresholds), Article X dividends (5%/15%),
+      Article XIII capital gains (real estate sourcing), Article
+      XXIX-A Limitation on Benefits. 5th Protocol (2008) introduced
+      anti-hybrid (§IV(7)) — denies treaty benefits for US LLCs
+      investing into Canada via standard check-the-box structures.
+      RRSP/Roth IRA cross-border treatment covered (Article XVIII).
+      Totalization agreement for social security coverage.
+
+  - description: "Quebec runs a parallel tax system — separate return, separate administration"
+    impact: neutral
+    relevance: >
+      Quebec residents file TWO returns: federal T1 (with ~16.5%
+      abatement) + Quebec TP-1. Revenu Québec administers separately
+      from CRA. Rates higher overall (25.75% provincial top bracket,
+      starting at $126k). Quebec-specific regimes: Foreign Specialist/
+      Researcher tax holiday (graduated 100/75/50/25% provincial tax
+      exemption over 5 years — though new applications curtailed from
+      March 2025); QST sales tax; CNESST (health and safety);
+      innovative IP deduction (IDI). Compliance complexity material
+      for cross-province businesses.
+
+  - description: "Pillar Two (GMTA) — first returns due June 2026"
+    impact: neutral
+    relevance: >
+      Global Minimum Tax Act enacted via Bill C-69 (June 2024);
+      effective FY2024 for in-scope MNEs (>€750M consolidated
+      revenue). QDMTT + IIR in force; UTPR from 2025. First GIR /
+      QDMTT / GloBE information return due JUNE 30, 2026. Most
+      Canadian-parented groups below threshold but ~75-100 domestic
+      MNEs + many MNE subs in scope. CRA issued January 2026
+      submission guide (no actual forms — XML/JSON submission).
+
+  - description: "Anti-flipping rule on residential real estate: <365 days = business income, 100% inclusion"
+    impact: negative
+    relevance: >
+      Residential property sold within 365 days of acquisition:
+      gain treated as BUSINESS INCOME (100% inclusion, ordinary
+      rates), not capital gain. Narrow exceptions for life events
+      (death, divorce, job move ≥40km, birth, disability, insolvency,
+      destruction of property). Effective 2023+. Combined with
+      GST/HST on new housing + empty-home taxes (BC, Toronto, Ottawa,
+      Vancouver) + Underused Housing Tax (UHT, 1% federal on
+      non-resident ownership), residential real estate is heavily
+      anti-speculation-taxed. Principal residence exemption preserved
+      for bona-fide primary homes.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: treaty
+    details: >
+      CA-US Treaty (1980, most recently 5th Protocol 2007). Dividends
+      5%/15%; interest 0%; royalties 0-10%. Art. XV employment (183
+      days or $10k exemption threshold). 5th Protocol §IV(7) anti-
+      hybrid disallows treaty benefits for fiscally-transparent US
+      LLCs investing into Canada in common fact patterns. Limitation
+      on Benefits (Art. XXIX-A) tight. Totalization agreement for SS.
+      Dual citizens face dual worldwide taxation — US citizenship-
+      based taxation + Canadian residency-based taxation. Most common
+      cross-border structure globally. Renegotiation expected after
+      US Pillar Two / global minimum tax positioning settles.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      CA-UK DTA. Dividends 5%/15%; interest 10%; royalties 0/10%.
+      Non-dom abolition (April 2025) increases UK emigration flow
+      toward Canada for Commonwealth-eligible HNW. UK pension
+      transfers to Canadian RRSP via QROPS historically; HMRC
+      tightened post-2017.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      CA-CH DTA. Dividends 5%/15%; interest 0%; royalties 0/10%.
+      Canadian emigrants to Swiss lump-sum (pauschalbesteuerung)
+      face departure tax but clean-break exit rewards. Swiss
+      CFA status well-understood; exempt surplus typically available.
+
+  - with: "Barbados"
+    type: treaty
+    details: >
+      Historic "Barbados Treaty" — Barbados International Business
+      Corps (IBCs) historically used for Canadian inbound profit
+      routing due to low Barbadian rate + CA treaty giving exempt
+      surplus status. Barbados tax reform 2018 (Pillar 2-aligned)
+      collapsed old 0.25-2.5% IBC rate to standard 5.5-9% — still
+      attractive. FAPI rules + §95(2) anti-erosion limit modern use.
+      Treaty re-sign ongoing.
+
+  - with: "EU Member States"
+    type: treaty-network
+    details: >
+      Extensive treaty coverage. EU-Canada CETA (trade + investment
+      protection, not tax) covers many tax adjacent issues. No
+      Parent-Subsidiary directive equivalent — treaty relief needed
+      for intra-group dividends.
+
+  - with: "Tax havens (non-treaty, non-TIEA)"
+    type: anti-abuse
+    details: >
+      FAPI + §95 rules make offshore holding less useful than it
+      appears. No exempt surplus on active business income from
+      non-treaty/non-TIEA jurisdictions (Cayman, BVI for pre-TIEA
+      era still penalized). Canada has TIEA network with most
+      havens (BVI, Cayman, Bermuda, Jersey, Guernsey, IOM, Bahamas)
+      → exempt surplus now available for active business in those.
+      Pure holding structures get FAPI treatment.
+
+  - with: "US states (CA, NY, NJ)"
+    type: dual-residency-risk
+    details: >
+      Canadian residents with US state ties (183+ days, domicile,
+      permanent place of abode) face state income tax on top of
+      federal US + Canadian tax. State tax does NOT get Canadian
+      foreign tax credit (only federal US does). This triple-tax
+      risk is the silent killer for Canadian "snowbirds" and
+      cross-border executives. Proper US-CA treaty tiebreaker
+      analysis + state audits required.
+
+  - with: "Foreign Affiliate Dumping (CRIC anti-abuse)"
+    type: anti-abuse
+    details: >
+      §212.3 — applies when Canco controlled by non-resident corp
+      invests in foreign affiliate. Deemed dividend + PUC grind +
+      Part XIII WHT. MCCB exception requires operational connection
+      between Canadian and foreign business. Tightened 2019.
+      Constrains use of Canco as offshore-investment holding platform
+      for non-resident parents.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "Canada.ca — CRA tax rates and income brackets (2026): https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html"
+    - "Canada.ca — Corporation tax rates: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html"
+    - "Canada.ca — Dispositions of property for emigrants (§128.1): https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/dispositions-property.html"
+    - "Canada.ca — Determining residency status + Income Tax Folio S5-F1-C1"
+    - "Canada.ca — Form T1135 Foreign Income Verification Statement"
+    - "Canada.ca — Cryptocurrency guide for tax"
+    - "Department of Finance Canada — Capital Gains Inclusion Rate cancellation announcement (Mar 21, 2025)"
+    - "Income Tax Act (RSC 1985, c.1 (5th Supp.)) §§91-95, 128.1, 212.3, 247, 250"
+    - "EY Canada — Global Minimum Tax Act / Bill C-69 substantive enactment alert (2024)"
+    - "PwC Tax Summaries — Canada: https://taxsummaries.pwc.com/canada"
+    - "KPMG Canada — Federal and Provincial/Territorial Tax Rates for Income Earned by a CCPC 2025-2026"
+    - "Koinly Canada crypto tax guide 2026"
+    - "TaxTips.ca — 2026 combined federal-provincial marginal rates"
+  last_updated: "2026-04-19"
+  sources:
+    - "Income Tax Act, RSC 1985, c. 1 (5th Supp.) — consolidated"
+    - "Excise Tax Act (GST/HST)"
+    - "Global Minimum Tax Act (Bill C-69, assented June 2024)"
+    - "Budget 2024 (Apr 2024) — capital gains inclusion proposal (cancelled)"
+    - "Budget 2025 (Carney, Mar 2025) — cap gains cancellation + bottom bracket cut"
+    - "US-Canada Tax Convention (1980) + 5 Protocols (most recent 2007)"
+    - "CRA Information Circular IC76-12R (WHT treaty rates)"
+    - "CRA Income Tax Folio S5-F1-C1 (Residence)"
+    - "CRA Income Tax Folio S6-F1-C1 (Residence of a Trust or Estate)"
+    - "CRA Crypto-Asset Guide"
+    - "Revenu Québec — TP-1 + QST"
+    - "Finance Canada — Explanatory Notes (GMTA, FAD, FAPI)"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

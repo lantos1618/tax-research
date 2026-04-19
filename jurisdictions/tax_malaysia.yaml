@@ -1,0 +1,851 @@
+# =============================================================================
+# Tax Reference — Malaysia
+# =============================================================================
+# A high-mobility ASEAN hub with two tax systems inside one country:
+# (1) Onshore Peninsular/East Malaysia — territorial by design, progressive
+#     0–30% personal / 24% corporate, with a dominant Dec-2026 FSI remittance
+#     exemption cliff (extended to 2036 in Budget 2026 for individuals).
+# (2) Labuan IBFC — federal territory with a 3% trading / 0% non-trading
+#     regime under LBATA 1990, but post-2019 substance requirements are real:
+#     minimum employees + local OPEX or fall back to the 24% onshore rate.
+# Residency is a clean 182-day physical presence test. MM2H (Silver/Gold/
+# Platinum, 2024 revamp) and PVIP (RM1M FD) provide long-term residency
+# without triggering worldwide taxation. Pillar Two QDMTT effective 1 Jan
+# 2025. EU removed Malaysia from Annex II grey list in Feb 2025.
+# =============================================================================
+
+jurisdiction:
+  name: "Malaysia"
+  iso: "MY"
+  type: country
+  parent: null
+  currency: "MYR"
+  fiscal_year: "calendar (Year of Assessment = calendar year)"
+  residency_rule: >
+    Physical presence in Malaysia for 182 days or more in a basis year
+    (calendar year). Also resident if: (a) in Malaysia <182 days but linked
+    to a period of 182+ consecutive days straddling year-end; (b) 90+ days
+    in the basis year and resident in 3 of the 4 preceding years; (c)
+    resident in immediate preceding year AND following year regardless of
+    days. Income Tax Act 1967, s.7.
+  residency_days_threshold: 182
+  territorial_vs_worldwide: >
+    Territorial in form, modified-territorial in substance. Malaysian-source
+    income: always taxed. Foreign-source income (FSI): historically exempt
+    until the Finance Act 2021 made FSI remitted by residents taxable from
+    1 Jan 2022. Successive exemption orders (P.U.(A) 234–235/2022) restored
+    exemption for qualifying individual FSI — currently extended to
+    31 December 2036 under Budget 2026 (prior sunset was 31 Dec 2026).
+    Corporates (ex-banks, insurers, air/sea transport) broadly remain
+    subject to FSI on remittance with conditions.
+  notes: >
+    Malaysia is one of the few major Asian economies where the territorial
+    principle was actively reinforced rather than abandoned in the 2022–2026
+    reform cycle. The individual FSI exemption requires (i) the income to
+    have been subject to tax in the source jurisdiction, and (ii) the
+    taxpayer to self-declare and retain supporting documentation. Malaysia
+    has no CFC regime. Labuan is a federal territory with its own tax
+    statute (LBATA 1990) operating in parallel to the Income Tax Act 1967.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 30
+    brackets:
+      - { from: 0,        to: 5000,    rate: 0,  note: "First RM 5,000 — zero-rated" }
+      - { from: 5001,     to: 20000,   rate: 1 }
+      - { from: 20001,    to: 35000,   rate: 3 }
+      - { from: 35001,    to: 50000,   rate: 6 }
+      - { from: 50001,    to: 70000,   rate: 11 }
+      - { from: 70001,    to: 100000,  rate: 19 }
+      - { from: 100001,   to: 400000,  rate: 25, note: "Large middle bracket — captures most professional earners" }
+      - { from: 400001,   to: 600000,  rate: 26 }
+      - { from: 600001,   to: 2000000, rate: 28 }
+      - { from: 2000001,  to: null,    rate: 30 }
+    exempt_threshold: 5000               # MYR — first 5k zero-rated
+    special_regimes:
+      - name: "Returning Expert Programme (REP) — TalentCorp"
+        description: >
+          Qualifying Malaysian diaspora professionals returning to work in
+          Malaysia receive a flat 15% personal income tax rate on employment
+          income for 5 consecutive YAs, plus import duty exemption on one
+          personal car. Administered by TalentCorp + MIDA. Approval-based.
+        rate: 15
+      - name: "Knowledge Worker — Iskandar / MSC / Malaysia Digital"
+        description: >
+          Approved knowledge workers in designated corridors (Iskandar
+          Malaysia, Malaysia Digital / former MSC) may qualify for a flat
+          15% rate on employment income with the approved employer. Narrow
+          in practice post the 2022 MD rebrand.
+        rate: 15
+      - name: "Non-resident flat rate"
+        description: >
+          Non-residents (<182 days) taxed at a flat 30% on Malaysia-sourced
+          income with NO personal reliefs. Employment income <60 days in a
+          calendar year is exempt (short-term visit rule).
+        rate: 30
+    notes: >
+      Every resident individual gets a RM 9,000 personal relief before the
+      brackets apply, so effective exempt threshold is ~RM 14,000. A RM 400
+      rebate applies if chargeable income ≤ RM 35,000. Monthly tax deduction
+      (PCB / Potongan Cukai Bulanan) is the PAYE mechanism — often final for
+      salary-only taxpayers. 2% additional tax on individual dividend income
+      exceeding RM 100,000/yr effective YA 2025 (Budget 2025); Budget 2026
+      extended the same 2% surcharge to LLP profit distributions to partners
+      >RM 100,000/yr. EPF dividends, Labuan dividends, pioneer/RA/shipping
+      dividends, and unit trust distributions are carved out of the 2%.
+
+  capital_gains_tax:
+    short_term_rate: null
+    long_term_rate: null
+    holding_period_months: null
+    crypto_treatment: "unclear — no CGT on investor disposals; trader activity taxed as ordinary income"
+    real_estate: >
+      Real Property Gains Tax (RPGT) applies to gains on Malaysian real
+      property and shares in real-property companies (RPC). Individual
+      citizen/PR rates: 30% yr 1–3, 20% yr 4, 15% yr 5, 0% yr 6+.
+      Non-citizen individuals: 30% yr 1–5, 10% yr 6+. Companies: 30% yr 1–3,
+      20% yr 4, 15% yr 5, 10% yr 6+. RM 10,000 or 10% of gain (higher)
+      individual exemption per disposal. Self-Assessment System for RPGT
+      (STS RPGT) live from 1 Jan 2025.
+    exemptions:
+      - "No general CGT on disposal of listed or unlisted shares by INDIVIDUALS (CGT 2024 regime is corporate-only)"
+      - "Sale of listed securities on Bursa Malaysia: exempt for all persons"
+      - "Individual RPGT: 0% after 6 years (citizens/PRs only); RM 10k or 10% of gain (higher) allowance per disposal"
+      - "Once-in-a-lifetime RPGT exemption on disposal of private residence (citizens/PRs)"
+      - "Disposal between spouses, parents/children, grandparents/grandchildren: no-gain-no-loss treatment"
+    loss_offset: >
+      No general capital loss regime for individuals (because no general
+      individual CGT). RPGT losses may be carried forward against subsequent
+      RPGT gains (not against income). Trader-type crypto/share losses are
+      treated as business losses and follow ordinary loss rules.
+    notes: >
+      Malaysia's newer "CGT 2024" regime (effective 1 Mar 2024) applies ONLY
+      to companies, LLPs, trust bodies and co-operatives — NOT to individual
+      investors. For corporates, rate is 10% on gains (or 2% of gross
+      disposal price, at the disposer's election, for shares acquired pre-
+      2024). Covers disposals of unlisted Malaysian shares, and from
+      1 Jan 2024 certain foreign capital assets remitted to Malaysia. IPOs
+      approved on Bursa, qualifying group restructuring and VC disposals are
+      exempt. Individuals remain broadly outside the CGT net — Malaysia is
+      one of the last major Asian CGT-free jurisdictions for personal
+      equities.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth tax. No net-worth tax. Property is captured via quit rent, assessment rates (local) and RPGT on disposal only."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Malaysia abolished estate duty in 1991 and has not reintroduced it.
+      No inheritance tax, no estate tax, no succession tax. Transfers on
+      death are stamp-duty exempt. Periodic political proposals to
+      reintroduce a form of IHT (most recently floated in Budget 2020
+      consultations) have not materialised. A material planning advantage
+      versus Thailand (IHT on >THB 100M), the UK (40% over £325k) and the
+      Philippines (6% estate tax).
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      No gift tax. Gifts are outside the income tax base for the recipient.
+      Stamp duty may apply to instruments transferring property — nominal
+      RM 10 for love-and-affection transfers between close family (spouses,
+      parent/child: 100% remission; siblings: 50% remission). Gifts of
+      Malaysian real property may trigger RPGT on a deemed market-value
+      disposal except transfers between specified relatives (no-gain-no-loss).
+
+  social_security:
+    employee_rate: 11                     # EPF — Employees Provident Fund (standard rate, <age 60)
+    self_employed_rate: null              # voluntary EPF / i-Saraan scheme
+    cap: null                             # EPF has no statutory wage ceiling
+    notes: >
+      Social insurance is split across three bodies:
+      (1) EPF (Kumpulan Wang Simpanan Pekerja / KWSP): 11% employee + 13%
+          employer (standard salary). Employer rate 12% if monthly wage
+          > RM 5,000. Age 60+ half rates. Foreign workers MANDATORY from
+          October 2025 at 2% employee + 2% employer.
+      (2) SOCSO (PERKESO): Employment Injury + Invalidity, fixed brackets
+          capped at RM 6,000 monthly wage base (from Oct 2024). Employer ≈
+          1.75%, employee ≈ 0.5%.
+      (3) EIS (Employment Insurance System): 0.2% employee + 0.2% employer,
+          cap ~RM 11.90/month each side.
+      EPF is by far the largest line item. Self-employed persons are not
+      required to contribute but may opt into EPF i-Saraan and voluntary
+      SOCSO. EPF withdrawals at age 55/60 are tax-exempt.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No exit tax on individuals. No deemed disposal of assets on cessation
+      of residency. Residency simply ends when the 182-day / linking tests
+      are no longer met. This is a clean break versus Canada, France (167
+      bis CGI), Germany (§6 AStG) or the US. Practical friction: tax
+      clearance letter (Surat Penyelesaian Cukai) required from LHDN before
+      employers release final salary or permitting long-term departure.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 24
+    effective_rate_range: "15–24% onshore standard; 0% or 3% Labuan (if substance met); 0–10% BOI/MIDA/MD incentive rates"
+    small_business_rate: 15
+    brackets:
+      - { from: 0,        to: 150000,  rate: 15, note: "SME only — chargeable income ≤ RM 150k" }
+      - { from: 150001,   to: 600000,  rate: 17, note: "SME only — RM 150k to RM 600k" }
+      - { from: 600001,   to: null,    rate: 24, note: "Standard rate; SME and non-SME alike above RM 600k" }
+    notes: >
+      SME definition (for preferential 15/17% bands): tax-resident company
+      with paid-up ordinary share capital ≤ RM 2.5M AND gross business
+      income ≤ RM 50M AND foreign shareholding ≤ 20%. Fail any test → 24%
+      flat from MYR 1. The 20% foreign-ownership cliff is the single biggest
+      trap for founders using Malaysian Sdn Bhd with offshore holding.
+      Pioneer Status (70%–100% CIT exemption for 5–10 yrs) and Investment
+      Tax Allowance (60%–100% of qualifying capex against up to 100% of
+      statutory income, 5 yrs) remain available but the New Incentive
+      Framework (effective 1 Mar 2026) replaces PIA 1986 for NEW apps.
+      Labuan trading entity: 3% on audited net profits. Labuan non-trading
+      (pure equity holding): 0%. See `structures.labuan_entities` below.
+
+  ip_box:
+    applies: true
+    rate: 0
+    qualifying_ip:
+      - "Qualifying IP income under Malaysia Digital (MD) status — 0% on qualifying IP, 5–10% on non-IP income up to 10 yrs"
+      - "Principal Hub IP ownership + management"
+    notes: >
+      No standalone statutory IP box. The closest analogue is Malaysia
+      Digital status (MDEC-approved, replaced MSC status in Jul 2022): a
+      0% Reduced Tax Rate on qualifying IP income for up to 10 years, or
+      5–10% RTR on non-IP qualifying digital activity income. Alternative
+      is the Investment Tax Allowance (60–100% of capex). Companies elect
+      RTR or ITA — not both. Qualifying activities list is narrower post-
+      2022 rebrand: AI, big data, cloud, blockchain, cybersecurity, IoT,
+      creative media. Minimum RM 250k paid-up capital; minimum 3 years of
+      operations before incentive application.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      (1) Single-tier dividend system since 2008: dividends paid by resident
+          companies are exempt in the hands of shareholders (no dividend
+          withholding tax for Malaysian residents). No tax on the dividend
+          itself at the shareholder level — corporate tax paid is final.
+          Exception: 2% individual surcharge on dividend income >RM 100k/yr
+          from YA 2025 (Budget 2025).
+      (2) Foreign dividends received by Malaysian-resident companies from
+          2022 onward are subject to FSI rules on remittance, BUT specific
+          exemption orders extend exemption through 31 Dec 2036 for
+          qualifying corporates where the dividend has been taxed in the
+          source jurisdiction (>15% headline rate test).
+      (3) Labuan entities distribute tax-free dividends out of income
+          already subject to LBATA — no further tax at the shareholder
+          level, no withholding on outbound distributions.
+
+  vat_gst:
+    standard_rate: 8                       # Service Tax (expanded scope from Jul 2025); Sales Tax: 5 or 10
+    reduced_rates:
+      - { rate: 6, applies_to: "Most services remain at 6%; 8% applies to brokerage, commercial leasing, telecoms, digital services" }
+      - { rate: 5, applies_to: "Sales tax on selected goods (non-essential food, premium goods)" }
+      - { rate: 10, applies_to: "Sales tax standard rate on most manufactured/imported taxable goods" }
+      - { rate: 0, applies_to: "Essential goods (rice, chicken, vegetables, medicine, books); exports" }
+    registration_threshold: 500000         # MYR annual taxable turnover (service tax; varies by service category)
+    digital_services: >
+      Foreign digital service providers supplying to Malaysian consumers
+      must register and collect Service Tax at 8% (since 1 Jan 2020,
+      originally 6%; increased to 8% from 1 Mar 2024). Covers streaming,
+      SaaS, online gaming, cloud, e-books. Threshold RM 500k annual B2C
+      revenue. Applies regardless of physical presence.
+    notes: >
+      GST was repealed in 2018 and SST reinstated in Sep 2018. SST is NOT a
+      VAT — it's a single-stage sales tax (on manufacturers/importers) +
+      services tax (on prescribed service providers). No input credit
+      mechanism. Materially broadened 1 July 2025: service tax now covers
+      leasing/rental, construction, fee-based financial services, private
+      healthcare (for non-citizens), private education (for non-citizens),
+      brokerage, logistics, warehousing. General service tax rate 6% with
+      8% on brokerage, commercial leasing and digital services.
+
+  payroll_taxes:
+    employer_rate: 13                      # EPF employer standard (12% if wage > RM 5k not always — 13% is baseline)
+    notes: >
+      EPF employer: 13% (12% if monthly wage >RM 5,000 under a tiered
+      schedule — verify at payroll time). SOCSO employer ~1.75% capped at
+      RM 6,000 base. EIS employer 0.2% capped. HRD Corp levy (Human
+      Resources Development Fund): 1% of employee monthly wages for
+      employers in 63+ qualifying industries with ≥10 employees (0.5% for
+      some sectors). No general federal payroll tax beyond these three
+      (EPF/SOCSO/EIS) plus HRD Corp.
+
+  withholding_taxes:
+    dividends: 0                           # No WHT on outbound dividends (single-tier system)
+    interest: 15                           # to non-residents, domestic rate
+    royalties: 10                          # to non-residents, domestic rate
+    treaty_rates: >
+      Extensive — 73 comprehensive DTAs in force. Common treaty rates:
+      dividends: unchanged at 0% (Malaysia single-tier); interest: reduced
+      to 10–15%; royalties: reduced to 5–10%. Key treaties: Singapore
+      (interest 10%, royalty 8%), UK (interest 10%, royalty 8%), China
+      (interest 10%, royalty 10%), India (interest 10%, royalty 10%),
+      Germany (interest 10%, royalty 7%), US (LIMITED agreement only —
+      no comprehensive DTA, see interdependencies), UAE (interest 5%,
+      royalty 10%), Switzerland (interest 10%, royalty 10%).
+    notes: >
+      Service/technical fees to non-residents for services performed in
+      Malaysia: 10% WHT (effectively final for non-residents). Rental of
+      movable property: 10%. Public entertainer: 15%. Contract payments:
+      10% + 3%. WHT on technical fees was expanded in 2017 to include
+      services performed OUTSIDE Malaysia that relate to Malaysian
+      business — narrowed back by the Finance Act 2021 but remains a
+      common dispute area. Labuan entity outbound payments: generally 0%
+      WHT on interest/royalty/service fees to non-residents.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Malaysia has not adopted a Pillar One DST. The foreign digital service
+      Service Tax (8% SST) covers inbound digital consumption but is a
+      consumption tax, not a DST on profits. Malaysia signed the OECD MLI
+      and supports Pillar One conceptually but domestic DST legislation has
+      not been enacted.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Transfer Pricing rules under s.140A ITA 1967 + Income Tax (Transfer
+      Pricing) Rules 2023 (replaced 2012 Rules). Contemporaneous TP
+      documentation required for companies with gross income > RM 25M AND
+      related-party transactions > RM 15M (or financial assistance > RM 50M).
+      Surcharge of up to 5% on TP adjustments (non-penal) from YA 2021.
+      Master File and CbCR for MNE groups >EUR 750M consolidated revenue
+      (CbCR since 2017). APA regime available since 2012. Arm's length
+      principle mandatory; Malaysia uses OECD-aligned methods.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "opaque (trust body taxed as separate person at 24%) with deductibility for distributed income"
+    notes: >
+      Malaysia recognises common-law trusts (Trustee Act 1949 — English-law
+      inherited). A trust body is a taxable person under the ITA 1967,
+      subject to CIT-equivalent rates (24% at trust level), with a
+      deduction for income distributed to beneficiaries (who are then taxed
+      on that income). Labuan Special Trusts (LSTs) and Labuan Foundations
+      are governed by dedicated Labuan statutes and can fall under LBATA
+      (3% or 0%) rather than the onshore 24% trust rate — commonly used
+      for private wealth holding structures for non-Malaysian settlors.
+
+  foundations:
+    recognized: true
+    taxation: "opaque — Labuan Foundation under LBATA 1990 or onshore charitable foundation under s.44(6) ITA"
+    notes: >
+      Two regimes:
+      (1) Labuan Foundation Act 2010 — civil-law style foundation, can hold
+          assets for purpose or beneficiary classes. Treated as a Labuan
+          entity: 3% trading / 0% non-trading under LBATA if substance met.
+          Common private wealth planning tool for Asian HNWs.
+      (2) Onshore public-benefit/charitable foundations under the Trustees
+          (Incorporation) Act 1952 with s.44(6) ITA charitable status —
+          confers donor deduction rights and entity exemption. Narrow
+          utility for private wealth.
+
+  llc_equivalents:
+    name: "Sendirian Berhad (Sdn Bhd) — private limited / Berhad (Bhd) — public; Limited Liability Partnership (LLP); Labuan Company (LC)"
+    pass_through_available: false
+    notes: >
+      Sdn Bhd (private limited company under Companies Act 2016) is the
+      workhorse — opaque CIT entity. LLPs under LLP Act 2012 are also
+      opaque (taxed as separate persons at 24%, SME rates available) —
+      NOT US-style pass-through despite the name. No check-the-box regime.
+      Genuine pass-through is the General Partnership (conventional),
+      rarely used for non-trivial business. Labuan Company under Labuan
+      Companies Act 1990 is opaque but taxed under LBATA — NOT ITA 1967 —
+      so sits in a parallel tax system within Malaysia.
+      Budget 2026: new 2% tax on LLP profit distributions to individual
+      partners > RM 100k/yr (mirrors the dividend surcharge).
+
+  labuan_entities:
+    recognized: true
+    taxation: "LBATA 1990 regime — 3% trading / 0% non-trading, subject to substance"
+    notes: >
+      Labuan IBFC is a federal territory (not a state) with its own tax
+      statute parallel to the ITA. Key mechanics:
+
+      • TRADING activity (banking, insurance, leasing, trading, shipping,
+        management services): 3% of NET AUDITED PROFITS. Prior RM 20,000
+        flat-tax election was ABOLISHED from YA 2020 (Finance Act 2018
+        amendments). 3% of audited net profit is the sole option.
+
+      • NON-TRADING activity (pure equity holding, investment holding in
+        securities/loans/deposits): 0% under LBATA.
+
+      • PURE EQUITY HOLDING substance: management & control exercised in
+        Labuan — no FTE requirement (reg P.U.(A) 423/2018 as amended).
+
+      • OTHER LABUAN ENTITIES substance (P.U.(A) 423/2018 and amendments):
+        minimum 2–4 full-time employees in Labuan + minimum RM 50k–3M
+        annual OPEX in Labuan depending on activity. Banking: typically
+        3 FTE + RM 180k OPEX. Trust companies: 4 FTE + RM 120k OPEX.
+        Leasing: 2 FTE + RM 100k OPEX.
+
+      • FAILURE mode: entity that does not meet substance → 24% onshore
+        CIT under the ITA 1967 (not LBATA's 3%). Meaningful penalty.
+
+      • IRREVOCABLE election to be taxed under ITA 1967 (24%) instead of
+        LBATA (3%) — sometimes useful for treaty access, since some DTAs
+        specifically exclude Labuan entities.
+
+      • No WHT on outbound dividend/interest/royalty/service fees from a
+        Labuan entity to a non-resident. No stamp duty on Labuan
+        instruments. No exchange controls.
+
+      • Treaty access: of Malaysia's 73 DTAs, approximately 12 specifically
+        carve out Labuan entities (including Australia, Germany, Indonesia,
+        Japan, Luxembourg, Netherlands, Seychelles, South Africa, Spain,
+        Sweden, UK-old treaty items). For those counterparties, ITA-
+        election is required to claim DTA benefits.
+
+      • EU list status: Malaysia (including Labuan) was on EU Annex II
+        grey list 2017–2019 (citing preferential regime concerns), removed
+        after substance reforms, re-added/removed in subsequent cycles.
+        Removed from Annex II on 18 Feb 2025 (most recent update).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 73
+  crs_participating: true                  # Effective 2018, first exchange 2018
+  fatca_iga: "Model 1 IGA (signed 21 Jul 2021, in force)"
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      Malaysia has NO CFC rules — neither for individuals nor corporates.
+      Undistributed profits of foreign subsidiaries held by Malaysian
+      residents are not attributed currently. Combined with the territorial
+      default and the FSI individual exemption (to 31 Dec 2036), this
+      creates a highly deferral-friendly structure for HNWs. Contrast
+      Indonesia (CFC + worldwide for individuals), Thailand (no CFC, but
+      remittance-based), Singapore (no CFC, foreign-source exempt with
+      conditions). Pillar Two IIR + QDMTT (from 1 Jan 2025) is the only
+      Malaysia-domestic anti-deferral mechanism and applies only to MNE
+      groups > EUR 750M.
+  permanent_establishment:
+    definition: >
+      Standard OECD-aligned PE definition in most treaties. Domestic law
+      uses a "business operations in Malaysia" concept under s.12 ITA 1967,
+      which is broader than a fixed place of business. Service PE common
+      under DTAs (typically 183-day threshold). Building/construction site
+      typically 6–12 months under treaties.
+    digital_pe: false
+    notes: >
+      No unilateral digital/SEP rule. Malaysia signed the MLI (2017) and
+      ratified the BEPS 2.0 Pillar Two framework. Pillar One Amount A
+      monitored but not domestically enacted.
+  substance_requirements: >
+    Separate substance regimes apply:
+    (1) Labuan entities (P.U.(A) 423/2018 et seq): FTE + OPEX thresholds
+        by activity type (see structures.labuan_entities).
+    (2) Incentive-claimant entities under PIA 1986 / MIDA / MDEC: minimum
+        paid-up capital, employment, training, local spend.
+    (3) Onshore non-incentive companies have no standalone economic
+        substance regime — beyond general arm's length / anti-avoidance.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Not legal tender. Digital tokens that qualify as "securities" under the
+    Capital Markets and Services (Prescription of Securities) (Digital
+    Currency and Digital Token) Order 2019 fall under Securities Commission
+    (SC) oversight. BNM (central bank) regulates payment-token aspects.
+    Licensed Digital Asset Exchanges (DAX) include Luno Malaysia, Tokenize,
+    SINEGY, Hata, MX Global. Unregulated tokens (pure utility/non-
+    security) fall outside SC jurisdiction but still within tax net.
+  mining_taxation: "business income at ordinary rates (0–30% individual / 24% corporate) if carried on as a trade; LHDN Ops Token (Jun 2024) actively enforced"
+  staking_taxation: >
+    No specific statutory treatment. LHDN guidance suggests staking rewards
+    are taxable as income at receipt where the activity is trader-like or
+    amounts to a trade. Passive staking by an individual investor holding
+    for long-term appreciation is typically not taxed until disposal — and
+    individual disposal is outside the CGT net. Fact-sensitive.
+  defi_taxation: >
+    No specific guidance. Swap / liquidity / yield activity: ordinary
+    income at receipt if "trading" badges apply (frequency, sophistication,
+    profit motive). Disposal proceeds by an individual investor holding
+    passively: no CGT (not in the 2024 CGT scope for individuals).
+    Crypto-to-crypto is NOT a taxable event for individual investors under
+    current LHDN position (investor category).
+  nft_taxation: >
+    Treated as a digital asset. Individual investor sales: no CGT.
+    Creator/primary-issuance sales: ordinary income (business income if
+    systematic). Corporates acquiring/disposing unlisted NFTs potentially
+    fall into the new CGT 2024 regime depending on characterisation.
+  reporting_requirements: >
+    Licensed DAX must implement AML/CFT, CDD, and share transaction data
+    with LHDN on demand (leveraged in Ops Token, Jun 2024). No standalone
+    crypto tax form — declarations go on the relevant personal income tax
+    form (Form BE/B). CRS-CARF early adoption has been flagged but not
+    mandated as of 2026. FATCA reporting applies where a Malaysian FI
+    holds the asset for a US person.
+  travel_rule_implemented: true
+  notes: >
+    Malaysia is an unusual mid-tier position in Asian crypto tax:
+
+    (1) For INDIVIDUAL long-term investors: generally NO tax on disposal
+        (no individual CGT, no remittance trigger for gains realised inside
+        Malaysia). A significant structural advantage versus Thailand
+        (trader-like ordinary income), Vietnam (unclear), India (30% flat).
+
+    (2) For INDIVIDUAL traders (frequent, systematic, profit-motivated):
+        ordinary income 0–30% on net trading profits. "Badges of trade"
+        test (frequency, holding period, financing, intent) applied by
+        LHDN. Conservative planning assumes <50 trades/yr and >6 months
+        avg holding period to preserve investor status.
+
+    (3) For COMPANIES: 24% CIT on crypto trading/investment gains as
+        ordinary income; CGT 2024 regime may also be in scope for certain
+        token dispositions.
+
+    (4) Foreign-exchange crypto gains: technically FSI — but (i) gains are
+        typically realised on-chain not sourced from any jurisdiction, and
+        (ii) individual FSI exemption runs to 31 Dec 2036. Very low
+        practical friction for Malaysian-resident individual holders
+        using Binance/Coinbase/Bybit.
+
+    (5) Labuan crypto entities: possible but regulatory posture cautious.
+        Labuan FSA issued "Digital Financial Services" framework (2020) —
+        specific licensing required for crypto businesses in Labuan.
+        LBATA 3% rate potentially applicable but substance must be real.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Two parallel tax systems in one country — onshore ITA 1967 vs Labuan LBATA 1990"
+    impact: positive
+    relevance: >
+      Labuan is not a separate jurisdiction for treaty purposes (still
+      Malaysia), but operates under a different tax statute with 3%
+      trading / 0% non-trading rates. The onshore 24% regime coexists.
+      A Malaysian HNW can own BOTH an onshore Sdn Bhd (for local
+      business) AND a Labuan LC (for regional holding) simultaneously
+      without CFC attribution. Post-2019 substance reforms made Labuan
+      less "paper-only" but the relief remains material for genuine
+      regional operations (min 2 FTE + RM 50k OPEX for many activities).
+
+  - description: "Individual FSI exemption extended to 31 Dec 2036 (Budget 2026)"
+    impact: positive
+    relevance: >
+      The original 1 Jan 2022 reform making FSI taxable on remittance
+      would have expired the individual exemption on 31 Dec 2026. Budget
+      2026 (Oct 2025) extended the exemption a full decade to 31 Dec 2036
+      for resident individuals (not in business partnership). Condition:
+      FSI must have been subject to tax in source jurisdiction. This
+      restores Malaysia to a de facto territorial individual system and
+      neutralises what was shaping up to be the dominant 2027 planning
+      cliff for MM2H/PVIP-holding HNWs.
+
+  - description: "No CGT on individual share / crypto / asset disposals"
+    impact: positive
+    relevance: >
+      Malaysia joins Singapore, Hong Kong, New Zealand (kind of) and the
+      UAE as major Asian jurisdictions with no general personal CGT. The
+      2024 CGT regime hit companies only — individuals remain outside.
+      Combined with the 2026–2036 FSI exemption, a Malaysian-resident
+      individual can realise Bursa, overseas stock, and crypto gains
+      without Malaysian tax, provided the activity doesn't cross into
+      "trade" (badges of trade test).
+
+  - description: "No inheritance tax / estate duty / gift tax"
+    impact: positive
+    relevance: >
+      Estate duty abolished 1991. No succession tax, no IHT, no gift tax.
+      Major advantage versus Thailand (10% IHT >THB 100M/heir), UK, US
+      (for US persons), Korea, Japan. Family-office-style multigenerational
+      wealth can sit onshore without estate-duty leakage. Consider pairing
+      with Labuan Foundation or Labuan Trust for additional asset
+      protection and probate avoidance.
+
+  - description: "No CFC rules"
+    impact: positive
+    relevance: >
+      Malaysia uniquely (among mid/upper-middle-income economies) has not
+      enacted CFC legislation. Foreign subsidiaries' undistributed profits
+      are not attributed to Malaysian parents or individuals. Combined
+      with the FSI exemption extension, enables indefinite deferral for
+      structures like MY-resident individual > BVI HoldCo > operating
+      subs. Pillar Two IIR (from Jan 2025) is the ONLY counter-mechanism
+      and it's EUR 750M+ group only.
+
+  - description: "MM2H 2024 revamp — Silver / Gold / Platinum tiers with sharply higher thresholds"
+    impact: neutral
+    relevance: >
+      The original MM2H (pre-2021) was one of Asia's most accessible
+      retirement visas. 2024 revamp created three tiers:
+      • Silver: USD 150k FD + RM 600k property, 10-year visa, RM 1k fee
+      • Gold: USD 500k FD + RM 1M property, 15-year visa, RM 3k fee
+      • Platinum: USD 1M FD + RM 2M property, 20-year visa, RM 200k fee
+      All tiers require min 90 days physical presence/year. MM2H holders
+      are tax-resident if >182 days — the visa itself doesn't confer
+      preferential tax treatment. Sabah has a separate Sarawak MM2H
+      (S-MM2H) with lower thresholds. Aug 2024 Special Financial Zone
+      MM2H (SFZ-MM2H) specifically for Forest City in Johor has even
+      lower thresholds but geographic restriction.
+
+  - description: "Premium Visa Programme (PVIP) — RM 1M FD, 20-year renewable, no stay requirement"
+    impact: positive
+    relevance: >
+      PVIP (launched Sep 2022) requires RM 1M fixed deposit + RM 40k/month
+      (USD ~8.5k) offshore income. RM 200k main applicant fee; RM 100k per
+      dependant. Critically NO minimum stay requirement — a PVIP holder
+      who keeps <182 days/year avoids Malaysian tax residency entirely
+      while retaining 20-year residency rights + property ownership +
+      work/business rights. Effective golden visa for non-tax-resident
+      structuring. March 2026 refresh: 10-year option at RM 50k fee.
+
+  - description: "SME 15%/17%/24% rates gated by 20% foreign shareholding cliff"
+    impact: negative
+    relevance: >
+      The reduced SME rates (15% first RM 150k, 17% next RM 450k) are
+      denied entirely if foreign shareholding exceeds 20%. Classic trap
+      for founders using offshore personal holding companies to own a
+      Malaysian operating Sdn Bhd — a 21% offshore stake flips the entire
+      company to 24% flat from MYR 1. Structuring workaround: Malaysian
+      nominee shareholders (legal but disclosure-sensitive) or direct
+      personal ownership by tax-resident founder.
+
+  - description: "2% individual dividend surcharge above RM 100k/year (YA 2025+)"
+    impact: negative
+    relevance: >
+      Budget 2025 introduced a 2% surcharge on individual dividend income
+      exceeding RM 100k annually (effective YA 2025). Carve-outs: EPF,
+      Labuan entity dividends, pioneer status / reinvestment allowance
+      dividends, shipping, cooperatives, unit trusts. Budget 2026 extended
+      the same 2% surcharge to LLP profit distributions. A modest but
+      real erosion of the single-tier dividend shield for HNWs — most
+      impactful for Malaysian-resident founders taking >RM 100k annual
+      dividends from onshore Sdn Bhd.
+
+  - description: "Pillar Two QDMTT + IIR effective 1 Jan 2025"
+    impact: neutral
+    relevance: >
+      Malaysia enacted Pillar Two (Finance (No. 2) Act 2023 + subsequent
+      regulations) effective for FYs commencing on or after 1 Jan 2025.
+      QDMTT + IIR. Scope: MNE groups >EUR 750M consolidated revenue.
+      Pioneer Status / ITA / MD RTR benefits remain available but no
+      longer reduce effective rate below 15% for in-scope groups (QDMTT
+      captures the delta). Sub-threshold operations unaffected — most
+      HNW/founder structures fall below EUR 750M and keep the full
+      incentive benefit.
+
+  - description: "Service Tax 8% on foreign digital services + expanded 1 Jul 2025 scope"
+    impact: negative
+    relevance: >
+      Foreign digital service providers (Netflix, AWS, Google, Zoom)
+      must register and charge 8% SST on Malaysian B2C revenue
+      (threshold RM 500k). Since 1 Jul 2025, scope expanded to include
+      commercial leasing (8%), brokerage (8%), logistics, warehousing,
+      construction, private healthcare for foreigners, private education
+      for foreigners — at 6% or 8% depending on service. Higher total
+      cost of living/operating for Malaysia-based businesses and
+      expats, though still materially below EU VAT ranges.
+
+  - description: "EU Annex II grey-list history — removed 18 Feb 2025"
+    impact: neutral
+    relevance: >
+      Malaysia (specifically the Labuan preferential regime) has had a
+      turbulent history with the EU Code of Conduct Group. Added to
+      Annex II in 2017 citing harmful preferential regime, removed after
+      2019 substance reforms, re-examined during 2022–2024, removed from
+      Annex II on 18 Feb 2025 after the 2024 remediation cycle. Not
+      currently on any EU blacklist/greylist as of YA 2026. Watch for
+      cyclical review — Labuan's 3%/0% rate remains structurally
+      attractive enough that EU scrutiny periodically returns.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Singapore"
+    type: treaty
+    details: >
+      MY-SG DTA in force (1968, updated). Dividends: 0% (MY single-tier);
+      interest: 10%; royalties: 8%. Most commonly paired jurisdiction —
+      Singapore holding above Malaysian Sdn Bhd is common, or inverse MY
+      Sdn Bhd operating under SG HoldCo. Bilateral cross-border worker
+      rules relevant for Johor–SG commuters (Causeway). Note SG has CFC-
+      free + territorial-exempt regime that dovetails well with MY's no-
+      CFC + FSI exemption.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      MY-UK DTA (1996). Dividends: 0% (MY single-tier); interest: 10%;
+      royalties: 8%. UK resident non-dom planning interacts closely with
+      Malaysia — MY's FSI extension to 2036 makes it attractive for
+      returning Brits pre- or post-non-dom reform (post-Apr 2025). MM2H
+      Silver accessible to UK nationals. Crown Agents / UK pension
+      remittance exempt under FSI order.
+
+  - with: "United States"
+    type: treaty
+    details: >
+      NO comprehensive income tax treaty. A limited agreement covers only
+      shipping/air transport income and exchange of information
+      (TIEA-equivalent through FATCA Model 1 IGA signed Jul 2021). US
+      persons in Malaysia face full US worldwide taxation with FTC for
+      Malaysian tax paid and FEIE up to ~USD 130k (2025). No treaty
+      withholding relief — US-source dividends to MY holders suffer 30%
+      statutory US WHT (no treaty reduction). Major friction point for
+      US passport holders considering Malaysia.
+
+  - with: "Hong Kong"
+    type: treaty
+    details: >
+      MY-HK DTA (2012). Dividends: 0%; interest: 10%; royalties: 8%.
+      HK-MY pairing popular — both territorial, both no CFC, both no
+      individual CGT. HK HoldCo > MY Sdn Bhd and inverse are common.
+
+  - with: "Indonesia"
+    type: treaty
+    details: >
+      MY-ID DTA (1991). Dividends: 10/15%; interest: 10%; royalties:
+      10%. Note: Indonesia specifically excludes Labuan entities from
+      treaty benefits. MY holders with ID investments typically use
+      onshore MY Sdn Bhd (ITA-elected) or a Singapore holding company.
+
+  - with: "China"
+    type: treaty
+    details: >
+      MY-CN DTA (1985, amended). Dividends: 10%; interest: 10%;
+      royalties: 10%. MY is a common regional base for Chinese
+      outbound investment into ASEAN. MY-CN friendship rates on
+      infrastructure + DFI flows significant.
+
+  - with: "India"
+    type: treaty
+    details: >
+      MY-IN DTA (2012, amended). Dividends: 5%; interest: 10%;
+      royalties: 10%. MY is a common gateway for Indian investment into
+      ASEAN, particularly via Labuan (though IN has domestic GAAR + POEM
+      rules that scrutinise Labuan structures closely).
+
+  - with: "UAE"
+    type: treaty
+    details: >
+      MY-AE DTA. Dividends: 0% (MY) / 10% (AE); interest: 5%;
+      royalties: 10%. Dubai/UAE free-zone HoldCo above MY Sdn Bhd is a
+      common structure for MENA-Asia cross-border founders. UAE 0%/9%
+      CIT + MY no-CFC + MY FSI exemption creates a highly tax-efficient
+      combined effective rate.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      MY-CH DTA (1974, amended). Dividends: 5/15%; interest: 10%;
+      royalties: 10%. Swiss participation exemption applies to qualifying
+      Malaysian dividends. Useful combined structure for Swiss-resident
+      individuals with MY operating interests.
+
+  - with: "OECD / EU (CRS + Pillar Two)"
+    type: info-exchange
+    details: >
+      MY implements CRS (first exchange 2018) — all MY bank accounts
+      of foreign tax residents reported to home jurisdictions. FATCA
+      Model 1 IGA in force since Jul 2021. Pillar Two QDMTT + IIR
+      from 1 Jan 2025 for MNE groups >EUR 750M. MY not currently on
+      EU blacklist (Annex I) or greylist (Annex II) as of Feb 2025.
+
+  - with: "Labuan (intra-Malaysia)"
+    type: treaty
+    details: >
+      Labuan is part of Malaysia for treaty purposes but governed by
+      LBATA 1990 (not ITA 1967). ~12 of Malaysia's 73 DTAs explicitly
+      exclude Labuan entities (Australia, Germany, Indonesia, Japan,
+      Luxembourg, Netherlands, Seychelles, South Africa, Spain, Sweden,
+      and certain UK provisions). Workaround: Labuan entity can
+      IRREVOCABLY elect to be taxed under ITA 1967 (24%) to restore
+      treaty access where commercially justified.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "LHDN (Inland Revenue Board Malaysia) — Tax Rate: https://www.hasil.gov.my/en/individual/individual-life-cycle/income-declaration/tax-rate/"
+    - "LHDN — Tax Rate of Company: https://www.hasil.gov.my/en/company/tax-rate-of-company/"
+    - "LHDN — Withholding Tax: https://www.hasil.gov.my/en/legislation/withholding-tax/"
+    - "LHDN — RPGT Rates: https://www.hasil.gov.my/en/rpgt/real-property-gains-tax-rpgt-rates/"
+    - "LHDN — Guidelines on Capital Gains Tax for Unlisted Shares (21 Jul 2025): https://www.hasil.gov.my/media/rgndkcuh/20250721-guidelines-on-capital-gains-tax-for-unlisted-shares.pdf"
+    - "LHDN — Guidelines on Tax Treatment of Digital Currency Transactions"
+    - "LHDN — Global Minimum Tax / QDMTT: https://www.hasil.gov.my/en/international/global-minimum-tax-gmt/what-is-qdmtt/"
+    - "PwC Tax Summaries — Malaysia: https://taxsummaries.pwc.com/malaysia"
+    - "EY Malaysia — FSI exemption orders: https://www.ey.com/en_my/technical/tax-alerts/foreign-sourced-income-fsi-exemption-orders-gazetted"
+    - "EY Malaysia — New CGT Regime: https://www.ey.com/en_my/technical/tax-alerts/malaysias-new-capital-gains-tax-regime-your-questions-answered"
+    - "KPMG Malaysia — Dividend Tax on Individual Shareholders (Oct 2024 Budget 2025 brief)"
+    - "CA Corp — Budget 2026 FSI extension: https://www.cacorpintl.com/budget-2026-extended-tax-exemption-on-foreign-sourced-income-and-gains/"
+    - "Labuan IBFC — Tax Structure: https://www.labuanibfc.com/regulatory-tax/tax/tax-structure"
+    - "Labuan FSA — Labuan Companies FAQ: https://www.labuanfsa.gov.my/areas-of-business/labuan-structures/labuan-companies/faq"
+    - "Ministry of Finance Malaysia — SST Expansion (1 Jul 2025): https://www.mof.gov.my/portal/en/news/press-release/targeted-revision-of-sales-tax-rate-and-expansion-of-service-tax-scope-effective-1-july-2025"
+    - "PERKESO (SOCSO) — Rate of Contribution: https://perkeso.gov.my/en/rate-of-contribution.html"
+    - "EU Council — EU list of non-cooperative jurisdictions (update 18 Feb 2025): https://www.consilium.europa.eu/en/policies/eu-list-of-non-cooperative-jurisdictions/"
+    - "MOF / MM2H — National MM2H tiers: https://mm2h.com/national-mm2h/"
+    - "Harvey Law Group — Malaysia PVIP 2026: https://harveylawcorporation.com/malaysia-premium-visa-pvip/"
+    - "MDEC — Malaysia Digital tax incentives: https://www.mdec.my/malaysiadigital/tax-incentive"
+    - "US Treasury — Malaysia FATCA Model 1 IGA (Jul 2021): https://home.treasury.gov/system/files/131/FATCA-Agreement-Malaysia-7-21-2021.pdf"
+  last_updated: "2026-04-19"
+  sources:
+    - "Income Tax Act 1967 (Malaysia)"
+    - "Labuan Business Activity Tax Act 1990 (LBATA)"
+    - "Labuan Companies Act 1990"
+    - "Labuan Foundations Act 2010"
+    - "Finance (No. 2) Act 2023 (Pillar Two enabling legislation)"
+    - "Income Tax (Exemption) (No. 5) & (No. 6) Orders 2022 — FSI exemption (P.U.(A) 234/235 2022)"
+    - "Income Tax (Transfer Pricing) Rules 2023"
+    - "Real Property Gains Tax Act 1976"
+    - "Sales Tax Act 2018 + Service Tax Act 2018 (SST)"
+    - "Promotion of Investments Act 1986 (Pioneer Status / ITA — being replaced by New Incentive Framework Mar 2026)"
+    - "Capital Markets and Services (Prescription of Securities) (Digital Currency and Digital Token) Order 2019"
+    - "Budget 2025 (tabled Oct 2024) — 2% dividend surcharge"
+    - "Budget 2026 (tabled Oct 2025) — FSI exemption extension to 2036, 2% LLP distribution surcharge"
+    - "Crowe Malaysia PLT — Pillar Two Implementation"
+    - "ACCA Malaysia — Labuan comprehensive guide"
+    - "Ringgit Plus — Malaysia Personal Income Tax Guide 2026 (YA 2025)"
+    - "Wolters Kluwer — Digital Currency Taxation in Malaysia"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

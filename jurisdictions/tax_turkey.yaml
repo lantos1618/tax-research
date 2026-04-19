@@ -1,0 +1,833 @@
+# =============================================================================
+# Tax Reference — Turkey (Türkiye)
+# =============================================================================
+# Emerging HNW destination since 2022. Low headline CIT (25%), a USD 400k
+# citizenship-by-investment route, Free Zone / Teknopark carve-outs, and a
+# modest inheritance tax make Turkey a genuine mid-tier planning option.
+# Offsetting: TRY hyperinflation, inflation-accounting requirements, 2024 CIT
+# increases, domestic 10% minimum tax, and Pillar Two from FY2024. Major
+# inbound flows from Russia, Ukraine, Iran, and Gulf wealth since 2022.
+# =============================================================================
+
+jurisdiction:
+  name: "Turkey (Türkiye)"
+  iso: "TR"
+  type: country
+  parent: null
+  currency: "TRY"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Dual test under Income Tax Law No. 193 (Gelir Vergisi Kanunu), Art. 4:
+    (a) continuous residence in Turkey for more than six months in a calendar
+    year (ignoring temporary absences), OR (b) having one's legal domicile
+    ("ikametgâh") or centre of vital interests in Turkey. Temporary stays for
+    specific business, education, medical treatment, or holiday purposes can
+    be disregarded by statutory exception even if the 6-month threshold is
+    crossed.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: >
+    Worldwide for residents (full taxpayer — "tam mükellef"): taxed on
+    worldwide income. Non-residents (limited taxpayer — "dar mükellef"):
+    taxed only on Turkey-source income. In practice enforcement of
+    foreign-passive income on resident individuals has historically been
+    weak, and absent CFC attribution much foreign income goes unreported —
+    but CRS (effective 2019, first exchange 2020) is closing that gap.
+  notes: >
+    Turkey does not operate a remittance basis, non-dom regime, or HNW
+    lump-sum; residency is binary. There is no special tax regime for new
+    arrivals comparable to Portugal's NHR, Italy's flat tax, or Spain's
+    Beckham Law. Planning leverage comes instead from Free Zones, Teknopark,
+    investment incentive certificates (Yatırım Teşvik Belgesi), and entity
+    selection — not from personal-side regimes.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 40
+    brackets:
+      - { from: 0,        to: 158000,   rate: 15, note: "2026 bands indexed annually to revaluation rate; figures approximate" }
+      - { from: 158001,   to: 330000,   rate: 20 }
+      - { from: 330001,   to: 1200000,  rate: 27, note: "1.2M TRY threshold higher (~3M) for employment income" }
+      - { from: 1200001,  to: 4300000,  rate: 35 }
+      - { from: 4300001,  to: null,     rate: 40 }
+    exempt_threshold: null
+    special_regimes:
+      - name: "Free Zone employee income exemption"
+        description: >
+          Employees of Free Zone operators whose employer exports ≥85% of
+          FOB revenue abroad receive full income-tax exemption on wages
+          (stamp duty also exempt). Renewed through 31 Dec 2025 and
+          routinely extended. Strong lever for export-oriented employers.
+      - name: "Teknopark (Technology Development Zone) R&D employee exemption"
+        description: >
+          R&D, design, and support staff within approved Teknoparks enjoy
+          income-tax exemption on wages attributable to qualifying
+          activities through 31 Dec 2028 (Law No. 4691). SGK employer
+          share 50% state-subsidised. Also covers eligible entrepreneurs
+          and fellows.
+      - name: "R&D and Design Centres (Law 5746)"
+        description: >
+          Employees of certified R&D/Design Centres outside Teknoparks
+          receive 80–95% income-tax withholding exemption on qualifying
+          wages, depending on PhD status and minimum headcount conditions.
+    notes: >
+      Progressive five-band schedule. Employment income benefits from a
+      higher third-band ceiling (~TRY 3M in 2026) than non-employment
+      income (~TRY 1.2M) — a quirk worth bracket-planning around. Brackets
+      are indexed annually by the "yeniden değerleme oranı" (revaluation
+      rate) published by the Ministry of Finance; high inflation means
+      nominal thresholds move materially each year. Minimum wage income
+      is effectively exempt via a standard deduction equal to the minimum-
+      wage tax burden.
+
+  capital_gains_tax:
+    short_term_rate: "as income"
+    long_term_rate: "as income"
+    holding_period_months: 24
+    crypto_treatment: "unclear — no specific CGT regime; see crypto section"
+    real_estate: >
+      Personal sale of immovable property: exempt if held >5 years
+      (residence or otherwise); taxable as "value increase income" at
+      progressive rates if sold within 5 years. Inflation adjustment of
+      acquisition cost is permitted against the revaluation rate, which
+      materially erodes taxable gain in high-inflation periods.
+    exemptions:
+      - "BIST-listed shares held through licensed Turkish intermediaries: subject to 0% or 10% withholding-as-final regime (varies; currently 0% for many classes under presidential decree)"
+      - "Shares in a Turkish joint-stock company (A.Ş.) held for >2 years by individuals: EXEMPT from personal CGT"
+      - "Immovable property held for >5 years: exempt"
+      - "Annual CGT allowance on movable property — indexed (TRY 87,000 for 2025, updated 2026)"
+    loss_offset: >
+      Capital losses on securities can offset gains within the same
+      category in the same year; no general carryforward for individuals.
+      Real estate losses: limited offset. Losses on foreign-platform
+      crypto trades: no recognised mechanism.
+    notes: >
+      The 2-year exemption for A.Ş. (joint-stock) shares is one of the
+      most used personal-tax features — founders routinely structure
+      operating businesses as A.Ş. (not Ltd. Şti.) specifically to access
+      this exit exemption. Ltd. Şti. share sales do NOT qualify and are
+      taxable at progressive rates regardless of holding period.
+
+  wealth_tax:
+    applies: false
+    notes: >
+      No net wealth tax. A motor vehicles tax (MTV) and an annual property
+      tax (emlak vergisi, 0.1–0.6% of assessed value) exist but are
+      asset-specific.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 30
+    exempt_threshold: 2000000            # TRY per heir, indexed (approx 2026 figure; ~USD 55k at ~36 TRY/USD)
+    spouse_exempt: false
+    lineal_rates:
+      - { rate: 1,  notes: "First band (~TRY 2M): 1% for inheritance / 10% for gifts to non-relatives" }
+      - { rate: 3,  notes: "Second band" }
+      - { rate: 5,  notes: "Third band" }
+      - { rate: 7,  notes: "Fourth band" }
+      - { rate: 10, notes: "Top band for inheritance to statutory heirs" }
+    non_lineal_rates:
+      - { rate: 10, notes: "First band — gifts to non-relatives / unrelated heirs" }
+      - { rate: 15, notes: "Second band" }
+      - { rate: 20, notes: "Third band" }
+      - { rate: 25, notes: "Fourth band" }
+      - { rate: 30, notes: "Top band — gifts / non-statutory heirs" }
+    notes: >
+      Veraset ve İntikal Vergisi (Inheritance and Transition Tax Law
+      No. 7338). Two separate scales: inheritance (1–10%) for statutory
+      heirs, and gifts/non-statutory transfers (10–30%). Thresholds are
+      indexed annually; bands are narrow and quickly reach the upper
+      rates for meaningful estates. Lifetime gifts to children are taxed
+      at 50% of the inheritance scale (so effectively 0.5–5%). Rates are
+      modest by Western-European standards (UK 40%, France 60%, Germany
+      up to 50%) but not zero like IoM, Jersey, or UAE.
+
+  gift_tax:
+    applies: true
+    top_rate: 30
+    annual_exemption: 47000              # TRY approx 2026; indexed
+    lifetime_exemption: null
+    notes: >
+      Gift tax is integrated into the Inheritance and Transition Tax Law.
+      Scale 10–30% for arm's-length gifts; gifts to direct descendants
+      taxed at 50% of the inheritance scale. Annual exemption ~TRY 47k
+      (~USD 1.3k) — indexed. Lotteries, prizes, and gratuitous transfers
+      all fall within scope.
+
+  social_security:
+    employee_rate: 14                    # + 1% unemployment
+    self_employed_rate: 34.5             # Bağ-Kur (4/b) — full on declared base
+    cap: null                            # ~ TRY 195k monthly cap for 2026 (7.5× minimum wage), indexed
+    notes: >
+      Employee SGK: 14% pension/health + 1% unemployment = 15% on gross.
+      Employer share: 20.5% (reduced to 15.5% with 5-point incentive for
+      compliant employers). Self-employed (Bağ-Kur): 34.5% of declared
+      earnings base, which individuals can pick between floor (minimum
+      wage) and ceiling (~7.5× minimum wage). Monthly contribution
+      ceiling applies — wages above it are SGK-free. Foreign nationals
+      on a valid home-country social-security certificate of coverage
+      can claim treaty exemption (Turkey has bilateral SSAs with 30+
+      countries including UK, Germany, Netherlands, Switzerland).
+
+  exit_tax:
+    applies: false
+    notes: >
+      Turkey does not levy a formal exit or expatriation tax on
+      unrealised gains when residency ends. Residency simply terminates
+      when the 6-month presence / domicile test is no longer met.
+      However, Turkish-source income earned post-departure remains
+      taxable on a limited-taxpayer basis, and Turkish real estate or
+      A.Ş. shareholdings continue to trigger Turkish CGT on eventual
+      disposal.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25
+    effective_rate_range: "10–30% depending on sector and incentives; 0% in qualifying Free Zones / Teknoparks on qualifying income"
+    small_business_rate: null
+    brackets:
+      - { from: 0, to: null, rate: 25, note: "Standard CIT — raised from 20% to 25% effective 1 Jan 2023 (Law 7456)" }
+      - { rate: 30, note: "Banks, financial leasing, factoring, electronic payment institutions, asset management companies, insurance/reinsurance, pension companies, capital markets institutions" }
+      - { rate: 20, note: "5-point reduction for companies first listing ≥20% of shares on BIST (first 5 years)" }
+      - { rate: 20, note: "5-point reduction on export income (Law 7491, effective FY2023)" }
+      - { rate: 15, note: "Manufacturing companies with qualifying Industrial Registry Certificate — 5-point further reduction on manufacturing income" }
+    notes: >
+      Headline CIT was raised from 20% to 25% effective 1 Jan 2023
+      (Law 7456), with financial-sector entities moving from 25% to 30%.
+      A 5-point reduction applies to export-derived income and to
+      manufacturing income under certain conditions, enabling effective
+      rates as low as 20% (exporters) or 15% (qualifying manufacturers).
+      These reductions stack in some readings of the law — consult
+      counsel. A Domestic Minimum Corporate Income Tax (DMCIT) of 10%
+      on commercial balance-sheet profit before certain exemptions
+      applies from FY2025 (Law 7524, July 2024) — see oddities section.
+
+  ip_box:
+    applies: true
+    rate: 0
+    qualifying_ip:
+      - "Software developed within a Teknopark"
+      - "Patents / utility models developed in R&D Centres (Law 5746)"
+      - "Qualifying IP subject to nexus approach under Industrial Property Law No. 6769"
+    notes: >
+      Turkey does not operate a general OECD-nexus IP box under that name,
+      but Teknopark and R&D Centre regimes function equivalently: CIT
+      exemption on qualifying R&D / software income until 31 Dec 2028
+      (Teknoparks) and 50% CIT exemption on patent / utility-model income
+      (Law 6769 Art. 28). Employment-side exemptions for R&D staff stack
+      on top. For in-scope Pillar Two MNEs, the QDMTT reclaims relief
+      below 15% ETR.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10
+    min_holding_period: "1 year"
+    notes: >
+      Participation exemption under CITL Art. 5/1(a) and 5/1(b):
+      (1) Dividends from Turkish resident subsidiaries: 100% exempt
+          regardless of holding % or period.
+      (2) Dividends from foreign subsidiaries: 50% exempt if the
+          foreign sub is subject to ≥15% effective tax (10% for certain
+          sectors), holding ≥10% for ≥1 year uninterrupted, with
+          dividend remitted to Turkey by the filing deadline. 100%
+          exempt if the foreign sub is listed on a recognised exchange
+          and shares held ≥6 months.
+      (3) Gains on sale of Turkish subsidiary shares held ≥2 years:
+          75% exempt for corporate shareholders (reduced from 75% to
+          75% — holding pattern unchanged; previously was 75% fully;
+          2023 Law 7456 reduced the exemption rate for real-estate
+          companies specifically).
+      (4) Gains on sale of foreign subsidiary shares held ≥2 years:
+          subject to same 10%-subject-to-tax test; 100% exempt if met.
+      These provisions make Turkey moderately attractive as a regional
+      holding jurisdiction for MENA / Central Asia / Caucasus subs,
+      though Cyprus / Netherlands / UAE remain more commonly chosen.
+
+  vat_gst:
+    standard_rate: 20
+    reduced_rates:
+      - { rate: 10, applies_to: "Basic foodstuffs, textiles, tourism accommodation, medical products, agricultural inputs" }
+      - { rate: 1,  applies_to: "Staple foods (bread, flour, milk), newspapers, certain agricultural equipment, second-hand vehicles (limited)" }
+      - { rate: 0,  applies_to: "Exports, international transport, qualifying services to non-residents, Free Zone sales" }
+    registration_threshold: null
+    digital_services: >
+      Foreign electronic service providers selling to Turkish
+      non-VAT-registered consumers (B2C) must register via the
+      "Special VAT Registration for Electronic Service Providers"
+      regime (effective Jan 2018) and collect 20% VAT. B2B: reverse
+      charge applies; Turkish business recipient self-accounts.
+    notes: >
+      KDV (Katma Değer Vergisi) standard rate raised from 18% to 20%
+      effective 10 July 2023; reduced 8% band raised to 10% at the
+      same time. No VAT registration threshold — obligation from
+      first taxable supply. Free Zone sales exempt; Teknopark software
+      sales to foreign customers generally 0-rated.
+
+  payroll_taxes:
+    employer_rate: 22.5                  # SGK 20.5% + unemployment 2% (net of 5-point incentive → 15.5% + 2%)
+    notes: >
+      Employer SGK: 20.5% (reduced to 15.5% with the 5-point Law 5510
+      incentive for employers current on contributions) + 2%
+      unemployment insurance = 22.5% gross or 17.5% with incentive.
+      Stamp tax on payroll: 0.759% on gross wages (exempt for Free
+      Zone and Teknopark employees on qualifying income).
+
+  withholding_taxes:
+    dividends: 10                        # raised to 10% from 15% under 2024 Presidential Decree; some sources note 15%. Default under Law: 15% then reduced by decree
+    interest: 10                         # on deposits (varies by maturity and currency); 0% on government bonds for non-resident individuals
+    royalties: 20
+    treaty_rates: >
+      Extensive — approximately 86 DTAs in force. Common reductions:
+      dividends 5–15% depending on holding %, interest 0–15%,
+      royalties 5–10%. Notable treaties: UK, Germany, Netherlands
+      (pre-2020 — NL treaty renegotiated 2020 effective 2022),
+      Switzerland, US (1998, entered into force 1998), Russia, UAE.
+      MLI ratified by Turkey (2022) — PPT and other anti-abuse
+      provisions apply to most covered treaties.
+    notes: >
+      Domestic dividend WHT was raised from 10% to 15% by Presidential
+      Decree 9177 (Feb 2025) and subsequent decrees; verify current
+      rate before structuring. Resident-to-resident dividend WHT: same
+      rate applies but creditable. Non-resident dividend WHT: treaty
+      relief requires Certificate of Tax Residence and advance filing.
+
+  digital_services_tax:
+    applies: true
+    rate: 7.5
+    threshold: "TRY 20M Turkey-revenue AND EUR 750M global-revenue"
+    notes: >
+      Law 7194 (Dec 2019) introduced a 7.5% DST on digital advertising,
+      digital content sales, and digital-platform intermediation
+      services. Council of Ministers can adjust rate between 1% and
+      15%. In-scope providers: companies with Turkey-source digital-
+      service revenue >TRY 20M AND worldwide group revenue >EUR 750M.
+      Suspended in practice for US providers under the US-Turkey
+      2021 DST standstill agreement pending OECD Pillar One — but
+      the standstill terminates when Pillar One MLC enters into force.
+      Separately, a 15% advertising WHT applies to payments to
+      foreign digital advertising platforms (Google, Meta, etc.) via
+      Presidential Decree 476 (Dec 2018).
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      TP rules under CITL Art. 13 ("Disguised Profit Distribution via
+      Transfer Pricing"). Methods aligned with OECD: CUP, resale-,
+      cost-plus, TNMM, profit-split. Documentation requirements:
+      (a) Master File — groups with ≥TRY 500M consolidated turnover
+          and ≥TRY 500M assets;
+      (b) Local File / Annual TP Report — all companies with related-
+          party transactions;
+      (c) Country-by-Country Report — MNE groups with ≥EUR 750M
+          consolidated revenue (first reporting 2020).
+      Advance Pricing Agreements (APAs) available — unilateral,
+      bilateral, and multilateral. Penalty protection: 50% penalty
+      reduction for taxpayers with complete TP documentation.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: ""
+    notes: >
+      Turkey is a civil-law jurisdiction and does not recognise common-
+      law trusts as domestic-law entities. Turkey is NOT a signatory to
+      the Hague Trusts Convention 1985. Foreign trusts with Turkish-
+      resident settlors or beneficiaries face uncertain tax
+      characterisation — Turkish tax authorities have historically
+      looked through to the underlying parties, treating distributions
+      as either gifts (Veraset ve İntikal Vergisi) or income depending
+      on facts. Seek Turkish counsel for any settlor/beneficiary
+      resident in Turkey.
+
+  foundations:
+    recognized: true
+    taxation: >
+      Private foundations (vakıf) under Civil Code Art. 101 et seq.
+      Public-benefit foundations granted tax-exempt status by
+      Presidential decree enjoy CIT exemption on activity income;
+      private family foundations are CIT-taxable and rarely useful as
+      wealth-holding vehicles.
+    notes: >
+      Turkish vakıf are not equivalent to Liechtenstein Stiftung or
+      Panamanian private-interest foundations. Family-wealth
+      structuring through foundations is uncommon; most HNW Turks use
+      a combination of A.Ş. holding companies, foreign trusts
+      (pre-CRS), or UAE / Jersey structures.
+
+  llc_equivalents:
+    name: "A.Ş. (Anonim Şirket — joint-stock) / Ltd. Şti. (Limited Şirket)"
+    pass_through_available: false
+    notes: >
+      Two main corporate forms:
+      • Anonim Şirket (A.Ş.) — joint-stock; min. capital TRY 250k
+        (raised from TRY 50k in 2024). Shares transferable without
+        notary / registry; 2-year personal-CGT exemption on share
+        sales; preferred form for serious operating businesses and
+        any eventual IPO / PE exit.
+      • Limited Şirket (Ltd. Şti.) — similar to German GmbH; min.
+        capital TRY 50k (raised from TRY 10k in 2024). Share
+        transfers require notarised deed and trade-registry filing;
+        NO 2-year personal-CGT exemption. Suitable for small owner-
+        managed operations.
+      Both are opaque CIT-taxable entities. Turkey has no check-the-
+      box equivalent for US-style pass-through. Ordinary partnerships
+      (adi şirket) are transparent but lack legal personality and are
+      almost never used commercially.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 86
+  crs_participating: true                # Effective 2019, first exchange 2020
+  fatca_iga: "Model 1 IGA (signed July 2015, entered into force June 2021 after ratification)"
+  cfc_rules:
+    applies: true
+    threshold: "Direct or indirect holding ≥50% of capital, voting rights, or dividend rights in a foreign entity; subject to ETR <10% abroad; ≥25% of foreign entity's income must be passive (interest, dividends, rent, royalties, securities gains); foreign entity's gross revenue >TRY 100k equivalent"
+    notes: >
+      CITL Art. 7 (Kontrol Edilen Yabancı Kurum Kazancı). Applies to
+      both corporate and individual Turkish-resident shareholders.
+      Attribution: CFC income is deemed distributed to the Turkish
+      resident at year-end and taxed at Turkish CIT (25%) or personal
+      income tax rates as applicable. Actual distributions later are
+      exempt to avoid double taxation. In practice enforcement
+      against individual shareholders has been inconsistent, but
+      CRS-enabled visibility is increasing scrutiny. The <10% ETR
+      trigger captures most zero-tax offshore holdings (BVI, Cayman,
+      Bermuda) but not normally Malta, Cyprus, Ireland, Netherlands.
+  permanent_establishment:
+    definition: >
+      Domestic-law PE ("işyeri") defined broadly under Tax Procedural
+      Law Art. 156 — any place used for commercial or professional
+      activity, including branches, offices, factories, workshops,
+      warehouses, and mines. Treaty PE definitions follow OECD Model
+      with a 6-month construction-site threshold in most Turkish
+      treaties (shorter than OECD's 12 months). Service PE common
+      (typically 183-day threshold under MLI-modified treaties).
+    digital_pe: false
+    notes: >
+      Turkey has not adopted a unilateral digital / significant-
+      economic-presence PE rule, though the DST (7.5%) and digital
+      advertising WHT (15%) substitute functionally. Pillar One MLC
+      not yet signed; Turkey's position is pro-Pillar-One in
+      principle, conditional on DST phase-out and revenue-share
+      parameters acceptable to emerging markets.
+  substance_requirements: >
+    No general economic-substance law of the Cayman / BVI / Bermuda
+    type. Free Zone operator licences, Teknopark tenancy, and R&D
+    Centre certifications all carry their own substance and
+    qualifying-activity tests. Investment Incentive Certificates
+    require demonstrable capex, employment, and operational
+    presence. Banking and insurance licensing has its own capital
+    and governance requirements.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Regulated financial asset under Capital Markets Law No. 6362
+    following the 2 July 2024 amendment (Law 7518). Crypto-asset
+    service providers ("KVSS") must obtain SPK (Capital Markets
+    Board) licensing. Use as payment for goods / services is
+    prohibited since Central Bank Regulation of 16 April 2021.
+  mining_taxation: >
+    No specific guidance. In the absence of a dedicated crypto tax
+    regime, mining by individuals as a regular activity is treated
+    as commercial income (progressive personal rates up to 40%
+    plus VAT registration if turnover thresholds met). Mining by
+    companies: ordinary CIT (25%) on mined-token FMV at block time.
+  staking_taxation: >
+    No specific guidance. Default analysis: ordinary income at
+    receipt (FMV in TRY) for both individuals and companies.
+    Subsequent disposal treated as capital transaction — but see
+    "defi_taxation" below for individual CGT uncertainty.
+  defi_taxation: >
+    No specific guidance. The structural gap is that the Turkish
+    Income Tax Law's exhaustive list of taxable capital gains
+    (Art. 80) does not clearly include "crypto-asset disposals" —
+    so individual personal capital gains from spot crypto trading
+    have historically fallen outside the tax net. Commercial /
+    frequent / business-scale trading: taxable as commercial
+    income. For companies: all crypto P&L is ordinary CIT. New
+    transaction-tax proposals circulated 2024–25 (a 0.03%
+    financial transaction tax on crypto trades, roughly akin to
+    the BSMV on banking) — not yet enacted as of April 2026;
+    monitor.
+  nft_taxation: >
+    No specific guidance. Analogous to crypto-asset treatment —
+    commercial activity is taxable as ordinary income; one-off
+    personal disposals currently outside the Art. 80 CGT net.
+    Foreign-marketplace sales fall within general CRS reporting
+    scope if platforms become CARF-reporting from 2027.
+  reporting_requirements: >
+    SPK-licensed KVSS (crypto exchanges, custodians) subject to
+    MASAK (Turkish FIU) AML/CFT reporting from May 2021. Customer
+    identification, large-transaction reporting (equivalent TRY
+    75k+), and suspicious-transaction reporting required. Travel
+    Rule obligations in force. Tax reporting specifically: Turkey
+    has not yet published CARF implementation rules but is expected
+    to adopt from 2027/28. Turkish-resident holders of foreign-
+    platform crypto accounts in CRS jurisdictions: those accounts
+    are reported to Turkish tax authority from 2020.
+  travel_rule_implemented: true
+  notes: >
+    The two-track 2024 reform:
+      (1) July 2024 (Law 7518) — brought crypto-asset service
+          providers fully under SPK supervision, requiring licensing,
+          minimum capital (TRY 50M for exchanges, TRY 150M for
+          custodians), local incorporation as A.Ş., and customer-
+          asset segregation.
+      (2) Secondary regulation issued March 2025 — operational
+          detail on licensing, market manipulation, custody, and
+          reserve proofs.
+    Crypto TAX regime, by contrast, remains largely undeveloped —
+    the government signalled in 2024 that a specific crypto-gains
+    tax and/or transaction tax was under consideration, but as of
+    April 2026 no enactment. This creates a material planning
+    window for Turkish-resident individuals with meaningful crypto
+    P&L: spot gains from personal holdings currently fall outside
+    Art. 80 of the Income Tax Law. Expect this to close — fiscal
+    pressure and Pillar Two optics both point toward a 10–20%
+    flat crypto-gains tax within the next 12–24 months.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Citizenship by Investment — USD 400k real estate / USD 500k deposit (3-year hold)"
+    impact: positive
+    relevance: >
+      Turkish CBI (Citizenship by Investment) programme under
+      Nationality Law Art. 12/b and Regulation of 2017 is one of
+      the most used HNW-mobility routes globally. Minimum real-
+      estate investment was raised from USD 250k to USD 400k
+      effective 13 June 2022 (Presidential Decree 5554). Alternative
+      routes: USD 500k bank deposit / government-bond holding /
+      private-pension contribution / real-estate investment fund
+      share / venture-capital fund share — all with 3-year lock.
+      Fixed-capital contribution route: USD 500k. Employment
+      creation route: 50 Turkish citizens employed. Turnaround:
+      3–6 months. Family included (spouse + minor children).
+      Delivers a genuine passport (not residency permit) with
+      ~110 visa-free destinations. No tax residency triggered by
+      citizenship — separate 6-month / domicile test still applies.
+
+  - description: "Pillar Two QDMTT + IIR effective FY2024 (Law 7524, 2 Aug 2024)"
+    impact: neutral
+    relevance: >
+      Turkey enacted the OECD Pillar Two rules (Global Minimum Tax)
+      under Law 7524 published 2 Aug 2024, effective for accounting
+      periods starting on or after 1 Jan 2024. Both a Qualified
+      Domestic Minimum Top-up Tax (QDMTT) and an Income Inclusion
+      Rule (IIR) apply; UTPR from FY2025. Scope: MNE groups with
+      ≥EUR 750M consolidated revenue in ≥2 of the 4 prior years.
+      Material impact: Free Zone, Teknopark, and 5-point-export
+      CIT reductions no longer reduce ETR below 15% for in-scope
+      groups — Turkey's QDMTT reclaims the difference rather than
+      ceding it to another jurisdiction. Sub-threshold groups
+      (including most founder-owned businesses) unaffected.
+
+  - description: "Domestic Minimum Corporate Income Tax (DMCIT) — 10% effective floor from FY2025"
+    impact: negative
+    relevance: >
+      Also via Law 7524 (July 2024), a separate Domestic Minimum
+      CIT of 10% on commercial balance-sheet profit (before certain
+      exemptions but after participation exemption) applies from
+      FY2025. Distinct from and additional to the Pillar Two QDMTT.
+      Scope is broader: all corporate taxpayers, not just EUR 750M+
+      groups. Historically heavily-incentivised companies (Teknopark
+      tenants, Free Zone operators, R&D Centres) now face a 10%
+      effective minimum CIT that earlier regimes could reduce to
+      0%. New businesses are exempt for their first 3 years.
+
+  - description: "Turkish Lira hyperinflation + mandatory inflation accounting"
+    impact: negative
+    relevance: >
+      Turkey's CPI inflation exceeded 75% YoY through most of 2022–
+      24 and remained above the 100%-cumulative-3-year IAS 29
+      threshold for much of 2024–25. Mandatory inflation accounting
+      (TAS 29 / VUK Mük. 298/A) was re-activated for FY2023 after
+      a two-decade hiatus. Tax consequences are material: asset
+      bases are revalued upward (increasing depreciation shield
+      but also potentially increasing tax on monetary gains),
+      inventory and FX differences are restated, and comparability
+      of prior-year accounts is lost. 2025 and 2026 compliance is
+      complex and software-dependent. For HNW planning: TRY-
+      denominated financial assets erode rapidly in USD terms
+      despite high nominal yields.
+
+  - description: "Free Zones — CIT + employee income-tax exemption, tied to export ratio"
+    impact: positive
+    relevance: >
+      Operators in Turkey's 19 Free Zones (Free Zones Law No. 3218)
+      receive CIT exemption on manufacturing income; wages of
+      employees are income-tax exempt where the operator exports
+      ≥85% of FOB manufacturing revenue. Stamp duty, VAT, and
+      customs duties exempt on qualifying in-zone transactions.
+      Renewed through 31 Dec 2025 (routinely extended). For
+      export-heavy manufacturers (automotive components, textiles,
+      electronics), the Free Zone regime remains structurally
+      compelling — but Pillar Two QDMTT now caps the benefit at
+      15% ETR for EUR 750M+ groups, and DMCIT (10%) applies
+      broadly from FY2025.
+
+  - description: "Teknopark — software / R&D CIT exemption through 2028, stacked employee income-tax exemption"
+    impact: positive
+    relevance: >
+      Law No. 4691 (Technology Development Zones) extends full CIT
+      exemption on qualifying software, design, and R&D income
+      through 31 Dec 2028, plus income-tax exemption on R&D /
+      design / support-staff wages (up to 10% support-staff cap)
+      and 50% SGK employer-share subsidy. 90%+ Turkish software
+      exporters use Teknopark tenancy (METU, ITU, Bilkent
+      Cyberpark, Istanbul Technopark, etc.) — this is THE
+      structural play for tech founders. 2023 amendment requires
+      2–20% of the exempt income to be invested in venture-capital
+      funds / startups (the "technoinvestment" obligation) — a
+      minor but real compliance point.
+
+  - description: "BIST-listed A.Ş. shares — reduced WHT / 0% for individuals on listed-share gains"
+    impact: positive
+    relevance: >
+      Capital gains of individuals on BIST (Borsa Istanbul)–listed
+      share disposals made through licensed intermediaries are
+      subject to a final 0% or 10% withholding tax regime
+      (currently 0% for most equity classes under Presidential
+      Decree 2009/14580 as amended). This exemption applies
+      regardless of holding period — more generous than the 2-year
+      unlisted-A.Ş. exemption. Plus the 5-point CIT reduction for
+      newly-listing companies (first 5 years). Makes BIST listing
+      structurally attractive for family-business exits.
+
+  - description: "2-year A.Ş. share holding exemption for individuals"
+    impact: positive
+    relevance: >
+      Individual-shareholder gains on sale of unlisted joint-stock
+      (A.Ş.) shares held ≥2 years: 100% personal income tax
+      exempt (Income Tax Law Art. 80/1 exclusion). Held <2 years:
+      progressive personal rates up to 40%. This single provision
+      is the reason Turkish founders structure operating businesses
+      as A.Ş. rather than Ltd. Şti. from incorporation — Ltd. Şti.
+      share sales have no holding-period exemption and are taxed
+      at full progressive rates regardless of duration held.
+
+  - description: "Massive inbound migration since 2022 — Russia, Ukraine, Iran, Gulf"
+    impact: neutral
+    relevance: >
+      Post-Feb-2022 saw ~150k Russian nationals, ~100k+ Ukrainians,
+      and steady Iranian inflows take up short-term residency in
+      Istanbul, Antalya, Bodrum. Many acquired CBI via real estate
+      at the USD 250k threshold before the 13 June 2022 increase
+      to USD 400k. Turkish authorities have since tightened KYC on
+      real-estate purchases, introduced per-building CBI quotas,
+      and begun scrutinising the 183-day test more carefully.
+      FATF grey-listing 2021–2024 led to substantial MASAK
+      tightening. For HNW advisors: Turkey remains an active
+      mobility corridor but compliance friction is noticeably
+      higher in 2026 than 2022.
+
+  - description: "No remittance basis, no HNW flat-tax, no new-resident exemption"
+    impact: negative
+    relevance: >
+      Unlike Italy (EUR 200k flat tax), Portugal (NHR — now IFICI),
+      Spain (Beckham Law), Switzerland (lump-sum taxation), Greece
+      (EUR 100k flat tax), Cyprus (non-dom), Malta (non-dom +
+      residence programmes), or UK (pre-2025 non-dom), Turkey offers
+      no special personal-tax regime for new arrivals. Tax
+      planning leverage is entirely on the entity side (Free Zones,
+      Teknopark, A.Ş. exemptions) — personal-side, once resident,
+      the full 15–40% progressive scale applies worldwide.
+
+  - description: "Crypto gains currently outside individual Art. 80 CGT net — closing window"
+    impact: positive
+    relevance: >
+      The absence of crypto-specific CGT legislation combined with
+      the exhaustive (not illustrative) list of taxable capital
+      gains in Income Tax Law Art. 80 creates a meaningful grey
+      zone for Turkish-resident individuals trading crypto as a
+      non-commercial personal activity. Government has signalled
+      2024–25 that a specific regime is coming — likely 0.03%
+      transaction tax and/or 10–20% flat gains tax. For residents
+      with large crypto P&L, the planning window is short and
+      narrowing. Commercial / business-scale traders already
+      taxable; corporates always taxable at 25% CIT.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Russia"
+    type: treaty
+    details: >
+      Turkey-Russia DTA (1997, effective 2000). Dividends 10%,
+      interest 10%, royalties 10%. Despite sanctions disruption
+      since 2022, the DTA remains in force (unlike Russia's
+      suspension of key provisions with several EU treaties in
+      Aug 2023). Turkey-resident Russian nationals with Russian-
+      source income still access treaty relief. Practical
+      banking transmission is heavily compliance-constrained.
+
+  - with: "Germany"
+    type: treaty
+    details: >
+      Turkey-Germany DTA (2011, effective 2012). Dividends 5%
+      (holding ≥25%) / 15%, interest 10%, royalties 10%. The
+      largest single Turkish expatriate community lives in
+      Germany (~3M). German-resident Turks with Turkish-source
+      income (rental, dividends) routinely rely on this treaty.
+      SSA (1964, amended) exempts cross-border employees from
+      double social-security.
+
+  - with: "United States"
+    type: treaty
+    details: >
+      US-Turkey Income Tax Convention (1996, effective 1998).
+      Dividends 15% / 20% (portfolio), interest 10–15%,
+      royalties 5–10%. US citizens in Turkey face standard
+      worldwide taxation, claim FTC for Turkish tax paid plus
+      FEIE (~USD 130k 2026). FATCA Model 1 IGA signed 2015,
+      in force 2021 — Turkish banks report to IRS via Turkish
+      Revenue Administration. No US-Turkey Totalization
+      Agreement (SSA), so US citizens working in Turkey face
+      double social-security exposure absent specific employer
+      planning.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      UK-Turkey DTA (1988, effective 1989, amended by Protocol
+      2001). Dividends 15% / 20%, interest 15%, royalties 10%.
+      Older-style treaty — limited digital-economy protection.
+      MLI-modified (PPT applies). SSA in force. Useful for
+      UK-resident non-doms (pre-April 2025) holding Turkish
+      assets; post-April-2025 UK FIG regime interacts
+      differently.
+
+  - with: "United Arab Emirates"
+    type: treaty
+    details: >
+      UAE-Turkey DTA (1993, effective 1994, amended 2017).
+      Dividends 5% / 10% / 15%, interest 10%, royalties 10%.
+      Widely used structure: Dubai Free Zone holding above
+      Turkish operating A.Ş., with dividends routed to UAE at
+      5% treaty rate (vs 15% domestic). Turkey MLI-covered;
+      PPT applies. Post-2023 UAE 9% CIT narrows but does not
+      eliminate the structure's utility.
+
+  - with: "Netherlands"
+    type: treaty
+    details: >
+      Turkey-Netherlands DTA renegotiated 2020, effective 2022
+      (replacing 1986 treaty). Dividends 5% (holding ≥25%) /
+      10% / 15%, interest 5–10%, royalties 10%. Historically
+      the dominant holding-layer for Turkish MNE groups (CVC,
+      BC Partners, KKR deals structured through Dutch BVs).
+      PPT applies under MLI.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      Switzerland-Turkey DTA (2010, effective 2012). Dividends
+      5% / 15%, interest 5–10%, royalties 10%. Useful for
+      Swiss-resident individuals (including lump-sum taxpayers)
+      with Turkish dividend and rental income; and for Turkish
+      residents holding Swiss bank / investment assets — CRS
+      exchange active since 2019. SSA in force.
+
+  - with: "Cyprus"
+    type: PE-risk
+    details: >
+      NO DTA between Turkey and the Republic of Cyprus (Turkey
+      does not recognise RoC; separate DTA with "TRNC" /
+      Northern Cyprus only). Turkish residents holding Cypriot
+      operating or holding companies face full 15% Cypriot
+      non-resident dividend WHT (actually 0% under Cypriot
+      domestic law for dividends to non-residents — so no
+      Cyprus-side tax) but NO Turkish-side treaty relief on
+      Cypriot-source interest/royalties. Commonly worked around
+      by layering UK, Malta, or Netherlands structures between
+      Cyprus and Turkey.
+
+  - with: "EU (CRS)"
+    type: info-exchange
+    details: >
+      Turkey joined CRS effective 2019, first exchange 2020.
+      All EU member states plus UK, Switzerland, Liechtenstein,
+      Norway, Isle of Man, Jersey, Guernsey, etc. reciprocally
+      exchange Turkish-resident financial-account data. Combined
+      with the CFC rules, materially reduces the utility of
+      pre-2019 offshore structures for Turkish residents.
+
+  - with: "TRNC (Northern Cyprus)"
+    type: treaty
+    details: >
+      Turkey recognises the Turkish Republic of Northern Cyprus
+      and maintains a DTA with it — unique among UN member
+      states. Dividends 10%, interest 10%, royalties 10%.
+      Limited practical utility outside Turkey-TRNC cross-border
+      investment given TRNC's lack of banking-network
+      integration.
+
+  - with: "Azerbaijan / Central Asia (Kazakhstan, Uzbekistan, Turkmenistan)"
+    type: treaty
+    details: >
+      Full network of Turkic-world DTAs: Azerbaijan (1994),
+      Kazakhstan (1995), Uzbekistan (1996), Turkmenistan
+      (1995), Kyrgyzstan (1999). Reduced WHTs 10–15% across
+      dividend/interest/royalty categories. Underpins Turkey's
+      positioning as a regional holding hub for Central Asian
+      energy and infrastructure investments, particularly
+      post-2022 as Russia-routed structures face sanctions
+      pressure.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Turkey: https://taxsummaries.pwc.com/turkey"
+    - "KPMG — Turkey Corporate Tax / Pillar Two alert (Aug 2024)"
+    - "EY — Turkey enacts Global Minimum Tax (Law 7524, Aug 2024)"
+    - "Deloitte — Turkey Highlights 2025"
+    - "Turkish Revenue Administration (GİB): https://www.gib.gov.tr/"
+    - "Capital Markets Board of Turkey (SPK) — Crypto-Asset Service Provider Regulations (March 2025)"
+    - "Turkey Free Zones Directorate: https://www.serbestbolgeler.gov.tr/"
+    - "Turkey Investment Office — Citizenship by Investment: https://www.invest.gov.tr/"
+    - "OECD — Turkey Country Tax Profile (2024)"
+    - "IRS — US-Turkey Tax Convention: https://www.irs.gov/pub/irs-trty/turkey.pdf"
+  last_updated: "2026-04-19"
+  sources:
+    - "Income Tax Law No. 193 (Gelir Vergisi Kanunu) and 2023–2025 amendments"
+    - "Corporate Tax Law No. 5520 (Kurumlar Vergisi Kanunu)"
+    - "Law No. 7456 (July 2023) — CIT rate increase to 25% / 30%"
+    - "Law No. 7491 (Dec 2023) — 5-point export CIT reduction"
+    - "Law No. 7524 (2 Aug 2024) — Pillar Two QDMTT + IIR + Domestic Minimum CIT"
+    - "Law No. 7518 (2 July 2024) — Crypto-asset service provider licensing"
+    - "Capital Markets Law No. 6362"
+    - "Free Zones Law No. 3218"
+    - "Technology Development Zones Law No. 4691 (Teknopark)"
+    - "R&D and Design Activities Support Law No. 5746"
+    - "Inheritance and Transition Tax Law No. 7338"
+    - "Tax Procedural Law No. 213 (VUK) — including Mük. 298/A inflation accounting"
+    - "Value Added Tax Law No. 3065 (KDV)"
+    - "Turkish Citizenship Law No. 5901 + Regulation (Presidential Decree 2018 / 106)"
+    - "Presidential Decree 5554 (13 June 2022) — CBI real-estate threshold to USD 400k"
+    - "MLI — Turkey's MLI Position (ratified 2022)"
+  confidence: medium
+  research_status: complete
+  corrections: ""
+  next_review_due: "2027-01-31"

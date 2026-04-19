@@ -1,0 +1,878 @@
+# =============================================================================
+# Tax Reference — Federation of Saint Kitts and Nevis
+# =============================================================================
+# Zero personal income tax jurisdiction. Original Citizenship by Investment (CBI)
+# programme since 1984. Nevis is a premier asset-protection jurisdiction
+# (Nevis LLC, Nevis International Trust, Nevis Multiform Foundation) with some
+# of the strongest creditor-defeating statutes in the world.
+# Federal structure: Saint Kitts (onshore) + Nevis (offshore-friendly, with its
+# own Nevis Island Administration and separate financial services legislation).
+# =============================================================================
+
+jurisdiction:
+  name: "Saint Kitts and Nevis"
+  iso: "KN"
+  type: "country"                      # Independent federation (since 19 September 1983)
+  parent: null                         # Sovereign state (Commonwealth realm — King Charles III as head of state)
+  currency: "XCD"                      # Eastern Caribbean Dollar, pegged 1 USD = 2.70 XCD (since 1976)
+  fiscal_year: "calendar"              # Jan 1 – Dec 31 for individuals; companies may elect a non-calendar year
+  residency_rule: >
+    No formal individual tax residency definition because there is no personal
+    income tax. Immigration residency available through: (a) Citizenship by
+    Investment Programme (CBI, see oddities); (b) permanent residence certificate
+    (typically 14 years legal residence); (c) work permits. For corporate
+    purposes, a company is resident in SKN if incorporated in SKN OR centrally
+    managed and controlled from SKN.
+  residency_days_threshold: null       # No days-based tax residency trigger — no personal income tax exists
+  territorial_vs_worldwide: "territorial" # For corporate tax. Moot for individuals (no income tax at all).
+  notes: >
+    Federal two-island state. Saint Kitts is the larger, more onshore island
+    (seat of federal government). Nevis has constitutional autonomy through
+    the Nevis Island Administration (NIA) and its own separate offshore
+    legislation — the Nevis Business Corporation Ordinance, Nevis LLC Ordinance,
+    Nevis International Exempt Trust Ordinance, and Nevis Multiform Foundation
+    Ordinance. ZERO personal income tax, capital gains tax (with one narrow
+    exception), inheritance tax, gift tax, wealth tax, and net-worth tax. Primary
+    revenue sources: 17% VAT, 33% corporate income tax (on domestic income),
+    import duties, property tax, stamp duties, and CBI contributions/real-estate
+    premiums. The CBI programme is the fiscal lifeline of the federation and
+    since 2020 has accounted for a substantial share of government revenue.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []                       # No personal income tax exists at any bracket
+    exempt_threshold: null             # Not applicable — no income tax
+    special_regimes: []
+    notes: >
+      NO personal income tax. Saint Kitts and Nevis is one of the very few
+      fully sovereign countries (alongside the UAE, Monaco, Bahamas, Cayman,
+      Bahrain, etc.) that levies zero tax on individual earned income. No
+      tax on salaries, wages, dividends, interest, rental income, pensions,
+      royalties, or any other form of personal income, whether locally or
+      foreign sourced. Applies equally to citizens, residents, and non-residents.
+      This status is the central selling point of the Citizenship by Investment
+      Programme (see oddities).
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: 12          # Only matters for the one narrow local real-estate rule (see notes)
+    crypto_treatment: "exempt"         # No capital gains tax applies to crypto disposals
+    real_estate: >
+      NARROW EXCEPTION: Under the Capital Gains Tax Act (Saint Kitts side),
+      a 20% tax applies to gains from the sale of real property or business
+      assets held for LESS THAN ONE YEAR. Property held more than 12 months
+      is exempt. In practice this targets short-term flips; long-term property
+      investment (the vast majority) is untaxed. Stamp duty of 6–10% (seller-side)
+      applies to all real-estate transfers regardless of holding period.
+    exemptions: []                     # N/A except the 12-month holding period exemption for real estate
+    loss_offset: "n/a"                 # No general gains regime; the narrow 20% short-term flip tax has no loss-carryforward framework
+    notes: >
+      No general capital gains tax on equities, bonds, crypto, or other
+      financial assets. The only exception is a 20% tax on short-term (< 12 months)
+      gains from real property or business assets — a flip deterrent, not a
+      broad CGT. Long-term gains on any asset class are fully exempt.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth tax, net-worth tax, or solidarity tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      No inheritance tax, estate duty, or succession tax. Succession of real
+      estate located in SKN is subject to local property-transfer stamp duties
+      and probate fees, but there is no tax on the value transferred.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No gift tax. No donation tax."
+
+  social_security:
+    employee_rate: 5.0                 # Employee: 5% of insurable earnings
+    self_employed_rate: 11.0           # Self-employed: 11% (covers both halves)
+    cap: 6500                          # XCD 6,500/month insurable ceiling (~USD 2,407/month, ~USD 28,890/year)
+    notes: >
+      Social Security Board contributions apply to employment income in SKN:
+      - Employee: 5% of insurable earnings
+      - Employer: 6% of insurable earnings
+      - Self-employed: 11% of insurable earnings
+      - Insurable earnings cap: XCD 6,500/month (≈ USD 2,407/month)
+      Covers sickness, maternity, retirement, invalidity, and survivor
+      benefits. Separate Severance Payments Fund contribution of 1% (employer)
+      also applies. Not applicable to passive or foreign income — this is a
+      payroll-linked contribution, not an income tax.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No exit tax. No deemed-disposition on emigration or renunciation of
+      citizenship. Acquiring SKN citizenship under the CBI programme does
+      NOT trigger any SKN-side tax. (Caveat: the taxpayer's existing home
+      jurisdiction may impose an exit tax on expatriation — e.g. US §877A
+      covered-expatriate rules.)
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 33
+    effective_rate_range: "0% (IBC/exempt), 33% (domestic)"
+    small_business_rate: null
+    brackets: []
+    notes: >
+      HEADLINE RATE: 33% corporate income tax on chargeable profits of
+      Saint Kitts-resident companies doing business locally — one of the
+      higher CIT rates in the Caribbean (higher than Barbados 9%, Jamaica
+      25-33%, T&T 30%, and vs BVI/Cayman 0%).
+
+      TERRITORIAL ELEMENT: Only applies to SKN-source income of resident
+      companies. Foreign-source income of a Nevis Business Corporation (NBC),
+      Nevis LLC, or IBC structured as a Nevis offshore company that does no
+      business in SKN is generally not taxed.
+
+      HISTORICAL IBC REGIME: Prior to 2018 reforms, IBCs registered under
+      the old Nevis Business Corporation Ordinance were fully exempt from SKN
+      tax. The Income Tax (Amendment) Act 2018 brought SKN into compliance
+      with the EU Code of Conduct by removing ring-fencing, making the
+      headline rate apply in principle, but in practice most Nevis offshore
+      entities derive no SKN-source income and therefore pay zero CIT. The
+      rate differential is maintained by SOURCE, not by entity status.
+
+      PILLAR TWO: SKN has not announced domestic implementation of the OECD
+      Pillar Two global minimum tax (15% on MNEs with consolidated revenue
+      ≥ EUR 750M). Given SKN's small economy and the statistical rarity of
+      SKN-headquartered in-scope MNEs, top-up tax is more likely to be
+      applied by parent jurisdictions (IIR) or customer jurisdictions (UTPR)
+      than by SKN itself. Subject to ongoing monitoring — as a CARICOM member
+      SKN participates in the Inclusive Framework and may adopt a domestic
+      minimum top-up tax (QDMTT) in future.
+
+      WITHHOLDING: 15% on payments of interest, dividends, and royalties to
+      non-residents (no WHT on dividends from after-tax profits to residents).
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      No preferential IP box regime. Historically SKN had favourable IP
+      treatment via the IBC exempt regime; post-2018 EU-driven reforms removed
+      ring-fenced IP preferences. Today IP income earned by a Nevis entity
+      from foreign sources is simply outside the territorial scope of the 33%
+      rate rather than benefitting from a formal patent-box.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: false     # No formal PEX — foreign dividends generally outside territorial scope
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal participation exemption. Nevis Business Corporations and
+      Nevis LLCs are widely used as holding vehicles for non-SKN-source
+      portfolios; foreign-source dividends received by a Nevis holding entity
+      are generally not subject to the 33% CIT because the income arises
+      outside SKN. Holding company business is one of the Relevant Activities
+      for economic substance purposes (see international.substance_requirements).
+
+  vat_gst:
+    standard_rate: 17
+    reduced_rates: [10]                # 10% reduced rate for the hospitality sector (hotels, restaurants)
+    registration_threshold: 150000     # XCD 150,000 annual turnover (~USD 55,500)
+    digital_services: >
+      Digital services supplied by non-resident providers to SKN consumers
+      are in principle within the VAT net. Enforcement and digital-services-
+      specific rules are less developed than in larger jurisdictions.
+    notes: >
+      VAT introduced 1 November 2010 via the Value Added Tax Act 2010.
+      - Standard rate: 17% (goods and most services)
+      - Reduced rate: 10% (hotel accommodation, restaurants, domestic
+        tourism-related services)
+      - Zero-rated: exports, certain basic foodstuffs, certain medical supplies
+      - Exempt: financial services, residential rents, education, health care
+      Registration threshold: XCD 150,000 annual turnover (~USD 55,500).
+
+  payroll_taxes:
+    employer_rate: 6.0
+    notes: >
+      Employer contributions in SKN:
+      - Social Security: 6% of insurable earnings (cap XCD 6,500/month)
+      - Severance Payments Fund: 1% of insurable earnings
+      - Housing & Social Development Levy: 3–12% of gross earnings (on employer)
+        applied to employment income above XCD 6,500/month (progressive by
+        salary band). Employee Housing & Social Development Levy: 3.5-12%
+        on income above XCD 6,500/month — this is the closest thing SKN has
+        to a personal income tax, but it is formally a social levy not an IT.
+      - Education Levy (historical) — merged into the Housing & Social
+        Development Levy.
+
+  withholding_taxes:
+    dividends: 15
+    interest: 15
+    royalties: 15
+    treaty_rates: "Very limited treaty network. CARICOM multilateral treaty reduces intra-CARICOM WHT. No DTA with US, UK, EU members, Switzerland, Singapore, UAE."
+    notes: >
+      15% withholding tax on dividends, interest, royalties, rental income,
+      management fees, and technical service fees paid to non-residents by
+      a SKN-resident company. No WHT on dividends paid by a Nevis offshore
+      company out of foreign-source profits (no SKN-source income = no SKN
+      tax base). No WHT on payments between SKN residents in most cases.
+      Limited treaty network means WHT is typically not reduced by treaty.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No standalone digital services tax."
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: >
+      No formal OECD-style transfer pricing regime. General arm's-length
+      principles apply to the extent the 33% CIT has a base to protect, but
+      SKN has not adopted detailed TP documentation, country-by-country
+      reporting, or master/local file requirements. Entities subject to
+      economic substance requirements must demonstrate that transactions
+      with related parties are conducted at arm's length.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"            # No SKN-level tax on trust, settlor, or beneficiaries for foreign-source income
+    notes: >
+      Primary trust vehicle: NEVIS INTERNATIONAL EXEMPT TRUST (NIET), governed
+      by the Nevis International Exempt Trust Ordinance 1994 (as amended).
+      Considered among the strongest asset-protection trust jurisdictions in
+      the world alongside Cook Islands and Belize.
+
+      KEY ASSET-PROTECTION FEATURES:
+      1. FRAUDULENT TRANSFER STATUTE OF LIMITATIONS: A creditor must bring
+         an action within 1 year of the transfer to the trust (was 2 years
+         before 2015 amendment — the Ordinance now provides an absolute 1-year
+         bar in most formulations, with variations per the 2015 and later
+         amendments). By comparison, US/UK "badges of fraud" analyses
+         typically allow 4–10 year clawback.
+      2. BURDEN OF PROOF on the creditor: must prove beyond reasonable doubt
+         that the transfer was made with intent to defraud that specific
+         creditor (criminal-level burden in a civil action).
+      3. BOND REQUIREMENT: A creditor initiating proceedings in Nevis against
+         a NIET must post a bond of USD 100,000 (raised from USD 25,000
+         historically) before the action proceeds.
+      4. FOREIGN JUDGMENTS NOT RECOGNIZED: Nevis courts will not enforce
+         foreign judgments against a NIET — the creditor must relitigate
+         in Nevis from scratch.
+      5. NON-RECOGNITION OF FORCED HEIRSHIP: Civil-law forced-heirship rules
+         (e.g. French/Swiss reserved-portion claims) are explicitly not
+         recognized by Nevis courts against a NIET.
+      6. FLIGHT/FLEE CLAUSES: Trust deed may authorize trustees to move the
+         trust's situs to another jurisdiction if threatened.
+      7. CONFIDENTIALITY: No public register of trusts; disclosure only via
+         court order for specific investigation.
+
+      TAXATION: NIET pays no SKN tax on foreign-source income. The trust
+      must have at least one trustee licensed in Nevis (a regulated Trust
+      Service Provider) and at least one beneficiary who is not a SKN
+      resident. Annual government fee applies (USD 200–1,000+ depending
+      on type).
+
+      Ordinary express trusts governed by English-common-law principles are
+      also available on the Saint Kitts side but offer none of the Nevis
+      asset-protection features.
+
+  foundations:
+    recognized: true
+    taxation: "transparent"            # No SKN-level tax on foundation income of foreign source
+    notes: >
+      NEVIS MULTIFORM FOUNDATION (NMF), governed by the Nevis Multiform
+      Foundations Ordinance 2004 (as amended). Nevis is the only common-law
+      jurisdiction to offer a true civil-law-style foundation with the unique
+      "multiform" feature.
+
+      MULTIFORM FEATURE: An NMF may be established as, or subsequently
+      CONVERTED BETWEEN, any of the following forms without loss of legal
+      identity:
+      - Ordinary foundation (civil-law-style private foundation)
+      - Trust (acting in a trust-like manner)
+      - Partnership
+      - Company
+      This is unique globally and allows tactical restructuring in response
+      to tax or litigation developments in the beneficiary's home jurisdiction.
+
+      USE CASES: Family wealth succession, hybrid charitable/private purposes,
+      holding company for family office, and CONTINUATION of existing
+      foreign foundations or trusts (Liechtenstein Stiftungen, Panamanian
+      foundations, and common-law trusts can re-domicile as NMFs).
+
+      TAXATION: No SKN tax on foundation income if it is foreign-source.
+      Distributions to beneficiaries are not subject to SKN tax. Annual
+      government fees apply.
+
+  llc_equivalents:
+    name: "Nevis LLC (under the Nevis LLC Ordinance), Nevis Business Corporation (NBC), Saint Kitts Limited Company (local CIT applies)"
+    pass_through_available: true       # Nevis LLC is tax-transparent; default for US check-the-box election
+    notes: >
+      THREE MAIN LOCAL ENTITY TYPES:
+
+      1. NEVIS LLC — Governed by the Nevis Limited Liability Company Ordinance
+         1995 (modelled on the Delaware LLC Act with asset-protection upgrades).
+         THE PREMIER US-COMPATIBLE OFFSHORE LLC for asset protection.
+
+         STRONGEST CHARGING ORDER STATUTE IN THE WORLD:
+         - Under section 43 of the Ordinance, a creditor of a member's
+           CHARGING ORDER is the SOLE AND EXCLUSIVE REMEDY — no foreclosure,
+           no judicial dissolution, no right to managerial participation.
+         - The creditor becomes an "assignee" of distributions only; the
+           Nevis LLC manager retains full discretion over whether to make
+           distributions, effectively allowing the manager to starve the
+           creditor indefinitely (the "Delaware-style" protection but stronger).
+         - Charging order expires after 3 years if no distribution made.
+         - Single-member LLCs in Nevis receive the same charging-order
+           protection as multi-member LLCs (a crucial distinction from
+           many US states where SMLLC charging-order protection is limited,
+           e.g. Florida Olmstead).
+         - Foreign judgments against the member are not automatically
+           enforceable against the LLC's distributions.
+         - Bond requirement: USD 100,000 to pursue the charging order.
+
+         FORMATION: Single member, single manager permitted. Managed by
+         members OR appointed managers. Perpetual existence default. Annual
+         fee: USD 220–450. No financial statement filings required. No public
+         register of members. Formed in 1 business day typically.
+
+         US TAX: Default check-the-box classification — SMLLC disregarded,
+         multi-member LLC treated as partnership. Can elect corporate
+         treatment if desired.
+
+      2. NEVIS BUSINESS CORPORATION (NBC) — Governed by the Nevis Business
+         Corporation Ordinance 1984 (the original Nevis offshore statute,
+         modelled on Delaware corporate law). Standard limited-liability
+         company with share capital. Used for operating businesses that
+         prefer corporate form over LLC. Annual fee: USD 220–450. No public
+         disclosure of shareholders or directors (though a beneficial-owner
+         register is maintained in confidence with the registered agent).
+         Post-2018, an NBC doing purely foreign business pays no SKN tax;
+         SKN-source income is subject to the 33% CIT.
+
+      3. SAINT KITTS LIMITED COMPANY — Domestic company under the Companies
+         Act 1996. Used for genuinely local businesses. Subject to 33% CIT
+         on worldwide income if resident (centrally managed and controlled
+         in SKN), or on SKN-source income only if non-resident.
+
+      ALL Nevis offshore entities require a registered agent in Nevis and
+      must comply with AML/KYC and beneficial ownership regulations.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 2                # CARICOM multilateral + limited UK arrangement; broader bilateral DTA network is essentially absent
+  crs_participating: true              # SKN committed to CRS; first exchanges 2018
+  fatca_iga: "Model 1"                 # Signed 31 August 2015; in force from 28 September 2016
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      No CFC rules — SKN has no worldwide corporate tax base to protect and
+      no personal income tax base at all. However, SKN entities (Nevis LLCs,
+      NBCs, NIETs, NMFs) owned by US, UK, EU, Canadian, Australian etc
+      persons are frequently caught by THEIR home-jurisdiction CFC rules
+      (US Subpart F / GILTI / PFIC, UK CFC, Canadian FAPI, EU ATAD). This
+      is THE central planning consideration for any SKN structure.
+  permanent_establishment:
+    definition: >
+      Traditional fixed-place-of-business PE concept applies for the 33%
+      domestic CIT. No digital PE / significant economic presence rules.
+    digital_pe: false
+    notes: >
+      SKN does not have a modernised PE definition. Nevis offshore entities
+      may create PE exposure in OTHER jurisdictions through their activities
+      (directors' meetings, contract negotiation, employee presence). Economic
+      substance requirements partially mitigate this by forcing some activity
+      into SKN.
+  substance_requirements: >
+    ECONOMIC SUBSTANCE REGIME introduced via the Saint Christopher and Nevis
+    Income Tax (Amendment) Act 2018 and related legislation, in force from
+    1 January 2019, in response to the EU Code of Conduct Group (COCG) and
+    OECD BEPS Action 5 findings that SKN's previous IBC regime was harmful.
+
+    SCOPE: Applies to SKN-registered "relevant entities" carrying on a
+    "relevant activity." Entities tax-resident in another jurisdiction can
+    claim an exemption by providing proof of foreign tax residence.
+
+    9 RELEVANT ACTIVITIES (mirrors the BVI/Cayman/Bermuda list):
+    1. Banking business
+    2. Insurance business
+    3. Fund management business
+    4. Finance and leasing business
+    5. Headquarters business
+    6. Shipping business
+    7. Holding company business (reduced test)
+    8. Intellectual property business (highest scrutiny; presumption of
+       non-compliance for "high-risk IP")
+    9. Distribution and service centre business
+
+    SUBSTANCE TEST (3 limbs):
+    (a) Core income-generating activities (CIGAs) conducted in SKN
+    (b) Directed and managed in an appropriate manner in SKN (board meetings,
+        decision-making, minutes kept in SKN)
+    (c) Adequate: operating expenditure, physical presence (office), and
+        qualified employees in SKN
+
+    REDUCED TEST for pure equity holding companies: registered office +
+    adequate employees to hold/manage equity participations + comply with
+    Companies Act filings.
+
+    REPORTING: Annual economic substance return to the SKN Inland Revenue
+    Department within 12 months of financial year-end.
+
+    PENALTIES for non-compliance: financial penalties (USD 10,000 first
+    offence, up to USD 300,000 for continued non-compliance / IP entities),
+    information exchange with relevant foreign tax authorities (primarily
+    the beneficial owner's jurisdiction), and ultimately strike-off from
+    the register.
+
+    COUPLED WITH: Beneficial ownership registry (private, regulator-access),
+    CRS reporting, and FATCA reporting.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Unregulated personal property"  # No specific crypto law on SKN side; regulated at ECCB level for digital payments
+  mining_taxation: "exempt"            # No income tax on mining proceeds for individuals
+  staking_taxation: "exempt"           # No income tax on staking rewards
+  defi_taxation: "exempt"              # No tax on DeFi swaps, LP, yield farming for individuals
+  nft_taxation: "exempt"               # No tax on NFT creation, sale, or purchase for individuals
+  reporting_requirements: >
+    CRS (Common Reporting Standard): SKN is a committed participating
+    jurisdiction; first exchanges began 2018. Standard financial-account
+    reporting applies.
+
+    CARF (Crypto-Asset Reporting Framework): SKN has not publicly confirmed
+    a specific implementation timeline for CARF as of early 2026. Likely to
+    follow the OECD/Global Forum peer-pressure timeline (reporting 2027,
+    first exchanges 2028) given SKN's track record of adopting international
+    standards to stay off blacklists.
+
+    FATCA: Model 1 IGA in force — SKN FIs report US-person account data
+    to SKN tax authority for onward transmission to IRS.
+
+    No specific SKN statute for on-chain reporting or wallet disclosure by
+    individuals as of April 2026.
+  travel_rule_implemented: false       # Not yet specifically implemented; covered indirectly by AML Regulations via ECCB
+  notes: >
+    SKN belongs to the Eastern Caribbean Currency Union (ECCU) and uses
+    the Eastern Caribbean Central Bank (ECCB)-issued CBDC "DCash" pilot
+    (launched 2021, paused 2022 for technical reasons, relaunch pending).
+
+    NO specific virtual-asset services provider (VASP) licensing regime
+    at the SKN federal level comparable to the BVI VASP Act 2022 or
+    Cayman VASP Act. Crypto businesses operating from SKN generally rely
+    on:
+    - Nevis LLC / NBC as the legal wrapper
+    - General AML obligations under the Proceeds of Crime Act and AML/CFT
+      regulations (aligned with FATF and CFATF requirements)
+    - Financial Services Regulatory Commission (FSRC) general oversight
+    Tax treatment for individuals: full exemption (no income tax, no CGT on
+    crypto holdings > 12 months). For a Nevis company: 0% on foreign-source
+    crypto trading income; 33% would apply to demonstrably SKN-source crypto
+    income (rare edge case).
+
+    Individuals who hold crypto, trade crypto personally, or receive crypto
+    as a self-employed freelancer in SKN have zero SKN tax liability. This
+    makes SKN one of the most favourable jurisdictions globally for
+    crypto-native founders, alongside UAE, Puerto Rico (Act 60), El Salvador,
+    Cayman, and BVI.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Citizenship by Investment (CBI) — the original programme, since 1984, with April 2024 four-state minimum-floor reforms"
+    impact: "positive"
+    relevance: >
+      SKN established the world's FIRST modern CBI programme in 1984 and
+      remains the benchmark. Passport ranking: 150+ countries visa-free
+      including the UK (6-month), EU Schengen (90 days), Singapore, Hong Kong.
+      NOT visa-free for the US, Canada, Australia (but US B1/B2 usually
+      available).
+
+      2024 REFORM (effective 27 July 2024): Following the Memorandum of
+      Agreement signed in Antigua on 13 March 2024 among the four Caribbean
+      CBI states (SKN, Antigua & Barbuda, Dominica, Grenada), minimum
+      contributions were standardised upward to prevent race-to-the-bottom
+      pricing.
+
+      CURRENT SKN ROUTES (2026):
+      (1) SUSTAINABLE ISLAND STATE CONTRIBUTION (SISC) — the main donation
+          route. Replaced the older Sustainable Growth Fund in mid-2023.
+          - Single applicant: USD 250,000 (up from USD 150,000 pre-2024)
+          - Family of 4: USD 300,000
+          - Each additional dependant: USD 50,000
+          Non-refundable contribution to the Federation's sustainability fund.
+      (2) REAL ESTATE OPTION — two tiers:
+          - Approved Development Real Estate: USD 325,000 minimum (7-year hold)
+          - Approved Private Home: USD 600,000 minimum (7-year hold)
+          Plus government fees, due diligence fees, and stamp duties.
+      (3) APPROVED PUBLIC BENEFIT PROJECT — USD 250,000 contribution to a
+          specific government-approved infrastructure or social project.
+          Introduced in recent years as a targeted alternative.
+      (4) APPROVED PUBLIC BENEFACTOR (less-used) — in-kind route.
+
+      DUE DILIGENCE fees: USD 10,000 main applicant + USD 7,500 per
+      dependant over 16. Processing: 4-6 months (Accelerated Application
+      Process available for ~60 days at higher fees).
+
+      NO PHYSICAL RESIDENCE OR LANGUAGE REQUIREMENT. Applicant need never
+      visit SKN before or after approval (an interview requirement was
+      introduced in 2023 but may be done virtually in most cases).
+
+      TAX UPSHOT: SKN citizenship confers access to the zero-tax regime
+      but CBI citizens are NOT automatically SKN tax residents — the tax
+      non-existence is for all SKN-sourced individuals, resident or not.
+      For citizens of countries with citizenship-based taxation (notably
+      the US and Eritrea), SKN citizenship alone does not sever home-country
+      tax obligations. SKN passport is commonly used as a second nationality
+      by US persons seeking to expatriate and renounce US citizenship — the
+      US §877A covered-expatriate rules still apply.
+
+  - description: "Nevis LLC charging-order protection — arguably the strongest in the world"
+    impact: "positive"
+    relevance: >
+      The Nevis LLC Ordinance makes the charging order the SOLE AND
+      EXCLUSIVE REMEDY for a member's judgment creditor. Single-member
+      LLCs get the same protection as multi-member LLCs (unlike many US
+      states). Creditor must post a USD 100,000 bond to initiate proceedings
+      in Nevis, cannot enforce foreign judgments, and faces a short statute
+      of limitations (1 year for fraudulent-transfer claims). Combined with
+      the Nevis manager's discretion over distributions, this creates a
+      near-impenetrable structure against civil judgment creditors — widely
+      used by US physicians, entrepreneurs, and HNW individuals for
+      non-US-situated assets.
+
+  - description: "Nevis International Exempt Trust — 1-year fraudulent-transfer bar, criminal-standard proof, foreign-judgment non-recognition"
+    impact: "positive"
+    relevance: >
+      Nevis International Exempt Trusts (NIETs) combine multiple creditor-
+      defeating features: short statute of limitations (1 year from the
+      transfer to the trust — far shorter than US/UK 4-10 year badges-of-
+      fraud periods); criminal-standard (beyond reasonable doubt) burden
+      of proof on creditor; USD 100,000 bond required to sue in Nevis;
+      foreign judgments not recognised; forced-heirship rules ignored;
+      flight/flee clauses permissible. For individuals facing existing
+      litigation or exposed to litigation-prone professions, NIETs are
+      an industry-standard vehicle — but transfers made when litigation
+      is already foreseeable/pending will not be protected (the Nevis
+      courts and the creditor can still prove fraudulent intent, and the
+      settlor's home court may treat the trust as a sham).
+
+  - description: "Nevis Multiform Foundation — the only common-law foundation that can convert between trust, company, partnership, and foundation forms"
+    impact: "positive"
+    relevance: >
+      The Nevis Multiform Foundations Ordinance 2004 lets a foundation
+      change its operational form (ordinary foundation / trust / company /
+      partnership) without changing its legal identity. Used for tactical
+      hybrid structures, continuation of foreign foundations/trusts
+      (redomiciliation of Liechtenstein Stiftungen, Panamanian foundations,
+      or common-law trusts), and for clients whose home-jurisdiction tax
+      authorities characterise different vehicle types differently. A
+      niche but uniquely flexible asset-protection and estate-planning tool.
+
+  - description: "Corporate tax rate of 33% on DOMESTIC income is among the higher rates in the Caribbean"
+    impact: "negative"
+    relevance: >
+      For a genuine SKN-source operating business, the 33% CIT is materially
+      higher than BVI (0%), Cayman (0%), Barbados (9%), Bahamas (0%), or
+      Bermuda (0% unless in Pillar Two scope). SKN is only a low-tax
+      jurisdiction for (a) individuals (via zero personal income tax) and
+      (b) Nevis offshore entities earning only foreign-source income.
+      Local SKN operating businesses pay significant tax. This is the
+      opposite trade-off to BVI/Cayman, where the entity is zero-tax but
+      personal cost of living (via import duties, payroll tax in BVI) is
+      high.
+
+  - description: "VAT at 17% — among the higher VAT rates in the region"
+    impact: "negative"
+    relevance: >
+      17% VAT (standard rate) exceeds Barbados (17.5% but on narrower base),
+      BVI (0%), Cayman (0%), Antigua (15%), Bahamas (10%), Grenada (15%),
+      Jamaica (15%). Reduced to 10% for the hospitality sector as a
+      tourism-competitiveness measure. Registration threshold XCD 150,000
+      (~USD 55,500). Relevant for any SKN-facing e-commerce or local
+      business — but entirely irrelevant for Nevis offshore entities doing
+      only foreign-source business.
+
+  - description: "CBI remediation and EU/UK/Schengen visa-waiver pressure — 2022-2024 policy tightening"
+    impact: "negative"
+    relevance: >
+      SKN's CBI programme has been under sustained EU, UK, and US pressure
+      since 2022 to tighten due diligence and raise prices. Concrete
+      consequences so far:
+      - 2023: Heightened EU scrutiny; DGs MOVE/HOME publicly demanded
+        minimum contribution raises, compulsory interviews, and no
+        discounts.
+      - 2023: UK revoked visa-waiver for Dominica (March 2023) and warned
+        SKN; SKN retained UK visa-waiver after rapid reforms.
+      - March 2024: Memorandum of Agreement among SKN, Antigua, Dominica,
+        Grenada — coordinated minimum floor USD 200,000 (later raised to
+        USD 250,000 for SKN specifically); no commission rebates; compulsory
+        interviews.
+      - July 2024: SKN Regulations formally set SISC minimum at USD 250,000.
+      - Monitoring: Ongoing EU Schengen visa-waiver review. Revocation
+        remains a tail risk that would materially damage the SKN CBI
+        programme's value proposition.
+
+  - description: "Post-2018 economic substance rules — Nevis offshore entities must now demonstrate local substance for relevant activities"
+    impact: "negative"
+    relevance: >
+      The Income Tax (Amendment) Act 2018 and associated substance
+      regulations introduced SKN economic substance requirements from
+      1 January 2019, mirroring the BVI/Cayman/Bermuda regime. Pure holding
+      companies face a reduced test, but IP, finance and leasing, banking,
+      insurance, fund management, and headquarters businesses face full
+      CIGA + mind-and-management + qualified-employees + office-presence
+      requirements. Non-compliance triggers financial penalties and
+      spontaneous exchange with the foreign beneficial-owner jurisdiction —
+      which is typically more damaging than the SKN fine itself.
+
+  - description: "Very limited tax treaty network — CARICOM multilateral only, no DTA with US/UK/EU/CH/SG/AE"
+    impact: "negative"
+    relevance: >
+      SKN has effectively no bilateral double-tax treaty network outside the
+      CARICOM multilateral treaty (covering SKN, Antigua, Barbados, Belize,
+      Dominica, Grenada, Guyana, Jamaica, St Lucia, St Vincent, Trinidad &
+      Tobago). Residual limited arrangements with the UK exist for specific
+      items. No DTA with the US, Canada, any EU member state, Switzerland,
+      Singapore, UAE, or major Asian economies. Consequence: (i) no treaty-
+      reduced WHT on inbound SKN-source payments (though SKN itself has
+      limited WHT); (ii) no treaty tiebreaker for dual-resident individuals
+      (moot because SKN has no PIT); (iii) no mutual agreement procedure
+      for transfer-pricing disputes.
+
+  - description: "Confidentiality preserved post-CRS at the LLC/NBC level, but beneficial ownership is registered with the Regulator (private) and exchanged under CRS/FATCA"
+    impact: "neutral"
+    relevance: >
+      Nevis LLCs and NBCs do NOT file shareholder/member lists or financial
+      accounts with any public register. Beneficial ownership information
+      is collected and retained by the licensed registered agent and
+      reported to the Financial Services Regulatory Commission (FSRC) in
+      confidence. Under CRS/FATCA, financial account information is
+      exchanged with the account holder's home jurisdiction annually. So:
+      strong confidentiality vs public/press/competitors/creditors; no
+      confidentiality vs tax authorities of the beneficial owner's residence
+      jurisdiction. This is the post-2017 settled equilibrium for all
+      credible offshore jurisdictions.
+
+  - description: "Annual property tax and stamp duty on real estate transfers"
+    impact: "neutral"
+    relevance: >
+      Property tax: annual charge on real estate, varies by parish and
+      property use — typically 0.2% of market value for residential,
+      0.3% for commercial. Very low by international standards.
+      Stamp duty on real estate transfers: 6–10% (seller pays in most cases,
+      varies by citizen vs non-citizen and property type). Relevant for
+      CBI real-estate route investors and anyone buying/selling physical
+      property. No annual wealth tax on property; stamp duty is the main
+      friction point at transfer.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "us"
+    type: "info-exchange"
+    details: >
+      FATCA IGA Model 1 signed 31 August 2015, in force from 28 September
+      2016. SKN FIs report US-person financial account information to
+      the SKN Inland Revenue Department, which exchanges with the IRS
+      annually. SKN is not a reciprocal jurisdiction — US does not send
+      information back under FATCA.
+
+  - with: "us"
+    type: "CFC-risk"
+    details: >
+      SKN entities (Nevis LLC, NBC, NIET, NMF) owned by US persons are
+      prime targets for:
+      - Subpart F (passive foreign personal holding company income)
+      - GILTI (Global Intangible Low-Taxed Income — effective 10.5–13.125%
+        federal rate on essentially all foreign active income of a CFC)
+      - PFIC rules (Passive Foreign Investment Company) for any SKN
+        corporate vehicle that is "passive" (most Nevis holding NBCs)
+      - Form 5471 (CFC), Form 8865 (foreign partnership), Form 3520
+        (foreign trusts), Form 8938 (FATCA) and FBAR reporting obligations
+      Nevis LLCs are typically elected as disregarded entities or
+      partnerships via check-the-box to avoid PFIC/CFC corporate-level
+      treatment. Zero SKN tax means full US top-up on any CFC inclusion.
+
+  - with: "us"
+    type: "exit-tax-interaction"
+    details: >
+      SKN citizenship is the most common second nationality for US persons
+      planning to expatriate and renounce US citizenship. Acquiring SKN
+      citizenship via CBI does NOT by itself trigger any US tax. The US
+      exit tax under IRC §877A applies at the moment of renunciation of US
+      citizenship or long-term green-card relinquishment (covered-expatriate
+      thresholds: net worth ≥ USD 2M OR average net income tax liability
+      > USD 206,000 (2026, indexed) OR failure to certify 5-year compliance).
+      Covered expatriates face a mark-to-market deemed-sale exit tax on
+      worldwide assets plus a 30% succession tax on future bequests to
+      US persons.
+
+  - with: "gb"
+    type: "info-exchange"
+    details: >
+      CRS participating jurisdiction; automatic exchange with UK tax
+      authority (HMRC) on financial accounts held by UK-resident
+      beneficial owners. Limited residual UK tax agreement (historic)
+      but no modern comprehensive DTA.
+
+  - with: "eu"
+    type: "info-exchange"
+    details: >
+      CRS participating jurisdiction — automatic exchange with all EU
+      member states' tax authorities annually. SKN has been listed on
+      the EU Annex II (grey list) at various points since 2017 over
+      economic substance and CBI due-diligence concerns. Was assessed
+      Compliant or Largely Compliant with OECD Global Forum transparency
+      standards. Continued compliance monitoring by the EU Code of Conduct
+      Group on Business Taxation, particularly over the CBI programme.
+
+  - with: "eu"
+    type: "policy-pressure"
+    details: >
+      EU has exerted sustained pressure on the four Caribbean CBI states
+      (SKN, Antigua, Dominica, Grenada) since 2022 to raise CBI minimum
+      prices, strengthen due diligence, and remove visa-waiver-style
+      benefits. Schengen visa-waiver for SKN citizens is under ongoing
+      review; revocation is a live tail risk if due diligence is seen
+      to fail. March 2024 four-state MOA was a direct response.
+
+  - with: "caricom"
+    type: "treaty"
+    details: >
+      CARICOM Double Taxation Agreement (1994, as amended). Multilateral
+      treaty among CARICOM member states. Reduces withholding taxes on
+      intra-CARICOM dividends, interest, and royalties. Limited practical
+      relevance for non-CARICOM-focused planning but important for
+      regional operators.
+
+  - with: "global"
+    type: "info-exchange"
+    details: >
+      Full CRS automatic exchange network (90+ partner jurisdictions).
+      Beneficial ownership register maintained by FSRC in confidence;
+      accessible to foreign tax authorities via MLAT and competent-authority
+      requests. TIEAs in place with numerous countries.
+
+  - with: "global"
+    type: "PE-risk"
+    details: >
+      Economic substance requirements from 1 January 2019 mitigate PE
+      risk by requiring CIGAs, mind-and-management, office, and qualified
+      employees in SKN for relevant activities. However, if key decisions
+      are actually made outside SKN (directors resident elsewhere, no
+      local employees, decisions taken by the beneficial owner in their
+      home country), PE exposure arises in that other jurisdiction,
+      typically the beneficial owner's residence country. This is the
+      biggest real-world risk to naked "mailbox Nevis" structures.
+
+  - with: "bvi"
+    type: "peer-jurisdiction"
+    details: >
+      SKN (Nevis specifically) and the BVI are the two main common-law
+      jurisdictions competing for asset-protection LLC business. Nevis
+      LLC is generally considered to have STRONGER charging-order
+      statutes (explicit single-member protection, USD 100,000 creditor
+      bond) and better fraudulent-transfer protection than BVI BC. BVI
+      is cheaper, faster to form, and has a larger service-provider
+      ecosystem. For pure holding/corporate vehicles the BVI BC is more
+      common; for aggressive asset protection, Nevis LLC/NIET is preferred.
+
+  - with: "ky"
+    type: "peer-jurisdiction"
+    details: >
+      Cayman dominates fund domiciliation and has strongest regulatory
+      reputation among offshore centres. Nevis is much smaller and
+      specialises in asset-protection structures (LLC, trust, foundation)
+      for HNW individuals, while Cayman dominates for institutional
+      fund structures (ELP, SPC) and global treasury. Both jurisdictions
+      have similar economic substance, CRS, and FATCA regimes.
+
+  - with: "ag"
+    type: "policy-coordination"
+    details: >
+      Antigua and Barbuda, Dominica, Grenada, and SKN coordinate CBI
+      pricing and due diligence via the March 2024 Memorandum of
+      Agreement to prevent race-to-the-bottom competition. All four
+      raised minimum contributions to USD 200k+ (SKN at USD 250k) in
+      July 2024.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "https://www.ird.gov.kn/ — Saint Kitts and Nevis Inland Revenue Department"
+    - "https://www.ciu.gov.kn/ — SKN Citizenship by Investment Unit (official)"
+    - "https://www.fsrc.kn/ — Nevis Financial Services Regulatory Commission"
+    - "https://www.nevisfsrc.com/ — Nevis FSRC (offshore services)"
+    - "https://taxsummaries.pwc.com/saint-kitts-and-nevis — PwC Worldwide Tax Summaries: Saint Kitts and Nevis (2025/26 edition)"
+    - "https://www.oecd.org/tax/transparency/documents/saint-kitts-and-nevis-peer-review-report.pdf — OECD Global Forum peer review reports for SKN"
+    - "https://www.consilium.europa.eu/en/policies/eu-list-of-non-cooperative-jurisdictions/ — EU Council list of non-cooperative jurisdictions (current state)"
+    - "https://www.irs.gov/businesses/corporations/fatca-foreign-financial-institution-list-search-and-download-tool — FATCA IGA status for St Kitts and Nevis (Model 1, in force 28 Sep 2016)"
+    - "Nevis Limited Liability Company Ordinance 1995 (as amended)"
+    - "Nevis International Exempt Trust Ordinance 1994 (as amended, incl. 2015 amendments to fraudulent-transfer bar)"
+    - "Nevis Multiform Foundations Ordinance 2004"
+    - "Saint Christopher and Nevis Income Tax (Amendment) Act 2018 (economic substance)"
+    - "Citizenship by Investment (Amendment) Regulations 2024 (July 2024 minimum contribution raise)"
+    - "Memorandum of Agreement among Antigua & Barbuda, Commonwealth of Dominica, Grenada, and Saint Kitts and Nevis on Citizenship by Investment (Antigua, 13 March 2024)"
+    - "Value Added Tax Act 2010 (SKN)"
+    - "Henley & Partners — St Kitts and Nevis Citizenship by Investment programme guide (2025/26)"
+  last_updated: "2026-04-19"
+  sources:
+    - "PwC Worldwide Tax Summaries — Saint Kitts and Nevis"
+    - "Deloitte International Tax Highlights — St Kitts and Nevis"
+    - "KPMG Caribbean Tax Facts — St Kitts and Nevis"
+    - "OECD Global Forum on Transparency and Exchange of Information"
+    - "EU Council — List of non-cooperative jurisdictions for tax purposes"
+    - "Henley & Partners — St Kitts and Nevis CBI Programme"
+    - "CS Global Partners — St Kitts and Nevis CBI"
+    - "Citizenship by Investment Unit (ciu.gov.kn) — Official CBI guidance"
+    - "SKN Inland Revenue Department (ird.gov.kn)"
+    - "Nevis FSRC (nevisfsrc.com) — Offshore services regulator"
+    - "Morgan & Morgan — Nevis LLC Formation Guide"
+    - "Blake Harris Law — Nevis LLC and Trust Asset Protection"
+    - "Dixcart — Nevis Multiform Foundation Overview"
+    - "Appleby — Economic Substance in St Kitts and Nevis"
+    - "Mondaq / IFC Review — CBI Four-State MOA (March 2024)"
+    - "Caribbean Journal — CBI Reforms Timeline 2022-2024"
+    - "Wikipedia — Taxation in Saint Kitts and Nevis (background only)"
+  confidence: "medium"
+  research_status: "complete"
+  corrections: ""
+  next_review_due: "2027-01-31"

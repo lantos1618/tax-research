@@ -1,0 +1,916 @@
+# =============================================================================
+# Tax Reference — Washington (State Level)
+# =============================================================================
+# Federal taxes (income, estate, gift, FATCA, CFC, etc.) are separate.
+# See tax_usa_federal.yaml for federal-level obligations.
+#
+# Washington is one of nine US states with no individual income tax, BUT since
+# 2022 it has levied a 7% excise tax on long-term capital gains above a
+# per-individual threshold (RCW 82.87). It also runs a punishing gross-receipts
+# tax (B&O), one of the harshest state estate taxes in the US ($2.193M exempt),
+# and the Seattle JumpStart payroll tax on high salaries at large employers.
+# The mix makes WA deceptively expensive for tech founders with equity events.
+# =============================================================================
+
+jurisdiction:
+  name: "United States — Washington"
+  iso: "US-WA"
+  type: state
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Domicile-based at state level: physical presence in Washington with intent to
+    remain. No statutory day-count test for residency. For the capital gains tax,
+    an individual is a WA resident if domiciled in WA OR if they maintained a
+    place of abode in WA and were physically present in WA for more than 183 days
+    in the taxable year (RCW 82.87.020). Non-residents are taxed only on gains
+    from WA-situs intangibles/property sourced to WA.
+  residency_days_threshold: 183  # CGT-specific; no general income residency test
+  territorial_vs_worldwide: >
+    n/a for general income (no state income tax). For the capital gains excise
+    tax, residents are taxed on worldwide long-term gains from intangibles;
+    non-residents only on WA-sourced gains.
+  notes: >
+    Washington has rejected a personal income tax at the ballot 10+ times
+    (most recently Initiative 1098 in 2010, defeated 64%-36%). The state
+    constitution's uniformity clause (Art. VII §1) was historically read to
+    treat income as property, blocking graduated income taxes (Culliton v.
+    Chase, 1933). In 2023 the WA Supreme Court upheld the 2021 capital gains
+    tax (Quinn v. Washington) by re-characterizing it as an excise tax on the
+    transaction, not a property tax on income — a legally contested framing
+    that critics argue paves the way for a future income tax. Voters also
+    rejected Initiative 2109 (repeal of CGT) in Nov 2024, cementing the
+    regime. State revenue relies heavily on sales tax, B&O, property tax,
+    and — uniquely among "no-income-tax" states — a targeted CGT on the wealthy.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []  # no state income tax on wages/ordinary income
+    exempt_threshold: null
+    special_regimes: []
+    notes: >
+      Washington imposes no state tax on wages, self-employment income, interest,
+      dividends, pensions, or Social Security. The 2021 capital gains tax (see
+      capital_gains_tax below) is legally an excise tax on specific transactions,
+      not an income tax — this distinction was critical to its survival under
+      the state constitution (Quinn v. Washington, March 2023). Voters rejected
+      a flat 4.5% income tax plus 9% on income >$200K (I-1098) in 2010. Initiative
+      2111 (Nov 2024) also constitutionally prohibits any future income tax on
+      individual income — but the CGT's "excise tax" label insulates it from
+      that ban.
+
+  capital_gains_tax:
+    short_term_rate: 0  # short-term gains NOT taxed (holding period <=1yr excluded)
+    long_term_rate: 7.0
+    holding_period_months: 12  # federal long-term definition controls
+    crypto_treatment: >
+      Unclear/contested. Digital currency held >1 year and sold for gain is
+      likely treated as a taxable long-term capital asset under federal-conforming
+      rules (crypto = property per IRS Notice 2014-21). Department of Revenue
+      has not issued a crypto-specific ruling on the CGT as of 2026. Assume
+      taxable if realized gain on digital asset >1yr holding causes aggregate
+      long-term gains to exceed the annual standard deduction.
+    real_estate: >
+      Real estate gains are STATUTORILY EXCLUDED (RCW 82.87.050). Direct sales
+      of real property (land, buildings) are exempt. Sales of interests in
+      privately-held entities (LLCs, partnerships) are taxable on the portion
+      attributable to non-real-estate assets — the DOR applies a look-through,
+      so founders selling an OpCo holding both IP and real estate must bifurcate.
+      REET (real estate excise tax) applies separately — see oddities.
+    exemptions:
+      - "Sales of real estate (any amount)"
+      - "Gains from assets held in retirement accounts (401(k), IRA, pension)"
+      - "Livestock used in farming/ranching"
+      - "Timber/timberland and Christmas trees (separate timber excise tax applies)"
+      - "Agricultural land held >=10 years by the same taxpayer"
+      - "Commercial fishing privileges"
+      - "Tangible personal property used in a business where the seller materially participated (active trade or business exclusion)"
+      - "Goodwill received from sale of auto dealership franchise"
+      - "Standard deduction: $270,000 per individual/couple (2024 figure; indexed to CPI-U annually — 2026 figure expected ~$285K-$295K, pending DOR notice)"
+      - "Charitable donation deduction: up to $100,000 for cash gifts to WA-principally-directed charities (indexed)"
+      - "Family-owned small business: full exclusion if worldwide gross revenue <=$10.8M (2024; indexed) and family-ownership requirements met"
+    loss_offset: >
+      Long-term capital losses for the year offset long-term capital gains
+      dollar-for-dollar before the $270K standard deduction. NO carryforward
+      of losses to future years, and NO carryback. Short-term losses cannot
+      offset long-term gains. Federal loss carryforwards do NOT carry to the
+      WA CGT. This is significantly more punitive than federal treatment.
+    notes: >
+      RCW 82.87 — Washington Capital Gains Excise Tax. Flat 7% on the portion of
+      an individual's adjusted long-term capital gains that exceeds the annual
+      standard deduction ($270,000 for 2024, indexed; verify 2026 DOR notice —
+      expected to land between $285K-$300K). Applies to individuals only
+      (NOT corporations, NOT trusts taxed as separate entities; but grantor
+      trusts flow to the grantor). Married couples share a single $270K
+      threshold (not doubled) — a significant marriage penalty.
+
+      Enacted as ESSB 5096 in 2021, effective Jan 1, 2022 (first returns due
+      Apr 18, 2023). Due date tracks federal 1040. Form: DR-CGT, filed online
+      through MyDOR.
+
+      Challenged as an unconstitutional property/income tax. King County
+      Superior Court (Mar 2022) struck it down; WA Supreme Court REVERSED
+      and upheld the tax 7-2 in Quinn v. Washington (Mar 24, 2023), classifying
+      it as an excise tax on the privilege of selling capital assets. US
+      Supreme Court denied cert Jan 16, 2024. Voter repeal Initiative 2109
+      REJECTED 63%-37% in Nov 2024. Regime is now politically and legally
+      durable through 2026+.
+
+      A separate 2.9% surcharge on gains above $1M was ADDED by the 2025
+      legislature (SB 5813, effective for tax year 2025+), making the effective
+      top rate 9.9% on ultra-large exits. Verify exact effective-date and
+      threshold language against 2026 DOR guidance before modeling a founder
+      exit.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No state wealth tax. Several proposals have been introduced (most
+      recently HB 2046 in 2025, targeting intangible financial assets above
+      $50M at ~1%) but none enacted. Monitor legislative sessions — WA's
+      legislature is the most persistent source of wealth-tax proposals among
+      US states.
+
+  inheritance_tax:
+    applies: false
+    top_rate: 0
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      No state inheritance tax (tax on the recipient). Washington has an
+      estate tax (tax on the decedent's estate) — see below. Do not confuse
+      the two: only six US states levy true inheritance taxes (IA, KY, MD,
+      NE, NJ, PA); WA is not one of them.
+
+  estate_tax:
+    applies: true
+    exempt_threshold: 2193000  # USD — 2024 figure, NOT indexed; verify 2026
+    top_rate: 20.0
+    brackets:
+      - { from: 0, to: 1000000, rate: 10.0 }
+      - { from: 1000000, to: 2000000, rate: 14.0 }
+      - { from: 2000000, to: 3000000, rate: 15.0 }
+      - { from: 3000000, to: 4000000, rate: 16.0 }
+      - { from: 4000000, to: 6000000, rate: 18.0 }
+      - { from: 6000000, to: 7000000, rate: 19.0 }
+      - { from: 7000000, to: 9000000, rate: 19.5 }
+      - { from: 9000000, to: null, rate: 20.0 }
+    spouse_exempt: true  # unlimited marital deduction
+    notes: >
+      Washington levies ONE OF THE HARSHEST STATE ESTATE TAXES in the US.
+      Exemption: $2,193,000 (2024 figure). The exemption has been FROZEN at
+      this level since 2018 — it is NOT automatically indexed for inflation
+      (RCW 83.100.020), creating significant bracket creep. The 2024 legislature
+      introduced but did NOT pass a bill to raise the exemption to $3M. Verify
+      whether the 2025 or 2026 session lifted the exemption before modeling.
+
+      Rates: graduated from 10% (first $1M above exemption) to 20% (on amounts
+      over $9M above the exemption). Top combined marginal rate (state + federal)
+      approaches 52% for decedents whose taxable estate exceeds both the WA
+      exemption and the federal exemption.
+
+      Deductions:
+      - Unlimited marital deduction (transfers to US-citizen surviving spouse)
+      - Qualified Family-Owned Business Interest (QFOBI) deduction up to $2.5M
+      - Charitable deduction (same as federal)
+      - Farm/forestland special-use valuation
+
+      Filing: Form REV 85-0050, due 9 months after death. Extensions available.
+      No portability — unlike federal, unused WA exemption does NOT transfer to
+      surviving spouse. This makes credit-shelter trust planning essential for
+      WA-domiciled high-net-worth couples.
+
+      Combined with the federal estate tax (though federal exemption is ~$13.99M
+      in 2025 and sunsets to ~$7M in 2026 under pre-OBBBA rules), WA-domiciled
+      decedents face a two-layer estate tax regime. Moving domicile OUT of WA
+      before death (to TX, FL, WY, NV) is a classic HNW planning move. WA has
+      no state exit/departure tax, so the move is clean if the facts support
+      a true change of domicile.
+
+  gift_tax:
+    applies: false
+    top_rate: 0
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      No state gift tax. Only Connecticut has a state-level gift tax. Federal
+      gift tax applies — see usa_federal. Lifetime gifting is an effective
+      strategy to reduce the WA estate tax base since WA does not have a
+      gift-tax-back-into-estate "clawback" beyond the federal 3-year rule for
+      transfers within 3 years of death (RCW 83.100.047).
+
+  social_security:
+    employee_rate: null  # see usa_federal
+    self_employed_rate: null  # see usa_federal
+    cap: null
+    notes: "see usa_federal — Social Security and Medicare are federal obligations, not state."
+
+  wa_cares_long_term_care:
+    applies: true
+    rate: 0.58  # % of gross wages, employee-paid
+    cap: null   # no wage cap (unlike FICA)
+    notes: >
+      Washington Cares Fund (RCW 50B.04) — mandatory long-term care insurance
+      payroll tax. 0.58% of ALL gross wages, employee-paid (employer withholds),
+      NO wage cap. Effective July 1, 2023.
+      Coverage: up to $36,500 lifetime long-term care benefit (indexed).
+      Exemptions are limited and largely closed:
+      - Private LTC insurance purchased before Nov 1, 2021 (one-time opt-out,
+        window closed Dec 31, 2022)
+      - Veterans with >=70% service-connected disability
+      - Spouses/domestic partners of active-duty military
+      - Nonimmigrant visa workers
+      - Workers who live outside WA
+      Out-of-state workers (remote workers living in OR, ID) can file a
+      one-time exemption. The tax has been politically controversial; voters
+      narrowly rejected repeal Initiative 2124 in Nov 2024 (55%-45% to keep).
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No state exit/departure tax. A taxpayer who changes domicile out of
+      Washington before the relevant realization event avoids the CGT and,
+      on death, the estate tax. Residency for CGT purposes is tested annually
+      (domicile OR 183 days). Residency for estate tax is tested at death.
+      This makes pre-exit domicile planning a high-value play for founders
+      anticipating a liquidity event or ultra-high-net-worth individuals
+      approaching end of life.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0  # no corporate income tax; B&O gross-receipts tax instead
+    effective_rate_range: "0.138%-3.3% on gross receipts (B&O)"
+    small_business_rate: 0  # de minimis under B&O small business credit
+    brackets: []
+    notes: >
+      Washington has no corporate income tax. Instead it levies a Business
+      & Occupation (B&O) tax on GROSS RECEIPTS — NOT on net income. No deduction
+      for cost of goods sold, payroll, rent, or any operating expense. This is
+      widely regarded by founders as one of the worst state tax regimes in the
+      US because loss-making or thin-margin businesses still owe tax.
+
+      B&O tax is the primary state business tax — see b_and_o_tax section below.
+
+      There is also a Public Utility Tax (RCW 82.16) on gross receipts of
+      utility businesses (electric, gas, water, telecom, transportation), at
+      rates 0.642%-5.029% depending on class. This substitutes for B&O on
+      utility-sector gross receipts.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      No IP box regime. A targeted High-Technology B&O credit for R&D
+      expenditures expired Jan 1, 2015 and was NOT renewed. The aerospace
+      preferential B&O rate (0.2904%) continues for commercial airplane
+      manufacturing — a Boeing-specific carve-out that has drawn WTO
+      challenges. No general tech/software preferential rate exists.
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal holding company regime. However, gross receipts from INVESTMENT
+      income (dividends, interest from non-loan investments, capital gains on
+      sale of securities) are generally NOT subject to B&O tax for a
+      non-financial-institution holding company, under the "incidental
+      investments" exception (Simpson Investment Co. v. DOR, 2000; WAC
+      458-20-17001). Careful structuring required: a company that crosses into
+      "engaging in business" by actively trading or holding substantial debt
+      portfolios can lose the exception. Financial institutions are subject
+      to a separate 1.2% financial-institutions B&O surtax on net income over
+      $1M.
+
+  vat_gst:
+    standard_rate: 6.5
+    reduced_rates:
+      - category: "Groceries (unprepared food)"
+        rate: 0
+      - category: "Prescription drugs"
+        rate: 0
+      - category: "Custom software / pre-written software delivered electronically (SaaS)"
+        rate: 6.5  # + local; SaaS IS taxable in WA
+      - category: "Digital products (downloads, streaming)"
+        rate: 6.5
+      - category: "Professional services (legal, accounting)"
+        rate: 0  # not taxable (sales tax)
+      - category: "Construction services"
+        rate: 6.5
+    registration_threshold: 100000  # USD (or 200 transactions — post-Wayfair)
+    digital_services: >
+      SaaS IS TAXABLE in Washington — classified as "digital automated services"
+      or "pre-written computer software" under RCW 82.04.050(6) and (8).
+      Downloaded or streamed digital goods (music, e-books, video, apps) are
+      also taxable. Custom-built software developed for a single client is
+      generally treated as a non-taxable professional service unless delivered
+      as pre-written code. Data processing services that do not involve human
+      decision-making are taxable as digital automated services. Cloud
+      infrastructure (IaaS) is generally NOT taxable if the customer has no
+      ability to interact with the software, but the DOR applies a narrow
+      reading — careful structuring required. Effective combined rate in
+      Seattle: ~10.35% on taxable SaaS.
+    notes: >
+      State sales tax is 6.5%. Local jurisdictions add 0.5%-4.0%, bringing
+      combined rates typically to 8.5%-10.4%:
+      - Seattle: 10.35% (6.5% state + 3.85% local/transit/stadium)
+      - Bellevue: 10.2%
+      - Spokane: 9.0%
+      - Vancouver, WA: 8.7% (deliberately low to compete with no-sales-tax OR)
+      Sales tax applies to retail sales of tangible personal property, most
+      digital goods and services, construction, and labor related to tangible
+      personal property. Economic nexus: $100,000 in cumulative gross receipts
+      (not just taxable sales) or 200 separate transactions into WA in the
+      current or prior calendar year. Marketplace facilitator rules (RCW
+      82.08.0531) require platforms (Amazon, Etsy) to collect on behalf of
+      third-party sellers.
+
+  payroll_taxes:
+    employer_rate: null  # no state income tax withholding
+    notes: >
+      No state income tax withholding. Employers must pay:
+
+      (1) State Unemployment Insurance (UI/SUTA):
+      - Taxable wage base 2026: $72,800 (indexed; $72,800 in 2025)
+      - Rate range: 0.27% to 6.03%
+      - New employer rate: average rate for the employer's industry (typically
+        1.0%-3.0%) for the first 3 years
+      - Rate components: experience factor + social tax + solvency surcharge
+
+      (2) Workers' compensation: state-monopoly system via L&I (Department of
+      Labor & Industries). No private workers' comp insurance allowed; all
+      employers must insure through L&I unless self-insured and approved.
+      Unique feature: premiums are based on hours worked (not payroll), and
+      a portion is EMPLOYEE-PAID via payroll withholding (generally ~25% of
+      total premium). Rates vary by risk classification.
+
+      (3) Paid Family & Medical Leave (PFML) (RCW 50A.05): 1.20% of gross
+      wages for 2026 (combined). Split approximately 28.57% employee / 71.43%
+      employer, with employers of <50 employees exempt from the employer share.
+      Wage cap: Social Security wage base ($176,100 in 2025; verify 2026).
+
+      (4) WA Cares Long-Term Care Fund (RCW 50B.04): 0.58% of ALL gross wages,
+      EMPLOYEE-PAID, employer withholds. NO wage cap. Effective July 1, 2023.
+      See personal.wa_cares_long_term_care.
+
+      (5) Seattle JumpStart Payroll Tax (Seattle Municipal Code 5.38) — Seattle
+      ONLY, not statewide. Applies to Seattle-based businesses with >$8.825M
+      (2026; indexed) in Seattle payroll. Tiered employee-salary brackets:
+      - Tier 1: 0.7%-1.4% on compensation $189K-$252K
+      - Tier 2: 1.4%-1.7% on compensation $252K-$378K
+      - Tier 3: 2.1%-2.4% on compensation >$378K
+      Amazon paid ~$250M of the annual ~$340M collected. Legal challenges
+      failed; the tax is durable. Does NOT apply in Bellevue/Redmond (classic
+      Eastside-vs-Seattle structuring consideration).
+
+      Federal payroll taxes (FICA, FUTA) apply separately — see usa_federal.
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: "see usa_federal"
+    notes: "No state-level withholding taxes on dividends, interest, or royalties (no state income tax to withhold against). Federal withholding rules apply — see usa_federal."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No dedicated digital services tax. Digital goods, digital automated
+      services, and SaaS are taxed under the general retail sales tax and B&O
+      tax. 2024-2025 session saw proposals for a targeted "big tech surcharge"
+      (HB 1685) that did not pass, but the concept is live.
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: >
+      No state income-tax transfer pricing rules (no corporate income tax).
+      However, the B&O tax is sourced to WA based on where the customer
+      receives the benefit of the service (RCW 82.04.067 "apportionable
+      activities" rules), creating a quasi-TP regime for allocating revenue
+      to WA. Related-party transactions between affiliates for B&O purposes
+      can be scrutinized if structured to shift receipts out of WA. Federal
+      IRC §482 TP rules apply at federal level — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# BUSINESS & OCCUPATION TAX (B&O) — WA-SPECIFIC
+# ---------------------------------------------------------------------------
+# WA's signature (and most-hated-by-founders) tax. Not in the standard template
+# but critical for this state. Gross-receipts, no deductions for expenses.
+b_and_o_tax:
+  applies: true
+  basis: "Gross receipts from engaging in business in Washington. No deduction for cost of goods sold, payroll, rent, or any operating expense."
+  classifications:
+    - activity: "Retailing (selling tangible goods to consumers)"
+      rate: 0.471
+    - activity: "Wholesaling (selling to resellers)"
+      rate: 0.484
+    - activity: "Manufacturing (general)"
+      rate: 0.484
+    - activity: "Service & other activities (most SaaS, consulting, professional services, advertising)"
+      rate: 1.5
+    - activity: "Service & other — businesses with worldwide gross income >$5M"
+      rate: 1.75
+      notes: "Effective 2020 — HB 2158 workforce education surcharge; SaaS/tech companies above $5M WW revenue hit this rate"
+    - activity: "Specified financial institutions surtax (net income >$1M)"
+      rate: 1.2  # in addition to service rate
+      notes: "Added 2020; applied to large banks, asset managers, broker-dealers"
+    - activity: "Advanced computing businesses (worldwide affiliated group revenue >$25B)"
+      rate: 1.22  # surcharge on top of service rate for Microsoft/Amazon-scale
+      notes: "ESSB 6492 (2020); primary target Microsoft + Amazon cloud divisions"
+    - activity: "Insurance producers (commissions)"
+      rate: 1.5
+    - activity: "Royalties received"
+      rate: 1.5
+    - activity: "Aerospace (commercial airplane and component manufacturing)"
+      rate: 0.2904
+      notes: "Boeing-specific preferential rate; WTO-challenged; extended through 2040"
+    - activity: "Warehousing, radio/TV broadcasting, timber products"
+      rate: "various 0.138%-0.484%"
+  small_business_credit:
+    threshold_annual_gross: 125000  # below this, effective B&O is $0 via the filing threshold
+    sbc_max: 90   # USD/month max credit; phases out above ~$7K/mo service-activity receipts
+    notes: >
+      A small-business B&O credit phases out the tax for very small businesses.
+      Effective as of 2026: businesses with gross receipts <$125K annually in
+      service activities or <$88K in retailing/wholesaling often owe $0 after
+      credit, but must still register and file. The threshold was raised in
+      2023 (HB 1015) to provide relief to micro-businesses.
+  apportionment: >
+    Service/royalty/apportionable activities use single-factor receipts
+    apportionment (RCW 82.04.460, WAC 458-20-19402): receipts from a customer
+    are sourced to WA if the customer received the benefit of the service in
+    WA. For SaaS sold to an out-of-state enterprise customer, receipts are
+    typically sourced to the customer's state — significantly reducing WA B&O
+    exposure for SaaS exporters. Nexus threshold: $100K in WA gross receipts
+    or $58K in WA payroll or $58K in WA property, OR 25% of total in WA.
+  notes: >
+    B&O is the single most disliked WA tax among founders. Key pain points:
+    - Loss-making startups with revenue owe tax (no profit test)
+    - Categorizing activity is hard and audit-exposed (Retailing vs Service
+      vs Wholesaling have very different rates)
+    - Gross-receipts means inter-company transactions can stack if not
+      carefully documented
+    - WA apportionment (market-based receipts) is generally favorable for
+      SaaS companies exporting out of state, but the 1.5%-1.75% Service rate
+      is punishing on in-state revenue
+    - No federal deduction for B&O (Internal Revenue Code treats it as a
+      deductible state tax like sales tax; deductible by business on Schedule
+      C / 1120 but not a federal credit)
+    - DOR audits are aggressive and look back 4 years (7 years for fraud)
+
+# ---------------------------------------------------------------------------
+# REAL ESTATE EXCISE TAX (REET)
+# ---------------------------------------------------------------------------
+real_estate_excise_tax:
+  applies: true
+  basis: "Gross selling price of real property transferred"
+  state_rates_graduated:
+    - { from: 0, to: 525000, rate: 1.1 }
+    - { from: 525000, to: 1525000, rate: 1.28 }
+    - { from: 1525000, to: 3025000, rate: 2.75 }
+    - { from: 3025000, to: null, rate: 3.0 }
+  local_rate: "Typically 0.25%-0.50% additional (city/county); Seattle adds 0.5% for a combined top rate of 3.5%"
+  notes: >
+    RCW 82.45 — graduated real estate excise tax on the sale price of real
+    property. Seller pays. Thresholds: $525K, $1.525M, $3.025M (verify 2026
+    indexing; some DOR publications use updated thresholds). Timber and
+    agricultural land use a flat 1.28% rate. Exemptions: gifts (no
+    consideration), transfers to revocable trusts, transfers incidental to
+    divorce, IRC 1031-like exchanges if properly structured. Condo and
+    fractional-share sales are taxable. REET is on top of the state's 7%
+    capital gains tax exclusion for real estate — they are different taxes.
+
+# ---------------------------------------------------------------------------
+# PROPERTY TAX
+# ---------------------------------------------------------------------------
+property_tax:
+  applies: true
+  assessment_basis: "100% of true and fair market value, reassessed annually"
+  average_effective_rate: 0.84  # % of market value; slightly below US national average
+  rate_range: "0.6%-1.3% depending on county and taxing district"
+  county_examples:
+    - county: "King (Seattle/Bellevue)"
+      effective_rate: 0.93
+    - county: "Pierce (Tacoma)"
+      effective_rate: 1.16
+    - county: "Snohomish (Everett)"
+      effective_rate: 1.05
+    - county: "Spokane"
+      effective_rate: 1.08
+    - county: "Clark (Vancouver WA)"
+      effective_rate: 1.05
+  levy_lid_limit: "1% annual growth cap per taxing district on regular levies (RCW 84.55.010); voter-approved excess levies NOT subject to the cap"
+  senior_deferral: "Seniors 61+, disabled, or veterans with income <~$58K (indexed by county) may defer property tax, receive reduced rates, or qualify for exemptions (RCW 84.36.379-.389)"
+  notes: >
+    Washington's property tax effective rate is moderate (below US avg), but
+    high-value homes in King County can drive total bills into the $15K-$40K
+    range due to voter-approved levy lid lifts for schools, transit, and
+    capital projects. The 1% annual growth cap on regular levies (Initiative
+    747, later codified) keeps base rates restrained; voters repeatedly
+    approve excess levies that push effective rates higher in urban counties.
+
+    No separate state property tax on personal property for individuals
+    (household goods exempt). Business personal property (machinery, equipment,
+    supplies) IS taxable — significant compliance burden for small businesses,
+    with an annual listing required by Apr 30.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: >
+      Trusts are NOT subject to WA capital gains tax as separate entities —
+      the CGT applies only to individuals (RCW 82.87.030). Grantor trust
+      income/gains flow through to the grantor, who IS taxable as an
+      individual. Non-grantor trusts (complex trusts, ING trusts) avoid the
+      7% CGT entirely — this is a substantial planning opportunity for
+      WA-domiciled founders facing a liquidity event. NING/DING/WING trusts
+      established in Nevada/Delaware/Wyoming prior to sale are a common play.
+    notes: >
+      WA follows the Uniform Trust Code (RCW 11.98). No state income tax on
+      trust income regardless of structure. The WA estate tax DOES apply to
+      trust assets includible in a decedent's estate under federal rules
+      (revocable trusts, retained-interest trusts). Credit-shelter / bypass
+      trust planning is essential for WA-domiciled couples given the
+      $2.193M non-portable exemption. WA does NOT have a DAPT (Domestic
+      Asset Protection Trust) statute — use WY, SD, NV, or DE for self-settled
+      asset protection. WA has NO rule against perpetuities (abolished 2002
+      for trusts), so dynasty trusts are possible in state, but most HNW
+      planners still use SD or NV for sophisticated multi-generational trusts.
+
+  foundations:
+    recognized: true
+    taxation: "Federal 501(c)(3) status governs; WA B&O exemption available for qualifying nonprofits under RCW 82.04.4322 et seq."
+    notes: >
+      Nonprofit corporations recognized under RCW 24.03A. Must register with
+      the WA Secretary of State's Charities Program if soliciting donations.
+      No state-level private foundation statute (not like Liechtenstein Stiftung).
+
+  llc_equivalents:
+    name: "LLC"
+    pass_through_available: true
+    notes: >
+      Washington LLC formed by Certificate of Formation filed with the SOS.
+      Key features:
+      - Formation fee: $200 (online) or $180 (paper); $50 expedited
+      - Annual report: $71 (due by the end of LLC's anniversary month)
+      - Members/managers NOT required to be disclosed on Certificate of
+        Formation (only registered agent); annual report DOES list at least
+        one governor (member or manager) — less privacy than WY, similar to TX
+      - B&O tax applies to LLC gross receipts (not to member distributions)
+      - No state income tax on pass-through income to members
+      - Series LLCs recognized since 2024 (SB 5476)
+      - Single-member LLC treated as disregarded for federal, but the B&O
+        applies to the LLC as a separate taxpayer
+      - Strong charging order protection (RCW 25.15.255); sole remedy for
+        multi-member LLCs; somewhat weaker for single-member LLCs (charging
+        order only "presumed" to be sole remedy)
+      - Professional LLCs (PLLCs) available
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: "see usa_federal"
+  crs_participating: "see usa_federal"
+  fatca_iga: "see usa_federal"
+  cfc_rules:
+    applies: "see usa_federal"
+    threshold: "see usa_federal"
+    notes: "CFC rules are federal. No state-level CFC regime. See usa_federal."
+  permanent_establishment:
+    definition: "see usa_federal"
+    digital_pe: false
+    notes: >
+      PE concept operates at federal level for US tax treaties. WA has
+      economic nexus for sales tax ($100K / 200 tx) and B&O ($100K gross
+      receipts or $58K payroll/property). No income-tax PE concept since
+      there is no state income tax.
+  substance_requirements: >
+    No state-level substance requirements for income tax (no income tax). For
+    B&O nexus: economic presence ($100K gross receipts to WA customers) alone
+    creates filing obligation. No in-state employees, office, or inventory
+    required for B&O nexus if the receipts threshold is met. WA LLC requires
+    only a WA registered agent. Federal substance requirements may apply for
+    treaty benefits — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    No unified state classification. WA DFI (Department of Financial
+    Institutions) treats virtual currency transmission as money transmission
+    requiring a WA money transmitter license (RCW 19.230). Taxation follows
+    federal property treatment for capital gains tax purposes.
+  mining_taxation: >
+    Arguably ordinary business activity subject to B&O service rate (1.5% /
+    1.75%) on the fair market value of mined coin at receipt. No state income
+    tax on the mining business profit. Federal rules treat mining as ordinary
+    income at FMV on receipt — see usa_federal. WA's cheap hydroelectric power
+    in the Columbia Basin (Wenatchee, Grant County, Chelan County) made it
+    an early mining hub; utility moratoria and surcharges in 2018-2021 have
+    pushed miners toward Texas.
+  staking_taxation: >
+    Likely ordinary income at FMV on receipt for federal purposes. At state
+    level, if staking is conducted as a business, B&O service rate applies
+    to gross receipts. If staking gains are later realized as long-term
+    capital gains (held >1yr after receipt), the 7% CGT could apply to the
+    appreciation above FMV at receipt — though DOR has not issued specific
+    guidance.
+  defi_taxation: >
+    No WA-specific guidance. Swaps, LP-token issuance/redemption, and yield
+    farming rewards follow federal rules. Aggregate long-term realized gains
+    above the annual CGT deduction are taxable at 7% (9.9% above $1M).
+  nft_taxation: >
+    Sale of NFTs by an individual creator: gross receipts potentially subject
+    to B&O and sales tax (DOR Excise Tax Advisory 3246.2022 — NFTs may be
+    taxable as digital goods or specified digital products). Secondary sales
+    by investors: capital gains treatment; 7% CGT if long-term and aggregate
+    gains above threshold.
+  reporting_requirements: >
+    No state-level crypto reporting form beyond federal Form 8949 and (where
+    applicable) the DR-CGT capital gains excise tax return. WA DFI requires
+    crypto money transmitters to file quarterly reports and maintain minimum
+    net worth.
+  travel_rule_implemented: "see usa_federal"
+  notes: >
+    Washington is crypto-ambivalent: permissive at the consumer-protection
+    level (no state ban), but regulatory burden is meaningful — a WA money
+    transmitter license is expensive and time-consuming, and the state was
+    early to require custodial crypto platforms to register. The 7% CGT on
+    realized crypto gains >$270K makes WA materially less attractive than
+    WY/TX/FL for crypto founders facing a large realization event.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "7% capital gains excise tax on long-term gains >$270K — unique in the 'no-income-tax' states"
+    impact: negative
+    relevance: >
+      WA is the ONLY state in the no-income-tax club with a targeted CGT.
+      For a founder selling a company or a large tranche of QSBS, the 7%
+      WA CGT (9.9% on gains >$1M under the 2025 surcharge) applies on top
+      of federal cap gains. Structuring a NING/DING/WING non-grantor trust
+      in Nevada/Delaware/Wyoming before the liquidity event avoids the CGT
+      entirely because the tax applies only to individuals, not to
+      non-grantor trusts.
+
+  - description: "Real estate excluded from the CGT — but shares in RE holding entities may not be"
+    impact: positive
+    relevance: >
+      Direct sales of real property are exempt. Sales of LLC/partnership
+      interests holding real estate are bifurcated: the portion attributable
+      to real estate is exempt, the rest is taxable. Founders with operating
+      companies that own real property should separate the real estate into
+      a distinct entity before sale.
+
+  - description: "$2.193M estate tax exemption, FROZEN since 2018, rates to 20%"
+    impact: negative
+    relevance: >
+      One of the harshest state estate taxes in the US. Combined with federal,
+      top marginal approaches 52%. No portability between spouses makes credit
+      shelter trusts essential. Moving domicile OUT of WA before death (FL,
+      TX, WY, NV) is a standard HNW move. No state exit tax makes the move
+      clean if facts support it.
+
+  - description: "B&O tax on gross receipts — no deduction for COGS or expenses"
+    impact: negative
+    relevance: >
+      Loss-making startups and thin-margin businesses still owe B&O at 0.471%-1.75%
+      of revenue. SaaS companies with >$5M worldwide gross are hit at 1.75%
+      on WA-sourced receipts. Market-based apportionment (receipts sourced
+      to customer's location) is favorable for out-of-state SaaS exports.
+
+  - description: "Seattle JumpStart Payroll Tax — 0.7%-2.4% on high-salary employees"
+    impact: negative
+    relevance: >
+      Seattle-only; does NOT apply in Bellevue, Redmond, or unincorporated
+      King County. Amazon, Microsoft (via Seattle offices), and large tech
+      employers pay ~$340M/yr. For companies making location decisions,
+      relocating the employer-of-record from Seattle to Bellevue saves 0.7%-2.4%
+      on high-compensation employees — classic structuring driver for the
+      Eastside vs Seattle decision.
+
+  - description: "Voters rejected CGT repeal (I-2109) and LTC repeal (I-2124) in Nov 2024"
+    impact: neutral
+    relevance: >
+      Both regimes are politically durable through 2026+. Do not plan around
+      expected repeal — the political will to reverse them is absent.
+
+  - description: "No gift tax + non-portable estate exemption → aggressive lifetime gifting is a key planning lever"
+    impact: positive
+    relevance: >
+      HNW couples can gift up to the federal lifetime exemption ($13.99M
+      single / $27.98M couple in 2025) during life, removing those assets
+      and future appreciation from the WA estate base without triggering
+      state gift tax.
+
+  - description: "Quinn v. Washington (2023) — 'excise tax' re-characterization of CGT"
+    impact: negative
+    relevance: >
+      The WA Supreme Court's reasoning that the CGT is an excise tax on the
+      privilege of selling capital assets (not a property/income tax) opens
+      the door, legally, to a future 'excise tax on gross income' that could
+      function like an income tax without violating the state constitution.
+      Monitor future legislative proposals — the constitutional guardrail
+      has been weakened.
+
+  - description: "SaaS is taxable at ~10.35% in Seattle (sales tax); B&O also applies at 1.5%-1.75% on gross"
+    impact: negative
+    relevance: >
+      Double hit for in-state SaaS sales. Most SaaS sold to out-of-state
+      enterprise customers escapes WA sales tax (sourced to buyer) and
+      minimizes B&O via market-based apportionment — but documentation of
+      customer location is critical and DOR audits are aggressive.
+
+  - description: "WA Cares 0.58% payroll tax on ALL wages, NO cap — hits high earners hard"
+    impact: negative
+    relevance: >
+      Unlike FICA, there is no wage cap. A $500K salary pays $2,900/yr in
+      WA Cares for a $36,500 lifetime LTC benefit. Out-of-state remote
+      workers can opt out. Most HNW earners view it as a transfer tax.
+
+  - description: "Cross-border with Oregon — no sales tax in OR, but OR has high income tax"
+    impact: neutral
+    relevance: >
+      Vancouver, WA residents routinely shop in Portland OR to avoid WA
+      sales tax. Reverse flow: Portland-metro high earners have been
+      relocating to Vancouver WA to escape OR's 9.9% top income tax rate
+      (classic WA advantage over OR). WA CGT partially negates this advantage
+      for founders with large liquidity events.
+
+  - description: "Tribal lands — 29 federally-recognized tribes with state-tribal tax compacts"
+    impact: neutral
+    relevance: >
+      State-tribal compacts govern sales/use tax, cigarette/fuel tax, and
+      gaming. Tribal member purchases on reservations exempt from state
+      sales tax. Non-tribal purchases on reservations generally subject to
+      state tax via compact. Significant for specific industries (gaming,
+      tobacco retail); low relevance for tech founders.
+
+  - description: "Climate Commitment Act (cap-and-trade) — cost pass-through to fuel/energy"
+    impact: negative
+    relevance: >
+      RCW 70A.65 effective 2023. Major emitters buy allowances at quarterly
+      auctions. Not a direct tax, but adds ~$0.25-$0.50/gallon to gasoline
+      and flows through to natural gas and electricity bills. Voters
+      rejected repeal (I-2117) in Nov 2024 — regime is durable.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "usa_federal"
+    type: "tax-credit"
+    details: >
+      All federal taxes apply in full — income tax, capital gains, estate tax,
+      gift tax, FICA, FATCA, CFC rules, etc. WA CGT is deductible on federal
+      Schedule A as a state income tax (subject to SALT $40K cap under OBBBA,
+      2026) OR the taxpayer may elect to deduct sales tax instead — most
+      WA taxpayers pick the larger of state CGT or sales tax. Federal estate
+      tax credit for state estate tax was repealed in 2005; WA estate tax is
+      NOT creditable federally, though deductible from the federal estate.
+
+  - with: "usa_federal"
+    type: "info-exchange"
+    details: >
+      WA complies with federal beneficial ownership reporting (CTA/BOI) and
+      IRS information sharing. The WA DOR receives federal 1099-B and other
+      broker reporting to enforce the CGT; mismatches trigger audit notices.
+
+  - with: "usa_wyoming"
+    type: "comparison"
+    details: >
+      WY has zero individual income tax, zero CGT, zero estate tax, zero B&O
+      equivalent, and $60/yr LLC fee. WA has 7% CGT (9.9% above $1M), 20% top
+      estate tax with $2.193M frozen exemption, 0.471%-1.75% B&O gross-receipts
+      tax, Seattle JumpStart (0.7%-2.4%), and WA Cares (0.58% uncapped).
+      For a founder expecting a large exit, moving domicile to WY before
+      realization saves 7-9.9% (WA CGT). For an HNW family approaching end
+      of life, moving to WY avoids the WA estate tax entirely. WY also offers
+      DAPT asset protection, 1,000-year dynasty trusts, DAO LLC/DUNA
+      recognition, and SPDI bank charters — none of which WA has.
+
+  - with: "usa_texas"
+    type: "comparison"
+    details: >
+      TX constitutionally prohibits income tax (2019), CGT (2025), and wealth
+      tax (2023). No state estate tax. Franchise tax (margin tax) at 0.375%-0.75%
+      on revenue-based margin (not pure gross receipts like WA B&O — TX allows
+      a COGS or compensation deduction). TX is structurally safer than WA for
+      founders because the CGT and wealth tax bans are in the constitution.
+      Downsides vs WA: higher property taxes (~1.63% vs WA 0.84%) and SaaS is
+      taxable in TX (80% of charge) vs WA (full SaaS + B&O double hit). Most
+      founder calculators favor TX over WA for liquidity-event planning.
+
+  - with: "usa_oregon"
+    type: "cross-border"
+    details: >
+      Oregon has NO sales tax but a 9.9% top income tax and a corporate
+      activity tax (CAT, 0.57%) on gross receipts above $1M. Vancouver WA
+      (Clark County) is a classic domicile choice for Portland metro-area
+      workers — no state income tax. But the WA CGT, estate tax, and WA Cares
+      erode the advantage for HNW. Remote workers living in OR but working
+      for WA employers can opt out of WA Cares; WA employers must still
+      withhold until the employee files the exemption.
+
+  - with: "usa_california"
+    type: "migration"
+    details: >
+      Significant HNW migration from CA to WA in 2020-2023 (Microsoft, Amazon,
+      Oracle, Palantir employees) for tech salaries + no WA income tax.
+      Post-2022 CGT, the migration has slowed for pre-IPO founders whose
+      exits would be materially taxed in WA. Migration to TX/FL/NV/WY now
+      preferred for large anticipated liquidity events. WA still beats CA
+      on ongoing salary income (CA top 14.4% vs WA 0%).
+
+  - with: "tribal_compacts"
+    type: "regulatory"
+    details: >
+      WA has state-tribal compacts with all 29 federally-recognized tribes
+      governing sales/use, cigarette, fuel, and gaming taxes on reservation
+      lands. Tribal members exempt from state tax on reservation purchases;
+      non-tribal purchases follow compact allocations. Low direct relevance
+      to the target audience unless operating in gaming/tobacco/fuel retail.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+    - "https://dor.wa.gov/taxes-rates/business-occupation-tax"
+    - "https://dor.wa.gov/taxes-rates/other-taxes/estate-tax"
+    - "https://dor.wa.gov/taxes-rates/retail-sales-tax"
+    - "https://dor.wa.gov/taxes-rates/real-estate-excise-tax"
+    - "https://esd.wa.gov/employer-taxes/tax-rates"
+    - "https://paidleave.wa.gov/rates/"
+    - "https://wacaresfund.wa.gov/"
+    - "https://www.seattle.gov/license-and-tax-administration/business-license-tax/other-seattle-taxes/payroll-expense-tax"
+    - "https://taxfoundation.org/location/washington/"
+    - "https://ballotpedia.org/Washington_Initiative_2109,_Capital_Gains_Tax_Repeal_Initiative_(2024)"
+    - "https://ballotpedia.org/Washington_Initiative_2124,_Opt-Out_of_WA_Cares_Long-Term_Care_Insurance_Initiative_(2024)"
+    - "https://www.atg.wa.gov/news/news-releases/attorney-general-ferguson-wins-capital-gains-tax-case (Quinn v. Washington)"
+    - "https://app.leg.wa.gov/RCW/default.aspx?cite=82.87 (RCW 82.87 — CGT statute)"
+    - "https://app.leg.wa.gov/RCW/default.aspx?cite=82.04 (RCW 82.04 — B&O statute)"
+  last_updated: "2026-04-19"
+  sources:
+    - "Washington Department of Revenue — Capital Gains Tax: https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+    - "Washington Department of Revenue — B&O Tax Classifications: https://dor.wa.gov/education/industry-guides/"
+    - "Washington Department of Revenue — Estate Tax: https://dor.wa.gov/taxes-rates/other-taxes/estate-tax"
+    - "Washington Department of Revenue — Sales & Use Tax Rate Lookup: https://dor.wa.gov/find-taxes-rates/sales-and-use-tax-rates"
+    - "Washington Department of Revenue — Real Estate Excise Tax: https://dor.wa.gov/taxes-rates/real-estate-excise-tax"
+    - "Washington Department of Revenue — Digital Products: https://dor.wa.gov/education/industry-guides/digital-products"
+    - "Washington ESD — Unemployment Insurance Tax Rates: https://esd.wa.gov/employer-taxes/tax-rates"
+    - "Washington ESD — Paid Family & Medical Leave Premiums: https://paidleave.wa.gov/rates/"
+    - "WA Cares Fund: https://wacaresfund.wa.gov/"
+    - "Seattle — JumpStart Payroll Expense Tax: https://www.seattle.gov/license-and-tax-administration/business-license-tax/other-seattle-taxes/payroll-expense-tax"
+    - "Tax Foundation — Washington State Tax Profile: https://taxfoundation.org/location/washington/"
+    - "Tax Foundation — 2026 State Tax Competitiveness Index"
+    - "Quinn v. Washington, 526 P.3d 1 (Wash. 2023) — capital gains tax upheld"
+    - "Culliton v. Chase, 174 Wash. 363 (1933) — income as property"
+    - "Ballotpedia — Washington Initiative 1098 (2010, income tax rejected)"
+    - "Ballotpedia — Washington Initiative 2109 (2024, CGT repeal rejected)"
+    - "Ballotpedia — Washington Initiative 2117 (2024, Climate Commitment repeal rejected)"
+    - "Ballotpedia — Washington Initiative 2124 (2024, WA Cares repeal rejected)"
+    - "RCW 82.87 — Capital Gains Excise Tax"
+    - "RCW 82.04 — Business and Occupation Tax"
+    - "RCW 83.100 — Estate and Transfer Tax"
+    - "RCW 82.45 — Real Estate Excise Tax"
+    - "RCW 50B.04 — Long-Term Services and Supports Trust Program (WA Cares)"
+    - "Seattle Municipal Code Chapter 5.38 — Payroll Expense Tax (JumpStart)"
+    - "Washington Policy Center — CGT and WA Cares analyses (policy-tracking)"
+    - "Foster Garvey, Lane Powell, Perkins Coie — WA tax practice blogs (technical updates)"
+    - "Avalara, TaxCloud, Anrok — SaaS taxability guides for WA"
+    - "SmartAsset, Kiplinger — Washington property and estate tax overviews"
+  confidence: "medium"
+  research_status: "complete"
+  corrections: ""
+  next_review_due: "2027-01-31"

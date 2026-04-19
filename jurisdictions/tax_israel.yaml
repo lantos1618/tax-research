@@ -1,0 +1,830 @@
+# =============================================================================
+# Tax Reference — Israel
+# =============================================================================
+# Startup-nation tax code with two distinctive levers: (1) the Olim Hadashim /
+# Toshav Chozer (New Immigrant / Returning Resident) 10-year foreign-income
+# exemption — one of the most generous HNW inbound regimes in the OECD, and
+# actively under reform pressure as of 2026; (2) the Preferred/Special Preferred
+# Technology Enterprise regimes delivering 6–12% effective CIT for IP-heavy
+# R&D companies. Zero inheritance and zero gift tax (unusual among developed
+# economies). Crypto treated as an asset (25% CGT), not currency. US-Israel
+# treaty and the large dual-citizen founder population make cross-border PFIC /
+# CFC coordination the dominant real-world friction.
+# =============================================================================
+
+jurisdiction:
+  name: "Israel"
+  iso: "IL"
+  type: country
+  parent: null
+  currency: "ILS"
+  fiscal_year: "calendar"
+  residency_rule: >
+    "Center of life" test (מרכז חיים) — multifactor qualitative analysis of
+    where the individual's personal and economic ties are strongest (family,
+    home, social/community, work, business). Rebuttable presumptions under
+    Section 1 of the Ordinance: (a) ≥183 days in Israel in the tax year, OR
+    (b) ≥30 days in the tax year AND ≥425 days cumulatively over the current
+    plus two preceding years. Presumptions can be rebutted by taxpayer or
+    by the ITA with evidence that center of life is elsewhere.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: >
+    Worldwide for Israeli tax residents, subject to the Olim Hadashim / Toshav
+    Chozer 10-year exemption regime (see special_regimes). Non-residents taxed
+    on Israeli-source income only.
+  notes: >
+    Israel's Income Tax Ordinance [New Version] 5721-1961 is the primary
+    statute. The center-of-life test is applied qualitatively — day-count is a
+    presumption, not a bright line. Several high-profile 2020s Supreme Court
+    cases (e.g. Amit v. Assessing Officer; Bar Rafaeli) confirm the ITA's
+    willingness to assert residency despite sub-183-day presence when
+    economic/family ties remain. Planning an "exit" from Israeli residency is
+    materially harder than from pure day-count jurisdictions.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 50                          # 47% top marginal + 3% high-income surtax
+    brackets:
+      # 2026 brackets (ILS, annual). 10% entry rate; 47% top marginal;
+      # 3% surtax ("mas yasef") on ALL income above the high-income threshold
+      # (not just labour). Top effective = 50%.
+      - { from: 0,        to: 84120,   rate: 10 }
+      - { from: 84121,    to: 120720,  rate: 14 }
+      - { from: 120721,   to: 193800,  rate: 20 }
+      - { from: 193801,   to: 269280,  rate: 31 }
+      - { from: 269281,   to: 560280,  rate: 35 }
+      - { from: 560281,   to: 721560,  rate: 47 }
+      - { from: 721561,   to: null,    rate: 50, note: "47% + 3% surtax on ALL income above threshold" }
+    exempt_threshold: null                # No blanket exemption; credit-point system instead
+    special_regimes:
+      - name: "Oleh Chadash (New Immigrant) — 10-year foreign income exemption"
+        description: >
+          Under Section 14(a) of the Ordinance, a new immigrant (Oleh Chadash —
+          someone who has never been an Israeli tax resident) is exempt from
+          Israeli income tax and capital gains tax on ALL foreign-source income
+          and gains for 10 years from the date of becoming resident. Exemption
+          covers: foreign dividends, interest, rental income, capital gains on
+          foreign assets (including pre-aliyah and post-aliyah acquisitions),
+          foreign pension, foreign salary. Israeli-source income is taxed
+          normally. Critically, there is ALSO a 10-year reporting exemption —
+          no disclosure of foreign assets/income to the ITA. This is Israel's
+          signature HNW inbound lever and one of the world's most generous.
+        rate: 0
+      - name: "Toshav Chozer Vatik (Veteran Returning Resident) — 10-year exemption"
+        description: >
+          Same treatment as Oleh Chadash (10-year foreign-income and gains
+          exemption + 10-year reporting relief) for an Israeli who was a
+          non-resident for AT LEAST 10 consecutive years (raised from 6 years
+          for those who returned from 2009 onward). Targets the Israeli
+          diaspora including US-based founders returning post-exit.
+        rate: 0
+      - name: "Toshav Chozer (Ordinary Returning Resident) — 5-year partial exemption"
+        description: >
+          For Israelis who were non-resident for at least 6 consecutive years
+          (and not 10+). 5-year exemption on foreign-source PASSIVE income
+          (interest, dividends, royalties, pensions, rents) and 10-year CGT
+          exemption on assets acquired while abroad. Foreign active/business
+          income is taxable.
+      - name: "Qualifying Returning Expert / Olim employment tax credit"
+        description: >
+          Returning residents and new immigrants receive additional tax credit
+          points for their first 3.5 years of residency (2026: 3 credit points
+          first 18 months, 2 next 12 months, 1 next 12 months). Modest relief
+          (~ILS 242/month per credit point in 2026) but materially reduces
+          effective rate on local employment income.
+    notes: >
+      Progressive rates are stacked: labour income, business income, and most
+      passive income flow through the same brackets. The 3% "mas yasef"
+      (surtax) in Section 121B applies to all income above ILS 721,560 (2026),
+      including capital gains — so a substantial-shareholder disposal can hit
+      33% rather than 30%. Personal credit points (nekudot zikui) reduce tax
+      liability: base 2.25 points per resident + 2.25 for women + extras for
+      children, disabilities, military reserves, etc. Israel is NOT a
+      lump-sum or forfait jurisdiction; the Olim regime is the only
+      meaningful preferential personal regime.
+
+  capital_gains_tax:
+    short_term_rate: 25
+    long_term_rate: 25
+    holding_period_months: null           # No short/long split for standard gains
+    crypto_treatment: "property (asset) — 25% CGT on disposal; mining/trading business = ordinary income (see crypto section)"
+    real_estate: >
+      Separate regime under the Land Taxation Law (Mas Shevach). Capital
+      gains on Israeli real estate: 25% for individuals on the real (inflation-
+      adjusted) gain. Primary residence exemption available once every 18
+      months if held ≥18 months, owner owns one dwelling, and sale is of the
+      full right. Purchase Tax (Mas Rechisha) applies separately (see oddities).
+    exemptions:
+      - "Primary residence (דירה יחידה) — exempt from Mas Shevach if conditions met, once per 18 months"
+      - "Olim / Toshav Chozer Vatik — foreign-asset gains exempt 10 years regardless of acquisition date"
+      - "Dividends/gains on specific Israeli government bonds (selective)"
+    loss_offset: >
+      Capital losses offsetable against capital gains in same year; unused
+      losses carry forward indefinitely against future capital gains (cannot
+      generally offset ordinary income, except in narrow cases). Foreign
+      losses offset foreign gains first, then Israeli gains. Crypto losses
+      offset crypto gains; ITA position: crypto losses CAN offset other
+      capital gains (confirmed via rulings post-2018).
+    notes: >
+      Standard CGT rate is 25% for individuals. "Substantial shareholders"
+      (mazchiq b'ya'al) — individuals holding ≥10% of the issuer's means of
+      control at any point in the 12 months preceding sale — pay 30% on gains
+      from that company's shares. Add the 3% surtax above the high-income
+      threshold and the top effective CGT rate is 33% for substantial
+      shareholders, 28% for ordinary. Indexation: for assets acquired before
+      2003, the "real" gain is computed CPI-adjusted; the "inflationary"
+      component is exempt or taxed at 10%.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No net wealth tax. Periodic political proposals (most recently a 2021
+      Finance Ministry study on a "high net worth tax") have not been enacted.
+      The 3% surtax on income above ILS 721,560 is the closest approximation
+      and is an income tax, not a wealth tax.
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      ABOLISHED IN 1981 (Estate Duty Law repealed). Israel has NO inheritance
+      tax, NO estate tax, and NO deemed-disposition death tax. This is
+      unusually generous for a developed economy and a significant driver for
+      Israeli-connected HNW families vs. UK/US/France. Caveat: a foreign
+      decedent's estate can still owe tax in the decedent's home jurisdiction
+      (US estate tax for US persons continues to apply on worldwide assets
+      regardless of Israeli residence). Inherited assets retain the
+      decedent's original cost basis for future Israeli CGT purposes (no
+      step-up on death).
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      No separate gift tax regime for gifts between individuals. Section
+      97(a)(5) of the Ordinance exempts gifts from Israeli-resident individuals
+      to other Israeli-resident individuals (and to relatives regardless of
+      residency in some circumstances) from capital gains tax on the deemed
+      disposal. Gifts to non-Israeli residents: a deemed sale at fair market
+      value CAN trigger CGT for the donor (anti-avoidance). Gifts of Israeli
+      real estate between close relatives get reduced Purchase Tax (typically
+      1/3 of standard rate) but Mas Shevach applies unless family gift
+      exemption conditions are met. Planning: intra-family gifts among
+      Israeli residents are essentially tax-free; cross-border gifts are NOT.
+
+  social_security:
+    employee_rate: 12                     # Bituach Leumi + Bituach Briut (health tax) combined, employee share, below cap
+    self_employed_rate: 16.83             # Self-employed combined (NII + health), below cap
+    employer_rate: 7.6                    # Employer share (above reduced-rate threshold)
+    cap: 49030                            # ILS monthly income ceiling (2026) — ~5x avg wage. Surtax zone above
+    notes: >
+      Two separate levies collected by the National Insurance Institute
+      (Bituach Leumi): National Insurance (NII) and Health Tax (Mas Bri'ut).
+      Rates are tiered by income band:
+        - Employee NII: 0.4% below ~ILS 7,522/mo reduced-rate threshold; 7% above
+        - Employee Health: 3.1% below threshold; 5% above
+        - Employer NII: 3.55% below threshold; 7.6% above
+        - Self-employed combined: 5.97% below threshold; 17.83% above
+        (2026 figures; thresholds ~ILS 7,522/mo reduced, ~ILS 49,030/mo cap)
+      ILS 49,030/mo monthly cap (2026) — above that, zero incremental NII/Health.
+      This gives a de facto regressive profile at HNW income. Olim Chadashim
+      receive a 1-year NII/Health exemption on non-work income during year 1.
+
+  exit_tax:
+    applies: true
+    trigger: "Cessation of Israeli tax residency — deemed sale of all worldwide assets at fair market value on the day before residency ends"
+    rate: "25–30% (standard CGT rates), plus 3% surtax if applicable"
+    deferral_available: true
+    notes: >
+      Section 100A of the Ordinance. Unusual in OECD — Israel applies a
+      deemed-disposal exit tax on ALL worldwide assets (real estate, shares,
+      crypto, IP, partnership interests) at the moment Israeli residency is
+      given up. Two modes of payment:
+        (1) Pay tax on the deemed gain at exit (computed at departure FMV); OR
+        (2) DEFER: treat the asset as still Israeli-situs; on eventual sale,
+            allocate proceeds pro-rata between Israeli-residency period (taxed
+            25–30%) and non-resident period (not taxed in Israel).
+      Most taxpayers elect deferral — no immediate cash outlay — but the ITA
+      must be notified and there is no mark-to-market step-up. Substantial
+      shareholders in Israeli companies continue to owe Israeli CGT on later
+      disposal regardless of residency change. Combined with the Olim regime,
+      this creates an asymmetry: easy to inbound with a 10-year holiday, hard
+      to outbound without a pro-rata deferred-gain tail.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 23
+    effective_rate_range: "6–23%: 23% standard; 16% Preferred Enterprise (periphery 7.5%); 12% Preferred Technology Enterprise (periphery 7.5%); 6% Special Preferred Technology Enterprise"
+    small_business_rate: null
+    brackets: []
+    notes: >
+      Flat 23% CIT since 2018 (reduced from 25% in 2017). No brackets — all
+      companies pay the same headline rate unless qualifying for one of the
+      Encouragement of Capital Investment regimes (see ip_box / structures).
+      Dividends from Israeli companies to Israeli individuals: 25% (or 30%
+      for substantial shareholders); Israeli-Israeli corporate dividends:
+      exempt (intercompany). Combined effective on profits distributed to
+      individual: ~48.4% (standard) or ~50.4% (substantial shareholder) —
+      broadly neutral vs. top personal rate of 50%.
+
+  ip_box:
+    applies: true
+    rate: 6                               # Special Preferred Tech Enterprise floor (6% on certain exports)
+    qualifying_ip:
+      - "Patents"
+      - "Copyrighted software"
+      - "Know-how derived from qualifying R&D"
+      - "Genetic / pharmaceutical innovations"
+    notes: >
+      BEPS-aligned Nexus-compliant regime under Chapter 7 of the Encouragement
+      of Capital Investment Law (amended 2017). Three tiers:
+        (1) Preferred Technology Enterprise (PTE): 12% CIT (7.5% in
+            development zone "Area A" / periphery) on income from qualifying
+            IP. Conditions: Israeli R&D activity; eligible revenue ≥ 25% from
+            qualifying IP; typically R&D expenditure ≥ 7% of revenue or ≥ ILS
+            75M/year; ≥ 200 R&D employees OR VC-invested ≥ ILS 8M.
+        (2) Special Preferred Technology Enterprise (SPTE): 6% CIT on
+            qualifying IP income. Conditions: group consolidated revenue
+            ≥ ILS 10 BILLION (~USD 2.7B) — only the very largest Israeli tech
+            groups qualify (e.g. historical SPTE beneficiaries: Teva, Check
+            Point, Intel Israel).
+        (3) Reduced dividend WHT: 4% to foreign corporate parents holding
+            ≥90% of SPTE payer (vs. 20% standard).
+      Withholding on dividends from PTE to Israeli individual: 20% (vs. 25–30%
+      standard). The regime is Israel's answer to Swiss/Irish IP-box
+      competition and is genuinely competitive for mid-to-large Israeli
+      software and pharma companies.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10
+    min_holding_period: "12 months"
+    notes: >
+      Israeli Holding Company (חברת החזקה ישראלית) regime under Section 67C:
+      exempts an Israeli holding company from tax on foreign dividends, capital
+      gains on foreign shares, and foreign interest/royalties, provided strict
+      conditions are met: (a) Israeli-incorporated and tax-resident; (b) ≥75%
+      of assets are foreign share investments throughout the year; (c) holdings
+      are ≥10% in each investee; (d) investees are resident in treaty
+      countries with ≥15% CIT rate; (e) genuine commercial substance. Narrow
+      in practice — most Israeli groups use foreign (Cyprus/Netherlands) hold
+      cos instead. Ordinary Israeli corporate parents get domestic dividend
+      exemption (100% for Israeli-Israeli) but pay CIT on foreign dividends
+      with credit for foreign WHT/underlying tax.
+
+  vat_gst:
+    standard_rate: 18                     # Raised from 17% effective 1 Jan 2025
+    reduced_rates:
+      - { rate: 0, applies_to: "Exports of goods; certain services to non-residents; tourism services to foreign residents; fresh fruits and vegetables" }
+    registration_threshold: 120000        # ILS annual turnover — "osek patur" threshold (2026, indexed)
+    digital_services: >
+      Foreign digital service providers (B2C) have been required to register
+      and collect Israeli VAT at 18% since the 2024/2025 reform package (the
+      "Israeli Google Tax" for digital services). B2B: reverse-charge. The
+      threshold for non-resident registration is generally set at market
+      share / recurring-supply tests rather than a pure revenue floor.
+    notes: >
+      VAT was raised from 17% to 18% on 1 January 2025 as part of the
+      post-Oct-2023 war budget. No further rise planned for 2026 but a second
+      increase has been floated. Small-business "osek patur" status below ILS
+      120,000/yr turnover: VAT-exempt (no charging, no recovery). Banks and
+      financial institutions pay VAT-substitute "payroll + profits tax" at
+      ~17% instead of standard VAT.
+
+  payroll_taxes:
+    employer_rate: 7.6                    # NII + Health employer portions above reduced-rate threshold
+    notes: >
+      Employer NII 3.55%/7.6% tiered. No separate employer health tax
+      (employee pays their own). No federal-style payroll tax beyond NII.
+      Employers also contribute to severance / pension funds (~6.5–8.33% of
+      salary) under mandatory pension law, but these are deposits to
+      employee-owned accounts, not taxes.
+
+  withholding_taxes:
+    dividends: 25                         # 30% if substantial shareholder; 4–20% under PTE/SPTE regime; treaty reductions common
+    interest: 25                          # Individuals/non-exempt payees; various reductions
+    royalties: 25                         # Domestic rate to non-residents before treaty
+    treaty_rates: >
+      Extensive — 60+ DTAs in force. Common treaty WHT: dividends 5–15%
+      (US: 12.5% portfolio / 25% non-qualifying; UK: 5/15%; Netherlands: 5/15%);
+      interest 5–15% (US: 10–17.5%, higher than many); royalties 5–15%
+      (US: 10–15% depending on copyright type). Israel signed the MLI and has
+      adopted PPT and LoB provisions in many treaties. US-Israel treaty
+      (1975, protocol 1995) is notably older than most and has some
+      anachronisms — a renegotiation has been discussed but not scheduled.
+    notes: >
+      Default domestic rate applies unless a treaty residency certificate is
+      pre-submitted. Israeli-to-Israeli corporate dividends: intercompany
+      exempt (no WHT). Royalties paid to an Israeli PTE-qualifying parent:
+      favourable treatment. Foreign investor in an Israeli startup: expect
+      12.5–25% WHT on dividends depending on treaty and shareholding.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Israel has NOT enacted a unilateral DST. 2016 Circular 4/2016 created a
+      "significant digital presence" PE concept for VAT purposes (captured
+      non-resident digital suppliers). Israel supports OECD Pillar One/Two and
+      was an early signer; implementation of Pillar Two QDMTT is expected to
+      follow the OECD timetable but legislation is pending as of 2026.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors:
+      - "Limited-risk distributor: arm's-length operating margin 3–8.5% (ITA guidance)"
+      - "Routine IT services: cost-plus 5–10% range historically accepted"
+    notes: >
+      Section 85A of the Ordinance + TP Regulations (2006, updated 2022).
+      CbCR for groups ≥ ILS 3.4B consolidated revenue (~EUR 750M). Master
+      file and local file required above statutory thresholds. The ITA is
+      particularly focused on IP migration out of Israel — the Medingo,
+      Gteko, and Broadcom cases established that an Israeli company that
+      transfers/licenses valuable IP abroad can be deemed to have sold that
+      IP at full FMV with immediate CGT at 23%. Major chilling effect on
+      post-acquisition IP reorganisations of Israeli startups.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid — settlor-based categories with differing transparency rules"
+    notes: >
+      Israeli trust taxation (Sections 75C–75R of the Ordinance, overhauled
+      2008 and again 2013/2016) is among the most complex in the world.
+      Six statutory categories, each with different tax treatment:
+        (1) Israeli Residents' Trust — all Israeli settlor(s) and Israeli
+            beneficiaries: fully taxable as if settlor earned the income.
+        (2) Relatives' Trust — Israeli-resident beneficiary with foreign-
+            resident settlor who is a close relative: elective 25% tax on
+            distributions (not on income earned) OR tax-as-beneficiary.
+        (3) Foreign Settlor Trust — all settlors non-resident: foreign income
+            exempt; Israeli income taxable at settlor/beneficiary level.
+        (4) Foreign Beneficiary Trust — all beneficiaries non-resident:
+            taxed as non-resident trust.
+        (5) Israeli Beneficiary Trust — at least one Israeli beneficiary,
+            foreign settlor: taxed on worldwide income (post-2014 changes
+            closed the pre-2014 "foreign settlor" exemption where an Israeli
+            beneficiary was included).
+        (6) Testamentary Trust — continues decedent's residency status.
+      Olim/Toshav Chozer Vatik beneficiaries are "transparent" during the
+      10-year exemption window — their beneficial interest is treated as
+      held by a non-Israeli. Trusts with Israeli connections require annual
+      ITA reporting regardless of tax liability. Non-compliance is heavily
+      penalised. Seek Israeli trust counsel before any settlement.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: >
+      Civil-law-style private foundations (Liechtenstein Stiftung, Panama
+      foundations) are NOT domestic Israeli vehicles. Foreign foundations
+      with Israeli-resident founders or beneficiaries are typically
+      recharacterised as trusts (for one of the six categories above) or as
+      CFCs/foreign companies — not respected as separate persons for Israeli
+      tax. Israeli "amuta" (עמותה) is a not-for-profit association, useful
+      only for charitable/philanthropic purposes, not private wealth.
+
+  llc_equivalents:
+    name: "Chevra Ba'am (חברה בע״מ / Ltd. company); Chevrat Mi'ut (Close Company); Shutfut Mogbelet (Limited Partnership)"
+    pass_through_available: true
+    notes: >
+      The standard Israeli limited company (Chevra Ba'am / Ltd.) is an opaque
+      CIT-payer at 23%. "Chevrat Mi'ut" (close company — ≤5 shareholders,
+      not publicly traded) is a CIT-payer but Section 77 allows the ITA to
+      deem undistributed profits as distributed if accumulated without
+      business reason (anti-hoarding rule, activated after 5 years of
+      non-distribution; carries ~25% deemed-dividend tax). "Chevrat Beit"
+      (family company, Section 64A) — elective pass-through where family
+      members are the only shareholders; income taxed at the designated
+      family-member level. "Chevra Shkufa" (transparent company, Section
+      64A1) — similar elective pass-through for small closely-held entities.
+      Limited partnerships (Shutfut Mogbelet) and general partnerships are
+      fiscally transparent by default — attractive for VC fund structuring
+      (Israeli LPs mimic US Delaware LP conventions).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 60
+  crs_participating: true                 # Effective 2017, first reporting 2018
+  fatca_iga: "Model 1 IGA (signed 2014, effective 2016)"
+  cfc_rules:
+    applies: true
+    threshold: "Israeli resident(s) holding >50% (directly or indirectly); foreign company with ≥50% passive income; foreign tax ≤15%"
+    notes: >
+      Sections 75B–75B1 of the Ordinance. A foreign company is a "Controlled
+      Foreign Corporation" (Chevra Nishletet Zara — CNZ) where:
+        (1) Israeli residents hold >50% of means of control (votes, equity,
+            dividends, or directors), directly or indirectly; AND
+        (2) ≥50% of the foreign company's income or assets is passive; AND
+        (3) The company is taxed abroad at an effective rate ≤ 15%.
+      If CFC, Israeli shareholders holding ≥10% are deemed to receive their
+      pro-rata share of passive income as a current-year dividend — taxed at
+      25–30% even without actual distribution (plus 3% surtax if applicable).
+      Exit from CFC attribution on subsequent actual distribution gets credit
+      for attribution-year tax. Material for US-Israel dual founders — a
+      Delaware C-corp with significant retained passive investment income and
+      ≥50% Israeli ownership can trigger CFC, intersecting with US PFIC and
+      Subpart F in ugly ways. The "Chevrat Mish'lach Yad Zara" regime
+      (Section 5(5)) — parallel rule for foreign personal services companies
+      owned by Israeli residents — also attributes income at corporate rate.
+  permanent_establishment:
+    definition: >
+      OECD-aligned (Article 5 treaty) in most DTAs. Domestic law uses a
+      broader "business carrying on" test. Service PE typically 6 months per
+      treaty. Dependent-agent PE and fixed-place PE both recognised.
+    digital_pe: true
+    notes: >
+      ITA Circular 4/2016 asserts a "significant digital presence" PE concept
+      for VAT (and to a lesser extent income tax): non-resident online
+      businesses with material Israeli-user activity (website in Hebrew,
+      Israeli payment methods, ad targeting, significant revenue) can have
+      Israeli PE for VAT registration purposes. Circular has no treaty
+      override — OECD/MLI PE definitions still govern income tax for treaty
+      residents. Pillar One Amount A support is stated but domestic
+      implementation pending.
+  substance_requirements: >
+    Israel has no stand-alone economic-substance law in the offshore-
+    jurisdiction sense. Substance matters in practice for: (a) CFC
+    exception tests (active income characterisation); (b) PTE/SPTE claim
+    (real Israeli R&D headcount and spend); (c) Israeli Holding Company
+    (75% foreign-share asset test and genuine oversight). Cross-border IP
+    migration is heavily scrutinised (see Medingo/Gteko cases). Documentation
+    of board meetings, local directors, and functional presence is expected.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    "Financial asset" (נכס פיננסי) — per ITA Circular 5/2018 (and the 2017
+    pre-circular position). NOT currency, NOT legal tender. Taxed as property
+    for both income tax and CGT purposes. The Bank of Israel and the IMA
+    (Israel Securities Authority) regulate payment and securities aspects
+    separately.
+  mining_taxation: >
+    Business activity — ordinary income (up to 50% marginal including surtax)
+    + VAT registration required as a business. Mined coins are valued at FMV
+    on receipt; subsequent appreciation is a capital gain at disposal (25%).
+  staking_taxation: >
+    No binding statute; ITA position per rulings and guidance: staking
+    rewards are income at receipt at FMV (ordinary income if the activity
+    is "business-like" — frequency, scale, systematic — otherwise 25% CGT
+    has been argued in taxpayer-favourable positions). Practice varies;
+    private rulings available. Conservative view: ordinary income at receipt,
+    then CGT on disposal against FMV basis.
+  defi_taxation: >
+    No published ITA guidance on swaps, LPs, yield farming, liquid staking
+    derivatives. General principle applied: each on-chain swap is a taxable
+    disposal of one asset and acquisition of another at FMV. Wrapping/
+    bridging likely not a disposal (same economic asset) but not confirmed.
+    Private ruling advisable for material DeFi activity.
+  nft_taxation: >
+    Treated as crypto assets. Creator mint-and-sell: ordinary income
+    (business) or personal exertion income. Secondary market disposal: 25%
+    CGT on realised gain. No VAT exemption for NFT sales to Israeli buyers.
+  reporting_requirements: >
+    Self-reporting on Form 1301 annual return. Exchange-level reporting:
+    Israeli-licensed crypto service providers must report customer holdings
+    and large transactions under AML rules; foreign exchange holdings must
+    be self-reported as foreign assets (Form 5329) if resident. CARF
+    (Crypto-Asset Reporting Framework) — Israel has committed to adopt,
+    first exchanges targeted 2027. Olim/Toshav Chozer Vatik during the
+    10-year exemption window: NO reporting required on foreign crypto.
+  travel_rule_implemented: true
+  notes: >
+    Key points for Israeli crypto operators:
+      (1) Olim can hold and trade foreign crypto for 10 years with zero
+          Israeli tax and zero reporting — a major inbound lever.
+      (2) Post-holiday, any resident disposal is 25% CGT (+3% surtax above
+          high-income threshold); substantial-shareholder rate does NOT
+          apply to plain crypto (only to issuer shares).
+      (3) Mining/market-making/arbitrage at scale is recharacterised as
+          business income (up to 50%) + VAT registration.
+      (4) Loss harvesting is available — crypto losses offset crypto AND
+          other capital gains (confirmed by multiple rulings).
+      (5) VAT on crypto sales: an individual investor's occasional sale is
+          NOT a VAT transaction; a dealer's is. The Noam Copel case
+          (2018) and subsequent guidance draw this line at "business
+          activity" — trade frequency, organisation, external advertising.
+      (6) Onshoring crypto held pre-aliyah: cost basis is original
+          acquisition cost; gains during the 10-year Olim window are exempt,
+          but post-window disposals are taxed on full gain from original
+          cost (NO step-up at end of holiday in most interpretations —
+          plan a disposal-and-reacquisition before year 10 if material).
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "10-year Oleh / Toshav Chozer Vatik foreign-income AND foreign-reporting exemption"
+    impact: positive
+    relevance: >
+      The single most powerful inbound HNW lever in the OECD. 10 years of
+      zero Israeli tax AND zero disclosure on ALL foreign income, gains, and
+      assets — covering foreign salaries, dividends, rents, crypto, pensions,
+      and capital gains (including on post-aliyah acquisitions). Narrow
+      comparator: Italy's €200k flat tax (capped, 15 years) and Portugal's
+      former NHR (now abolished) were adjacent; Israel's regime is
+      UNCAPPED in amount and has a reporting shield most other regimes lack.
+      Structural caveats: (a) ONLY applies to genuine new immigrants
+      (Oleh) or Israelis who were non-resident ≥10 years (Vatik); (b)
+      Israeli-source income taxed normally throughout; (c) 10-year clock is
+      calendar-based from day of residency, non-extendable; (d) US dual
+      citizens derive limited additional value — US worldwide taxation
+      continues regardless and treaty saving clause preserves US taxing
+      rights on US-source and US-person income.
+
+  - description: "Reform pressure on the Olim regime — proposed reporting requirement + possible narrowing"
+    impact: negative
+    relevance: >
+      Following OECD/FATF pressure and Israel's 2023 removal from the FATF
+      grey list (itself triggered by the reporting exemption being flagged
+      as an opacity vector), a 2024 Finance Ministry bill proposed imposing
+      reporting obligations on Olim's foreign assets during the 10-year
+      window, while preserving the tax exemption. As of April 2026, the
+      bill has passed committee review but NOT final Knesset reading. Monitor
+      — the war-economy budget cycle has delayed but not killed it.
+      Worst case: reporting becomes mandatory but tax exemption survives;
+      plausible second step: tax exemption limited in some future cohort.
+      Existing Olim as of enactment date likely grandfathered. This
+      materially affects aliyah-timing decisions for HNW families.
+
+  - description: "Zero inheritance, zero estate, zero gift tax — unusual for OECD"
+    impact: positive
+    relevance: >
+      Abolished in 1981 and never restored. Contrast UK (40% above £325k
+      nil-rate), US (40% federal above $13.99M), France (up to 60%), Germany
+      (up to 50%). Creates major HNW planning edge for Israeli-resident
+      patriarchs/matriarchs transferring wealth to next generation. Watch
+      points: (a) no step-up in basis on death — heirs inherit the
+      decedent's cost, so gains accumulated are NOT washed out (unlike US);
+      (b) US-person decedents remain subject to US federal estate tax
+      regardless of Israeli residence; (c) foreign-situs real estate may
+      attract local IHT in the situs country (France, Spain).
+
+  - description: "Section 100A exit tax deemed-disposal on emigration"
+    impact: negative
+    relevance: >
+      Exiting Israeli residency triggers a deemed sale of worldwide assets
+      at FMV (CGT 25–30% + surtax). Default is deferral (treat asset as
+      still Israeli-situs, pro-rata tax on later sale) — but deferral is
+      NOT tax-free: a later disposal is split between Israeli-residency and
+      non-resident periods and the Israeli-period portion is taxed. Combined
+      with the Olim regime's 10-year clock, a typical HNW inbound-then-
+      exiting pattern faces asymmetric friction: generous 10-year entry,
+      partial "stuck" tail on the way out. Plan exits early — potentially
+      time disposals of appreciated assets during the Olim window itself.
+
+  - description: "Preferred + Special Preferred Technology Enterprise — 6–12% CIT for IP-heavy R&D"
+    impact: positive
+    relevance: >
+      BEPS-Nexus compliant IP box. PTE: 12% CIT (7.5% in periphery
+      development zones) for Israeli R&D companies meeting 25% qualifying-IP
+      revenue + ILS 75M R&D spend / 200 R&D employees thresholds. SPTE:
+      6% for groups >ILS 10B revenue. Combined with 20% (rather than 25%)
+      dividend WHT to Israeli individuals and 4% to qualifying foreign
+      parents, the all-in effective rate for a qualifying founder-owned
+      SPTE distributing to a 90%+ foreign parent can be ~10%. For most
+      startup-stage founders (pre-IPO), PTE thresholds are out of reach;
+      the regime's real audience is mid-cap established Israeli tech.
+
+  - description: "CFC rules bite hard on Israeli-resident dual-citizen founders"
+    impact: negative
+    relevance: >
+      CFC attribution triggers at >50% Israeli ownership, ≥50% passive
+      income, ≤15% foreign tax. A Delaware C-corp with a substantial cash
+      pile and Israeli-resident founder(s) holding >50% can trip all three
+      tests once IPO proceeds sit idle — deemed dividend at 25–30% before
+      actual distribution. Intersects with US Subpart F (for US persons)
+      and PFIC rules in punishing ways. Standard fix: ensure the US opco
+      is active-business-dominated, or hold the US co below the 50%
+      Israeli ownership threshold, or accept current CFC taxation with
+      foreign tax credit on later distribution.
+
+  - description: "VAT raised from 17% to 18% on 1 Jan 2025 (war budget)"
+    impact: negative
+    relevance: >
+      The first VAT increase since 2013. Part of the fiscal response to
+      October 2023 war costs. A second 1-point rise to 19% has been
+      floated for 2027 but not legislated. Affects consumer-facing
+      businesses, thin-margin services, and SaaS billing to Israeli B2C
+      customers. B2B reverse-charge largely neutral.
+
+  - description: "Trust taxation: six statutory categories, heavy ITA scrutiny, no safe harbour"
+    impact: negative
+    relevance: >
+      The 2008/2013/2016 trust reforms effectively eliminated the "foreign
+      settlor" loophole where an Israeli-resident beneficiary could receive
+      from a foreign settlor's trust tax-free. Today, any trust with an
+      Israeli-resident settlor OR beneficiary is within scope — and the
+      categorisation dictates everything. A mischaracterised trust faces
+      the ITA recharacterising distributions as settlor income. Crypto
+      founders using offshore trusts for estate planning must expect
+      Israeli attribution once any beneficiary becomes Israeli resident.
+
+  - description: "Real estate: separate Mas Shevach (CGT) + Mas Rechisha (purchase tax) + high foreign-buyer rates"
+    impact: negative
+    relevance: >
+      Israeli real estate has its own tax universe. Purchase Tax for a
+      FIRST-home Israeli resident is 0–10% graduated (ILS ~2M first-home
+      exemption tier in 2026). Purchase Tax for a SECOND home or foreign
+      buyer starts at 8% on the first ILS ~6M and rises to 10%. Capital
+      gains (Mas Shevach) at 25% for individuals. Foreign buyers face
+      effective 8–10% entry friction — a significant barrier compared to
+      pure-financial-asset purchases. Primary-residence CGT exemption is
+      available every 18 months under strict conditions.
+
+  - description: "US-Israel treaty (1975, 1995 protocol) is aging and has idiosyncrasies"
+    impact: neutral
+    relevance: >
+      The US-Israel Income Tax Convention predates the modern OECD Model.
+      Interest WHT caps are HIGHER than most post-2000 US treaties (17.5%
+      vs. 10%). No LOB clause in original; the 1995 protocol added partial
+      LOB. No treatment of digital services, arbitrage, or post-BEPS anti-
+      abuse standards. Renegotiation has been discussed intermittently
+      since 2010 but is not on the active Treasury shortlist as of 2026.
+      Practical impact: US-person founders relocating to Israel need to
+      model treaty carefully — many provisions less taxpayer-favourable
+      than assumed.
+
+  - description: "Chevra Mishpachtit / Chevra Shkufa elective pass-through for closely-held companies"
+    impact: positive
+    relevance: >
+      Sections 64A and 64A1 allow a closely-held Israeli corporation
+      (family-owned or small group) to elect pass-through taxation — income
+      attributed to designated shareholder(s) at personal rates, no CIT at
+      entity level. Approximates US S-corporation. Useful for Israeli
+      consulting/boutique structures where founder prefers one layer of
+      tax and has no need for retained-earnings accumulation. Election
+      has formal requirements and limited flexibility post-election.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: treaty
+    details: >
+      US-Israel Income Tax Convention (1975, protocol 1995). Dividend WHT:
+      12.5% (qualifying 10%+ corporate holder) / 25% (portfolio). Interest:
+      10–17.5%. Royalties: 10–15% (copyright) / 15% (industrial). FATCA
+      Model 1 IGA (2014). Dominant real-world friction: US worldwide
+      taxation of US citizens/green-card holders interacts with the Olim
+      regime — the Oleh Chadash gets Israeli exemption on foreign income
+      but the US person still owes US tax on the same income, with Israeli
+      tax credit worth zero during the Israeli holiday. FEIE (~$130k for
+      2025/26 indexed) and FTC on non-exempt items remain the primary
+      US-side mitigations. PFIC rules savage Israeli mutual funds and
+      kranot hishtalmut for US persons. CFC/Subpart F interact with
+      Israel's CFC regime at the corporate level.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      UK-Israel DTA (1962, protocol 2019). Dividend WHT: 5% (qualifying
+      holding) / 15%. Interest: 5–10%. Royalties: 0% (from 2019 protocol
+      — a major improvement). Non-dom remittance basis abolished in UK
+      from April 2025 transitions to 4-year FIG (foreign income and
+      gains) regime, which pairs asymmetrically with Israeli Olim: a UK
+      non-dom becoming Israeli Oleh gets a cleaner inbound tax picture
+      than the reverse. Exit from Israel to UK faces Section 100A pro-rata
+      tail + UK remittance rules on any Israeli gains brought onshore.
+
+  - with: "Germany"
+    type: treaty
+    details: >
+      DE-IL DTA (2014). Dividend WHT: 5% / 10%. Interest: 5%. Royalties:
+      0% (copyright and most categories). Combined with Israel's PTE at
+      12%, a common structure is Israeli R&D co distributing to German
+      parent with minimal leakage. Germany's §AO 50d treaty-shopping and
+      PPT apply.
+
+  - with: "France"
+    type: treaty
+    details: >
+      FR-IL DTA (1995). Dividend WHT: 5/15%. Interest: 5–10%. Royalties:
+      10%. French exit tax (Art. 167 bis CGI) and Israeli Section 100A
+      exit tax can both apply to a founder moving FR→IL→elsewhere,
+      creating a two-step exit friction. Careful sequencing needed.
+      French IFI wealth tax does not apply to Israeli-situs assets for
+      French residents under treaty (modest benefit).
+
+  - with: "Netherlands"
+    type: treaty
+    details: >
+      NL-IL DTA (1973, still current). Dividend WHT: 5/15%. Interest: 10–15%.
+      Royalties: 5–10%. Dutch Cooperative / BV commonly used as
+      holding/financing layer above Israeli opco for European
+      distribution, leveraging NL participation exemption and treaty
+      access. Post-BEPS MLI tightens eligibility.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      CH-IL DTA (2003, protocol 2010). Dividend WHT: 5/15%. Interest: 5–10%.
+      Royalties: 5%. Zug/Zurich holding companies holding Israeli R&D
+      subs benefit from Swiss participation exemption on dividends and
+      treaty-reduced WHT. Useful for Israeli founders with Swiss
+      residency aspirations (lump-sum/forfait tax is incompatible with
+      Israeli operating presence).
+
+  - with: "Singapore"
+    type: treaty
+    details: >
+      SG-IL DTA (1971, still current — one of the oldest). Dividend WHT:
+      5/10%. Interest: 7%. Royalties: 5%. Singapore is a common
+      alternative IP-hold jurisdiction for Israeli tech groups expanding
+      in Asia; the old DTA terms are competitive but lack LOB/PPT
+      protections.
+
+  - with: "United Arab Emirates"
+    type: treaty
+    details: >
+      UAE-IL DTA (signed 2020 post-Abraham Accords, effective 2022).
+      Dividend WHT: 0/5/15%. Interest: 5%. Royalties: 12%. New channel
+      for Israeli-UAE commerce and holding structures. UAE 9% CIT (with
+      QFZP 0% for free zone qualifying income) pairs interestingly with
+      Israeli PTE 12%, but anti-abuse and substance are closely watched.
+
+  - with: "Cyprus"
+    type: treaty
+    details: >
+      CY-IL DTA (2018). Dividend WHT: 0–15%. Interest: 5%. Royalties: 5–10%.
+      Historically the most common hold-co jurisdiction above Israeli
+      opcos due to Cyprus's 12.5% CIT, no WHT on outbound dividends
+      (regardless of shareholder residency), and participation exemption.
+      Usage peaked 2010s; post-BEPS substance requirements have tempered
+      the structure but it remains widely used.
+
+  - with: "EU (CRS)"
+    type: info-exchange
+    details: >
+      Israel signed CRS MCAA in 2014; first exchanges 2018. All Israeli
+      financial institutions report non-resident account holders to their
+      home country tax authorities; Israel receives reciprocal data on
+      Israeli residents' EU accounts. The Olim 10-year reporting
+      exemption does NOT override CRS — foreign banks still report
+      Olim-held foreign accounts to their own authorities, which then
+      send to Israel under CRS; the Israeli authorities simply do not
+      require domestic self-disclosure during the holiday window.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Israel: https://taxsummaries.pwc.com/israel"
+    - "Israel Tax Authority (Rashut HaMisim) official site: https://www.gov.il/en/departments/israel_tax_authority"
+    - "KPMG — Israel Tax Card 2026"
+    - "EY Worldwide Personal Tax and Immigration Guide — Israel"
+    - "Deloitte — Taxation and Investment in Israel 2025/2026"
+    - "BDO Israel — Preferred Technology Enterprise regime guidance"
+    - "Israel Ministry of Finance — 2025 budget law (VAT 17→18%)"
+    - "ITA Circular 5/2018 — Taxation of Activity in Distributed Means of Payment (crypto)"
+    - "ITA Circular 4/2016 — Internet activities of foreign companies (digital PE)"
+    - "IRS — US-Israel Tax Convention: https://www.irs.gov/pub/irs-trty/israel.pdf"
+    - "OECD — Israel country profile (CRS, FATCA, MLI status)"
+    - "Nefesh B'Nefesh — Tax Benefits for Olim (practitioner guide)"
+  last_updated: "2026-04-19"
+  sources:
+    - "Income Tax Ordinance [New Version] 5721-1961 (Pekudat Mas Hachnasa)"
+    - "Real Estate Taxation Law (Appreciation and Purchase) 5723-1963"
+    - "Value Added Tax Law 5736-1975"
+    - "National Insurance Law [Consolidated Version] 5755-1995"
+    - "Encouragement of Capital Investments Law 5719-1959 (Chapter 7 — Tech Enterprise)"
+    - "Trust taxation provisions — Sections 75C–75R of the Ordinance (2008/2013/2016 reforms)"
+    - "CFC provisions — Sections 75B–75B1"
+    - "Exit tax — Section 100A"
+    - "Estate Duty Law (repealed 1981) — confirms no inheritance tax"
+    - "Section 14(a) — Oleh Chadash / Toshav Chozer Vatik exemption"
+    - "2024 Ministry of Finance draft bill on Olim foreign-asset reporting (pending)"
+    - "Medingo / Gteko / Broadcom case law — IP migration exit taxation"
+    - "FATF Mutual Evaluation Report on Israel (2023)"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

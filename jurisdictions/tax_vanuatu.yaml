@@ -1,0 +1,526 @@
+# =============================================================================
+# Tax Reference — Republic of Vanuatu
+# =============================================================================
+# One of the last true zero-direct-tax jurisdictions. Income tax was repealed in
+# 1992 and never reintroduced (a 2017 income-tax proposal was shelved under
+# domestic and donor pressure). Government revenue is drawn from VAT, customs,
+# business licence fees, and — increasingly — the Development Support Programme
+# (DSP) citizenship-by-investment receipts. Positioned for HNW/digital-nomad
+# readers primarily as a passport jurisdiction rather than an operating base:
+# limited banking infrastructure, recurring EU list appearances, and material
+# cyclone/political-instability risk temper the headline zero-tax story.
+# =============================================================================
+
+jurisdiction:
+  name: "Republic of Vanuatu"
+  iso: "VU"
+  type: "country"
+  parent: null
+  currency: "VUV"                      # Vanuatu Vatu; roughly VUV 120 ≈ USD 1
+  fiscal_year: "calendar"              # Jan 1 – Dec 31
+  residency_rule: "No statutory tax residency concept — there is no personal or corporate income tax to apply it to. Immigration residency is driven by visa category: the Investor Visa (VT 5M / ~USD 42,000 injected capital), the Self-Funded Residence Visa (proof of income ~VT 250,000/month), the Special Category (Retiree) Visa, and the Land-Owner Residence Visa. Citizenship by investment under the Development Support Programme (DSP) / Capital Investment Immigration Plan (CIIP) does NOT of itself create a physical-presence obligation — no minimum days in-country are required to maintain the passport. For CRS/FATCA purposes, 'tax residency' self-certification defaults to Vanuatu for persons with no other residency."
+  residency_days_threshold: null       # No days-based tax residency trigger — no income tax exists
+  territorial_vs_worldwide: "n/a"      # Moot — no direct tax on income from any source, domestic or foreign
+  notes: "Zero direct taxation: no personal income tax, no corporate income tax, no capital gains tax, no withholding tax, no inheritance/estate tax, no gift tax, no wealth tax, no social security contributions in the Western sense (only the Vanuatu National Provident Fund, 8% combined). Government revenue is drawn from: Value Added Tax (15%), import duties/customs, business licence fees (scaled by activity and turnover), rent tax on immovable property rental income (12.5%), stamp duty on property, and — materially — DSP citizenship contributions (USD 130,000+ per single applicant, estimated 30-40% of government revenue in some recent years). Income tax was repealed in 1992. A 2017 Revenue Review proposal to introduce a 17% income tax was withdrawn after domestic opposition and quiet IMF/Australia scepticism."
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []                       # No income tax — repealed 1992, not reintroduced
+    exempt_threshold: null             # Not applicable — no income tax
+    special_regimes: []
+    notes: "No personal income tax on any source of income — salaries, wages, dividends, interest, rental income (taxed separately as rent tax, see oddities), pensions, business profits, or capital gains. Applies equally to residents, non-residents, DSP passport holders, and foreign workers. Vanuatu repealed income tax in 1992; a 2017 proposal by the Obed Tallis government to re-introduce a 17% flat income tax was shelved within months after political backlash. No sign of re-introduction as of 2026 — in fact recent fiscal discussion has focused on preserving the zero-tax brand while modestly raising VAT or scaled licence fees."
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null
+    crypto_treatment: "exempt"         # No CGT on crypto disposals
+    real_estate: "No capital gains tax on sale of real estate. Stamp duty of 2% applies on property transfers (payable by purchaser). Note: all land in Vanuatu is ultimately customary/indigenous-owned; foreigners hold 50-75 year leases, not freehold."
+    exemptions: []
+    loss_offset: "n/a"
+    notes: "No capital gains tax on any asset class — equities, crypto, property leases, fund interests, intangibles. No concept of deemed disposal on emigration."
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth tax, net-worth tax, or annual asset levy."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: "No inheritance tax, estate duty, death duty, or succession tax. Probate registration fees apply but are nominal."
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No gift tax of any kind."
+
+  social_security:
+    employee_rate: 4.0                 # Vanuatu National Provident Fund employee share
+    self_employed_rate: null            # VNPF is employee/employer-based; self-employed participation is voluntary
+    cap: null                          # No cap in common use; contribution is on gross wages
+    notes: >
+      VANUATU NATIONAL PROVIDENT FUND (VNPF): a mandatory defined-contribution retirement savings
+      scheme established under the National Provident Fund Act (Cap. 189). It is a savings scheme,
+      not a tax — balances remain the employee's property and are paid out on retirement (age 55),
+      permanent emigration, permanent disability, or death.
+
+      - Employee contribution: 4% of gross wages
+      - Employer contribution: 4% of gross wages
+      - Combined: 8%
+
+      Coverage: Vanuatu-based employees earning at least VT 3,000/month. Foreign workers are
+      generally required to contribute; on permanent departure from Vanuatu the full balance
+      (with accumulated interest) can be withdrawn.
+
+      Self-employed persons and non-resident DSP passport holders have no mandatory VNPF
+      obligation. There is no public pension, unemployment insurance, or national health
+      insurance scheme — all are private/self-funded.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No exit tax, departure tax, deemed-disposal regime, or trailing tax on former residents. Vanuatu citizens and residents can emigrate or relinquish status with no tax consequence. (There is a nominal Departure Tax of VT 2,500 / ~USD 21 on air travel, but this is an aviation levy, not a tax on wealth or income.)"
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0
+    effective_rate_range: "0%"
+    small_business_rate: null
+    brackets: []
+    notes: >
+      No corporate income tax, profits tax, or business tax. Applies to all entity forms:
+      domestic Vanuatu companies (Companies Act [Cap. 191] / Companies Act No. 25 of 2012),
+      International Companies (International Companies Act No. 32 of 1992), limited partnerships,
+      unit trusts, and foreign branches.
+
+      GOVERNMENT FEES (in lieu of corporate tax):
+      - International Company (IC) annual fee: ~USD 300 (plus registered agent fees)
+      - Domestic company annual fee: scaled by activity
+      - Business licence fee: mandatory for any business operating in-country, banded by turnover
+        and activity type. Rates range from VT 30,000 (~USD 250) for small service businesses up
+        to several million vatu for banks, insurers, and large traders.
+      - Financial dealer/broker licence: VT 2M+ initial plus annual renewal
+      - Bank licence: substantial — several million vatu plus capital adequacy requirements
+
+      PILLAR TWO: Vanuatu has NOT announced any implementation of the OECD/G20 Pillar Two
+      global minimum tax (15% on MNEs with consolidated revenue >= EUR 750M). As a zero-tax
+      jurisdiction with essentially no in-scope MNE headquarters, Vanuatu entities held by
+      in-scope MNE groups would face top-up tax in the parent/UPE jurisdiction under an IIR
+      or UTPR rather than domestically. For sub-threshold structures this is irrelevant.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "Not applicable — no corporate tax means no preferential IP box regime is needed."
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: false     # N/A — no tax on dividends or capital gains regardless
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal participation exemption — there is no corporate tax to exempt from. Vanuatu
+      International Companies (ICs) are used as holding vehicles, but their practical footprint
+      is far smaller than BVI or Cayman equivalents because of (a) persistent EU list exposure,
+      (b) a shallower professional/legal ecosystem, and (c) weaker banking access. Most serious
+      holding structures that might have chosen Vanuatu in the 1990s-2000s now default to BVI,
+      Cayman, or the Marshall Islands. Vanuatu's real competitive edge is now the passport,
+      not the holdco.
+
+  vat_gst:
+    standard_rate: 15
+    reduced_rates: []
+    registration_threshold: 4000000    # VUV 4,000,000 annual turnover (~USD 33,000)
+    digital_services: "No explicit digital-services-specific VAT regime — cross-border B2C digital services supplied to Vanuatu consumers are not effectively captured. Domestic digital services supplied by a VAT-registered Vanuatu business are subject to the 15% standard rate."
+    notes: >
+      Value Added Tax is governed by the Value Added Tax Act No. 12 of 1998. The standard rate
+      was raised from 12.5% to 15% effective 1 January 2018 as part of the fiscal package that
+      accompanied the withdrawal of the 2017 income tax proposal — a deliberate shift from
+      direct to indirect taxation to preserve the zero-income-tax brand. Registration is
+      mandatory above VUV 4 million annual taxable turnover. Exports are zero-rated. Certain
+      financial services, education, medical services, and residential rents are exempt.
+      Tourism (accommodation, restaurants, tours) is fully taxable at 15%. VAT is the single
+      largest domestic revenue line for the Vanuatu government.
+
+  payroll_taxes:
+    employer_rate: 4.0                 # VNPF employer contribution only — not strictly a payroll tax
+    notes: >
+      No payroll tax, PAYE withholding, or wage levy (again, because no income tax exists to
+      withhold against). Employer obligations on wages are limited to:
+
+      - VNPF employer contribution: 4% of gross wages
+      - Workers' compensation insurance: privately purchased, premium varies by industry risk
+      - No health insurance levy, unemployment insurance, or mandatory pension beyond VNPF
+
+      Combined employer burden on gross wages is therefore typically 4-5% (VNPF + small
+      insurance premium), materially lower than Cayman (~5% pension + health insurance) or
+      BVI (~8.25% across payroll tax + SS + NHI).
+
+  withholding_taxes:
+    dividends: 0
+    interest: 0
+    royalties: 0
+    treaty_rates: "Effectively no treaty network — no comprehensive double tax agreements in force with major economies. Australia negotiated and signed a limited-scope TIEA (in force 2011). Because Vanuatu levies no income tax, there is no withholding to reduce in any event."
+    notes: "No withholding tax on any outbound or inbound payment — dividends, interest, royalties, management fees, service fees, rent paid to a non-resident, or other. The lack of a treaty network is typically irrelevant for outbound payments but can matter for inbound: payments FROM treaty countries TO a Vanuatu entity are often subject to that country's full statutory WHT (no treaty rate reduction available). This is a recurring trap for structures that put Vanuatu between a US/UK/EU payor and the ultimate beneficial owner."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No digital services tax."
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: "No domestic transfer pricing rules, no thin-capitalisation rules, no anti-hybrid provisions, no general anti-avoidance rule of consequence. No corporate tax base to protect. Vanuatu entities are, however, routinely caught by transfer pricing and anti-avoidance rules of COUNTERPARTY jurisdictions — this is where the real tax exposure lives for any cross-border Vanuatu structure."
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"            # No tax at trust or beneficiary level in Vanuatu
+    notes: >
+      Vanuatu has a modern trust regime anchored in:
+
+      - TRUSTEE ACT [Cap. 70] — English-common-law-based trustee duties and powers.
+      - TRUST COMPANIES ACT [Cap. 69] — licensing of professional trust companies by the VFSC.
+      - International Trusts are commonly used for asset protection and estate planning; the
+        regime permits settlor-reserved powers, flee clauses, and protectors. Forced-heirship
+        claims under a settlor's home jurisdiction are generally not recognised under Vanuatu law.
+      - Perpetuity period: 100 years (typical statutory limit).
+      - No public register of trusts; disclosure is to the VFSC and registered agent only,
+        subject to AML/CFT information-sharing.
+
+      Trust instruments themselves pay no income, capital gains, estate, or stamp tax in Vanuatu.
+      Trust distributions to beneficiaries are not taxed domestically. Tax treatment in the
+      beneficiary's or settlor's home jurisdiction is the controlling constraint.
+
+  foundations:
+    recognized: true
+    taxation: "transparent"            # No tax at foundation or beneficiary level
+    notes: >
+      Vanuatu Foundations are governed by the FOUNDATIONS ACT No. 38 of 2009 — a civil-law-flavoured
+      alternative to the trust. A Vanuatu Foundation has separate legal personality, its own
+      charter and articles, a council/board, and optionally a guardian/protector. Used for:
+      estate and succession planning (especially for clients from civil-law jurisdictions where
+      trusts are poorly recognised), private wealth holding, and charitable purposes. No minimum
+      endowment. Registration and annual fees via the VFSC are modest. No tax at foundation
+      level; again, the real tax treatment is driven by the founder's and beneficiaries' home
+      jurisdictions.
+
+  llc_equivalents:
+    name: "International Company (IC), Domestic Company Limited by Shares, Limited Partnership, Unit Trust"
+    pass_through_available: false      # ICs/companies are opaque in form; check-the-box eligibility depends on US rules per entity
+    notes: >
+      Principal entity forms:
+
+      1. INTERNATIONAL COMPANY (IC) — The Vanuatu offshore workhorse. Governed by the International
+         Companies Act No. 32 of 1992. Restricted from doing business with Vanuatu residents or
+         holding Vanuatu real estate; may not carry on banking, insurance, or trust business
+         without a further licence. Single director and single shareholder permitted. Corporate
+         directors allowed. No minimum capital. No audit or filing of financial statements.
+         Nominee shareholders/directors historically common (tightened under AML rules). Annual
+         government fee ~USD 300 plus registered agent. Relatively quick to incorporate (24-48h).
+
+      2. DOMESTIC COMPANY — Governed by the Companies Act No. 25 of 2012. Required for any
+         business actually trading inside Vanuatu. Subject to business licensing, VAT, and
+         rent tax (where applicable). Not commonly used by non-resident structurers.
+
+      3. LIMITED PARTNERSHIP — Available; niche use. General partner/limited partner structure.
+         Rarely chosen over Cayman/BVI LPs for fund purposes given banking friction.
+
+      4. UNIT TRUST — Available under trust legislation; rarely used.
+
+      A Vanuatu IC is a tax-opaque entity in form (separate legal personality, limited liability).
+      For US tax purposes a single-member IC can elect pass-through under check-the-box; multi-member
+      defaults to corporate treatment. No Vanuatu-domestic election needed — irrelevant to a
+      zero-tax jurisdiction.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 0                # No comprehensive double-tax treaties in force
+  crs_participating: true              # Committed 2015, first exchanges September 2018
+  fatca_iga: "Model 1"                 # US-Vanuatu IGA signed 2016
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: "No CFC rules, no Subpart F equivalent, no GILTI-style regime — there is no corporate tax base to protect. Vanuatu entities are, however, textbook CFCs under the rules of almost every onshore jurisdiction (US Subpart F/GILTI/PFIC, UK CFC, EU ATAD I CFC, Australian CFC rules, etc.). Zero Vanuatu tax combined with essentially no substance means full counterparty top-up is the default outcome."
+  permanent_establishment:
+    definition: "No domestic PE concept — no corporate income tax means PE is irrelevant to Vanuatu's own tax code."
+    digital_pe: false
+    notes: "Vanuatu entities may readily create PE exposure in other jurisdictions via director presence, remote employees, or sales activity. Vanuatu does not offer treaty-based PE relief in the other direction, as there are effectively no comprehensive double tax treaties."
+  substance_requirements: >
+    Vanuatu enacted economic substance-style obligations in response to EU Code of Conduct Group
+    (CoCG) criticism. Relevant statute: Economic Substance legislation (aligned to the EU/OECD
+    FHTP framework) applies to relevant entities carrying on 'relevant activities' — banking,
+    insurance, fund management, financing/leasing, shipping, distribution/service centre,
+    headquarters, intellectual property, and holding business.
+
+    Substance test (standard 3 limbs):
+    (a) Core income-generating activities (CIGAs) conducted in Vanuatu
+    (b) Directed and managed in Vanuatu (board meetings, local directors, minutes)
+    (c) Adequate physical presence, expenditure, and qualified employees in Vanuatu
+
+    Pure equity holding companies face a reduced test (adequate employees and premises, compliance
+    with statutory filings). High-risk IP entities face a rebuttable presumption of non-compliance.
+
+    Annual Economic Substance Return filed with the VFSC. Non-compliance penalties include fines
+    and, ultimately, strike-off.
+
+    In practice the 'adequate employees and qualified personnel in Vanuatu' test is the binding
+    constraint — Vanuatu's small professional labour market (tiny pool of qualified accountants,
+    lawyers, and fund administrators relative to BVI/Cayman) makes genuine substance materially
+    harder to evidence than in the larger offshore hubs.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Unregulated for most purposes; VASP-adjacent activity captured under AML regime"
+  mining_taxation: "exempt"            # No income or business tax on mining proceeds
+  staking_taxation: "exempt"           # No income tax on staking rewards
+  defi_taxation: "exempt"              # No tax on DeFi swaps, LP positions, or yield farming
+  nft_taxation: "exempt"               # No tax on NFT minting, sale, or purchase
+  reporting_requirements: >
+    CRS: Vanuatu is a CRS participating jurisdiction (first exchanges September 2018). Financial
+    institutions must identify and report account holders tax-resident in partner jurisdictions
+    to the Vanuatu tax/financial authority, which exchanges with partner competent authorities.
+
+    CARF (OECD Crypto-Asset Reporting Framework): Vanuatu has NOT publicly committed to a CARF
+    implementation timeline as of April 2026. This places Vanuatu behind BVI (CARF 2028), Cayman
+    (CARF 2027), and the main EU/OECD CARF adopters. Likely to commit under EU/OECD pressure in
+    the medium term.
+
+    Domestic crypto-specific tax reporting: none — no income tax return is filed by individuals
+    or companies in Vanuatu.
+  travel_rule_implemented: false       # Limited formal FATF Travel Rule infrastructure
+  notes: >
+    Vanuatu briefly gained attention in 2017-2018 when the government announced acceptance of
+    Bitcoin for DSP citizenship contributions; this has since been quietly walked back (USD is
+    the operative settlement currency). There is no dedicated Virtual Asset Service Provider
+    (VASP) licensing regime of the kind BVI (VASP Act 2022) or Cayman (VASP Act 2020/2025) have
+    enacted. Crypto businesses operating in/from Vanuatu typically rely on a securities dealer
+    licence from the Vanuatu Financial Services Commission (VFSC), which has been used as a
+    (cheap, fast) offshore licence wrapper for crypto brokerages and forex/CFD operators.
+
+    AML/CFT obligations under the Anti-Money Laundering and Counter-Terrorism Financing Act
+    apply to 'reporting entities' which include dealers in virtual assets; KYC/CDD, suspicious
+    transaction reporting, and recordkeeping requirements apply.
+
+    Strategic read: Vanuatu is tax-neutral for crypto but NOT a regulatory safe harbour by 2026
+    standards. Serious crypto operators should prefer BVI, Cayman, UAE (VARA), or Singapore
+    (MAS) for their VASP regimes; Vanuatu's appeal is personal passport + zero personal tax,
+    not operating-entity licensing.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Development Support Programme (DSP) — citizenship by investment, USD 130,000 single-applicant, passport in as little as 2 months"
+    impact: "positive"
+    relevance: >
+      The DSP (currently the Capital Investment Immigration Plan (CIIP) family of programmes)
+      is Vanuatu's flagship offering for the HNW/digital-nomad audience. Single applicant
+      contribution is typically USD 130,000 (plus due diligence, legal, and agent fees; all-in
+      ~USD 150,000-165,000). Family rates: couple ~USD 180,000; family of four ~USD 220,000.
+      Processing has historically been the fastest of any CBI programme globally — passports
+      issued in 30-60 days is routinely advertised, though post-2023 due-diligence tightening
+      has pushed timelines closer to 3-4 months. Physical presence in Vanuatu is NOT required
+      for application, the oath, or ongoing maintenance. Dual citizenship permitted. The DSP
+      generated an estimated 30-40% of Vanuatu government revenue in some recent years — the
+      state is materially fiscally dependent on the programme continuing.
+
+  - description: "EU non-cooperative jurisdictions list — Vanuatu has been on Annex I multiple times, most recently removed, re-listed, and remains a perennial watch candidate"
+    impact: "negative"
+    relevance: >
+      Vanuatu was placed on the EU's Annex I (blacklist) in its first iteration (2017), removed,
+      re-added, and has bounced between Annex I and Annex II (grey list / commitments) across
+      multiple updates. The underlying EU concerns: (1) the CBI/DSP programme's historical weakness
+      in applicant due diligence — particularly the ability to acquire a visa-free-travel passport
+      with no physical presence, (2) preferential tax regime features flagged by the Code of
+      Conduct Group, and (3) effective exchange of information implementation. Each re-listing
+      imposes real friction: EU-based counterparties (banks, payment processors, fund admins,
+      corporate service providers) apply enhanced due diligence to Vanuatu entities and some
+      decline outright. Critical to check the live EU Council list at time of structuring.
+
+  - description: "Visa-free travel — ~95-100 jurisdictions, BUT the UK removed Vanuatu visa-free access in 2023 and EU Schengen suspended the Vanuatu visa waiver from 4 February 2023 (partial suspension) then fully from 2024"
+    impact: "negative"
+    relevance: >
+      The main driver of DSP demand historically was Vanuatu's passport strength — visa-free
+      access to the UK, EU Schengen area, Russia, Hong Kong, Singapore, and much of the
+      Commonwealth. The UK revoked visa-free access for Vanuatu nationals in July 2023 citing
+      security concerns about the CBI programme. The EU Council suspended the Schengen visa
+      waiver for Vanuatu citizens in partial form from 4 February 2023 and fully thereafter —
+      effectively eliminating EU visa-free travel for new Vanuatu passports. Post-2023, Vanuatu
+      citizenship is still useful (Russia, Hong Kong, much of Asia-Pacific, some Africa/Americas)
+      but is no longer a credible UK/EU travel solution. Any sales pitch quoting '100+ visa-free'
+      should be read with the UK and Schengen carve-outs in mind.
+
+  - description: "Income tax repealed in 1992 and actively defended — 2017 re-introduction attempt was shelved"
+    impact: "positive"
+    relevance: >
+      Income tax was repealed as part of Vanuatu's post-independence pivot to an offshore-finance
+      / tax-haven economic model. In 2017 the Salwai government floated a 17% flat personal and
+      corporate income tax as part of a Revenue Review package; the proposal collapsed within
+      months under domestic political pressure (civil service, business chambers) and was
+      replaced by a VAT rise from 12.5% to 15%. Subsequent governments have repeatedly reaffirmed
+      a 'no income tax' policy, partly because the DSP programme's marketing hinges on it.
+      Medium-term risk of re-introduction exists but is politically costly.
+
+  - description: "Rent tax — 12.5% on gross rental income from immovable property in Vanuatu"
+    impact: "neutral"
+    relevance: >
+      The one notable exception to 'no direct tax on income' is the Rent Tax, levied at 12.5%
+      on gross rent received from Vanuatu-situs immovable property (residential and commercial).
+      Payable by landlords; tenants generally withhold and remit. This is the closest thing
+      Vanuatu has to an income tax and is often overlooked in 'zero tax' marketing. Relevant
+      only if the entity or individual is actually holding Vanuatu rental property.
+
+  - description: "Banking sector is small and post-Pacific-Banking-Crisis-tightened — opening accounts is hard"
+    impact: "negative"
+    relevance: >
+      Vanuatu's international banking pillar collapsed in the late 1990s/early 2000s Pacific
+      Banking Crisis; the Reserve Bank of Vanuatu (RBV) subsequently revoked most offshore
+      banking licences and tightened prudential and AML standards. As of 2026 the licensed
+      banking sector is a handful of domestic-facing banks (Bred Bank, ANZ Vanuatu, Wan Smolbag
+      community bank, etc.) plus a very small number of international banks. Opening a bank
+      account for a Vanuatu IC or DSP passport holder is substantially harder than for a BVI,
+      Cayman, or Singapore entity — correspondent banking is thin and many global banks flag
+      Vanuatu on country-risk scorecards. Clients frequently bank outside Vanuatu (Singapore,
+      Mauritius, UAE) and use Vanuatu purely as the legal/passport layer.
+
+  - description: "Geopolitical tug-of-war — China, Australia, US all actively courting influence; frequent domestic political instability"
+    impact: "negative"
+    relevance: >
+      Vanuatu has had seven prime ministers in the five years to 2024; parliament has repeatedly
+      been dissolved and re-elected. China has extended significant infrastructure financing and
+      is the largest bilateral creditor; Australia and the US have pushed back via Pacific 'step-up'
+      / 'Partners in the Blue Pacific' programmes. A Vanuatu-China security agreement was
+      floated in 2022, partially walked back, and remains a live regional flashpoint. For an
+      HNW reader, the implication is regulatory and political unpredictability: DSP terms,
+      VAT rates, licensing fees, and foreign-ownership rules can shift with each government.
+
+  - description: "Cyclone and natural-disaster risk — direct hits approximately every 2-4 years; Cyclone Pam (2015) and Cyclone Harold (2020) were catastrophic"
+    impact: "negative"
+    relevance: >
+      Vanuatu ranks at or near the top of the World Risk Index most years precisely because of
+      cyclone, earthquake, tsunami, and volcanic exposure. Cyclone Pam (March 2015) destroyed
+      ~17,000 buildings and caused damage equal to ~64% of GDP. Cyclone Harold (April 2020) and
+      the twin Cyclones Judy/Kevin (March 2023) each caused state-of-emergency declarations.
+      Practical implication for a physical-presence residency plan: property insurance is
+      expensive or unavailable, infrastructure (power, water, internet) is vulnerable, and
+      annual disruption is expected. For a purely passport-holder who never sets foot in
+      Vanuatu, the risk is limited to operational disruption of the VFSC / registry during
+      disaster events.
+
+  - description: "FATF / CFATF grey-list history and AML tightening — economic substance and BO registry introduced under external pressure"
+    impact: "neutral"
+    relevance: >
+      Vanuatu has historically appeared on FATF enhanced-monitoring lists and has responded with
+      waves of AML/CFT reform — most recently tightening VFSC KYC on registered agents,
+      introducing beneficial-ownership filing for International Companies, and enacting economic
+      substance obligations. These reforms have largely brought Vanuatu to the point of technical
+      FATF compliance but reputational lag persists. Banks, payment processors, and onshore
+      counterparties still frequently flag Vanuatu as elevated-risk in country-risk scorecards
+      regardless of formal list status.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "eu"
+    type: "info-exchange"
+    details: "CRS participating — first exchanges 2018. Vanuatu has been listed and de-listed on the EU Annex I (non-cooperative jurisdictions) multiple times since 2017, primarily over CBI/DSP due diligence and harmful tax regime concerns. EU Schengen visa waiver for Vanuatu passports suspended (partially 2023, effectively fully thereafter). Counterparties in EU member states apply enhanced due diligence to Vanuatu structures."
+
+  - with: "us"
+    type: "info-exchange"
+    details: "FATCA IGA Model 1 (signed 2016). Vanuatu FIs report US account-holder information to the Vanuatu competent authority, which exchanges with IRS. US persons holding Vanuatu ICs/foundations/trusts face Subpart F, GILTI, PFIC, and FBAR/FATCA reporting — zero Vanuatu tax typically means full US top-up on passive income."
+
+  - with: "us"
+    type: "CFC-risk"
+    details: "Vanuatu entities owned by US persons are almost always CFCs. Subpart F captures passive income (interest, dividends, royalties, rents). GILTI (10.5-13.125% effective) applies to active income of CFCs. PFIC rules apply to investment-heavy holdcos. Zero Vanuatu tax => no foreign tax credit => full US tax. Check-the-box for single-member Vanuatu ICs can convert to disregarded-entity treatment in some cases."
+
+  - with: "gb"
+    type: "info-exchange"
+    details: "No comprehensive DTA. UK revoked visa-free access for Vanuatu passport holders in July 2023. HMRC treats Vanuatu as a 'territory with which the UK has no double tax agreement' — UK-sourced payments to Vanuatu entities bear full UK withholding at domestic statutory rates. Vanuatu CRS data flows to HMRC via the global exchange network."
+
+  - with: "au"
+    type: "info-exchange"
+    details: "Australia signed a Tax Information Exchange Agreement (TIEA) with Vanuatu in 2009 (in force 2011). Vanuatu-source income earned by Australian residents is fully taxable in Australia without treaty relief (no DTA). Australian CFC rules apply aggressively to Vanuatu-resident controlled entities. Australia is also a major aid donor and a watchful observer of the DSP programme."
+
+  - with: "global"
+    type: "CFC-risk"
+    details: "As a zero-tax jurisdiction with minimal substance, Vanuatu entities are caught by CFC rules in most onshore tax systems (EU ATAD I, UK CFC, Japanese, Korean, Brazilian, Indian CFC rules). A Vanuatu IC is among the highest-risk entities from a CFC-classification perspective anywhere in the world. Any structure putting Vanuatu in the chain above an onshore taxpayer should assume full CFC attribution as the default."
+
+  - with: "global"
+    type: "PE-risk"
+    details: "Vanuatu economic substance rules require local management, CIGAs, and staffing for relevant activities — but Vanuatu's small professional labour market makes meeting the 'adequate employees' test materially harder than in BVI or Cayman. If directors or key operators are physically elsewhere, PE and/or tax residency in that 'elsewhere' jurisdiction is a very real risk."
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "https://www.vfsc.vu/ — Vanuatu Financial Services Commission (registrar, ICs, trusts, foundations, VASP-adjacent licensing)"
+    - "https://customsinlandrevenue.gov.vu/ — Vanuatu Department of Customs and Inland Revenue (VAT, rent tax, business licence, customs)"
+    - "https://www.rbv.gov.vu/ — Reserve Bank of Vanuatu (banking supervision, post-crisis licensing)"
+    - "https://dsp.gov.vu/ — Development Support Programme / CIIP (official CBI programme)"
+    - "https://www.consilium.europa.eu/en/policies/eu-list-of-non-cooperative-jurisdictions/ — EU Council list of non-cooperative jurisdictions (Vanuatu listing history)"
+    - "https://www.oecd.org/tax/automatic-exchange/ — OECD AEOI/CRS participant list (Vanuatu first exchanges 2018)"
+    - "https://www.fatf-gafi.org/ — FATF jurisdictions under increased monitoring history"
+    - "https://www.gov.uk/government/news/uk-suspends-vanuatu-visa-waiver — UK Home Office, Vanuatu visa-free suspension (2023)"
+    - "https://eur-lex.europa.eu/ — EU Council Implementing Decision suspending Vanuatu Schengen visa waiver (February 2023 / full 2024)"
+    - "PwC Worldwide Tax Summaries — (no dedicated Vanuatu chapter; cross-referenced against Pacific regional summaries)"
+  last_updated: "2026-04-19"
+  sources:
+    - "Vanuatu Financial Services Commission (vfsc.vu) — Acts, regulations, and guidance"
+    - "Vanuatu Department of Customs and Inland Revenue (customsinlandrevenue.gov.vu)"
+    - "Reserve Bank of Vanuatu (rbv.gov.vu) — Banking Act and supervision"
+    - "International Companies Act No. 32 of 1992 (Vanuatu)"
+    - "Companies Act No. 25 of 2012 (Vanuatu)"
+    - "Foundations Act No. 38 of 2009 (Vanuatu)"
+    - "Trust Companies Act [Cap. 69] and Trustee Act [Cap. 70]"
+    - "Value Added Tax Act No. 12 of 1998 (as amended, 15% from 1 Jan 2018)"
+    - "Anti-Money Laundering and Counter-Terrorism Financing Act (Vanuatu, as amended)"
+    - "Development Support Programme / Capital Investment Immigration Plan official materials"
+    - "EU Council — List of non-cooperative jurisdictions for tax purposes (updated biannually)"
+    - "EU Code of Conduct Group (Business Taxation) — assessments of Vanuatu regimes"
+    - "OECD Global Forum on Transparency and Exchange of Information — Vanuatu peer reviews"
+    - "OECD FHTP (Forum on Harmful Tax Practices) — substance assessments"
+    - "FATF / APG (Asia-Pacific Group on Money Laundering) — mutual evaluations"
+    - "UK Home Office — Suspension of visa-free access for Vanuatu nationals (2023)"
+    - "European Commission — Proposal/Regulation suspending Vanuatu Schengen visa waiver"
+    - "World Bank / IMF Article IV Vanuatu country reports (fiscal dependence on DSP receipts)"
+    - "Henley & Partners / CS Global Partners / Arton Capital — DSP programme pricing and processing-time commentary (cross-checked for consistency, not relied on as primary)"
+    - "OECD — CARF committed jurisdictions list (Vanuatu not yet committed as of April 2026)"
+    - "World Risk Report — Vanuatu ranking (cyclone/earthquake exposure)"
+    - "ABC / Radio New Zealand / The Guardian Pacific coverage — political instability, China-Vanuatu security agreement (2022), DSP controversies"
+  confidence: "medium"
+  research_status: "complete"
+  corrections: ""
+  next_review_due: "2027-01-31"

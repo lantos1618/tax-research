@@ -1,0 +1,712 @@
+# =============================================================================
+# Tax Reference — El Salvador
+# =============================================================================
+# Crypto-aware, territorial, USD-denominated Latin American jurisdiction built
+# on two pillars unusual for the region: (1) the 2021 Bitcoin Law (amended
+# Jan 2025 to satisfy IMF) and the 2023 Digital Assets Issuance Law (LEAD)
+# which together zero-rate digital-asset income for licensed providers; and
+# (2) an aggressive incentives stack — March 2024 reform exempting all
+# foreign-source income and remittances (0% from 30%), the May 2023 Innovation
+# & Technology Manufacturing Law (15-year CIT holiday for AI/software/DLT),
+# and the International Services Law (CIS zones). No CRS, no FATCA IGA, no
+# material treaty network. The canonical destination for crypto-native
+# founders seeking a USD-based residency with an actual passport pathway.
+# =============================================================================
+
+jurisdiction:
+  name: "El Salvador"
+  iso: "SV"
+  type: country
+  parent: null
+  currency: "USD"                        # El Salvador uses USD as legal tender since 2001. Bitcoin's legal-tender status was stripped in Jan/Feb 2025 under the IMF deal.
+  fiscal_year: "calendar"
+  residency_rule: >
+    An individual is DOMICILED (tax resident) in El Salvador if they reside
+    in the country — temporarily or permanently — for more than 200 CONSECUTIVE
+    days during a calendar year, OR have their principal source of income in
+    El Salvador. Once domiciled for more than one calendar year, an individual
+    may be absent for up to 165 days without losing domiciled status.
+    Non-domiciled individuals are taxed only on Salvadoran-source income at a
+    flat 30% rate (no bracket benefit).
+  residency_days_threshold: 200
+  territorial_vs_worldwide: >
+    Pure territorial — reinforced. El Salvador historically taxed residents
+    on worldwide "income from securities" and certain passive foreign income,
+    but a March 2024 reform to the Income Tax Law (Decreto 969, effective
+    22 March 2024) reduced the tax on foreign-source income, foreign
+    investments, and remittances from 30% to 0% WITH NO CAP. Result: for
+    both domiciled and non-domiciled persons, only El Salvador-source income
+    is taxable. Foreign dividends, foreign capital gains, foreign interest,
+    foreign-platform crypto gains, and inbound remittances are fully exempt.
+  notes: >
+    USD-denominated economy — no FX exposure for dollar-based operators.
+    Tax year is the calendar year. Filing deadline: 30 April.  A flat 30%
+    applies to ALL income of non-domiciled individuals (no brackets, no
+    allowance). The combination of territorial scope + 0% foreign-income
+    reform + Digital Assets Law (LEAD) makes El Salvador one of the most
+    structurally crypto- and founder-friendly personal regimes globally.
+    Counterweights: no tax treaty network (single DTA with Spain plus regional
+    Central American TIEA), CIT remains 30% headline for non-qualifying
+    activities, and the jurisdiction is on multiple foreign tax-haven lists.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 30
+    brackets:
+      - { from: 0,        to: 2514.29,  rate: 0,  note: "Exempt band — effectively zero-rated for domiciled individuals" }
+      - { from: 2514.30,  to: 9142.86,  rate: 10, note: "10% on excess over $2,514.29; base $57.14" }
+      - { from: 9142.87,  to: 22857.14, rate: 20, note: "20% on excess over $9,142.86; base $720" }
+      - { from: 22857.15, to: null,     rate: 30, note: "30% on excess over $22,857.14; base $3,462.86" }
+    exempt_threshold: 2514.29              # USD — applies only to domiciled individuals
+    special_regimes:
+      - name: "Foreign-source income exemption (Decreto 969, 2024)"
+        description: >
+          Since 22 March 2024, ALL foreign-source income earned by individuals
+          (domiciled or not) is exempt from Salvadoran income tax — dividends,
+          interest, capital gains, rental income, foreign salary, foreign
+          platform crypto, and inbound remittances. No monetary cap, no
+          minimum-stay condition. This closes the last material leak in the
+          territorial system and is the single most consequential personal-tax
+          reform of the Bukele era.
+        rate: 0
+      - name: "Non-domiciled flat rate"
+        description: >
+          Non-domiciled individuals (i.e. <200 consecutive days of residence
+          AND not sourcing income principally from El Salvador) pay a FLAT
+          30% on Salvadoran-source income — no bracket benefit, no exempt
+          band. Common for short-term workers; usually beneficial to cross
+          the 200-day threshold if material Salvadoran-source income exists.
+        rate: 30
+      - name: "Digital Assets Issuance Law (LEAD) exemption — individual issuers"
+        description: >
+          Under the 2023 Digital Assets Issuance Law, issuers and licensed
+          digital asset service providers (DASPs) — including individuals who
+          obtain CNAD registration — are fully exempt from personal income
+          tax on income from issuance, trading, custody, and transfer of
+          digital assets. See crypto section.
+        rate: 0
+      - name: "Innovation and Technology Manufacturing Law — founders/employees"
+        description: >
+          Qualifying tech entities under the May 2023 Law are exempt from
+          income tax for 15 years; employees and founders benefit indirectly
+          through exempt corporate distributions. Employment income remains
+          taxable at standard rates unless further structured.
+        rate: 0
+    notes: >
+      Important interaction: because the March 2024 reform exempts foreign
+      INCOME (not only remittances), the concept of "remittance trigger" that
+      complicates Thailand / UK-non-dom planning does not apply here — foreign
+      income is simply outside scope. A Salvadoran-domiciled founder can
+      realise unlimited foreign capital gains with no Salvadoran tax, no
+      remittance constraint, no holding-period test. The practical planning
+      question is therefore not "how to avoid Salvadoran tax" but "how to
+      manage the home-country / US exit-tax / CRS consequences of becoming
+      Salvadoran-resident."
+
+  capital_gains_tax:
+    short_term_rate: 10                    # Salvadoran-source CG on assets held ≤12 months: taxed as ordinary income
+    long_term_rate: 10                     # Flat 10% on Salvadoran-source assets held >12 months
+    holding_period_months: 12
+    crypto_treatment: "exempt (digital assets under LEAD 2023) — plus foreign-platform crypto exempt under 2024 territorial reform"
+    real_estate: >
+      Sale of Salvadoran real estate held >12 months: 10% flat CGT on the
+      gain. Held ≤12 months: taxed as ordinary income at progressive rates.
+      Principal residence: no specific blanket exemption, though personal
+      use and timing can reduce net gain.
+    exemptions:
+      - "Foreign-source capital gains (all asset classes) — exempt since 22 March 2024 (Decreto 969)"
+      - "Digital asset disposals (domestic or foreign) — exempt under LEAD 2023 and 2024 territorial reform"
+      - "Capital gains of qualifying entities under Innovation/Technology Manufacturing Law — 15 years"
+      - "Capital gains of DASPs licensed by CNAD — full exemption"
+      - "Capital gains of International Services Law (LSI/CIS) qualifying entities on incentivised activities"
+    loss_offset: >
+      Capital losses on Salvadoran-source assets can offset capital gains
+      within the same tax year; limited carry-forward (5 years) for capital
+      losses against future capital gains only (not ordinary income). Foreign
+      losses are outside scope (because foreign gains are outside scope).
+    notes: >
+      The 10% flat rate on long-term Salvadoran-source capital gains is one
+      of the more overlooked features — materially lower than most LatAm
+      peers. Combined with the foreign-source exemption and LEAD, most HNW
+      portfolio structures will face zero effective CGT in El Salvador.
+
+  wealth_tax:
+    applies: false
+    notes: "No net wealth tax. No property wealth tax at the national level."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    notes: >
+      El Salvador does NOT levy inheritance tax. Historically a modest
+      inheritance and gift tax existed (repealed in 2004). Estate planning
+      in El Salvador therefore focuses on civil-law forced heirship rules
+      (legítima) and succession registration, not on tax. Foreign heirs of
+      Salvadoran-resident decedents with foreign-situs assets face no
+      Salvadoran tax. Comparative advantage over Costa Rica, Mexico, Spain.
+
+  gift_tax:
+    applies: false
+    notes: >
+      No gift tax. Lifetime transfers are unrestricted from a tax
+      perspective, subject only to anti-avoidance characterisation if
+      substance suggests a disguised sale.
+
+  social_security:
+    employee_rate: 10.25                   # 3% ISSS (health) capped + 7.25% AFP (pension) uncapped
+    employer_rate: 16.25                   # 7.5% ISSS (capped $1,000 base) + 8.75% AFP (uncapped)
+    self_employed_rate: null
+    cap: 1000                              # ISSS monthly salary cap in USD; AFP has NO cap
+    notes: >
+      Split across ISSS (health/disability) and AFP (pension — privatised):
+        - ISSS: 3% employee / 7.5% employer on monthly salary up to USD 1,000
+          (max employee contribution ~USD 30, max employer ~USD 75)
+        - AFP: 7.25% employee / 8.75% employer, NO CAP
+      Effective burden on a USD 10,000/month salary: employee ~USD 755
+      (7.55%), employer ~USD 950 (9.5%) — moderate by OECD standards, low
+      by European standards. Self-employed workers may contribute voluntarily
+      to ISSS and AFP. Founders taking foreign-source dividends through a
+      non-Salvadoran holding avoid social charges entirely.
+
+  exit_tax:
+    applies: false
+    notes: >
+      No exit tax. Loss of domicile simply reverts the individual to
+      non-domiciled status (30% flat on Salvadoran-source income only).
+      No deemed disposal of unrealised gains. No departure declaration.
+      Significant contrast with France (Art. 167 bis CGI), Germany (§6 AStG),
+      US (§877A), or Canada (departure tax).
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 30
+    effective_rate_range: "0% (LEAD digital asset, Innovation Tech Law, CIS zones, qualifying Free Trade Zones) / 25% (small businesses <$150k) / 30% (standard)"
+    small_business_rate: 25
+    brackets:
+      - { from: 0,         to: 150000, rate: 25, note: "Companies with gross annual income ≤ USD 150,000" }
+      - { from: 150001,    to: null,   rate: 30, note: "Standard corporate income tax rate" }
+    notes: >
+      Headline 30% is among the higher LatAm rates, but effective rate for
+      target activities is 0% via one of four incentive regimes:
+        (1) Digital Assets Issuance Law (LEAD, 2023) — licensed DASPs: 0% CIT
+            on digital-asset income indefinitely
+        (2) Innovation and Technology Manufacturing Law (May 2023) — 15-year
+            holiday covering software, cloud, AI, big data, DLT, cybersecurity
+        (3) International Services Law (CIS/LSI) — call centres, BPO, fintech,
+            software, digital marketing: income tax exemption on incentivised
+            revenue during period of operations
+        (4) Free Trade Zones Law — manufacturing for export: typically 10-15
+            year CIT holidays
+      Additional layer: 1.75% advance-payment tax on monthly gross receipts
+      (pago a cuenta), creditable against year-end CIT. Qualifying entities
+      under (1)-(3) above are typically also exempt from the 1.75% advance.
+
+  ip_box:
+    applies: false
+    notes: >
+      No statutory IP box. The Innovation and Technology Manufacturing Law
+      (2023) functions as a de-facto IP regime for qualifying software/AI/DLT
+      developers — 15-year income tax holiday covering IP royalties and
+      licensing income, if they form part of the qualified activity.
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    notes: >
+      No dedicated holding-company regime or participation exemption.
+      However, because of the 2024 foreign-source income reform, dividends
+      received by a Salvadoran parent from a foreign subsidiary are exempt
+      — achieving a similar practical outcome for outbound structures. A
+      Salvadoran company is not a competitive holding vehicle for
+      THIRD-country investors due to (a) no treaty network and (b) tax-haven
+      listings in partner jurisdictions.
+
+  vat_gst:
+    standard_rate: 13                      # "Impuesto al Valor Agregado" (IVA)
+    reduced_rates:
+      - { rate: 0, applies_to: "Exports of goods and services, qualifying DASP digital-asset services under LEAD, qualifying CIS/LSI services to foreign markets" }
+    registration_threshold: 5714           # USD — entities with gross receipts exceeding USD 5,714 (~SVC 50,000) annually
+    digital_services: >
+      No specific digital services VAT regime for foreign suppliers. B2C
+      digital imports are technically within IVA scope but enforcement
+      against foreign platforms is limited. LEAD-exempt digital asset
+      services are outside IVA scope.
+    notes: >
+      Single 13% rate since 1995. No reduced rates for food, medicine, or
+      tourism. Export zero-rating + input VAT refund is the primary
+      structuring lever for goods exporters. Digital asset transactions by
+      licensed DASPs are explicitly VAT-exempt under Article 36 of LEAD.
+
+  payroll_taxes:
+    employer_rate: 17.25                   # 7.5% ISSS + 8.75% AFP + 1% INSAFORP training levy
+    notes: >
+      INSAFORP (training fund): 1% of payroll on employers with ≥ 10
+      employees. Combined employer burden: ~17.25% on uncapped salaries
+      (with ISSS capped at $1,000). No separate federal payroll tax.
+
+  withholding_taxes:
+    dividends: 5                           # To both domiciled and non-domiciled recipients (standard rate)
+    interest: 20                           # To non-residents (20% default; 10% to domiciled entities on certain interest)
+    royalties: 20                          # To non-residents (standard rate on Salvadoran-source)
+    treaty_rates: >
+      Minimal impact — El Salvador has only ONE active double tax treaty
+      (Spain, signed 2008, in force 2009). Under SV-ES DTA: dividends 0/12%,
+      interest 0/10%, royalties 10%. No US DTA, no UK DTA, no Swiss DTA, no
+      German DTA. Treaty shopping through Spain is the only conventional
+      route, subject to SV-ES LOB/PPT.
+    notes: >
+      TAX-HAVEN PUNITIVE WHT: Payments by Salvadoran residents to recipients
+      in jurisdictions on the Salvadoran Ministry of Finance's annual tax
+      haven list are subject to a 25% WHT (vs. 5% for dividends / 20%
+      default). The 2025 list covers 101 jurisdictions including Switzerland,
+      Singapore, Luxembourg, Ireland, Netherlands, Hong Kong, Cayman, BVI,
+      Bermuda, Isle of Man, Monaco, Delaware/Florida/Nevada/Texas/Wyoming
+      (yes — those specific US states are listed as "no-tax territories").
+      This is a major consideration for inbound structuring.
+
+  digital_services_tax:
+    applies: false
+    notes: >
+      No unilateral DST. No Pillar One MLC signature. LEAD + territorial
+      reform make a DST structurally redundant.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Transfer pricing rules require related-party transactions AND any
+      transactions with parties in listed tax-haven jurisdictions (2025 list:
+      101 jurisdictions) to be at arm's length. OECD Master/Local file
+      framework not formally adopted but used in practice. Documentation
+      must be preserved and provided on demand to DGII. Non-compliance
+      exposes the taxpayer to the 25% tax-haven WHT and deduction
+      disallowance.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "opaque (fideicomiso — civil-law trust construct)"
+    notes: >
+      Fideicomiso (civil-law trust) is recognised under the Commercial Code
+      and administered primarily by licensed banks. Functional for
+      real-estate escrow, succession planning, and asset segregation, but
+      NOT a common-law trust and NOT an effective private-wealth opacity
+      vehicle for international planning. Foreign common-law trusts with
+      Salvadoran-resident settlors are characterised case-by-case; seek
+      local counsel. Distributions from foreign trusts to Salvadoran
+      beneficiaries are exempt under the 2024 foreign-source income reform.
+
+  foundations:
+    recognized: true
+    taxation: "exempt if charitable-purpose compliant"
+    notes: >
+      Asociaciones sin fines de lucro (ASFL) and fundaciones recognised
+      under the Law of Non-Profit Associations and Foundations. Tax-exempt
+      status requires Ministry of Governance registration plus DGII
+      recognition. Not a private-wealth vehicle — restricted to charitable,
+      educational, or similar public-benefit purposes.
+
+  llc_equivalents:
+    name: "Sociedad Anónima (S.A.) / Sociedad de Responsabilidad Limitada (S.R.L.)"
+    pass_through_available: false
+    notes: >
+      Standard LatAm civil-law entity options: S.A. (public-style, min 2
+      shareholders, min capital USD 2,000) and S.R.L. (closely-held, max 25
+      members). Both are opaque for tax — CIT at entity level plus 5% WHT
+      on distributions. No check-the-box equivalent. Sole-proprietorship
+      (persona natural con empresa) is fully pass-through and common for
+      small operators. CNAD-licensed DASPs are typically formed as S.A.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 1                    # Only active bilateral DTA: Spain (2009). Regional TIEA with Costa Rica, Guatemala, Honduras, Nicaragua (not a DTA).
+  crs_participating: false                 # El Salvador has NOT committed to CRS. Notable absence for a USD jurisdiction.
+  fatca_iga: "none (no IGA signed; no 'agreement in substance')"
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      No CFC rules. Combined with the 2024 foreign-source income exemption,
+      a Salvadoran-domiciled individual can hold foreign operating or
+      holding entities indefinitely with zero current or deferred Salvadoran
+      taxation on their undistributed or distributed profits. Among the
+      most permissive stances globally — comparable to UAE, Monaco, and a
+      handful of Caribbean jurisdictions.
+  permanent_establishment:
+    definition: >
+      Domestic-law PE concept present but narrowly applied. Treaty PE
+      definition applies under the Spain DTA. "Permanent establishment"
+      triggers for a fixed place of business, construction site >183 days,
+      dependent agent authority to conclude contracts.
+    digital_pe: false
+    notes: >
+      No digital/significant economic presence rule. El Salvador has not
+      signed the OECD Pillar One MLC. Bitcoin/digital-asset activity
+      conducted offshore by non-domiciled actors does not create Salvadoran
+      PE even if transacting with Salvadoran users.
+  substance_requirements: >
+    LEAD-licensed DASPs must maintain demonstrable local substance:
+    registered office in El Salvador, local directors (at least one),
+    minimum paid-in capital, AML/CFT compliance officer, and real economic
+    activity. Innovation and Technology Manufacturing Law beneficiaries
+    must file annual compliance reports and maintain minimum employment
+    levels. CIS/LSI entities have specific substance requirements tied to
+    their qualification category. Standard S.A./S.R.L. entities have no
+    separate substance regime beyond commercial registration.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    Digital asset (regulated under the Digital Assets Issuance Law / LEAD,
+    2023). Bitcoin specifically: historically LEGAL TENDER under the
+    Bitcoin Law (Ley Bitcoin) effective September 2021 — but this status
+    was materially WEAKENED by amendments passed 29 January 2025 (effective
+    following the IMF USD 1.4bn arrangement of December 2024). Post-amendment:
+    (a) private-sector acceptance of Bitcoin is VOLUNTARY, no longer mandatory;
+    (b) Bitcoin can no longer be used to pay taxes; (c) references to Bitcoin
+    as "currency" were stripped from the law; (d) the Chivo wallet is being
+    wound down. The El Salvador government continues to hold BTC as a
+    reserve asset (~6,300 BTC as of 2025) and continues DCA purchases,
+    but Bitcoin's role in the domestic economy is now effectively optional.
+  mining_taxation: >
+    Exempt when conducted by CNAD-licensed DASPs under LEAD (0% CIT on
+    income from digital-asset-related activities, including mining).
+    Unlicensed individual mining: technically ordinary income at receipt,
+    but foreign-source mining income is exempt under the 2024 territorial
+    reform.
+  staking_taxation: >
+    Exempt for licensed DASPs under LEAD. For non-licensed individuals:
+    Salvadoran-source staking income could theoretically be taxable as
+    ordinary income; foreign-platform staking income is exempt under the
+    2024 foreign-source reform. Effective outcome for nearly all retail
+    and HNW users: zero Salvadoran tax.
+  defi_taxation: >
+    Explicitly within LEAD scope — DeFi, NFTs, RWAs all covered by the
+    Article 36 exemption for licensed DASPs. Non-licensed participants:
+    foreign-platform DeFi returns exempt under 2024 territorial reform.
+  nft_taxation: >
+    Treated as digital assets. Licensed DASP-issued NFTs: 0% CIT, 0% CGT,
+    0% VAT. Individual NFT trading on foreign platforms: exempt as
+    foreign-source income.
+  reporting_requirements: >
+    CNAD licensing for DASPs includes AML/CFT reporting, Travel Rule
+    compliance for transfers ≥ USD 1,000, and periodic disclosures to the
+    Financial Investigation Unit (UIF). Individual investors have no
+    specific crypto-reporting obligation — and because El Salvador has
+    NOT adopted CRS and has no FATCA IGA, Salvadoran-resident account
+    holders are not subject to automatic exchange of financial information
+    with foreign tax authorities. This is a defining (and controversial)
+    structural feature.
+  travel_rule_implemented: true
+  notes: >
+    The combined effect of:
+      (1) LEAD 2023 — 0% CIT, 0% CGT, 0% VAT, 0% WHT on digital-asset
+          transactions for licensed DASPs;
+      (2) 2024 territorial reform — 0% on foreign-source crypto for
+          individuals regardless of licensing;
+      (3) No CRS, no FATCA IGA — no automatic info exchange;
+      (4) Freedom Visa (USD 1M BTC/USDT) — pathway to passport + residency;
+      (5) Still-legal-tender status for Bitcoin (even if voluntarily
+          accepted post-IMF amendments);
+    is unique globally. No other jurisdiction combines zero crypto tax,
+    territorial scope, no CRS, AND a formal crypto-denominated citizenship
+    program.
+
+    CAVEATS:
+      - Bitcoin's "legal tender" label is now largely symbolic. The IMF
+        December 2024 arrangement specifically required El Salvador to walk
+        back mandatory acceptance, end crypto tax payments, and wind down
+        Chivo — this is not a future risk, it happened in January 2025.
+      - LEAD DASP licensing is a substantive regulatory process: capital
+        requirements, local substance, AML/KYC, Travel Rule. It is not a
+        pure opacity vehicle.
+      - US persons remain subject to worldwide US taxation and FBAR/8938
+        regardless of Salvadoran treatment. A US citizen who becomes
+        Salvadoran-resident still files 1040 and owes US capital gains on
+        crypto.
+      - Many partner jurisdictions list El Salvador or its structures as
+        tax-haven-adjacent; onward payments from those jurisdictions to
+        Salvadoran entities may face punitive withholding.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Foreign-source income exemption reform (Decreto 969, March 2024) — 0% from 30% on all foreign income and remittances"
+    impact: positive
+    relevance: >
+      The dominant 2024 personal-tax reform. All foreign-source income —
+      dividends, interest, capital gains, rental, salary, crypto, and
+      inbound remittances — became tax-exempt with no cap and no minimum
+      holding period. This transformed El Salvador from a leaky-territorial
+      system (which historically taxed foreign "securities income") into a
+      near-pure territorial regime. The single most impactful personal-tax
+      lever for HNW immigrants.
+
+  - description: "Bitcoin Law amendment (January 2025) under IMF arrangement — mandatory acceptance revoked"
+    impact: negative
+    relevance: >
+      Following the USD 1.4bn IMF Extended Fund Facility agreed December
+      2024, El Salvador amended the Bitcoin Law in January 2025 to: (a)
+      make private-sector BTC acceptance voluntary; (b) prohibit tax
+      payments in BTC; (c) strip "currency" from the statute's description
+      of Bitcoin; (d) wind down the Chivo wallet. BTC is still technically
+      legal tender in name, but functionally has been reclassified as an
+      optional digital asset. Monitor 2026+ IMF reviews — further rollback
+      possible. Government BTC reserve purchases continue regardless.
+
+  - description: "Digital Assets Issuance Law (LEAD, 2023) — Article 36 zero-rates all digital-asset income"
+    impact: positive
+    relevance: >
+      Licensed DASPs are exempt from CIT, CGT, transfer tax, WHT on
+      digital-asset-related dividends/interest, and VAT on digital-asset
+      services. Indefinite duration (no sunset). Combined with low
+      regulatory barrier (CNAD licensing typically 3–6 months), this is
+      the single most favourable jurisdictional framework for crypto
+      businesses — more comprehensive than Cayman, less demanding than
+      Switzerland, broader than Portugal or UAE free-zone regimes.
+
+  - description: "Innovation and Technology Manufacturing Law (May 2023) — 15-year income tax holiday for qualifying tech firms"
+    impact: positive
+    relevance: >
+      Published 4 May 2023, effective 4 August 2023. Covers software
+      development, cloud services, data-flow, AI, big-data analytics,
+      distributed ledger technology, cybersecurity, and certain
+      high-value manufacturing. 15 years of 0% CIT, 0% capital gains, 0%
+      municipal net-asset tax, 0% import duties on equipment, 0% taxes on
+      tech imports. Qualification via Ministry of Economy agreement.
+      Most aggressive tech-sector incentive in the Americas.
+
+  - description: "Freedom Visa / Citizenship by Bitcoin Investment Program (USD 1M)"
+    impact: positive
+    relevance: >
+      Capped at 1,000 investors/year. Non-refundable contribution of USD 1M
+      in BTC or USDT to a state fund. Citizenship typically granted within
+      ~60 days, remotely except for a single biometric visit. Spouse and
+      minor children included for USD 999/person. Dual citizenship
+      permitted. El Salvador passport: visa-free / visa-on-arrival to ~130
+      countries including Schengen, UK, much of LATAM. Uniquely crypto-
+      denominated CBI; competes with Antigua, St Kitts, Dominica on cost.
+
+  - description: "No CRS, no FATCA IGA — structural opacity for non-US persons"
+    impact: positive
+    relevance: >
+      El Salvador has NOT committed to the OECD Common Reporting Standard
+      and has no FATCA Intergovernmental Agreement with the US. Combined
+      with USD-denominated banking and territorial taxation, this creates
+      meaningful financial privacy — one of the few USD jurisdictions to
+      offer this in 2026. Caveats: (1) US persons are still subject to
+      direct FATCA self-reporting via Form 8938 and FBAR regardless of IGA
+      status; (2) foreign tax authorities may treat Salvadoran account
+      holders as high-risk given the CRS non-participation; (3) partner-
+      jurisdiction tax-haven lists apply; (4) policy could change (the
+      IMF typically pushes for CRS adoption — watch 2026–2027 reviews).
+
+  - description: "No inheritance tax, no gift tax, no wealth tax, no exit tax"
+    impact: positive
+    relevance: >
+      Complete absence of wealth-transfer and wealth-stock taxes. Civil-law
+      forced heirship (legítima) still constrains testamentary freedom but
+      does not create a tax liability. For HNWs contemplating multi-
+      generational wealth transfer with no anticipatory planning, this
+      removes an entire category of planning concerns — contrast with UK
+      (40% IHT above £325k), US (40% federal above $13.99M), France (up to
+      45%), or Spain (regional — up to 34%).
+
+  - description: "Tax-haven punitive WHT (25%) on payments to 101 listed jurisdictions"
+    impact: negative
+    relevance: >
+      El Salvador's DGII publishes an annual tax-haven list (2025 version:
+      61 low-tax + 40 no-tax jurisdictions = 101 total). Payments from
+      Salvadoran residents to recipients in listed jurisdictions face 25%
+      WHT regardless of payment type (vs. standard 5% dividends / 20%
+      default). Listed jurisdictions include Switzerland, Singapore, Ireland,
+      Luxembourg, Netherlands, Hong Kong, Cayman, BVI, Bermuda, Isle of Man,
+      Monaco, AND specific US states (Delaware, Florida, Nevada, South
+      Dakota, Texas, Washington, Wyoming). Inbound structuring MUST consider
+      this list — it disqualifies most "default" holding locations used by
+      international HNWs.
+
+  - description: "USD-denominated economy — no FX or monetary independence"
+    impact: neutral
+    relevance: >
+      El Salvador dollarised in 2001 and uses USD exclusively (Bitcoin's
+      legal-tender add-on is now functionally optional). No colón,
+      no central-bank monetary policy, no devaluation risk. Positive for
+      USD-based founders and retirees; neutral-to-negative for local
+      policy responsiveness. Implies El Salvador cannot inflate away
+      sovereign debt — a key element of the IMF deal's credibility.
+
+  - description: "No bilateral DTA with US, UK, Germany, Switzerland, Canada, Netherlands, UAE"
+    impact: negative
+    relevance: >
+      The only active bilateral DTA is with Spain (2009). There is no
+      US-El Salvador income tax treaty — US expats pay US worldwide tax
+      with foreign tax credit only (limited utility given the territorial
+      and 0% regimes). There is no UK DTA, no Swiss DTA, no German DTA. For
+      cross-border structuring, El Salvador cannot be slotted into a
+      treaty-shopping chain (outside the Spain route) and cannot reduce
+      foreign WHT via treaty claims. This is the single largest structural
+      weakness for international operators.
+
+  - description: "Pillar Two not implemented — no domestic QDMTT or IIR (as of 2026)"
+    impact: positive
+    relevance: >
+      El Salvador has not enacted Pillar Two legislation. MNE groups above
+      EUR 750M revenue with Salvadoran operations face top-up tax exposure
+      in their home jurisdiction (IIR/UTPR) but El Salvador collects no
+      QDMTT — meaning the entire 15% top-up is paid to a foreign
+      jurisdiction rather than retained locally. For MNEs, this makes El
+      Salvador a "leaky" low-tax jurisdiction for Pillar Two purposes (the
+      tax benefit is clawed back). For sub-threshold operators, Pillar Two
+      is irrelevant and the 0%/LEAD regimes remain fully effective.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: info-exchange
+    details: >
+      NO FATCA IGA, NO bilateral income tax treaty. US persons who become
+      Salvadoran-resident remain subject to US worldwide taxation plus
+      FBAR (FinCEN 114) and FATCA Form 8938 self-reporting. The §911 FEIE
+      (~USD 130k 2025 inflation-adjusted) + Foreign Tax Credit applies,
+      but Salvadoran territorial zero-rating limits the FTC carry-over
+      opportunity for foreign-source income. US expats considering
+      Salvadoran residency should model the "no treaty" cost (withholding
+      on US-source income can't be reduced) and the practical FBAR
+      exposure of holding USD in Salvadoran banks.
+
+  - with: "Spain"
+    type: treaty
+    details: >
+      El Salvador-Spain DTA in force since 2009 — the ONLY active bilateral
+      DTA. Reduced WHT: dividends 0/12% (0% for ≥25% holding), interest
+      0/10%, royalties 10%. Treaty includes LOB clause. Useful for
+      Spanish-resident individuals with Salvadoran investment income and
+      vice versa. Spain also applies Beckham-law impatriate regime, so a
+      Spain-SV corridor can be built for Spanish-returning nationals.
+
+  - with: "IMF"
+    type: info-exchange
+    details: >
+      December 2024 Extended Fund Facility, USD 1.4bn, 40-month program.
+      Conditionality included: walking back mandatory Bitcoin acceptance
+      (completed January 2025), ending crypto tax payments (completed),
+      fiscal consolidation (ongoing), public sector debt reduction, and
+      enhanced financial transparency. Future IMF reviews (2026, 2027) may
+      add pressure to adopt CRS or tighten the tax-haven classification
+      used by partners. This is the dominant exogenous risk to the
+      current framework.
+
+  - with: "European Union"
+    type: info-exchange
+    details: >
+      El Salvador is NOT on the EU Annex I blacklist but has appeared on
+      Annex II (grey list) for cooperation on tax transparency. CRS
+      non-adoption is the flagged concern. EU-resident individuals with
+      Salvadoran accounts face home-country reporting obligations but no
+      automatic exchange — practical consequences depend on member-state
+      DAC6/DAC7 tooling. EU-domiciled MNEs face Pillar Two top-up on
+      Salvadoran operations.
+
+  - with: "United Kingdom"
+    type: info-exchange
+    details: >
+      No bilateral DTA. UK-resident-non-doms cannot use El Salvador as an
+      efficient passive-income jurisdiction because the post-April-2025
+      UK FIG regime replaced remittance-basis; UK residents face worldwide
+      UK tax after 4 years. UK emigrants (leaving to SV) face standard
+      HMRC departure rules — no formal exit tax but 5-year anti-avoidance
+      "temporary non-residence" rule applies to gains realised on UK
+      assets during the absence.
+
+  - with: "Central America (Costa Rica, Guatemala, Honduras, Nicaragua)"
+    type: info-exchange
+    details: >
+      Regional Convention on Mutual Assistance and Technical Cooperation
+      between tax and customs administrations. Enables information
+      exchange on request (not automatic) and some cross-border audit
+      cooperation. Not a DTA — does not reduce WHT. Practical relevance:
+      Central American retirees and family-office structures frequently
+      use El Salvador alongside Costa Rica or Panama.
+
+  - with: "Panama"
+    type: info-exchange
+    details: >
+      No DTA. Panama is listed on El Salvador's 2025 tax-haven list, so
+      payments from SV to Panamanian entities face 25% punitive WHT.
+      Conversely, Panama does not list El Salvador on its own haven
+      schedule. Common corridor for Central American HNW planning but
+      structurally disadvantaged by the WHT exposure.
+
+  - with: "United Arab Emirates"
+    type: info-exchange
+    details: >
+      No DTA. UAE is NOT on El Salvador's 2025 tax-haven list (since the
+      2023 UAE CIT introduced a 9% federal rate, removing "no-tax"
+      classification). A UAE holding entity can receive Salvadoran
+      dividends at the standard 5% WHT — competitive with most treaty
+      routes and without the Spain-route documentation burden. UAE-SV
+      is now one of the most practical corridors for international
+      crypto operators.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — El Salvador (Individual): https://taxsummaries.pwc.com/el-salvador/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — El Salvador (Corporate): https://taxsummaries.pwc.com/el-salvador/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — El Salvador (Withholding): https://taxsummaries.pwc.com/el-salvador/corporate/withholding-taxes"
+    - "PwC Tax Summaries — El Salvador (Residence): https://taxsummaries.pwc.com/el-salvador/individual/residence"
+    - "EY Global Tax Alert — Reform to Income Tax Law exempting foreign-source income (March 2024): https://www.ey.com/en_gl/technical/tax-alerts/2024-0695-el-salvadors-legislative-assembly-approves-reform-to-income-tax-law-exempting-foreign-source-income"
+    - "EY Global Tax Alert — Innovation and Technological Manufacturing Law (2023): https://globaltaxnews.ey.com/news/2023-0728-el-salvadors-bill-for-the-promotion-of-innovation-and-technological-manufacturing-encourages-investment-in-tech-companies-includes-tax-benefits"
+    - "EY Global Tax Alert — Tax havens list for 2025: https://www.ey.com/en_gl/technical/tax-alerts/el-salvadors-tax-authority-publishes-list-of-tax-havens-for-2025"
+    - "IMF Country Report No. 25/58 — El Salvador (2025): https://www.imf.org/-/media/files/publications/cr/2025/english/1slvea2025001-print-pdf.pdf"
+    - "Central Law — Analysis of the Digital Assets Issuance Law (LEAD): https://central-law.com/en/el-salvador-legal-updates-analysis-of-the-digital-assets-issuance-law/"
+    - "Trade.gov — El Salvador ICT Digital Assets Law: https://www.trade.gov/market-intelligence/el-salvador-ict-digital-assets-law"
+    - "Chambers Corporate Tax 2025 — El Salvador: https://practiceguides.chambers.com/practice-guides/corporate-tax-2025/el-salvador"
+    - "Crypto Briefing — Bitcoin Law Amendment (Jan 2025): https://cryptobriefing.com/el-salvador-bitcoin-law-amendment/"
+    - "Fragomen — El Salvador Bitcoin Investor Visa: https://www.fragomen.com/insights/el-salvador-visa-program-introduced-for-bitcoin-investors.html"
+    - "Consortium Legal — Tax residency in El Salvador: https://consortiumlegal.com/en/2022/08/02/when-a-foreigner-acquires-tax-residency-in-el-salvador/"
+    - "Consortium Legal — Fiscal incentives in the Innovation Law: https://consortiumlegal.com/en/2023/06/07/fiscal-incentives-contained-in-the-new-law-for-the-promotion-of-innovation-and-technological-manufacturing-in-el-salvador/"
+  last_updated: "2026-04-19"
+  sources:
+    - "Ley del Impuesto sobre la Renta (Income Tax Law) — Decreto 134, as amended through Decreto 969/2024"
+    - "Ley de Emisión de Activos Digitales (LEAD, Digital Assets Issuance Law) — Decreto 33, January 2023"
+    - "Ley de Fomento a la Innovación y Manufactura de Tecnologías (Innovation & Tech Manufacturing Law) — Decreto 293, May 2023"
+    - "Ley Bitcoin (Bitcoin Law) — Decreto 57, September 2021; amended January 2025"
+    - "Ley de Servicios Internacionales (International Services Law) — Decreto 431, as amended"
+    - "Ley de Zonas Francas Industriales y de Comercialización (Free Trade Zones Law)"
+    - "Ley del Impuesto a la Transferencia de Bienes Muebles y a la Prestación de Servicios (VAT/IVA Law)"
+    - "Código Tributario (Tax Code)"
+    - "CNAD (Comisión Nacional de Activos Digitales) — DASP licensing framework"
+    - "Ministry of Finance (DGII) tax haven guides 2024 and 2025"
+    - "IMF — El Salvador Article IV Consultation and EFF documents 2024-2025"
+    - "OECD — Revenue Statistics in Latin America and the Caribbean 2025 (El Salvador)"
+    - "Bloomberg — El Salvador Eliminates Income Tax on Overseas Investment (March 2024)"
+    - "Bats Consulting — El Salvador Tax Rules Summary"
+    - "Auxadi — Tax-free foreign investments analysis"
+    - "CoinTelegraph, Protos — Bitcoin Law amendment coverage (Jan 2025)"
+  confidence: medium
+  research_status: complete
+  corrections: ""
+  next_review_due: "2027-01-31"

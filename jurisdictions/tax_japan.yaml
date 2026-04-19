@@ -1,0 +1,1092 @@
+# =============================================================================
+# Tax Reference — Japan
+# =============================================================================
+# G7 economy with idiosyncratic tax code. Two dominant features for HNW
+# inbounds: (1) Non-Permanent Resident (NPR) status — foreign nationals who
+# have aggregated ≤5 of last 10 years in Japan are taxed only on Japan-source
+# income + foreign income REMITTED to Japan; this is the single most
+# important planning lever. (2) Exit tax (Kokugai Tenshutsu Zei) — applies
+# once financial assets ≥¥100M and tax residency ≥5 years, deeming unrealised
+# capital gains on securities at 15.315%. Crypto is notoriously punitive:
+# miscellaneous income taxed at ordinary progressive + 10% local = up to ~55%
+# combined; 2026 reform proposes a carve-out flat 20% rate ONLY for
+# "specified" listed crypto assets, with DeFi/NFTs/unlisted remaining at 55%.
+# Inheritance tax is among the harshest in OECD (top 55% at ¥600M) and
+# reaches worldwide assets for foreign long-term residents — the primary
+# reason Japan is a difficult long-term HNW relocation target. FY2024 saw
+# Pillar Two IIR enactment; QDMTT + UTPR effective FY starting on/after
+# 1 Apr 2026. New 4% corporate defense surtax from 1 Apr 2026; 1% individual
+# defense surtax from Jan 2027 (offset by reconstruction surtax cut).
+# =============================================================================
+
+jurisdiction:
+  name: "Japan"
+  iso: "JP"
+  type: country
+  parent: null
+  currency: "JPY"
+  fiscal_year: "calendar (individuals); Apr 1 – Mar 31 (typical corporate, but any 12-month period permitted)"
+  residency_rule: >
+    Tax resident ("kyojusha") if the individual has a jusho (domicile — centre
+    of life) in Japan, OR has maintained a kyosho (temporary abode) in Japan
+    for ≥1 year. Residency is a FACTS-AND-CIRCUMSTANCES test, not a simple
+    day-count; presumption of domicile turns on the location of occupation,
+    family, and asset base.
+
+    Residents are further split into two sub-categories (THE key HNW lever):
+
+    (a) NON-PERMANENT RESIDENT (NPR / "hi-eijusha"): foreign national (not a
+        Japanese citizen) who has had a jusho/kyosho in Japan for an
+        AGGREGATE of ≤5 years within the preceding 10 years (60 months in
+        120). Taxed on: Japan-source income + foreign-source income PAID IN
+        Japan or REMITTED to Japan.
+
+    (b) PERMANENT RESIDENT (PR for tax — "eijusha"): Japanese national, OR
+        foreign national with >5 aggregate years of residency in last 10.
+        Taxed on WORLDWIDE income from day one of PR-tax status.
+
+    NON-RESIDENT: taxed only on Japan-source income (typically via 20.42%
+    final withholding for passive income; 20.42% on employment income
+    connected to Japan workdays).
+
+    Note: "permanent resident" for tax purposes is NOT the same as the
+    permanent resident immigration visa (eijūken). A Highly Skilled
+    Professional visa holder crosses the 5-year tax threshold just as any
+    other foreign national does.
+  residency_days_threshold: null     # No strict day-count; 1-year continuous presence or domicile
+  territorial_vs_worldwide: >
+    Hybrid: worldwide for Japanese nationals and PR-tax residents; REMITTANCE-
+    based for Non-Permanent Residents (NPRs) on foreign-source income; source
+    only for non-residents.
+  notes: >
+    Japan files individual returns by calendar year (1 Jan – 31 Dec); final
+    tax return (kakutei shinkoku) due by 15 March. Couples file separately
+    (no joint return); limited spouse deduction. Corporate fiscal year is
+    any consecutive 12-month period elected in the articles; most Japanese
+    corporates default to Apr–Mar. "2025/26" used as the tax-year label here
+    to reflect FY-straddling reforms (defence surtax, Pillar Two QDMTT/UTPR,
+    crypto reform) all landing at different points through 2026/27.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 45                       # National only; +10% local inhabitant tax +2.1% reconstruction surtax → ~55.945% combined top
+    brackets:
+      - { from: 0,        to: 1950000,   rate: 5,  note: "National rate; all brackets subject to 2.1% reconstruction surtax on tax amount" }
+      - { from: 1950001,  to: 3300000,   rate: 10 }
+      - { from: 3300001,  to: 6950000,   rate: 20 }
+      - { from: 6950001,  to: 9000000,   rate: 23 }
+      - { from: 9000001,  to: 18000000,  rate: 33 }
+      - { from: 18000001, to: 40000000,  rate: 40 }
+      - { from: 40000001, to: null,      rate: 45 }
+    exempt_threshold: 480000           # Basic deduction (kiso kojo); plus employment-income deduction (kyuyo shotoku kojo) up to ~¥1.95M
+    special_regimes:
+      - name: "Non-Permanent Resident (NPR) regime"
+        description: >
+          Foreign nationals with ≤5 aggregate years of Japan residency in
+          last 10 are taxed on Japan-source income + foreign-source income
+          ONLY to extent remitted / paid in Japan. Foreign-source employment
+          income for services performed outside Japan is NOT taxed unless
+          remitted. This is the single biggest planning lever for inbound
+          expats and founders.
+
+          Critical traps:
+          (i) "Remittance" is construed broadly — ANY transfer to a Japanese
+              bank account, credit card payment funded from offshore,
+              rental-payment matching, or pledge of foreign assets against
+              Japanese credit can count.
+          (ii) The "greater-of" rule (Art. 7 ITA + ordinance): NPR is taxed
+              on the GREATER of (a) Japan-source income or (b) remittances
+              received, capped at non-Japan-source income. Tracking required.
+          (iii) FOREIGN SECURITIES RULE (from 1 Jan 2017): gains on sale of
+              foreign securities acquired while an NPR are TAXABLE even
+              without remittance if held for ≤10 years. Breaks the classic
+              "sell offshore, don't remit" play for inbound founders.
+          (iv) Clock is AGGREGATE not continuous — leaving Japan and
+              returning does not reset; the 5-in-10 window continues to roll.
+        rate: null
+      - name: "Non-resident flat 20.42% WHT"
+        description: >
+          Non-residents are subject to 20.42% final withholding on most
+          Japan-source passive income (dividends, interest, royalties) and on
+          employment compensation attributable to Japanese workdays. Treaty
+          rates can override (see withholding_taxes).
+        rate: 20.42
+      - name: "Angel tax (Angel Tax Zeisei)"
+        description: >
+          For investments in qualifying Japanese startups: (a) immediate
+          deduction of investment against total (not just capital) income up
+          to ¥20M for "Preliminary Startup Angel Tax" (for pre-revenue
+          startups ≤5 yrs old meeting R&D-intensive criteria); (b) separate
+          regime permits deduction from stock capital gains. Niche but
+          relevant to founders / angel investors.
+        rate: null
+    notes: >
+      Combined marginal rate in Tokyo (top bracket) =
+        45% national + 10% inhabitant + 0.945% reconstruction (2.1% × 45%)
+        = 55.945% headline top marginal.
+
+      2027 STRUCTURAL CHANGE: From Jan 2027, a 1% "special income tax for
+      national defense" surtax is added on NATIONAL income tax amount, while
+      the 2.1% reconstruction surtax is reduced by 1% (to 1.1%). Net burden
+      on individuals unchanged (still 2.1% of national tax). Reconstruction
+      surtax extended from 2037 to 2047.
+
+      INHABITANT TAX (jumin-zei): flat 10% on prior-year taxable income,
+      split 6% municipal + 4% prefectural. Not withheld at source for
+      self-employed; billed by municipality in June. Non-residents: no
+      inhabitant tax (it is based on Jan 1 residency — move out before year
+      end to avoid the following year's bill; this is a real planning point).
+
+      BASIC DEDUCTION (kiso kojo): ¥480k standard; phased out above ¥24M
+      total income, zero above ¥25M.
+
+      EMPLOYMENT INCOME DEDUCTION (kyūyo shotoku kojō): sliding scale
+      up to ¥1.95M cap (capped since 2020 reform). Below ¥8.5M gross ~
+      ¥550k minimum.
+
+      NO JOINT FILING. Spouse deduction ¥380k phase-outs, dependent
+      deductions ¥380k-¥630k per qualifying dependent.
+
+      "Year-end adjustment" (nenmatsu chōsei) done by employer for salaried
+      taxpayers with one employer + income ≤¥20M; no return filing needed.
+      Above ¥20M: must file kakutei shinkoku.
+
+  capital_gains_tax:
+    short_term_rate: 39.63             # Real-estate held ≤5 yrs: 30% national + 9% local + 0.63% reconstruction
+    long_term_rate: 20.315             # Listed securities (standard): 15% national + 5% local + 0.315% reconstruction
+    holding_period_months: 60          # Real-estate: 5-year split between short-term (≤5) and long-term (>5)
+    crypto_treatment: >
+      Miscellaneous income at ordinary progressive + 10% local (up to ~55%).
+      2026 reform proposal: 20% flat for "specified crypto assets" on
+      registered exchanges only; DeFi/NFTs/unlisted remain 55%. See crypto:.
+    real_estate: >
+      Separate regime. Short-term (held ≤5 full calendar years): 30% national
+      + 9% local = 39.63% (incl. 0.63% reconstruction). Long-term (>5 yrs):
+      15% + 5% = 20.315%. ¥30M exemption on sale of primary residence.
+      Rollover relief for replacement residence available. No indexation.
+    exemptions:
+      - "Primary residence sale: ¥30M deduction (jūtaku 3,000万 tokubetsu kōjo)"
+      - "Listed securities losses against listed securities gains only; carry-forward 3 years if filed"
+      - "NISA account: gains and dividends fully tax-exempt within annual/lifetime caps (¥3.6M/yr; ¥18M lifetime post-2024 New NISA)"
+      - "Small-sum shareholder rule: non-resident disposals of listed JP shares generally exempt (<25% threshold)"
+      - "Foreign-source capital gains for NPR (unless foreign-securities rule applies — see income_tax)"
+    loss_offset: >
+      Listed-securities losses: carry forward 3 years against same-category
+      gains and dividend income (if elected under "separate dividend
+      declaration"). Unlisted-securities losses: cannot offset listed gains
+      and vice versa — stove-piped. Crypto losses: offset ONLY against other
+      miscellaneous income in same year; NO carry-forward (unlike securities).
+      Real-estate losses: generally cannot offset ordinary income post-2020;
+      limited primary-residence exception.
+    notes: >
+      Listed securities CGT: 20.315% (15% national + 5% local + 0.315%
+      recon) flat separate rate ("bunri kazei"). Applies to shares, ETFs,
+      investment trusts, corporate bonds, listed-REIT units. Withheld at
+      source in a "tokutei kōza" (specific account) held at a JP broker,
+      which auto-files.
+
+      Unlisted shares: 20.315% if disposed to unrelated party; transfers to
+      controlled entities can trigger deemed-dividend treatment at
+      progressive rates.
+
+      Substantial-shareholder (25%+ non-resident rule): non-residents
+      disposing of JP shares are exempt UNLESS ≥25% held at any point in the
+      preceding 3 years and ≥5% sold in the disposal year.
+
+      Non-resident real-estate disposals: 10.21% WHT on gross proceeds
+      (compulsory buyer WHT), credit against final 20.315% / 39.63% rate.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Japan has no general wealth tax. Fixed-asset tax (kotei shisan zei)
+      ~1.4% + city-planning tax 0.3% apply to Japanese real estate (owner),
+      functioning as a modest recurring property tax, not a net wealth tax.
+      Tax on real-estate acquisition (fudosan shutoku-zei) 3-4% one-time.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 55                       # On portions over ¥600M per heir after basic deduction
+    exempt_threshold: 30000000         # Basic deduction = ¥30M + ¥6M × number of statutory heirs
+    spouse_exempt: false               # Spouse credit to GREATER of ¥160M or statutory share; not full exemption
+    lineal_rates:
+      - { rate: 10, notes: "Up to ¥10M per heir (after basic deduction)" }
+      - { rate: 15, notes: "¥10M – ¥30M" }
+      - { rate: 20, notes: "¥30M – ¥50M" }
+      - { rate: 30, notes: "¥50M – ¥100M" }
+      - { rate: 40, notes: "¥100M – ¥200M" }
+      - { rate: 45, notes: "¥200M – ¥300M" }
+      - { rate: 50, notes: "¥300M – ¥600M" }
+      - { rate: 55, notes: "Above ¥600M per heir" }
+    non_lineal_rates:
+      - { rate: 55, notes: "Same scale applies regardless of relationship; non-blood relatives and non-statutory heirs face a 20% SURCHARGE on calculated tax" }
+    notes: >
+      One of the HARSHEST inheritance-tax regimes in the OECD.
+
+      SCOPE (THE critical rule for HNW inbounds):
+      - Heir with jusho in Japan = WORLDWIDE scope, worldwide assets
+        taxable, no matter the nationality of decedent or heir.
+      - Japanese-national heir OR decedent who had a jusho in Japan within
+        previous 10 years = worldwide scope.
+      - EXEMPTION ("temporary foreigner" carve-out, revised Apr 2021):
+        Transfer of NON-Japan-situs assets between two foreign-national
+        parties, where BOTH have held only Table 1 (work) visas AND had a
+        jusho in Japan for ≤10 of last 15 years, is EXEMPT. Japanese
+        nationals, PR-visa holders, or spouse-of-Japanese-national holders
+        do NOT qualify.
+      - If either party has a Table 2 visa (PR, spouse/child of Japanese
+        national, long-term resident) OR crosses the 10-of-15 threshold,
+        worldwide scope attaches from that date.
+
+      COMPUTATION (idiosyncratic):
+      (1) Calculate statutory heirs under Civil Code (spouse + descendants
+          default); (2) Total estate − basic deduction (¥30M + ¥6M ×
+          statutory heirs); (3) Allocate remainder to each statutory heir by
+          statutory share (NOT actual bequest); (4) Apply progressive rate
+          to each heir's share; (5) Sum to get total tax; (6) Re-allocate
+          total tax to actual heirs pro rata to actual receipt.
+
+      SPOUSE TAX CREDIT: spouse pays IHT only on greater of (a) statutory
+      share or (b) ¥160M. A surviving spouse who inherits ≤¥160M pays no
+      IHT regardless of estate size. But the next-generation transfer
+      captures it all.
+
+      NO SPOUSAL ROLLOVER as understood in US/UK. Lifetime spouse gift
+      deduction ¥20M for primary residence transfers with 20+ years of
+      marriage.
+
+      FOREIGN TAX CREDIT available against Japan IHT for foreign IHT paid
+      on same assets — but limited to the Japan-tax proportion of foreign
+      assets. No IHT treaty with most countries; JP-US estate/IHT treaty
+      (1954) provides coordination. No treaty with UK, Australia, Singapore,
+      HK, UAE, Switzerland, etc.
+
+      2026 reform: valuation rules for rental real-estate tightened
+      (acquired/built within 5 years prior to inheritance — formerly a major
+      loophole using tower-apartment valuation mismatch, now aligned to
+      FMV-equivalent for certain properties).
+
+  gift_tax:
+    applies: true
+    top_rate: 55
+    annual_exemption: 1100000           # ¥1.1M per donee per calendar year (basic exemption)
+    lifetime_exemption: 25000000        # ¥25M lifetime under "inheritance settlement system" election (sozoku jizen kaze seisan)
+    notes: >
+      Progressive scale 10-55% mirroring IHT but SHARPER curves — reaches
+      55% at ¥45M per donee (vs ¥600M for IHT) under general regime.
+      Preferential rates apply for gifts from lineal ascendants to
+      adult descendants (20+).
+
+      ANNUAL REGIME (default): ¥1.1M/donee/year exempt; above that
+      10-55% progressive.
+
+      LIFETIME-SETTLEMENT REGIME (sozoku jizen kazei seisan seido, elective
+      for adult descendants receiving from 60+ lineal ascendants): ¥25M
+      cumulative lifetime exemption + 20% flat above; gifts roll up into
+      inheritance estate on donor's death and are re-taxed as part of IHT
+      with credit for gift tax paid. Election is irrevocable per
+      donor-donee pair.
+
+      SCOPE (mirrors IHT): same Table 1 / 10-of-15 exemption for foreign
+      nationals giving non-JP-situs assets to other foreign nationals. If
+      donee is a Japanese-jusho resident, worldwide gifts are taxable.
+
+      TRAP: gifts of foreign crypto from a JP-resident to an offshore
+      family member are taxable to the donee if donee has JP jusho.
+      Historical pre-marriage / visa-planning wealth transfers from
+      parents outside Japan can trigger tax if child is already a JP
+      tax resident.
+
+  social_security:
+    employee_rate: 15.0                 # Approx. combined: 9.15% pension + ~5% health + 0.55% unemployment + 0.23% child-support
+    self_employed_rate: 16.5            # Kokumin nenkin (fixed ¥17,510/mo 2026) + Kokumin kenko hoken (variable, up to city cap ~¥890k/yr)
+    cap: 13900000                       # Health insurance standard-monthly-remuneration cap ¥1.39M/mo (~¥16.7M/yr); pension cap ¥650k/mo (~¥7.8M/yr)
+    notes: >
+      Salaried (kosei nenkin) 2026:
+        - Pension: 18.30% total, split 9.15% employer + 9.15% employee.
+          Capped at ¥650k monthly standard remuneration (~¥7.8M/yr) — HIGH
+          EARNERS HAVE EFFECTIVE PENSION-TAX CAP.
+        - Health insurance: ~9.85% total Tokyo (varies 9.21-10.55% by
+          prefecture), split 50/50. Capped at ¥1.39M monthly (~¥16.7M/yr).
+        - Long-term care (ages 40-64): +1.62% on top of health (50/50).
+        - Unemployment (koyo hoken): 1.55% total (0.95% employer + 0.6%
+          employee) general industry.
+        - Child & Childcare Support Contribution (NEW FY2026): 0.23%
+          combined, introduced Apr 2026 to fund birth-rate measures.
+        - Work-injury insurance (rōsai): employer only, ~0.25-8.8% by
+          industry risk class.
+
+      Total employer social cost ~16-18% of gross payroll; employee ~15%.
+
+      Self-employed (not enrolled in company plan):
+        - Kokumin nenkin (national pension): flat ¥17,510/month 2026
+          (~¥210k/yr) — NOT earnings-linked. Low benefits.
+        - Kokumin kenko hoken (national health): income-linked via
+          municipality-set formula, capped (Tokyo ~¥890k/yr including
+          long-term care).
+
+      Totalization agreements with US, UK, Germany, France, Canada,
+      Australia, Switzerland, Belgium, Brazil, Czech Republic, Hungary,
+      India, Ireland, Italy, Luxembourg, NL, Philippines, Slovakia, Spain,
+      Sweden, and others. Inbound expats on ≤5-year assignment can claim
+      certificate of coverage to avoid JP social security enrollment.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      (a) Japan tax resident for aggregate ≥5 years in preceding 10 years
+      AND (b) holding financial assets (shares, corporate bonds, investment
+      trusts, anonymous-partnership equity, derivative positions) with a
+      total FMV ≥¥100 million at departure date. NPRs generally do NOT meet
+      (a) unless they crossed into PR-tax status before departure.
+    rate: 15.315                        # 15% national + 0.315% reconstruction on unrealised gains; note local 5% does NOT apply to exit tax
+    deferral_available: true
+    notes: >
+      Kokugai Tenshutsu Zei ("departure tax"). Introduced 1 Jul 2015.
+
+      Deems sale of qualifying financial assets at FMV on departure date.
+      Unrealised gains taxed at 15.315%. REAL ESTATE AND CASH EXCLUDED from
+      the ¥100M test and from the deemed-gain base.
+
+      Deferral (nōzei yūyo): up to 5 years + 4 months; 10 years with
+      additional election. Requires (a) tax representative (nōzei kanrinin)
+      appointment before departure, (b) application filed with final
+      return, (c) collateral equal to deferred tax (often the stock itself,
+      pledged). Interest (1-2%) accrues during deferral.
+
+      Return-within-5-years exception: if taxpayer returns to JP tax
+      residency within 5 years AND retains the same assets, deemed sale is
+      REVERSED and tax refunded. Commonly used by finance professionals
+      expecting rotational overseas postings.
+
+      Assets sold at LOSS during deferral can trigger downward reassessment.
+
+      Transfer of qualifying assets via gift or inheritance to a non-JP-
+      resident donee during deferral also triggers deemed-sale recognition.
+
+      Planning for founders: unlisted company shares in privately-held JP
+      startup are EXPLICITLY in scope. Exit-before-IPO is often the key
+      timing decision. The cross-border structuring play (move pre-IPO to
+      a lower-tax jurisdiction and sell) is directly blocked by this rule
+      for anyone ≥5 years of residency.
+
+      Compared with US §877A (covered expatriate, $2M net worth, entire
+      worldwide deemed-sale), Germany §6 AStG, France Art. 167 bis CGI —
+      Japan's regime is narrower (financial assets only, real-estate and
+      cash excluded) but triggers at a lower asset threshold (~$650k-USD at
+      current FX).
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 23.2                 # National corporate tax (hojin-zei) on income >¥8M, FY-starting-2025
+    effective_rate_range: "~30.62% (size-based enterprise tax applicable, capital >¥100M) to ~34.59% (SMEs); rising to 31.52% / 35.43% from FY-starting-1-Apr-2026 with 4% defense surtax"
+    small_business_rate: 15             # National CIT on first ¥8M for SMEs (capital ≤¥100M), effective tax ~21% combined
+    brackets:
+      - { from: 0, to: 8000000, rate: 15, note: "SME national rate on first ¥8M (capital ≤¥100M)" }
+      - { from: 8000001, to: null, rate: 23.2, note: "Standard national rate above ¥8M / all large corps" }
+    notes: >
+      Japan corporate tax is the sum of THREE layers:
+
+      (1) NATIONAL CORPORATE TAX (hojin-zei):
+          - 23.2% on income >¥8M standard
+          - 15% on first ¥8M for SMEs (capital ≤¥100M & related
+            conditions)
+
+      (2) LOCAL CORPORATE TAX (chihō hojin-zei): 10.3% of national tax
+          amount (not income) — effectively adds ~2.4pp.
+
+      (3) ENTERPRISE TAX (jigyo-zei) — prefectural:
+          - Income-based: ~3.5% (small corps) to ~7.0% (large corps) on
+            taxable income.
+          - "Size-based" (gaikei hyōjun kazei) for large corps (capital
+            >¥100M): additional levies on value-added base (~1.26%) and
+            capital base (~0.525%) — income portion reduced accordingly.
+          - Special corporate business tax (tokubetsu hojin jigyo-zei):
+            ~37-260% of enterprise-tax amount depending on size, effectively
+            a national tax collected at prefectural level.
+
+      (4) INHABITANT TAX — corporate (hojin jumin-zei):
+          - Prefectural portion: ~1.0% of national tax
+          - Municipal portion: ~6.0% of national tax (Tokyo consolidates)
+          - Plus fixed per-capita (¥70k-¥3.8M) based on capital tier.
+
+      COMBINED EFFECTIVE RATE (Tokyo, large corp):
+        - Pre-Apr-2026: ~30.62% (size-based) / ~34.59% (non-size-based SME)
+        - From 1 Apr 2026: +4% defense surtax on NATIONAL tax portion
+          (after ¥5M allowance), pushing effective rates to ~31.52% /
+          ~35.43%.
+
+      DEFENSE SURTAX (2025 tax reform, Law enacted):
+        - 4% on national corporate tax amount
+        - Minus ¥5M per annum allowance (so effectively 4% applied to tax
+          above ~¥21.5M national-tax base, roughly profits >¥90M)
+        - FY starting on/after 1 Apr 2026
+        - Standalone levy, not deductible against enterprise tax
+
+      PILLAR TWO:
+        - IIR effective for FY starting on/after 1 Apr 2024 (enacted 2023)
+        - QDMTT + UTPR effective for FY starting on/after 1 Apr 2026
+        - 15% GloBE ETR floor on MNE groups with consolidated revenue
+          ≥€750M
+        - Japan opted for QDMTT primarily to defend tax base and reduce
+          foreign top-up claims
+
+      CARRY-FORWARD: Tax losses (kurikoshi kesson) carry forward 10 years
+      for FYs starting on/after Apr 2018 (was 9 yrs pre-2018, 7 yrs
+      pre-2012). Large corps (>¥100M capital): only 50% of income may be
+      offset by carry-forwards in a given year; SMEs have 100% offset.
+
+  ip_box:
+    applies: false                      # No dedicated IP box / patent-box regime
+    rate: null
+    qualifying_ip: []
+    notes: >
+      Japan has NO dedicated patent-box / IP-box regime. Support via:
+      (i) R&D tax credit (kenkyu kaihatsu zeigaku kōjo): 1-14% of qualifying
+      R&D spend creditable against national corporate tax, capped at
+      25-40% of CIT liability; various enhancements for open-innovation and
+      small-company credits. (ii) Tax credit for acquisitions of startups
+      (open-innovation promotion). No reduced rate on qualifying patent
+      income. Result: JP multinationals typically hold IP in low-tax
+      jurisdictions (Singapore, NL, Ireland, Swiss cantons) subject to CFC.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 25                 # Foreign-subsidiary dividend exclusion ≥25% (or treaty-specified); 95% exempt
+    min_holding_period: "6 months prior to dividend record date (continuous)"
+    notes: >
+      FOREIGN DIVIDEND EXCLUSION (gaikoku shihon-kin haitō fu-sannyū):
+      95% of dividends from qualifying foreign subsidiaries is excluded
+      from Japanese taxable income. Qualifying = ≥25% voting interest held
+      for ≥6 months (or lower treaty threshold; Japan-US treaty: 10%).
+      5% deemed expense — the "leaky" design, not pure 100% exemption.
+
+      DOMESTIC DIVIDEND EXCLUSION:
+        - 100% exemption: ≥1/3 holding (subsidiary)
+        - 50% exemption: >5% and <1/3 (related)
+        - 20% exemption: <5% (portfolio)
+        - 0% exemption: listed <5% portfolio (2023 reform)
+
+      Net interest expense deduction limit (earnings-stripping rule):
+      ≤20% of "tax EBITDA" for net interest paid to related parties
+      (aligned with BEPS Action 4).
+
+      Japan is not a top holding-company jurisdiction. Netherlands, Luxembourg,
+      Singapore, and Ireland are far more common for regional HQ due to
+      broader participation exemption, better treaty network for outbound
+      dividends, and softer substance requirements.
+
+  vat_gst:
+    standard_rate: 10
+    reduced_rates:
+      - { rate: 8, applies_to: "Food/beverages (excl. alcohol and restaurant meals), newspapers with subscription ≥2x/week" }
+    registration_threshold: 10000000    # ¥10M taxable sales in base period (two FYs prior); voluntary registration below
+    digital_services: >
+      B2C cross-border digital services (e-books, SaaS, streaming, online
+      ads, etc.) supplied to Japanese consumers: foreign supplier liable
+      for JP consumption tax (registration-required). B2B: reverse-charge
+      mechanism. "Consumption Tax Registered Business" list maintained by
+      NTA. Platform operator deemed-supplier rules for app-stores and
+      marketplaces from Apr 2025.
+    notes: >
+      Consumption tax (shōhi-zei): national 7.8% + local 2.2% = 10%
+      combined (8% reduced: 6.24% + 1.76%). Raised from 8% to 10% in
+      Oct 2019. No EU-style OSS scheme; direct NTA registration.
+
+      QUALIFIED INVOICE SYSTEM (QIS / "Invoice Seido"): effective 1 Oct
+      2023. Input tax credit only available against qualified invoices
+      issued by registered businesses with a QII number (T-prefixed).
+      Transitional relief for purchases from tax-exempt small vendors
+      phased down: 80% credit 2023-2026, 50% 2026-2029, 0% from 2029
+      (2026 reform extended transition periods and added new SME
+      relief — 30% tax-liability cap for first 2 years after new
+      registration).
+
+      Tax-exempt business (small-scale): can stay unregistered if taxable
+      sales in base period ≤¥10M — but can't issue qualified invoices,
+      commercial pressure to register.
+
+  payroll_taxes:
+    employer_rate: 16                    # ~16% total employer social (pension 9.15 + health ~5 + unemployment 0.95 + work-injury 0.3 + child-support 0.115 + national local)
+    notes: >
+      Total employer cost ~16-18% of gross payroll on top of salary. No
+      separate payroll tax at federal level; all loading is via social
+      insurance employer share. Work-injury insurance (rōsai) is 100%
+      employer-paid. Withholding tax on salaries computed via monthly
+      tables; year-end adjustment reconciles.
+
+  withholding_taxes:
+    dividends: 20.42                     # Domestic to non-residents (20% + 2.1% reconstruction); local 5% does NOT apply to non-residents
+    interest: 20.42                      # Domestic to non-residents (many exemptions for JGBs, Euroclear-held)
+    royalties: 20.42                     # Domestic to non-residents; treaty-reducible
+    treaty_rates: >
+      Extensive network (~85 DTAs/TIEAs). Typical treaty rates:
+      dividends 5-15% (often 0% for ≥10-25% corporate holders);
+      interest 0-10% (US treaty now 0% on most interest post-2019 protocol);
+      royalties 0-10%.
+    notes: >
+      Domestic WHT on non-residents is 20% + 2.1% reconstruction = 20.42%
+      flat. Local inhabitant tax does NOT apply to non-residents. Treaty
+      rates overlay; taxpayer must FILE application BEFORE payment (Form
+      11 — "Application Form for Income Tax Convention") with the payer
+      to access treaty rate; otherwise full domestic rate withheld with
+      subsequent refund claim.
+
+      SPECIFIC REGIMES:
+      - JGB & corporate-bond interest: special exemption for non-residents
+        holding via Euroclear/Clearstream; KSIC book-entry.
+      - Listed share dividends to non-resident individuals with <3%
+        holding: 15.315% (not 20.42%) national — but treaty rate usually
+        beats this.
+      - Listed share cgt non-resident: generally exempt (no WHT; no
+        return needed) unless ≥25% holding triggered.
+
+      US-JP TREATY (2003, 2013 Protocol):
+        - Dividends: 0% if ≥50% / 12 months; 5% if ≥10%; 10% otherwise
+        - Interest: 0% (2019 protocol expansion — was 10%)
+        - Royalties: 0%
+
+  digital_services_tax:
+    applies: false                      # No unilateral DST; JP supports Pillar One
+    rate: null
+    threshold: null
+    notes: >
+      Japan has NOT enacted a unilateral DST. Publicly supports OECD
+      Pillar One as the multilateral solution. Consumption-tax on cross-
+      border digital B2C is the closest analogue but is transactional VAT,
+      not a DST.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      OECD-aligned (Arms'-length principle, profit-split, CUP, TNMM, etc).
+      Three-tier documentation required for MNE groups ≥€750M revenue:
+      Master File + Local File + CbCR. Local File threshold: JP entity
+      with annual related-party transactions ≥¥5bn OR intangibles
+      transactions ≥¥300m (contemporaneous documentation required).
+      APA ("mutual agreement procedure APA") program well-developed with
+      US, UK, AU, CN, KR, SG. Secondary adjustment: no automatic
+      constructive dividend but tax authority may treat payment-back
+      differently. BEPS Action 13 fully implemented.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid — default transparent for grantor-settled trusts; opaque treatment available via election for specific trust types"
+    notes: >
+      Japan is a CIVIL-LAW jurisdiction but has had a domestic Trust Act
+      ("shintaku-hō") since 1922, substantially modernised in 2006.
+      Commercial-trust industry is large (land trusts, pension trusts,
+      investment trusts). However, Japan is NOT a party to the Hague
+      Trust Convention — recognition of FOREIGN trusts is via private
+      international law principles and is often narrower than in civil-
+      law jurisdictions that ratified Hague (Italy, Luxembourg, NL, CH).
+
+      TAX TREATMENT:
+      - Grantor trusts (general rule): transparent — grantor taxed on
+        trust income; trust disregarded.
+      - Beneficiary-determined trusts: transparent — beneficiary taxed.
+      - Collective investment trusts (toshi shintaku): pass-through,
+        unit-holders taxed.
+      - Corporate-type trusts (tokutei hōjin kazei shintaku — specified
+        corporate-type trusts): trust itself taxed as a corporation.
+      - Charitable trusts: tax-exempt if designated.
+
+      FOREIGN TRUSTS: broadly treated under same framework — if the trust
+      is grantor-type or beneficiary-determined under foreign law, Japan
+      looks through; if truly discretionary with unascertained
+      beneficiaries, sometimes treated as a corporation. Area of meaningful
+      uncertainty; aggressive HNW use is rare and professional advice
+      required.
+
+      INHERITANCE/GIFT TAX ON TRUSTS: transfers to a trust by a JP tax
+      resident are generally subject to IHT/gift tax on the beneficiary
+      if gratuitous enrichment arises (same principles as Italy). Changes
+      in beneficiary during trust term are separate taxable events.
+
+  foundations:
+    recognized: true
+    taxation: "opaque (corporate tax on income)"
+    notes: >
+      Public-interest foundations (kōeki zaidan hōjin) are tax-exempt on
+      public-interest activities, taxed on incidental business income.
+      General foundations (ippan zaidan hōjin) fully taxable as corps.
+      Family-foundation planning is uncommon for Japanese HNW; most use
+      onshore family corps (shisan kanri kaisha — asset-management
+      companies) or overseas Cook Islands / Liechtenstein stiftungs
+      (subject to CFC / IHT).
+
+  llc_equivalents:
+    name: "KK (Kabushiki Kaisha) / GK (Godo Kaisha) / LLP (Yugen Sekinin Jigyo Kumiai)"
+    pass_through_available: true        # LLP is pass-through; GK is corporate-taxed but US check-the-box eligible as disregarded/partnership
+    notes: >
+      KK (Kabushiki Kaisha) — joint-stock corporation, ~90% of JP
+      companies. Min capital ¥1 (post-2006). Standard public-facing form;
+      required for IPO. Directors' term 2 yrs (extendable to 10 for
+      non-listed). Taxed as corporation.
+
+      GK (Godo Kaisha) — "Japanese LLC", introduced 2006, modeled on US
+      LLC. Lower setup cost (~¥60k registration vs ~¥200k for KK). Members
+      are managers by default; flexible governance. JAPAN TAX: taxed as
+      corporation (no pass-through election in Japan). BUT for US tax
+      purposes: eligible to elect check-the-box disregarded or
+      partnership status — Apple Japan GK, Amazon Japan GK notably use
+      this structure.
+
+      LLP (Yūgen Sekinin Jigyo Kumiai) — contract-based; true pass-through
+      taxation in Japan (partners taxed directly). Rare in practice due to
+      limited suitability for outside investment.
+
+      TMK (Tokutei Mokuteki Kaisha) — special-purpose securitisation
+      vehicle under Asset-Liquidation Act; dividends deductible if ≥90%
+      profit distribution.
+
+      Branch (shiten) of foreign company: permanent establishment, taxed
+      on Japan-source; no separate share-capital requirement but
+      registration and representative required.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 85                # Approx; includes TIEAs. Expanding (recent/pending: Algeria, Azerbaijan).
+  crs_participating: true
+  fatca_iga: "Model 2 (in substance since 2013; unique among G7, mirrors Swiss approach — JP FIs report directly to IRS with JP-NTA gateway for non-consenting accounts)"
+  cfc_rules:
+    applies: true
+    threshold: "Japan corporate/individual shareholder with >50% combined control; foreign entity effective tax rate <27% (paper/cash-box) or <20% (active sub); passive income ≥1/3"
+    notes: >
+      Japan's CFC regime ("gaikoku kogaisha gōsan zeisei" / anti-tax-haven
+      rule, Art. 66-6/40-4 of Special Tax Measures Act).
+
+      TRIGGER CONDITIONS:
+      (a) Japanese resident (corporate OR individual) holds ≥10%
+          direct/indirect share in a foreign entity where Japanese
+          residents collectively own >50% (control test); AND
+      (b) Foreign entity's effective tax rate (ETR) is below trigger
+          threshold:
+          - <27% ETR → FULL income attribution ("paper company",
+            "cash-box company", "unfair transaction company") —
+            threshold lowered from 30% to 27% for FYs starting on/after
+            1 Apr 2024
+          - <20% ETR → PARTIAL attribution of "passive" income only
+            (dividends, interest, royalties, capital gains from portfolio
+            securities, rental of IP, etc.)
+      (c) AND the foreign entity fails "economic activity" tests:
+          physical office, own management, own staff, foreign business
+          activity (varies by entity type).
+
+      PAPER COMPANY categories:
+      - No fixed facility appropriate for its business
+      - No management/control in its jurisdiction of residence
+      - "Cash-box" (passive-asset ratio ≥50%, passive-income ratio ≥30%)
+      - "Black-list" jurisdiction entity (Japan maintains its own list)
+
+      EXEMPTIONS:
+      - Active business test: foreign entity engaged in genuine
+        active business in the jurisdiction passes (full exemption from
+        full-attribution; still subject to passive-income attribution
+        if ETR <20%)
+      - EU-style substance safe harbour: NONE (Japan does not have a
+        Cadbury-Schweppes equivalent carve-out)
+
+      RESULT: Japanese individual founder holding shares in a Cayman/BVI
+      IBC or Singapore company with ETR below trigger faces current
+      attribution, regardless of distribution. No exemption under NPR
+      regime (CFC attribution is treated as Japan-source).
+
+  permanent_establishment:
+    definition: >
+      Post-2018 reform aligned with OECD 2017 model. Three PE categories:
+      (a) fixed place of business (office, factory, branch) — agency
+      substance required; (b) construction PE — site/project >12 months
+      (treaty override to 6 months common); (c) dependent-agent PE —
+      habitual authority to conclude contracts. Preparatory/auxiliary
+      carve-out narrowed: warehousing that is "essential and significant"
+      is no longer excluded (consistent with MLI anti-fragmentation).
+    digital_pe: false                   # No digital-PE concept; Pillar One awaited
+    notes: >
+      Japan adopted the MLI with broad coverage including PE anti-avoidance
+      (Article 12-15). Commissionaire PE risk increased. No domestic
+      digital-PE. PE profit attribution follows OECD AOA ("Authorized OECD
+      Approach") from 2016 reform.
+
+  substance_requirements: >
+    No general substance rule like UAE's "Economic Substance Regulations".
+    Targeted substance tests inside CFC rules (active-business test,
+    management-and-control test), earnings-stripping rule, and
+    withholding-tax treaty claims (beneficial ownership). JP does not
+    maintain an economic-substance public register.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: >
+    "Crypto-asset" (angō shisan) — defined in Payment Services Act since
+    2017 (renamed from "virtual currency" to "crypto-asset" 1 May 2020).
+    Not legal tender. Treated as property / consumption-tax-exempt asset
+    for VAT (since Jul 2017). Registered Crypto-Asset Exchange Service
+    Providers (CAESP) supervised by FSA under PSA + Act on Prevention of
+    Transfer of Criminal Proceeds. JVCEA + JCBA self-regulatory bodies.
+    Stablecoins regulated separately from Jun 2023 (Fund Settlement Act
+    amendment).
+  mining_taxation: >
+    Miscellaneous income at receipt (FMV of coin on receipt); if conducted
+    habitually in business form, business income (with expense deduction
+    but higher social-insurance exposure). Electricity and equipment
+    deductible. Top combined ~55%.
+  staking_taxation: >
+    Miscellaneous income at receipt (FMV at time rewards become available
+    to control). No distinction between PoS validator / delegator — both
+    taxed at receipt. Liquid-staking derivatives: swaps treated as
+    disposal. Top combined ~55%.
+  defi_taxation: >
+    Every token-to-token swap is a TAXABLE event at FMV (miscellaneous
+    income / crypto-disposal income). LP deposit = disposal of underlying
+    + acquisition of LP token (taxable). Yield farming, lending interest,
+    airdrops — miscellaneous income at receipt. NTA "FAQ on crypto-asset
+    taxation" (updated Dec 2024) confirms.
+  nft_taxation: >
+    Creator-side: business income if professionalised; miscellaneous
+    otherwise. Collector/secondary-market: capital-nature miscellaneous
+    income at progressive rates. 2026 crypto tax reform's 20% carve-out
+    does NOT extend to NFTs — NFTs remain at up to 55%.
+  reporting_requirements: >
+    Foreign crypto held ≥¥50M at year-end: report on "Overseas Assets
+    Report" (kokugai zaisan chōsho). Crypto held via domestic registered
+    CAESP: no separate report; exchange issues annual transaction
+    statement. Failure-to-report penalty 5-15% surcharge. CARF / DAC8-
+    equivalent automatic exchange: Japan signed OECD CARF MCAA Nov 2024,
+    first exchanges expected 2027 for 2026 data.
+  travel_rule_implemented: true
+  notes: >
+    Japan's crypto tax regime is notoriously punitive — one of the most
+    aggressive in the OECD and the #1 reason Japanese crypto founders
+    relocate to Singapore / Dubai / Portugal.
+
+    CURRENT (2025) REGIME:
+    - Classification: "miscellaneous income" (zassho-toku) unless
+      business-form.
+    - Rate: ordinary progressive national income tax (5-45%) + 10% local
+      inhabitant tax + 2.1% reconstruction on national portion. Effective
+      top ~55%.
+    - EVERY disposal, swap, spend, and reward is taxable. Coin-to-coin
+      swap = taxable. Paying for goods with BTC = taxable.
+    - NO long-term holding discount (unlike securities 20.315%).
+    - NO loss carry-forward (misc-income rule); losses die at year end.
+    - Losses CANNOT offset securities gains, salary, or business income
+      — stove-piped within miscellaneous-income basket only.
+    - Yen gains on receipt of airdrops / staking / mining taxable at FMV
+      regardless of disposition.
+
+    2026 TAX REFORM (proposed, FY2026 Outline Dec 2025; enactment via
+    Diet early 2026 — VERIFY):
+    - Flat 20% separate rate (15% national + 5% local) on "specified
+      crypto assets" traded on registered Japanese CAESPs. Intended to
+      mirror listed-securities 20.315%.
+    - Scope: whitelist of highly-liquid major cryptos expected
+      (BTC/ETH/XRP likely); altcoins, unlisted tokens, offshore-exchange
+      activity EXCLUDED.
+    - NFTs, DeFi yields, airdrops, and activity on non-registered
+      exchanges: REMAIN at miscellaneous-income treatment (up to 55%).
+    - Loss carry-forward for the 20% bucket: 3 years (aligning with
+      listed-securities regime).
+    - Confirm enactment and effective date in 2026 Budget — may apply to
+      disposals from 1 Jan 2026 or a later date; at time of writing the
+      reform is in proposal stage. Do not assume finalised.
+
+    CONSUMPTION TAX: crypto sales exempt from 10% consumption tax since
+    Jul 2017. NFTs are generally subject to 10% consumption tax if
+    digital content supplied to JP consumer (cross-border B2C rules).
+
+    CFC INTERACTION: foreign crypto-operating entities (BVI, Cayman,
+    Panama, Estonia OÜ with low ETR) held by Japan-tax-resident founders
+    are pulled into Japan CFC regime with attribution at progressive
+    rates. Major trap.
+
+    EXIT-TAX INTERACTION: crypto is NOT a "financial asset" under the
+    exit-tax statute (¥100M test includes listed shares, corporate
+    bonds, investment trusts, partnership interests, but crypto is
+    explicitly excluded per NTA FAQ). Holding crypto does NOT by itself
+    push you over the ¥100M test. But cash-in from pre-exit disposal
+    IS a current-year miscellaneous income event before departure.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Non-Permanent Resident regime — 5-year remittance-basis window"
+    impact: positive
+    relevance: >
+      The single most important planning lever for inbound expats and
+      founders. Foreign-source income not remitted to Japan = not taxable
+      for first 5 aggregate years of residency. Uniquely generous among
+      G7 (comparable only to UK pre-Apr 2025 non-dom regime, now abolished).
+      Biggest traps: (a) "remittance" includes credit-card payments funded
+      offshore and foreign-asset pledges; (b) foreign securities acquired
+      DURING NPR status are taxable on disposal regardless of remittance
+      (2017 rule closing the classic offshore-broker play); (c) the 5-in-10
+      clock is aggregate, not continuous — bouncing out of JP and back
+      does NOT restart it.
+
+  - description: "Inheritance tax — 55% top rate + worldwide scope for long-stay foreigners"
+    impact: negative
+    relevance: >
+      Among the harshest IHT regimes in the OECD. Top rate 55% at ¥600M
+      per heir. Foreign nationals with Table 1 (work) visa and <10 of last
+      15 years in Japan can still claim the non-Japan-situs exemption
+      — but crossing 10-of-15 or switching to Table 2 visa (PR / spouse /
+      long-term resident) triggers WORLDWIDE IHT scope permanently. This
+      is the #1 reason long-term HNW relocation to Japan is rare: a US$
+      50M founder getting PR can face ¥27.5M IHT on ≥¥600M assets per
+      heir, on WORLDWIDE estate. No treaty network outside JP-US.
+
+  - description: "Crypto taxed at up to 55% as misc-income; 2026 20% carve-out is narrow"
+    impact: negative
+    relevance: >
+      Ordinary-income treatment up to ~55% combined. Every swap / spend
+      / reward is a taxable event. No long-term discount. No
+      carry-forward. No cross-basket offset. Proposed 2026 reform's flat
+      20% rate covers only listed "specified crypto assets" on JP-
+      registered CAESPs. NFTs, DeFi, unlisted tokens, and all offshore-
+      exchange activity remain at 55%. Most active crypto founders
+      simply leave Japan (Singapore, Dubai, Portugal being top targets).
+
+  - description: "Exit tax at ¥100M financial assets + 5-year residency"
+    impact: negative
+    relevance: >
+      15.315% deemed-sale on unrealised gains for individuals with
+      financial assets ≥¥100M (~US$650k at current FX) and ≥5 years of JP
+      residency. Real estate and cash excluded from the base, but
+      unlisted company shares explicitly in scope — major issue for
+      founder-relocation pre-IPO. 5-year deferral available with
+      representative + collateral. Return-within-5-years reversal. One of
+      the lower asset thresholds globally (US $2M for 877A; DE €500k
+      nominal share for §6 AStG).
+
+  - description: "CFC ('anti-tax haven') with 27%/20% trigger and no EU safe harbour"
+    impact: negative
+    relevance: >
+      Japan's CFC rules are strict: paper-company / cash-box entities
+      with ETR <27% face full income attribution; any CFC with ETR <20%
+      has passive income pulled through. NO EU-style Cadbury-Schweppes
+      substance safe harbour. Active-business test requires genuine
+      operational facility in the jurisdiction. Result: JP-resident
+      founders holding Cayman/BVI holding structures face automatic
+      attribution; Singapore/Swiss structures at risk depending on ETR
+      and substance.
+
+  - description: "Non-ratification of Hague Trust Convention; foreign trusts in gray area"
+    impact: negative
+    relevance: >
+      Unlike Italy, Netherlands, Luxembourg, Switzerland (civil-law Hague
+      ratifiers), Japan has NOT ratified the Hague Trust Convention.
+      Recognition of foreign trusts relies on private-international-law
+      principles; tax treatment often defaults to grantor / beneficiary
+      attribution. Offshore APT structures (Cook Islands, Nevis) used
+      defensively face uncertain JP tax outcome and practical enforcement
+      risk if the grantor is JP-tax-resident.
+
+  - description: "Pension/health insurance effective cap — modest burden for very high earners"
+    impact: positive
+    relevance: >
+      Pension contributions capped at ¥650k monthly standard remuneration
+      (~¥7.8M/yr) and health at ¥1.39M monthly (~¥16.7M/yr). A CEO on
+      ¥200M earns pension contributions only on ~¥8M, making JP social-
+      tax burden relatively modest vs. France, Italy, or US FICA
+      uncapped Medicare. Employer share similarly capped.
+
+  - description: "Inhabitant tax based on Jan 1 residence — exit-timing opportunity"
+    impact: positive
+    relevance: >
+      Local inhabitant tax (10%) is assessed on the prior year's income
+      but billed to whomever is JP-resident on JANUARY 1. Moving OUT of
+      Japan before year end avoids the entire following year's inhabitant
+      tax bill. Meaningful for ¥10M+ earners — can save ¥1M-10M of
+      inhabitant tax in exit year. The 1 Jan residency trigger is
+      formalised under Local Tax Act Article 294.
+
+  - description: "No general wealth tax; fixed-asset tax on real estate only"
+    impact: positive
+    relevance: >
+      Japan has no IVAFE-style wealth tax on financial portfolios and no
+      general net-wealth tax. Real-estate owners pay ~1.7% annually
+      (kotei shisan zei 1.4% + city-planning 0.3%). Compared to Spain
+      IP, France IFI, or Norway wealth tax, Japan is favourable for
+      large portable financial portfolios — before considering IHT.
+
+  - description: "Pillar Two: IIR from FY2024, QDMTT + UTPR from FY starting 1 Apr 2026"
+    impact: neutral
+    relevance: >
+      MNE groups >€750M revenue face 15% GloBE ETR floor. Japan
+      opted for QDMTT primarily to defend tax base domestically and
+      reduce exposure to foreign UTPR claims. Most Japanese mid-market
+      below threshold; in-scope groups include Sony, Toyota, keiretsu
+      banks, trading houses — top-up calculations now a standard part
+      of JP tax compliance for large corps.
+
+  - description: "FATCA Model 2 IGA (unique among G7; matches Switzerland)"
+    impact: neutral
+    relevance: >
+      Japan is the ONLY G7 signatory to FATCA Model 2 (others all
+      Model 1). JP financial institutions report directly to IRS for
+      consenting US accounts; non-consenting accounts flagged via NTA.
+      Practically similar outcome to Model 1 but compliance architecture
+      differs — relevant for US-person JP-residents dealing with JP
+      brokers / banks.
+
+  - description: "Japan-US treaty: 0% WHT on most interest; 5%/10% on dividends"
+    impact: positive
+    relevance: >
+      2003 treaty + 2013 Protocol (ratified 2019) — modernised.
+      Interest: 0% (previously 10%). Dividends: 0% if ≥50%/12mo
+      holding, 5% if ≥10%, 10% otherwise. Royalties: 0%. Best treaty
+      network position for US-Japan corporate flows. Art. 22 LOB
+      clause restricts benefits to "qualified persons".
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: treaty
+    details: >
+      JP-US DTA (2003 + 2013 Protocol, US-ratified 2019). Dividends
+      0/5/10%; interest 0%; royalties 0%. FATCA Model 2 IGA. No IHT
+      treaty per se but 1954 Japan-US estate-tax convention provides
+      residency tie-breaker and FTC coordination. US citizens resident
+      in Japan face dual worldwide taxation (US citizenship-based) plus
+      JP exit-tax exposure at ¥100M. Totalization Agreement in force.
+
+  - with: "Singapore"
+    type: treaty
+    details: >
+      JP-SG DTA. Dividends 5/15%; interest 10%; royalties 10%.
+      Singapore is the #1 alternative jurisdiction for JP crypto
+      founders and HNW asset holders. JP CFC rules catch SG holding
+      companies with ETR <20% absent active-business test.
+
+  - with: "China (PRC)"
+    type: treaty
+    details: >
+      JP-CN DTA. Dividends 10%; interest 10%; royalties 10%. Complex
+      bilateral flows; largest JP outbound CIT credit jurisdiction.
+      JP-CN social totalization agreement in force from 1 Sep 2019.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      JP-UK DTA (2006 + 2014 Protocol). Dividends 0/10%; interest 0/10%;
+      royalties 0%. Post-Brexit treaty unaffected. UK-JP Comprehensive
+      Economic Partnership (CEPA, 2021) adds trade coverage.
+
+  - with: "European Union (Member States)"
+    type: framework
+    details: >
+      Japan-EU EPA (2019) is free-trade only; tax treaties bilateral
+      (JP-DE, JP-FR, JP-NL, JP-LU, JP-IE, JP-IT, JP-ES all in force).
+      Netherlands JP DTA (2010) widely used for holding structures due
+      to 0% WHT on qualifying dividends and broad treaty protection.
+      Luxembourg a secondary holding jurisdiction for Japan-inbound.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      JP-CH DTA (2010 revised 2021). Dividends 0/5/10%; interest 0/10%;
+      royalties 0%. CH holding companies relevant for JP MNE IP
+      structures; JP CFC rules monitor effective cantonal rates.
+
+  - with: "Hong Kong"
+    type: treaty
+    details: >
+      JP-HK DTA (2010). Dividends 5/10%; interest 10%; royalties 5%.
+      HK's territorial regime + offshore-claim exposure = JP CFC
+      monitors substance carefully.
+
+  - with: "UAE"
+    type: treaty
+    details: >
+      JP-UAE DTA in force (2013). Dividends 5/10%; interest 10%;
+      royalties 10%. UAE 9% CIT (from Jun 2023) > 20% CFC trigger, so
+      genuine UAE ops generally outside passive-attribution regime
+      post-2023 — but paper-company / cash-box test can still apply
+      depending on substance.
+
+  - with: "Non-cooperative jurisdictions (JP black list)"
+    type: anti-abuse
+    details: >
+      JP maintains its own high-risk jurisdiction list under CFC and
+      anti-avoidance rules. Entity in a listed jurisdiction presumed
+      paper-company absent substance rebuttal. BVI, Cayman, Panama
+      historically targeted; specific list updated periodically by NTA.
+
+  - with: "OECD (Pillar Two / BEPS MLI)"
+    type: framework
+    details: >
+      JP signed OECD MLI 2017 (deposit Sep 2018), with broad provision
+      coverage including PE anti-avoidance and LOB. IIR effective FY
+      starting 1 Apr 2024; QDMTT + UTPR from FY starting 1 Apr 2026.
+      CARF (crypto-asset reporting framework) signed Nov 2024, first
+      exchanges 2027 for 2026 data.
+
+# ---------------------------------------------------------------------------
+# META  (all fields REQUIRED)
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2025/26"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Japan: https://taxsummaries.pwc.com/japan"
+    - "NTA (National Tax Agency) English portal — https://www.nta.go.jp/english/"
+    - "METI / JETRO Setting Up Business — https://www.jetro.go.jp/en/invest/setting_up/section3/"
+    - "EY Japan — 2026 Japan Tax Reform Outline (24 Dec 2025)"
+    - "EY Japan — 2026 Tax Reform highlights for Inbound Businesses (17 Feb 2026)"
+    - "PwC Japan — 2026 Japan Tax Reform Proposals (26 Dec 2025)"
+    - "KPMG Japan — Taxation of International Executives (Apr 2024)"
+    - "Deloitte Japan — Pillar Two QDMTT/UTPR from 1 Apr 2026"
+    - "Bloomberg Tax — Japan 4% Corporate Surtax From 2026"
+    - "NTA FAQ on Crypto-asset Taxation (Dec 2024)"
+    - "Koinly / CoinLedger / TokenTax — Japan Crypto Tax Guides 2026"
+    - "Vialto Partners — Japan IHT/gift + exit-tax visa-status alert"
+    - "RSM Shiodome — Japan Exit Tax primer"
+    - "Mochizuki Associates — FY2026 Social Insurance Premium Rates"
+    - "Lockton — Japan DC pension reform proposals (iDeCo)"
+    - "JSDA — NISA Tax-Exemption Scheme (2024/2026 expansion)"
+  last_updated: "2026-04-19"
+  sources:
+    - "Income Tax Act (Shotokuzei-ho) — Law No. 33 of 1965"
+    - "Corporation Tax Act (Hojinzei-ho) — Law No. 34 of 1965"
+    - "Inheritance Tax Act (Sozokuzei-ho) — Law No. 73 of 1950"
+    - "Consumption Tax Act (Shohizei-ho) — Law No. 108 of 1988"
+    - "Special Taxation Measures Act (Sozei Tokubetsu Sochi-ho)"
+    - "Local Tax Act (Chihō-zei-ho) — Law No. 226 of 1950"
+    - "2024 Tax Reform (Pillar Two IIR, effective FY Apr 2024)"
+    - "2025 Tax Reform (QDMTT/UTPR, 4% corporate defense surtax, CFC revisions)"
+    - "2026 Tax Reform Outline (19 Dec 2025) — crypto 20% carve-out proposal, rental-RE IHT tightening, iDeCo/NISA, defense surtax individuals"
+    - "Payment Services Act (crypto-asset regulation)"
+    - "Companies Act (Kaisha-ho) — 2006 reform introducing GK"
+    - "Trust Act (Shintaku-ho) — 1922, reformed 2006"
+    - "Japan-US Income Tax Treaty (2003) + 2013 Protocol (ratified 2019)"
+    - "Japan-UK DTA (2006 + 2014 Protocol); Japan-Singapore DTA; Japan-NL DTA (2010); Japan-CH DTA (2010 rev 2021)"
+    - "OECD MLI (deposit 26 Sep 2018)"
+    - "CARF MCAA (Japan signed Nov 2024, first exchanges 2027 for 2026 data)"
+    - "FATCA Japan-US IGA — Model 2 (in substance since 2013)"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

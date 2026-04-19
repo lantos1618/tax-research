@@ -1,0 +1,760 @@
+# =============================================================================
+# Tax Reference — Uruguay
+# =============================================================================
+# Premier South American tax residency for HNWs. Territorial system with a
+# defining feature: the 11-year tax holiday on foreign passive income for new
+# residents (year of residency + 10 following). Law 20.446 (Budget 2025-2029,
+# effective 1 Jan 2026) significantly tightened the qualification thresholds
+# (USD 2M real estate or USD 100k/yr to Innovation Fund) and, critically, now
+# treats virtually all foreign capital income as Uruguayan-source at 12% IRPF
+# for tax residents NOT using the holiday. Existing holiday-holders are
+# grandfathered. After the 11-year holiday, a 5-year transitional regime at 6%
+# applies. No inheritance tax, no gift tax, no worldwide taxation.
+# =============================================================================
+
+jurisdiction:
+  name: "Uruguay"
+  iso: "UY"
+  type: country
+  parent: null
+  currency: "UYU"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Tax residency triggered by ANY of: (a) physical presence >183 days in a
+    calendar year (short trips abroad <30 days still count toward the 183);
+    (b) centre of vital or economic interests in Uruguay (spouse + minor
+    children residing in UY creates presumption; pure capital income is
+    excluded from the economic-interests test to protect passive investors);
+    (c) investment presumption — from 1 Jan 2026 under Law 20.446: USD ~2M
+    (approx UI 12.5M) in real estate PLUS ≥60 days presence, OR USD ~5.5M
+    in business activity creating ≥15 jobs, OR USD 100k/yr contribution to
+    the National Innovation Fund. Pre-2026 thresholds (~USD 390k–550k real
+    estate) are retired for NEW applicants but existing residents are
+    grandfathered.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: >
+    Territorial with material 2026 carve-outs. Historically pure territorial
+    for individuals — only Uruguayan-source income taxed. Law 20.446
+    (effective 1 Jan 2026) expands the IRPF base to treat virtually all
+    foreign CAPITAL income (movable + immovable capital returns, capital
+    gains) as Uruguayan-source at 12% flat, EXCEPT for income from leasing
+    of movable property, royalties, image rights, and derivatives.
+    Foreign-source labour income remains exempt for residents. Corporate
+    (IRAE) remains pure territorial — only Uruguayan-source business income
+    taxed. New residents can elect the 11-year IRNR holiday to neutralise
+    the new foreign-capital-income rule.
+  notes: >
+    Uruguay's calling card is the 11-year foreign-passive-income tax holiday
+    for new residents, extended to 16 years total when counting the
+    post-holiday transitional 6% rate for 5 more years. The 2026 reforms
+    raised the bar for qualification but preserved the underlying offer.
+    Citizenship available after 3 years (married) or 5 years (single) of
+    legal residence. Strong rule-of-law tradition, stable democracy, no
+    currency controls, USD-friendly banking — distinct from Argentina/Brazil.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 36
+    brackets:
+      # IRPF Category II (labour income) — expressed in BPC (Base de Prestaciones y Contribuciones).
+      # 2026 BPC ≈ UYU 6,576 monthly (~USD 165). Brackets below are annual in BPC units.
+      - { from: 0,      to: 84,     rate: 0,  note: "Exempt — ≤84 BPC/yr (~USD 13,860)" }
+      - { from: 84,     to: 120,    rate: 10 }
+      - { from: 120,    to: 180,    rate: 15 }
+      - { from: 180,    to: 360,    rate: 24 }
+      - { from: 360,    to: 600,    rate: 25 }
+      - { from: 600,    to: 900,    rate: 27 }
+      - { from: 900,    to: 1380,   rate: 31 }
+      - { from: 1380,   to: null,   rate: 36, note: "Top marginal rate — >1380 BPC/yr (~USD 227,700)" }
+    exempt_threshold: 84                  # BPC units (annual) — ~USD 13,860 at 2026 BPC
+    special_regimes:
+      - name: "Tax Holiday for New Residents (11 years) — foreign passive income exemption"
+        description: >
+          Individuals becoming Uruguayan tax residents from 1 Jan 2026 may
+          elect (one-time, irrevocable) to be taxed under IRNR instead of
+          IRPF on foreign-source capital yields and capital gains for the
+          year residency is acquired PLUS the following 10 calendar years
+          (11 years total). IRNR applies at 12% to Uruguayan-source income
+          only — meaning foreign passive income effectively pays 0% in
+          Uruguay during the holiday. Qualification now requires one of:
+          (i) USD ~2M real estate + 60 days presence, (ii) USD ~5.5M
+          business investment creating ≥15 jobs, (iii) USD 100k/yr
+          contribution to National Innovation Fund, or (iv) normal 183-day
+          physical presence. Existing holiday-holders (pre-2026 residents)
+          grandfathered under prior, more lenient terms.
+        rate: 0
+      - name: "Post-holiday 6% transitional regime (5 years)"
+        description: >
+          After the 11-year holiday expires, a 5-year transitional regime
+          applies a reduced 6% IRPF rate on foreign capital income
+          (vs standard 12%). Effectively extends preferential treatment to
+          16 years total. New feature of Law 20.446.
+        rate: 6
+      - name: "7% permanent election on foreign dividends/interest (alternative)"
+        description: >
+          Existing alternative (available pre-2026): new tax residents can
+          elect a permanent 7% IRPF rate on foreign-source dividends and
+          interest income, in lieu of the time-limited holiday. Attractive
+          for residents with long-horizon passive income streams who value
+          certainty over the 11-year cliff. One-time election.
+        rate: 7
+    notes: >
+      Uruguay runs a DUAL IRPF: Category I (capital income) at flat 12%,
+      Category II (labour/pension income) at progressive 0-36%. There is
+      NO aggregation — wages and capital gains are taxed in separate
+      baskets. This suits HNWs with predominantly passive portfolios.
+      Brackets expressed in BPC units so they adjust automatically with
+      inflation. Couples can elect joint IRPF filing (limited benefit).
+      Non-residents pay IRNR at 12% flat on Uruguayan-source income,
+      25% if resident in a low/no-tax jurisdiction (LNTJ).
+
+  capital_gains_tax:
+    short_term_rate: 12
+    long_term_rate: 12
+    holding_period_months: null
+    crypto_treatment: "unclear (territorial principle generally extends; no specific guidance)"
+    real_estate: >
+      Sale of Uruguayan real estate by individuals: 12% IRPF on the gain
+      (actual cost basis or a notional 15% of sale price, taxpayer's
+      choice — the 15% notional method yields an effective 1.8% of sale
+      price). Plus 2% ITP (property transfer tax) on cadastral value,
+      split between buyer (2%) and seller (2%). Primary residence sale:
+      rollover relief available if reinvested in another principal home
+      within 12 months and gain ≤ UYU ~2M threshold.
+    exemptions:
+      - "Gain on sale of shares in local companies held by non-residents: IRNR 12% on notional 20% of price (effective 2.4%)"
+      - "Certain pension fund assets, severance-indemnity-linked gains"
+      - "Primary residence rollover (subject to reinvestment and threshold conditions)"
+    loss_offset: >
+      Capital losses within Category I (movable/immovable) can offset
+      Category I gains in the same year. Limited 2-year carry-forward
+      (must maintain same category). No offset against Category II
+      labour income.
+    notes: >
+      The 12% flat rate is the dominant capital income rate across IRPF
+      and IRNR — simple and predictable. For residents NOT using the
+      holiday, post-2026 Law 20.446 treats virtually all foreign capital
+      gains as Uruguayan-source and applies the 12% rate. Holiday-holders
+      pay 0% on foreign gains for 11 years. Critical planning pivot.
+
+  wealth_tax:
+    applies: true
+    rate: "0.1%–1.5% (graduated)"
+    threshold: "~UYU 6.5M (~USD 163,000) for individuals; ~2x for family groups"
+    notes: >
+      Impuesto al Patrimonio (IP) applies only to URUGUAYAN-SITUS net
+      assets of individuals (foreign assets excluded — a key territorial
+      feature). Individual resident rates are graduated, effectively
+      0.1%–0.2% at the low end rising to a maximum 1.5% at ~UYU 64.2M
+      and above. Non-resident individuals: 0.7%–1.5% scale on Uruguayan
+      assets. Companies: flat 1.5% on net worth (3% if based in a LNTJ).
+      Threshold indexed annually. Free trade zone assets fully exempt.
+      Because foreign assets are out of scope, Uruguay is effectively
+      wealth-tax-neutral for HNW immigrants who keep capital offshore.
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      NO inheritance tax, NO estate tax, NO gift tax in Uruguay — a major
+      HNW planning feature. The only levy on death/transfer is the ITP
+      (Impuesto a las Transmisiones Patrimoniales): 3% on cadastral value
+      of Uruguayan real estate transferred to heirs (ascendants/descendants),
+      4% on gratuitous transfers (gifts), 2% on standard sales. ITP applies
+      to Uruguayan real estate only — financial assets, securities, and
+      foreign property transfer to heirs entirely tax-free. Forced-heirship
+      civil-law rules do apply (children/spouse have legitimate share);
+      trusts are not widely used for succession.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      No gift tax. Gratuitous transfers of Uruguayan real estate attract
+      4% ITP on cadastral value. All other gift transfers (cash, foreign
+      assets, shares) are tax-free. Combined with the absence of
+      inheritance tax, Uruguay is one of the most generous LatAm
+      jurisdictions for intergenerational wealth transfer.
+
+  social_security:
+    employee_rate: 18.1                   # 15% pension + ~3% health + 0.125% labour reconversion
+    self_employed_rate: 22.5              # approx; varies by fictitious-income category
+    employer_rate: 12.625
+    cap: 272564                           # UYU monthly cap for pension portion (2025 figure; indexed)
+    notes: >
+      BPS (Banco de Previsión Social) administers social security.
+      Employee: 15% pension + 3% health (5% with dependent spouse/no
+      other cover) + 0.125% labour-reconversion = 18.1%-23.1% depending
+      on coverage. Employer: 7.5% pension + 5% health + 0.125% labour
+      reconversion = ~12.625%. Pension portion capped at ~UYU 272,564
+      monthly (above the cap, contributions exempt). US-Uruguay
+      Totalization Agreement in force since 2017 prevents double
+      coverage. Residency-holiday individuals with purely foreign
+      passive income typically owe no BPS contributions (no local
+      employment or self-employment income).
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No formal exit tax on departure. Loss of Uruguayan tax residency
+      simply ends IRPF obligation going forward (pro-rated for year of
+      departure). Unrealised gains on Uruguayan-situs assets remain
+      taxable if later sold by a former resident under IRNR. Foreign
+      assets are not caught by any deemed-disposal mechanism. Contrast
+      with Spain (§25 LIRPF-style exit tax) or France (Art. 167 bis CGI).
+      Combined with the 11-year holiday and no worldwide taxation,
+      Uruguay functions as both a pleasant arrival AND clean departure
+      jurisdiction for HNWs.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25
+    effective_rate_range: "0-25% (0% in Free Trade Zones; 25% standard; 15% Pillar Two top-up for large MNEs)"
+    small_business_rate: null
+    brackets:
+      - { from: 0, to: null, rate: 25, note: "IRAE — flat 25% on Uruguayan-source business income" }
+    notes: >
+      IRAE (Impuesto a las Rentas de las Actividades Económicas) applies
+      at a flat 25% on Uruguayan-source business income. Uruguay runs a
+      STRICT territorial system for corporates — foreign-source business
+      income is not taxed, even for Uruguayan resident companies, with
+      narrow anti-abuse carve-outs. Small-turnover businesses may opt
+      into simplified regimes (IMEBA for agriculture, Monotributo for
+      micro-enterprises <~UYU 700k turnover, Literal E exemption for
+      specified micro-entities). Pillar Two QDMTT effective for fiscal
+      years ending on/after 16 Dec 2025 (Budget Law 20.446, Decree
+      325/025) — captures MNE groups >EUR 750M consolidated revenue,
+      with carve-outs for free-zone companies under existing stability
+      clauses, forestry, and pre-existing government agreements.
+
+  ip_box:
+    applies: true
+    rate: "0-25% (exemption fraction based on R&D expenditure nexus)"
+    qualifying_ip: ["software", "patents", "computer programs", "other qualifying IP per Law 19.637"]
+    notes: >
+      Uruguay has a nexus-compliant IP regime (Law 19.637, aligned with
+      BEPS Action 5). Income from qualifying software/patents developed
+      with Uruguayan R&D expenditure may be EXEMPT from IRAE to the
+      extent of the nexus ratio (qualifying R&D costs / total costs of
+      the IP). Effective rate can fall to ~0% for fully
+      domestically-developed software. Heavily used by Uruguay's
+      growing software export industry (Globant etc.) alongside Free
+      Trade Zone regimes.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      Because IRAE is strictly territorial, foreign dividends received
+      by a Uruguayan company from foreign subsidiaries are OUT OF SCOPE
+      entirely (no participation-exemption mechanic needed — they are
+      simply not Uruguayan-source). This makes Uruguay a natural LatAm
+      holding jurisdiction for regional subsidiaries. Historical SAFI
+      regime (Sociedad Anónima Financiera de Inversión — 0.3% on net
+      worth, total income-tax exemption) was abolished for new entities
+      1 Jul 2007; survivors phased out by 31 Dec 2010. Modern holding
+      vehicles use standard Sociedad Anónima (SA) or SRL relying on
+      territorial treatment of foreign-source income.
+
+  vat_gst:
+    standard_rate: 22
+    reduced_rates:
+      - { rate: 10, applies_to: "Food, medicines, hotel services, health services, first sale of immovable property, agricultural machinery" }
+      - { rate: 9,  applies_to: "Tourism/hospitality services for non-resident tourists (temporary measure, extended to 30 Apr 2026)" }
+      - { rate: 0,  applies_to: "Exports of goods and services, certain basic goods" }
+    registration_threshold: null          # Mandatory for most businesses regardless of turnover; Monotributo exempts micro-entities
+    digital_services: >
+      Foreign digital service providers selling B2C to Uruguayan
+      consumers must register and collect 22% IVA (effective 2018).
+      B2B transactions: reverse-charge mechanism. Netflix/Spotify-type
+      operators are fully registered and compliant.
+    notes: >
+      IVA (Impuesto al Valor Agregado) is the main indirect tax at 22%
+      standard, 10% reduced. IMESI (excise) applies to specific goods
+      (fuel, tobacco, alcohol, vehicles) at varied rates. IMEBA levies
+      small % on primary-sector sales. Tourism VAT cut to 9% for
+      non-resident tourist transactions extended through 30 Apr 2026 —
+      may or may not be renewed.
+
+  payroll_taxes:
+    employer_rate: 12.625
+    notes: >
+      Employer BPS contribution ~12.625% (pension 7.5% + health 5% +
+      labour reconversion 0.125%). Plus IRPF Category II withholding
+      obligations on behalf of employees. No separate federal payroll
+      tax beyond BPS.
+
+  withholding_taxes:
+    dividends: 7                          # IRNR on dividends to non-residents (domestic default)
+    interest: 12                          # IRNR on interest to non-residents
+    royalties: 12                         # IRNR on royalties to non-residents
+    treaty_rates: >
+      Limited treaty network (~25 DTAs in force 2026). Typical reduced
+      rates: dividends 5-10%, interest 10-15%, royalties 5-15%. Spain
+      DTA particularly important for expat structures. LNTJ-resident
+      recipients face 25% WHT regardless of treaty unless specifically
+      protected. IRNR only applies to Uruguayan-source payments; foreign
+      source dividends/interest paid by Uruguayan SAs to non-residents
+      are out of IRNR scope.
+    notes: >
+      From 1 Jan 2026 (Law 20.446), IRNR on dividends/profits from
+      Uruguayan CIT-taxable entities is 7% IF the dividends are taxed
+      in the beneficiary's residence country AND that country grants a
+      foreign tax credit. If the beneficiary cannot use the credit (tax
+      loss position), dividends are EXEMPT from IRNR. LNTJ recipients:
+      flat 25%. Interest on Uruguayan government bonds and some
+      domestic bank interest exempt. Tech/software royalties often
+      materially reduced under the nexus IP box regime.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No unilateral DST. Digital services handled via IVA registration
+      (22%) and, for non-resident providers with Uruguayan-source
+      income, potential IRAE/IRNR depending on PE analysis. Pillar One
+      Amount A monitored but not implemented domestically.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      TP rules aligned with OECD Guidelines since 2007 (Law 18.083).
+      Documentation: Local File for related-party transactions >~USD
+      ~1.5M, Master File + CbCR for groups >EUR 750M. DGI (Dirección
+      General Impositiva) is active on comparables challenges,
+      particularly for LatAm-commodity exporters and free-zone/main-land
+      transactions.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid"
+    notes: >
+      Uruguay is a civil-law jurisdiction but enacted a dedicated Trust
+      Law (Ley de Fideicomiso, Law 17.703 of 2003) creating a statutory
+      trust-equivalent (fideicomiso). The fideicomiso is a recognised
+      vehicle for estate planning, securitisation, real-estate
+      development, and pension administration. Tax treatment depends on
+      purpose: operating fideicomisos taxed as IRAE subjects (25%);
+      investment fideicomisos taxed in the hands of beneficiaries
+      generally. Foreign common-law trusts with Uruguayan-resident
+      settlors/beneficiaries face complex characterisation — often
+      treated as transparent unless specifically corporatised. Seek
+      Uruguayan counsel for cross-border trust structures.
+
+  foundations:
+    recognized: true
+    taxation: "exempt (civil-association charitable foundations only)"
+    notes: >
+      Private-wealth foundations (Liechtenstein/Panama-style) are NOT
+      available. Uruguay recognises only civil-association-form
+      charitable foundations, which require ministerial recognition and
+      strict public-benefit purpose. Not a vehicle for HNW succession
+      planning. Uruguayan SA or fideicomiso is the standard alternative.
+
+  llc_equivalents:
+    name: "Sociedad Anónima (SA), SA Simplificada (SAS), Sociedad de Responsabilidad Limitada (SRL)"
+    pass_through_available: false
+    notes: >
+      SA: classic corporation with bearer-share legacy (now nominative).
+      SAS (Law 19.820 of 2019): simplified joint-stock — single
+      shareholder permitted, fast online incorporation, favoured by
+      startups and foreign investors. SRL: LLC-style limited liability,
+      partner-managed. ALL are opaque CIT-taxable entities; no check-
+      the-box or pass-through equivalent. For genuine pass-through,
+      unregistered partnerships (sociedades de hecho) exist but are
+      rare. Foreign-source income earned by any of the above is
+      territorially exempt at the entity level — key for holding
+      structures.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 25
+  crs_participating: true
+  fatca_iga: "Model 1 IGA (signed 2017, in force)"
+  cfc_rules:
+    applies: true
+    threshold: "LNTJ-resident entities only; look-through for passive income >50% of total"
+    notes: >
+      Uruguay's CFC-equivalent rule targets passive income of entities
+      resident in Low or Nil Tax Jurisdictions (LNTJ). Uruguayan
+      residents owning >50% of an LNTJ-resident entity whose income is
+      predominantly passive (>50%) must include the attributable
+      passive income in their Uruguayan tax base. The LNTJ list is
+      maintained by the DGI and is narrower than BEPS-era blacklists.
+      Critically, this rule does NOT apply to:
+        (a) residents electing the 11-year holiday (holiday overrides);
+        (b) entities in treaty-partner jurisdictions with real substance;
+        (c) active-business subsidiaries even in LNTJ jurisdictions.
+      Compared to Germany's §§7-14 AStG or France's Art. 209 B, Uruguay's
+      CFC regime is narrow and mostly caught by the holiday.
+  permanent_establishment:
+    definition: >
+      OECD-aligned PE definition in treaty law. Domestic PE concept
+      narrower than many emerging economies — a fixed place of
+      business + material business conduct required. Service PE
+      typically 6 months under modern treaties.
+    digital_pe: false
+    notes: >
+      No domestic digital/significant-economic-presence rule. Uruguay
+      signed OECD MLI (in force 2020); treaties updated with PPT
+      (Principal Purpose Test) anti-abuse language.
+  substance_requirements: >
+    Free Trade Zone entities: real local operations, qualifying
+    employment, on-zone physical presence. Standard Uruguayan companies
+    have no separate economic-substance regime beyond general TP and
+    anti-abuse doctrines. Financial-services licensing has its own
+    capital/governance requirements. Post-EU-blacklist exit (2023),
+    Uruguay has been careful to maintain BEPS-compliant substance
+    expectations for IP-box and holding users.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "unregulated (virtual asset; specific framework in development — Central Bank consultation 2023-2025, draft bill pending)"
+  mining_taxation: "income / business activity (if carried on from Uruguay with economic substance); generally outside scope if purely foreign-sourced"
+  staking_taxation: "unclear — territorial principle generally means foreign-platform staking rewards NOT taxed for residents; domestic staking likely income at receipt"
+  defi_taxation: >
+    No specific guidance. DGI has not issued formal crypto tax
+    rulings. Practitioner consensus: territorial principle extends to
+    DeFi — swaps/LP activity on foreign protocols by a Uruguayan
+    resident individual is generally outside IRPF scope, especially
+    under the 11-year holiday. Post-2026, Law 20.446's extension of
+    foreign-capital-income to IRPF may catch crypto gains for
+    residents NOT on the holiday (practitioner interpretation, not yet
+    settled by DGI).
+  nft_taxation: "treated as digital assets; same territorial analysis as crypto"
+  reporting_requirements: >
+    No dedicated crypto reporting form as of 2026. CRS 2.0 amendments
+    (proposed 2025) align Uruguay with OECD CARF — Crypto-Asset
+    Reporting Framework, expected to require exchanges and custodians
+    operating in Uruguay to report customer data from FY 2026 onward
+    (first reporting Jan 2027). Residents on the holiday may still
+    face foreign-platform CRS reporting of Uruguay-linked accounts.
+  travel_rule_implemented: false
+  notes: >
+    Uruguay is a crypto-tolerant "grey zone" rather than an explicit
+    safe harbour. Key planning angles:
+      (1) Territorial principle means foreign-platform crypto gains by
+          individual residents are outside IRPF scope (pre-2026 reading).
+      (2) The 11-year tax holiday squarely covers foreign crypto
+          capital gains and income at 0% (holiday-electors safe).
+      (3) Post-holiday, Law 20.446's 12% on foreign capital gains
+          probably extends to crypto — seek DGI ruling for certainty.
+      (4) Uruguayan-sourced crypto activity (local mining farm,
+          Uruguayan-domiciled exchange operations) falls into IRAE
+          (25%) or IRPF Category I (12%) as applicable.
+      (5) Central Bank and Parliament have multiple draft bills in
+          circulation — regulatory status may change within the life
+          of this file; monitor.
+    Compared to El Salvador (Bitcoin legal tender, zero tax on BTC
+    gains for domestic law) or Portugal (0% on long-term personal
+    crypto), Uruguay is less explicit but more stable regulatorily.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "11-year tax holiday on foreign passive income for new residents"
+    impact: positive
+    relevance: >
+      THE defining feature. New tax residents (from 1 Jan 2026 under Law
+      20.446) can elect — one-time, irrevocable — to be taxed under
+      IRNR instead of IRPF on foreign-source capital yields and gains
+      for 11 calendar years (year of residency + 10 following). IRNR
+      only reaches Uruguayan-source income, so the election effectively
+      delivers 0% Uruguayan tax on foreign dividends, interest, rents,
+      capital gains, and (per territorial reading) crypto gains during
+      the holiday. Extended by a further 5-year transitional regime at
+      6% post-holiday. Total preferential window: 16 years. Grand-
+      fathering for existing holiday-holders.
+
+  - description: "Law 20.446 (Budget 2025-2029) — qualification tightened, base broadened"
+    impact: negative
+    relevance: >
+      The 2026 overhaul. Investment threshold for tax-residency-by-
+      investment jumped from USD ~390-550k to USD ~2M (real estate) or
+      USD 100k/yr to the National Innovation Fund. For those NOT
+      electing the holiday, virtually all foreign capital income is
+      now treated as Uruguayan-source at 12% IRPF — a major
+      philosophical shift from pure territorial. The upside: holiday
+      electors are protected and the 7% flat rate on foreign dividends/
+      interest remains available as an alternative permanent regime.
+
+  - description: "No inheritance tax, no estate tax, no gift tax"
+    impact: positive
+    relevance: >
+      Only ITP (2-4% on cadastral value, Uruguayan real estate only)
+      applies on transfers. All financial-asset and foreign-property
+      succession is tax-free. Combined with no wealth tax on foreign
+      assets, Uruguay is one of the most permissive jurisdictions
+      globally for intergenerational wealth transfer. Forced-heirship
+      civil-law rules still apply to estates.
+
+  - description: "Free Trade Zones — total corporate tax exemption"
+    impact: positive
+    relevance: >
+      Uruguay's 11 Free Trade Zones (Zonamerica, WTC Free Zone, Aguada
+      Park, etc.) offer 100% exemption from IRAE, IVA, wealth tax, and
+      import duties for users operating within the zones. Dividends
+      distributed by FTZ users to non-resident shareholders exempt
+      from IRNR. Must be an export-oriented business (≤25% sales into
+      Uruguayan mainland). Substance required: local employees
+      (typically ≥75% Uruguayan nationals), dedicated on-zone
+      facilities, real operations. Accounts for ~30% of Uruguay's
+      exports and 4.2% of GDP. Pillar Two QDMTT (effective fiscal
+      years ending ≥16 Dec 2025) respects FTZ tax stability clauses
+      via Decree 325/025 carve-out.
+
+  - description: "IP Box (nexus-compliant) — near-0% on qualifying software/patent income"
+    impact: positive
+    relevance: >
+      Law 19.637 IP regime exempts income from qualifying software and
+      patents from IRAE to the extent of nexus ratio (Uruguayan R&D
+      cost / total IP cost). Fully-Uruguayan-developed software can
+      achieve effective ~0% corporate tax. Used extensively by
+      Uruguay's large software-export sector. BEPS Action 5 compliant,
+      survives Pillar Two for sub-threshold groups.
+
+  - description: "Argentina currency-controls escape valve"
+    impact: positive
+    relevance: >
+      Historically and in the current 2026 environment, HNWs fleeing
+      Argentine cepo/blue-chip swap and Brazilian IOF exchange
+      controls use Uruguay as their primary LatAm booking centre.
+      Uruguayan banks operate freely in USD, no currency controls, no
+      restrictions on inbound capital, and rule-of-law reliability.
+      Uruguayan AFAP pension and private-banking sectors absorb
+      significant Argentine/Brazilian HNW flight capital.
+
+  - description: "Dual IRPF structure — capital 12% flat, labour 0-36% progressive, no aggregation"
+    impact: positive
+    relevance: >
+      Unlike most jurisdictions, Uruguay does NOT aggregate capital
+      and labour income for rate purposes. A high-earning HNW with
+      mostly passive income (rents, interest, dividends on Uruguayan
+      assets) pays 12% flat, while the same person's smaller salary
+      is separately progressively taxed starting at 0%. Major structural
+      advantage over systems like Germany or the UK where all income
+      stacks.
+
+  - description: "Wealth tax (Impuesto al Patrimonio) — Uruguayan-situs only"
+    impact: neutral
+    relevance: >
+      Up to 1.5% on net Uruguayan-situs assets for individuals above
+      ~USD 163k threshold. Foreign assets entirely exempt. Free Trade
+      Zone assets exempt. Relevant mostly for HNWs holding substantial
+      Uruguayan real estate — but offshore portfolios remain untouched.
+      Companies: 1.5% flat (3% for LNTJ-based entities).
+
+  - description: "US-Uruguay NO income tax treaty"
+    impact: negative
+    relevance: >
+      Uruguay does NOT have an income tax treaty with the United
+      States (TIEA for information exchange exists since 2014; FATCA
+      Model 1 IGA in force). US citizens resident in Uruguay face:
+      (a) full US worldwide taxation (citizenship-based), (b) no DTA
+      treaty relief, (c) reliance on unilateral Foreign Tax Credit
+      and FEIE (~USD 130k 2026) for double-tax mitigation. 7% Uruguay
+      WHT on dividends to US residents (subject to 2026 creditability
+      rule — must be actually credited in US to qualify). Critical
+      for US persons: the 11-year Uruguay holiday delivers 0% Uruguay
+      but still 100% US tax — holiday benefits accrue to non-US HNWs
+      disproportionately.
+
+  - description: "Pillar Two QDMTT effective fiscal years ending ≥16 Dec 2025"
+    impact: neutral
+    relevance: >
+      Law 20.446 implements the OECD Pillar Two 15% global minimum
+      tax via a Qualified Domestic Minimum Top-Up Tax (QDMTT). Affects
+      MNE groups with EUR 750M+ consolidated revenue only. Decree
+      325/025 (29 Dec 2025) carves out free-zone companies and
+      forestry entities with pre-existing tax stability agreements,
+      and pre-existing government contracts. Standard Uruguayan
+      corporates at 25% already exceed the Pillar Two floor — the
+      QDMTT mainly affects IP-box and FTZ users in MNE groups.
+
+  - description: "Grandfathering of existing tax-holiday holders"
+    impact: positive
+    relevance: >
+      Law 20.446 explicitly preserves the pre-2026 more-lenient holiday
+      terms for individuals who acquired tax residency before 1 Jan
+      2026. They keep the original holiday through its natural term,
+      without retroactive tightening. Strong rule-of-law signal —
+      practical implication is that late-2025 residency applicants
+      captured the last window of the lower investment thresholds.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Argentina"
+    type: treaty
+    details: >
+      AR-UY tax information exchange agreement + double-taxation avoidance
+      clause (not a full DTA in OECD-model sense). The dominant real-world
+      linkage: Argentine HNWs use Uruguay as their primary USD banking,
+      real-estate, and residency hub to escape Argentine currency
+      controls (cepo), the blue-chip swap, and Impuesto a los Bienes
+      Personales (wealth tax on worldwide assets for Argentine tax
+      residents). Uruguayan tax residency breaks Argentine residency —
+      critical for wealth-tax planning. Punta del Este real estate
+      heavily Argentine-owned.
+
+  - with: "Brazil"
+    type: treaty
+    details: >
+      BR-UY DTA in force since 2023 — new treaty, OECD-model based.
+      Reduced WHT: dividends 10-15%, interest 15%, royalties 10-15%.
+      Brazilian HNWs use Uruguay as USD booking centre and for
+      children's education (Montevideo banking and schools). Brazil
+      applies worldwide taxation so Brazilian tax residency must be
+      broken to benefit from Uruguay's holiday — 12-month consecutive
+      absence test.
+
+  - with: "Spain"
+    type: treaty
+    details: >
+      ES-UY DTA (2009). Dividends 0/5%, interest 10%, royalties 5-10%.
+      Important for Uruguayan residents with Spanish-source income and
+      Spanish retirees using Uruguay's rentista visa. Spain's CFC
+      (§91-95 LIRPF) may reach Uruguayan structures if insufficient
+      substance — LNTJ risk low since Spain does NOT list Uruguay as
+      a tax haven (post-2025 OECD-compliance).
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      CH-UY DTA (2011). Dividends 5-15%, interest 10%, royalties 10%.
+      Common combined structure: Swiss AG holding + Uruguayan
+      operating or holding SA for LatAm exposure. Swiss participation
+      exemption covers qualifying Uruguayan dividends. Reliable
+      bilateral information-exchange since 2014.
+
+  - with: "Portugal"
+    type: treaty
+    details: >
+      PT-UY DTA (2012). Dividends 5-10%, interest 10%, royalties 10%.
+      In Sep 2025, Portugal removed Uruguay from its tax-haven
+      blacklist (effective for income/transactions from 1 Jan 2026) —
+      meaningful because Portuguese NHR/RNH and IFICI regimes treat
+      source country's blacklist status adversely. Now clean for
+      PT-UY cross-holdings.
+
+  - with: "United States"
+    type: info-exchange
+    details: >
+      NO income tax treaty. FATCA Model 1 IGA in force since 2017 —
+      Uruguayan banks report US-person accounts to IRS via DGI.
+      TIEA for information exchange since 2014. US-Uruguay
+      Totalization Agreement (2017) prevents double social-security
+      coverage. US persons resident in Uruguay: full worldwide US
+      tax, unilateral FTC for Uruguayan tax paid, FEIE for foreign
+      earned income. The 11-year holiday benefits zero US federal
+      tax liability — only state-tax mitigation if leaving a
+      high-tax state (CA/NY).
+
+  - with: "Germany"
+    type: treaty
+    details: >
+      DE-UY DTA (1990s, updated). Dividends 5/15%, interest 10-15%,
+      royalties 10-15%. German CFC (§§7-14 AStG) can reach Uruguayan
+      structures with passive income and insufficient substance —
+      Uruguay historically on German LNTJ-adjacent lists; verify
+      current status before structuring.
+
+  - with: "EU (CRS)"
+    type: info-exchange
+    details: >
+      Uruguay joined CRS in 2017, first reporting 2018. CRS 2.0
+      amendments adopted 2025, effective 1 Jan 2026, first reporting
+      2027 — aligns with OECD CARF (crypto reporting). EU-resident
+      account holders' Uruguayan bank accounts fully reported.
+      Combined with the holiday-scope narrowing in Law 20.446,
+      reduces Uruguay's utility as an "opacity" jurisdiction — but
+      enhances its "white-listed transparent low-tax" positioning.
+
+  - with: "Italy"
+    type: treaty
+    details: >
+      IT-UY DTA in force. Dividends 5/15%, interest 10%, royalties
+      10%. Relevant for Italian HNWs using Uruguay's holiday in
+      conjunction with eventually returning to Italy under the
+      €200k flat-tax impatriate regime after the holiday expires.
+
+  - with: "Panama"
+    type: info-exchange
+    details: >
+      Both territorial jurisdictions; no full DTA. Panamanian holding
+      structures sometimes layered above Uruguayan operating entities,
+      though Uruguay's own territorial system and IP box often make
+      the Panama layer unnecessary. Uruguay no longer lists Panama
+      as LNTJ.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Uruguay Individual: https://taxsummaries.pwc.com/uruguay/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Uruguay Corporate: https://taxsummaries.pwc.com/uruguay/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Uruguay Withholding Taxes: https://taxsummaries.pwc.com/uruguay/corporate/withholding-taxes"
+    - "KPMG — Taxation of International Executives Uruguay Jan 2026: https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2023/01/TIES-Uruguay.pdf.coredownload.inline.pdf"
+    - "KPMG — Uruguay Budget 2025-2029 Enacted Incl. Pillar Two: https://kpmg.com/us/en/taxnewsflash/news/2026/02/tnf-uruguay-budget-2025-2029-enacted-including-pillar-two-minimum-tax.html"
+    - "KPMG — Uruguay Proposed CRS 2.0 Amendments: https://kpmg.com/us/en/taxnewsflash/news/2025/12/tnf-uruguay-proposed-crs-amendments.html"
+    - "PwC — Uruguay National Budget Bill Projected International Tax Updates: https://www.pwc.com/us/en/services/tax/library/uruguay-national-budget-bill-of-law.html"
+    - "Guyer & Regules — Tax regime applicable to individuals residing in Uruguay for their foreign income: https://www.guyer.com.uy/posts-&-news/tax-regime-applicable-to-individuals-residing-in-uruguay-for-their-foreign-income"
+    - "Creimerman Law — Uruguay as Strategic Tax Residency Hub 2026: https://www.creimermanlaw.com/post/uruguay-as-a-strategic-tax-residency-hub-in-2026-beyond-the-10-10-10-mindset-toward-intelligent-f"
+    - "Uruguay XXI — Tax System Investor Guide: https://www.uruguayxxi.gub.uy/en/invest/investors-guide/tax-system/"
+    - "Dentons — Global Tax Guide to Doing Business in Uruguay: https://www.dentons.com/en/services-and-solutions/global-tax-guide-to-doing-business-in/uruguay"
+    - "Vialto Partners — Uruguay National Budget Bill Project of Law 2025-2029: https://vialtopartners.com/regional-alerts/uruguay-global-mobility-tax-national-budget-bill-project-of-law-2025-2029"
+    - "Bragard — Tax Treatment of Cryptocurrencies in Uruguay: https://www.bragard.com.uy/news/tax-treatment-of-cryptocurrencies-in-uruguay"
+    - "CEOWORLD — Uruguay Tax Holiday 2026 US2M Threshold 12% Foreign Income: https://ceoworld.biz/2026/03/01/uruguay-tax-holiday-2026-us2-million-threshold-12-foreign-income-tax-and-the-new-rules-for-hnwis/"
+    - "IMI Daily — Uruguay Raises Tax Holiday Threshold: https://www.imidaily.com/latin-america/uruguay-raises-tax-holiday-threshold-to-us2-million-taxes-foreign-income-at-12/"
+    - "Taylor Wessing — Portugal Removes Uruguay From Tax Blacklist: https://www.taylorwessing.com/en/insights-and-events/insights/2025/10/portugal-removes-hong-kong-liechtenstein-and-uruguay"
+  last_updated: "2026-04-19"
+  sources:
+    - "Law 20.446 (Budget 2025-2029) — foreign income scope, investment thresholds, Pillar Two QDMTT"
+    - "Law 17.703 (Trust Law / Fideicomiso)"
+    - "Law 18.083 (Tax Reform — IRPF dual structure, IRAE, transfer pricing)"
+    - "Law 19.637 (Nexus-compliant IP box regime)"
+    - "Law 19.820 (SAS — Simplified Joint Stock Company, 2019)"
+    - "Law 15.921 (Free Trade Zones Law)"
+    - "Decree 325/025 (29 Dec 2025) — Pillar Two stability-clause carve-outs"
+    - "DGI (Dirección General Impositiva) guidance and resolutions"
+    - "BPS (Banco de Previsión Social) social-security parameters"
+    - "US-Uruguay FATCA Model 1 IGA (2017)"
+    - "US-Uruguay Totalization Agreement (2017)"
+    - "OECD MLI — Uruguay in force 2020"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

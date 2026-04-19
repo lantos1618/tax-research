@@ -1,0 +1,909 @@
+# =============================================================================
+# Tax Reference — California (State Level)
+# =============================================================================
+# Federal taxes (income, estate, gift, FATCA, CFC, etc.) are separate.
+# See tax_usa_federal.yaml for federal-level obligations.
+#
+# California is the highest-tax US state for individuals (13.3% top rate on
+# income over $1M, combining the 12.3% top bracket with the 1% Mental Health
+# Services Tax). The Franchise Tax Board (FTB) is the single most aggressive
+# state tax authority in the US on residency, domicile, and source-income
+# questions. Any founder, HNW individual, or crypto operator with any nexus
+# to California must read the "oddities" and "interdependencies" sections
+# carefully — California's reach is wider than statutory text suggests.
+# =============================================================================
+
+jurisdiction:
+  name: "United States — California"
+  iso: "US-CA"
+  type: state
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Dual test. (1) Statutory: any individual in California for other than a
+    temporary or transitory purpose is a resident; an individual domiciled in
+    California who is outside for a temporary or transitory purpose remains a
+    resident. (2) Presumption: presence in California for more than nine months
+    in a tax year creates a rebuttable presumption of residency (Rev. & Tax
+    Code §17016). The FTB's "closest connections" test (FTB Publication 1031)
+    weighs ~19 factors — home, family, vehicle registration, voter registration,
+    professional licenses, bank accounts, business ties, club memberships,
+    medical/dental providers, mailing addresses, etc. Domicile is sticky:
+    abandoning California domicile requires both leaving AND establishing a
+    new domicile with clear intent, plus severing California connections.
+  residency_days_threshold: 274  # 9 months; triggers rebuttable presumption, not bright-line
+  territorial_vs_worldwide: "worldwide — California residents taxed on worldwide income; nonresidents taxed only on CA-source income"
+  notes: >
+    California's tax system is defined by three realities: (a) the highest
+    headline personal rate in the US, (b) the widest source-income net of any
+    state (stock option grants, equity, services, intangibles — all aggressively
+    sourced to CA if any nexus exists), and (c) the most aggressive residency
+    audit regime. The FTB routinely conducts multi-year residency audits with
+    burden shifting to the taxpayer. Leaving California requires careful
+    documentation and, for high-income movers, often 2-4 years of clean
+    non-residence before the audit risk meaningfully subsides. There is no
+    state estate or inheritance tax (repealed 1982, constitutionally constrained
+    by Prop 6). Proposals for a state "wealth tax" and "exit tax" (AB 259, AB
+    2088, AB 310 in various forms) have been introduced repeatedly since 2020
+    but none have been enacted as of 2026-04-19.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 13.3  # 12.3% top bracket + 1% Mental Health Services Tax on income over $1M
+    brackets:
+      # 2025 tax year single-filer brackets, indexed annually. Figures shown are
+      # 2025 figures (filed in 2026); 2026 figures published by FTB in August
+      # each year. MFJ brackets are roughly 2x single; HoH brackets intermediate.
+      - { from: 0,       to: 10756,    rate: 1.0,  filing_status: "single" }
+      - { from: 10756,   to: 25499,    rate: 2.0,  filing_status: "single" }
+      - { from: 25499,   to: 40245,    rate: 4.0,  filing_status: "single" }
+      - { from: 40245,   to: 55866,    rate: 6.0,  filing_status: "single" }
+      - { from: 55866,   to: 70606,    rate: 8.0,  filing_status: "single" }
+      - { from: 70606,   to: 360659,   rate: 9.3,  filing_status: "single" }
+      - { from: 360659,  to: 432787,   rate: 10.3, filing_status: "single" }
+      - { from: 432787,  to: 721314,   rate: 11.3, filing_status: "single" }
+      - { from: 721314,  to: 1000000,  rate: 12.3, filing_status: "single" }
+      - { from: 1000000, to: null,     rate: 13.3, filing_status: "single", notes: "12.3% bracket + 1% Mental Health Services Tax surcharge on income over $1M (Prop 63, 2004)" }
+    exempt_threshold: null  # standard deduction $5,540 single / $11,080 MFJ (2025), partial exemption credits apply
+    special_regimes:
+      - name: "Nonresident short-form (Form 540NR)"
+        description: "Nonresidents and part-year residents file 540NR with income apportioned between CA-source and non-CA-source."
+      - name: "Military servicemembers (SCRA)"
+        description: "Active-duty military domiciled outside CA exempt under Servicemembers Civil Relief Act; CA-domiciled servicemembers stationed outside CA remain CA residents."
+    notes: >
+      The 13.3% top rate is the highest in the US (tied briefly with Hawaii at
+      11%; CA remains #1 after the 2025 HI changes). The top bracket is a
+      "millionaire's tax" — 1% Mental Health Services Tax applies to all
+      taxable income above $1M regardless of source category. Brackets are
+      indexed annually to the California CPI.
+
+      Additional assembly-level "wealth tax" proposals (AB 259/AB 310/AB 2088)
+      would layer an additional 1.5%-2.5% tax on net worth above $50M-$1B.
+      None enacted as of 2026-04-19; monitor annually.
+
+      SALT cap: federal $10,000 SALT deduction cap (TCJA) still binds federal
+      returns; increased to $40,000 under OBBBA (2025). California has its own
+      PTE tax election workaround (AB 150) — see corporate section.
+
+  capital_gains_tax:
+    short_term_rate: "as income — up to 13.3%"
+    long_term_rate: "as income — up to 13.3%"
+    holding_period_months: null  # California does NOT distinguish short vs long-term
+    crypto_treatment: "property — follows federal treatment; gains taxed as ordinary income at CA rates"
+    real_estate: >
+      No separate regime. Gains on real property sales taxed as ordinary income.
+      Non-residents selling CA real property subject to 3.33% withholding at
+      closing (Form 593) unless exempt (principal residence, loss, installment
+      sale, etc.). Withholding is a prepayment, not a final tax.
+    exemptions:
+      - "Federal §121 primary residence exclusion ($250K single / $500K MFJ) — California conforms"
+      - "Federal §1031 like-kind exchanges — California conforms but imposes 'clawback' reporting (FTB 3840) tracking deferred gain into non-CA property until eventually recognized"
+      - "Federal §1202 QSBS — CA does NOT conform. QSBS gain is fully taxable in California at ordinary rates. This is one of the single biggest tax-planning divergences for founders."
+    loss_offset: >
+      Capital losses offset capital gains. Net capital loss deduction limited
+      to $3,000/yr against ordinary income (conforms to federal §1211). Excess
+      carries forward indefinitely (no carryback). Losses track separately
+      for CA vs federal when state/federal basis differs.
+    notes: >
+      CRITICAL for founders: California does not provide preferential long-term
+      capital gains rates. A $10M QSBS exit that is federally tax-free under
+      §1202 is taxed at up to 13.3% in California. Similarly, 0%/15%/20%
+      federal long-term rates have no state equivalent — all gains are
+      ordinary income at CA brackets.
+
+      FTB §1031 "clawback" (FTB 3840): when CA-source real property is
+      exchanged for non-CA property, California tracks the deferred gain and
+      asserts jurisdiction to tax it when ultimately recognized, even if the
+      taxpayer has since left California. Annual filing required until gain
+      recognized.
+
+      Mark-to-market / wash sale / §1256 straddles — California conforms to
+      federal rules in most respects.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No state wealth tax is currently in effect. Proposals:
+      - AB 2088 (Bonta, 2020): 0.4% annual tax on net worth >$30M — not enacted
+      - AB 310 (Bonta, 2021): 1% >$50M, additional 0.5% >$1B — not enacted
+      - AB 259 + ACA 3 (Lee, 2023-24): 1% >$50M (single)/$1B (single) with
+        10-year "exit tax" tail — not enacted, but introduced repeatedly
+      Monitor the biennial session. Passage would require either a 2/3 vote
+      or a constitutional amendment (ACA 3 paired bill). Current political
+      prospects: low in the near term, meaningful tail risk over 5-10 years.
+
+  inheritance_tax:
+    applies: false
+    top_rate: 0
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      California has no state estate tax and no inheritance tax. The former
+      "pick-up" estate tax tied to the federal state death tax credit was
+      eliminated when the federal credit was repealed (2005). Proposition 6
+      (1982) constitutionally prohibits state gift, inheritance, or estate
+      taxes without voter approval. Proposition 19 (2020) did narrow the
+      parent-child reassessment exclusion for property tax purposes — not an
+      estate tax, but functionally increases property tax on inherited homes
+      unless the heir makes it their principal residence within 1 year.
+      Federal estate tax still applies — see usa_federal.
+
+  gift_tax:
+    applies: false
+    top_rate: 0
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No state gift tax. Federal gift tax applies — see usa_federal."
+
+  social_security:
+    employee_rate: null  # see usa_federal for FICA
+    self_employed_rate: null
+    cap: null
+    notes: >
+      Social Security and Medicare are federal — see usa_federal. California
+      does NOT tax Social Security retirement benefits at the state level
+      (one of only ~40 states exempting SS). California DOES tax all other
+      retirement income (pensions, IRA/401(k) distributions) as ordinary income.
+
+  state_disability_insurance:
+    # California-specific — not in standard template; employee-paid state program.
+    applies: true
+    employee_rate: 1.2  # 2025 rate, 2026 rate TBD but typically 1.0%-1.2%
+    employer_rate: 0
+    wage_cap: null  # SDI wage base cap was removed effective 2024 (SB 951) — now uncapped
+    notes: >
+      State Disability Insurance (SDI) funds both disability and Paid Family
+      Leave. As of 2024 (SB 951), the taxable wage base is uncapped — all
+      wages subject to SDI. 2025 rate: 1.2%. Fully employee-paid (withheld
+      from wages). For a $1M earner, SDI alone is $12,000/year — de facto
+      a flat payroll tax on high earners. Treated as deductible state income
+      tax for federal purposes.
+
+  exit_tax:
+    applies: false
+    trigger: "n/a — no enacted California exit tax as of 2026-04-19"
+    rate: null
+    deferral_available: false
+    notes: >
+      CRITICAL context: California has no enacted exit tax, BUT:
+
+      (1) Multiple bills have proposed one. AB 2088 (2020), AB 310 (2021),
+      AB 259 / ACA 3 (2023-24, Alex Lee) all proposed a wealth tax with a
+      10-year "tail" provision: residents who left California would continue
+      owing California wealth tax on a sliding scale for up to 10 years after
+      departure. This is the source of the "California exit tax" media narrative.
+      None have been enacted. Monitor annually.
+
+      (2) California's existing source rules already create a de facto
+      partial exit tax through deferred compensation and equity sourcing.
+      Stock options granted while a California resident are California-source
+      income on exercise, apportioned by the ratio of CA workdays during the
+      grant-to-vest period to total workdays (CCR §17951-5(b), FTB Pub 1004).
+      RSUs are sourced similarly. This means: a founder leaves California
+      before exit, but options/RSUs granted during CA residence remain
+      partially CA-sourced on vesting/exercise for years.
+
+      (3) Trailing residency risk: the FTB can audit up to 4 years (NOL or
+      large-item cases longer) after the year of departure. Practical
+      guidance: document departure thoroughly (FTB Pub 1031 factor-by-factor),
+      maintain clean non-residence for at least 4 tax years, and expect
+      scrutiny if wealth/income spikes in the year of or after departure.
+
+      Federal expatriation tax (IRC §877A) is separate — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 8.84  # standard C-corp rate; banks and financials 10.84%; S-corps 1.5%
+    effective_rate_range: "1.5%-10.84% depending on entity type"
+    small_business_rate: null
+    brackets:
+      - { entity_type: "C-corporation", rate: 8.84, notes: "Standard corporate franchise/income tax" }
+      - { entity_type: "Bank or financial corporation", rate: 10.84, notes: "Includes an in-lieu-of property tax surcharge" }
+      - { entity_type: "S-corporation", rate: 1.5, notes: "1.5% on net income at entity level; shareholders also pay personal income tax on pass-through — CA does not fully respect federal S-election for state tax" }
+      - { entity_type: "Financial S-corporation", rate: 3.5, notes: "S-corp rate plus bank surcharge" }
+      - { entity_type: "Professional corporation (PC)", rate: 8.84, notes: "Taxed as C-corp unless S-election made" }
+    notes: >
+      California corporate franchise tax / income tax. "Franchise tax" applies
+      to entities doing business in CA; "income tax" applies to entities with
+      CA-source income but not doing business. Rates are identical; the
+      distinction matters mainly for minimum tax and credit mechanics.
+
+      Minimum franchise tax: $800/yr for every corporation, LLC, LP, and LLP
+      doing business in or registered in California. Applies even to inactive
+      or loss-making entities. First-year exemption for corporations formed
+      after 2000 (first taxable year only); the first-year $800 exemption for
+      LLCs, LPs, and LLPs formed 2021-2023 was NOT extended and expired
+      Dec 31, 2023 — all entities formed 2024+ owe $800 in year one.
+
+      Apportionment: California uses single-sales-factor apportionment for
+      most industries (market-based sourcing for services and intangibles under
+      Rev. & Tax Code §25136). Financial institutions and some other industries
+      have special rules. The shift to market-based sourcing (effective 2013)
+      expanded CA's reach: services sold to CA customers generate CA-source
+      receipts even if performed entirely outside California.
+
+      Water's-edge vs worldwide combined reporting: CA permits a water's-edge
+      election (limits combined group to US and certain effectively-connected
+      foreign affiliates) — otherwise default is worldwide combined reporting,
+      unusual and aggressive. Election made on Form 100-WE for 84-month
+      binding period.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "No IP box regime."
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No specific holding company regime. California has a dividends-received
+      deduction (DRD) of 50% for dividends from certain insurance companies
+      and 100% for dividends from 80%+ owned subsidiaries included in
+      water's-edge or worldwide combined report — but the general §243-style
+      DRD does not mirror federal. Plan carefully.
+
+  pass_through_entity_tax:
+    # AB 150 (2021) — SALT cap workaround. Not in standard template but critical.
+    applies: true
+    rate: 9.3  # elective entity-level tax on distributive share of consenting owners
+    effective_tax_years: "2021-2025 (extended by AB 2020 through 2025; further extension under discussion for 2026+ following OBBBA's $40K SALT cap)"
+    notes: >
+      AB 150 elective PTE tax. Qualifying pass-through entities (S-corps, LLCs
+      taxed as partnerships, partnerships) may elect to pay a 9.3% entity-level
+      tax on the distributive share of each consenting owner. The entity
+      deducts the payment federally (no SALT cap at entity level), and owners
+      receive a CA credit for their share.
+
+      Mechanics: prepayment by June 15 (50% or $1,000, whichever greater) of
+      current tax year, balance by March 15 following year. Irrevocable annual
+      election. Nonresident owners may still need to file CA returns; the
+      credit flows through on K-1.
+
+      Status 2026: statute currently sunsets after tax year 2025. With the
+      federal OBBBA SALT cap raise to $40K, pressure to extend PTE has
+      lessened but not disappeared for very high earners. Monitor 2026
+      legislative session — as of 2026-04-19, no firm extension enacted.
+
+  vat_gst:
+    standard_rate: 7.25
+    reduced_rates:
+      - category: "Groceries (unprepared food)"
+        rate: 0
+      - category: "Prescription drugs"
+        rate: 0
+      - category: "SaaS / electronically-delivered software"
+        rate: 0
+        notes: "SaaS is NOT subject to CA sales tax — treated as non-taxable service under Reg §1502(f)(1)(D). Only tangible personal property and specifically-enumerated services are taxable."
+    registration_threshold: 500000  # USD in CA sales; economic nexus per AB 147 (2019)
+    digital_services: >
+      California does not tax SaaS, cloud services, or electronically-delivered
+      software. Tangible software (physical media) is taxable; electronic
+      downloads are generally non-taxable unless transferred on tangible media.
+      Digital goods (e-books, downloaded music/video) generally not taxable.
+      However, bundled transactions with any tangible component may taint the
+      whole transaction — structure separately. This is a major advantage vs
+      Texas, New York, or Washington where SaaS/digital services are taxable.
+    notes: >
+      California sales and use tax. Statewide rate: 7.25% (6.00% state +
+      1.25% mandatory local = 7.25% baseline). Additional district taxes
+      0.10%-2.00% push combined rates to 7.25%-10.75% depending on location.
+      Highest combined rates in cities like Alameda, Albany, Emeryville,
+      Hayward, Newark, San Leandro, Union City (10.75%); many SF-area and
+      LA-area localities at 9.50%-10.25%.
+
+      Economic nexus: $500,000 in CA sales (AB 147, effective April 2019,
+      post-Wayfair). No transaction-count threshold. District tax nexus
+      separate per CDTFA guidance.
+
+      Marketplace facilitator law: marketplace operators (Amazon, eBay, Etsy)
+      collect on behalf of third-party sellers if aggregate CA sales exceed
+      $500K.
+
+  payroll_taxes:
+    employer_rate: null  # see breakdown in notes
+    notes: >
+      California payroll taxes are administered by EDD (Employment Development
+      Department) and are among the highest in the US.
+
+      (1) Unemployment Insurance (UI): employer-paid, 1.5%-6.2% on first
+          $7,000 per employee per year. New employers: 3.4% for 2-3 years.
+          California's UI trust fund has been insolvent since 2020 (COVID
+          drain), triggering federal FUTA credit reductions — effective FUTA
+          increased each year the loan is outstanding. 2025 FUTA credit
+          reduction: 1.5% (effective FUTA 2.1%).
+
+      (2) Employment Training Tax (ETT): employer-paid, 0.1% on first $7,000
+          per employee; funds workforce development.
+
+      (3) State Disability Insurance (SDI): employee-paid, 1.2% (2025) on
+          ALL wages — NO wage cap as of 2024 (SB 951 removed it). Material
+          for high earners: uncapped 1.2% on $5M compensation = $60,000/yr.
+
+      (4) Personal Income Tax (PIT) withholding: employer withholds state
+          income tax per employee W-4/DE 4.
+
+      (5) Paid Family Leave (PFL): funded through SDI contributions; no
+          separate rate.
+
+      California does NOT have workers' comp through a state fund — private
+      insurance market (required for all employers with 1+ employee).
+
+      Remote-worker nexus: employer-payroll tax nexus triggered by having
+      ANY employee working in California, even temporarily. Common trap for
+      out-of-state companies with a single CA remote employee — triggers
+      full EDD registration, SDI, UI, and ETT obligations.
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: "n/a — state level does not follow treaties; see usa_federal for federal treaty network"
+    notes: >
+      California imposes state withholding on various payments to nonresidents:
+      - 7% withholding on payments >$1,500/yr to nonresidents for services
+        performed in CA (Form 592; waivers available via 588/589)
+      - 3.33% withholding on real property sales by nonresidents (Form 593)
+      - Withholding on distributions from CA partnerships/LLCs to nonresident
+        partners/members (Form 592-PTE)
+      Federal treaty rates do not bind California — a treaty-protected 0%
+      federal withholding rate on a royalty can still face 7% CA withholding
+      if the underlying payment is CA-source. This is a common trap for
+      foreign licensors.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No state digital services tax. SB 1327 (digital advertising tax) was introduced in 2022 but failed."
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: false
+    safe_harbors: []
+    notes: >
+      California adopts federal IRC §482 principles by conformity. No separate
+      CA contemporaneous documentation requirement akin to federal §6662(e),
+      but the FTB routinely applies §482-style analysis in audits, especially
+      for intercompany services, royalties, and cost-sharing arrangements.
+      Water's-edge election limits but does not eliminate TP scrutiny.
+      Combined reporting reduces TP issues within the combined group
+      (intercompany transactions eliminated) but increases attention to
+      outside-group transactions.
+
+# ---------------------------------------------------------------------------
+# PROPERTY TAX — PROPOSITION 13 REGIME
+# ---------------------------------------------------------------------------
+# California's property tax is governed by Prop 13 (1978) and subsequent
+# measures. Unique enough to warrant its own section.
+property_tax:
+  applies: true
+  assessment_basis: "Acquisition value (purchase price) + 2% max annual inflation adjustment until sale or substantial improvement"
+  base_rate: 1.0  # % of assessed value; hard cap in CA Constitution Art. XIIIA
+  typical_effective_rate: 1.10  # includes voter-approved add-ons for school bonds, Mello-Roos
+  state_average_effective_rate: 0.71  # % of MARKET value (much lower than nominal due to Prop 13 lag)
+  homeowners_exemption: 7000  # $7,000 off assessed value (~$70 tax savings/yr)
+  propositions:
+    - name: "Proposition 13 (1978)"
+      effect: "1% cap on property tax rate; 2% cap on annual assessed-value increases; reassessment only on change of ownership or new construction."
+    - name: "Proposition 58 / 193 (pre-2021)"
+      effect: "Parent-child and grandparent-grandchild transfer exclusion from reassessment — superseded by Prop 19."
+    - name: "Proposition 19 (2020)"
+      effect: >
+        (1) Homeowners 55+, disabled, or wildfire/disaster victims may transfer
+        assessed value to a new principal residence anywhere in CA up to 3 times.
+        (2) Narrowed parent-child exclusion: only transfers of a PRINCIPAL
+        RESIDENCE used by the child as their principal residence within 1 year,
+        and only up to $1M excess value over assessed value. All other transfers
+        (second homes, investment property) now trigger reassessment.
+  mello_roos:
+    applies: true
+    notes: >
+      Mello-Roos Community Facilities Districts (CFDs) are special tax districts
+      established under the Mello-Roos Community Facilities Act of 1982. They
+      impose additional special taxes (separate from the 1% Prop 13 rate) on
+      property within the district to fund infrastructure — schools, roads,
+      parks, fire services. Common in new-development areas (Inland Empire,
+      Sacramento suburbs, parts of San Diego/Orange County). Can add
+      0.2%-1.5%+ to the effective property tax rate. Disclosed at sale
+      (Notice of Special Tax); buyers often overlook. Duration typically
+      20-40 years.
+  notes: >
+    Prop 13 creates a fundamental asymmetry: long-term owners pay far below
+    market rate (taxed on decades-old assessed value + 2%/yr), while new
+    buyers pay ~1.1%+ of actual purchase price. A $3M home purchased in 1985
+    for $400K may have an assessed value of ~$950K today (2% compounded);
+    property tax ~$10,500/yr. A neighbor buying an identical $3M home today
+    pays ~$33,000/yr. This discourages transfer and warps mobility.
+
+    For new buyers, effective rates are 1.10%-1.25% of purchase price,
+    increasing with Mello-Roos and voter-approved bonds. Compared to Texas
+    (~1.63%) California's nominal rates are lower but operate on current
+    market values, which in coastal CA are 3-5x higher — absolute property
+    tax bills can be comparable or higher.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid — residency of trustee, beneficiaries, and source of income all matter"
+    notes: >
+      California's trust income taxation is among the most complex in the US
+      and a frequent source of litigation.
+
+      A trust is a California resident trust (and thus fully taxable on
+      worldwide income) if (a) the trustee is a California resident, or (b)
+      a non-contingent beneficiary is a California resident. If multiple
+      trustees or beneficiaries in different states, California taxes the
+      PORTION of trust income apportioned to CA trustees/non-contingent
+      beneficiaries (Rev. & Tax Code §17742 et seq.).
+
+      "Contingent" beneficiary = one whose interest is subject to a condition
+      precedent. Contingent beneficiaries don't trigger CA tax. Sophisticated
+      structuring uses contingent interests + non-CA trustees to avoid
+      California trust taxation entirely, even when CA beneficiaries ultimately
+      receive distributions (taxable to them on receipt).
+
+      Paula Trust (2017 CA Supreme Court) and Kaestner (2019 US Supreme Court,
+      NC) shape current law. CA's apportionment approach survived Kaestner.
+
+      California does NOT have modern DAPT/dynasty trust statutes; residents
+      typically use Nevada, South Dakota, Delaware, or Wyoming situs trusts.
+      Rule Against Perpetuities applies (USRAP — 90 years).
+
+      Property tax for trust transfers: Prop 19 applies. A trust holding a
+      principal residence transferred on death may trigger reassessment unless
+      beneficiary occupies as principal residence within 1 year AND value cap
+      not exceeded.
+
+  foundations:
+    recognized: true
+    taxation: "exempt if qualified under §501(c)(3) federally and §23701d at state level"
+    notes: >
+      California recognizes nonprofit public benefit corporations, religious
+      corporations, and mutual benefit corporations. State-level exemption
+      requires filing Form 3500 or 3500A (streamlined, if federal exemption
+      already granted). Annual filings: Form 199 (CA) + AG Registry Form
+      RRF-1. California private foundations subject to federal §4940 excise
+      tax but no additional state-level excise.
+
+  llc_equivalents:
+    name: "LLC"
+    pass_through_available: true
+    notes: >
+      California LLC. Formation fee: $70 (Articles of Organization). $800
+      minimum franchise tax applies annually (no more first-year exemption
+      after 2023).
+
+      CRITICAL: California LLC fee (Rev. & Tax Code §17942) is a GRADUATED
+      GROSS-RECEIPTS tax on top of the $800 minimum franchise tax. Tiers based
+      on total income from California sources (not net income):
+        - Under $250,000:            $0 LLC fee (only $800 minimum)
+        - $250,000 – $499,999:       $900
+        - $500,000 – $999,999:       $2,500
+        - $1,000,000 – $4,999,999:   $6,000
+        - $5,000,000 or more:        $11,790
+      Total CA entity-level cost for a $5M-revenue LLC: $11,790 + $800 = $12,590.
+      This applies regardless of profitability — a loss-making $5M-revenue
+      LLC still owes $12,590/yr. Planning point: for high-revenue service
+      businesses, S-corp election can be more efficient (1.5% of net, minimum
+      $800) despite the additional corporate formalities.
+
+      Single-member LLCs disregarded for federal income tax are generally
+      respected at the state level for income tax, but still subject to
+      $800 minimum + LLC fee on CA-source revenue.
+
+      Series LLCs: California does NOT have a series LLC statute. A foreign
+      series LLC registering in CA must pay $800 minimum AND $800 per
+      protected series (FTB position). Significant cost for multi-series
+      structures.
+
+      Annual filings: Form 568 (LLC return), Statement of Information (Form
+      LLC-12) every 2 years with SOS.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: "see usa_federal"
+  crs_participating: "see usa_federal"
+  fatca_iga: "see usa_federal"
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      CFC rules are federal. No state-level CFC regime. However, California's
+      combined-reporting regime (worldwide default, water's-edge election
+      available) functions similarly to CFC for corporate taxpayers —
+      foreign subsidiaries meeting thresholds may be drawn into the CA
+      combined report. GILTI (federal §951A): California conforms partially —
+      GILTI included in income but a 50% deduction (§250) NOT allowed at CA
+      level, making effective CA rate on GILTI roughly double the federal.
+  permanent_establishment:
+    definition: "doing business in California — factor presence thresholds per Rev. & Tax Code §23101(b)"
+    digital_pe: true
+    notes: >
+      California's "doing business" standard (§23101(b)) establishes nexus
+      when a corporation has any of: (a) sales in CA > $735,019 (2025,
+      indexed), (b) CA property > $73,502, (c) CA compensation > $73,502,
+      (d) 25%+ of total property, payroll, or sales in CA. These are
+      FACTOR-PRESENCE thresholds — any single threshold creates nexus and
+      triggers $800 minimum + full franchise tax on CA-apportioned income.
+
+      California rejects federal treaty PE protections at state level. A
+      foreign corporation without federal PE under a treaty can STILL have
+      CA franchise tax nexus via §23101(b). This is a major and frequently
+      overlooked trap for foreign-headquartered companies with CA customers.
+  substance_requirements: >
+    No formal substance requirements. California is aggressive about
+    substance-over-form and sham-entity doctrines, especially in combined
+    reporting and intercompany transaction audits.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Property — follows federal IRS treatment (Notice 2014-21). No separate state-level classification."
+  mining_taxation: "Income at fair market value on receipt; subsequently capital gain/loss on disposition. Taxed at CA ordinary rates — no preferential long-term rate."
+  staking_taxation: "Income at fair market value on receipt (constructive receipt/dominion-control test, federal-aligned). Taxed at CA ordinary rates."
+  defi_taxation: >
+    Follows federal treatment. Each token-for-token swap is a taxable event
+    (property-for-property exchange, not §1031 since §1031 post-2018 is real
+    estate only). LP deposit/withdrawal generally treated as disposition/
+    acquisition. No California-specific guidance — federal IRS rulings and
+    industry practice apply.
+  nft_taxation: >
+    Follows federal property treatment for income tax. Sales tax ambiguous:
+    CDTFA has not issued formal guidance. If NFT is purely digital, likely
+    not subject to CA sales tax (digital goods generally exempt). If NFT is
+    coupled with tangible delivery or IRL redemption (e.g., physical art,
+    event access), sales tax may apply to that component.
+  reporting_requirements: >
+    No state-level crypto-specific reporting. California conforms to federal
+    Form 8949 and Schedule D for gains/losses. Starting 2025, federal Form
+    1099-DA broker reporting applies; California receives federal information
+    via IRS data sharing.
+  travel_rule_implemented: "see usa_federal"
+  notes: >
+    California has no crypto-specific state tax statute. Treatment mirrors
+    federal. Regulatory side (separate from tax): California's Digital
+    Financial Assets Law (AB 39 / DFAL, effective July 2025 per 2023
+    enactment and 2024 delay) imposes a state-level crypto licensing regime
+    administered by DFPI — the first comprehensive US state crypto license
+    framework outside of NY BitLicense. Not a tax but creates operational
+    obligations (licensing, capital, consumer protection, AML). Relevant for
+    any business operating crypto services with CA customers.
+
+    Tax-relevant implications:
+    - No state tax preferences for long-term holding (unlike federal 0/15/20%)
+    - QSBS non-conformity hits crypto-startup founders hard
+    - California residency + crypto exit = 13.3% top-rate hit on realized gains
+    - For movers: pre-exit, consider establishing non-CA residency in advance
+      of recognition events; be mindful of stock option / RSU sourcing rules
+      that can reach back even after departure
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "13.3% top marginal rate — highest US state income tax"
+    impact: negative
+    relevance: >
+      Founders, HNW individuals, and high-earning professionals face the
+      largest state tax bill in the US. No long-term capital gains preference
+      compounds this: a $10M exit that pays 20% federal LTCG pays another
+      13.3% California = 33.3% total, vs 20% in Texas/Florida/Wyoming.
+
+  - description: "No California conformity with federal §1202 QSBS exclusion"
+    impact: negative
+    relevance: >
+      The single largest founder-specific tax divergence. A qualifying QSBS
+      sale that is 100% federally tax-free under §1202 is fully taxable at CA
+      ordinary income rates (up to 13.3%). On a $10M QSBS exit: federal = $0,
+      CA = ~$1.3M. Pre-exit relocation is the primary planning response.
+
+  - description: "AB 5 / ABC test — strictest gig-worker classification in the US"
+    impact: negative
+    relevance: >
+      AB 5 (2019, codifying Dynamex) + AB 2257 refinements adopted the 3-part
+      ABC test: a worker is presumptively an employee unless (A) free from
+      control, (B) performs work outside the usual course of the hiring
+      entity's business, AND (C) customarily engaged in an independently
+      established trade. Prong B is the killer — a company hiring a
+      contractor for work in its core business almost always fails.
+      Prop 22 (2020) carved out app-based drivers. For founders using
+      CA-based contractors: high risk of reclassification, back wages,
+      payroll taxes, and penalties. Plan contractor relationships carefully;
+      consider hiring through PEOs or relocating contract work outside CA.
+
+  - description: "FTB residency audits — most aggressive state tax authority in the US"
+    impact: negative
+    relevance: >
+      Multi-year audits with burden shifting, extensive document requests
+      (credit card statements, cell phone records, gym attendance, vet visits),
+      and appeal through the Office of Tax Appeals. Publicized cases where
+      taxpayers with clear departure still lost on factor-weighting grounds.
+      Rule of thumb for founders exiting CA before a liquidity event:
+      document factor-by-factor per FTB Pub 1031, sever connections
+      comprehensively, and assume 3-4 years of clean non-residence before
+      audit risk normalizes.
+
+  - description: "Stock options and RSU sourcing reaches back after departure"
+    impact: negative
+    relevance: >
+      Grants made during CA residence remain partially CA-source on
+      vesting/exercise, apportioned by CA workdays from grant to vest (options)
+      or grant to vest date (RSUs). A founder who leaves CA before IPO but
+      whose RSUs were granted while a CA employee will owe CA tax on the
+      CA-workday portion of vested RSU income at IPO. Planning: accelerate
+      vesting where possible before CA workdays accumulate, or grant replacement
+      awards post-relocation.
+
+  - description: "§1031 like-kind exchange clawback (FTB 3840)"
+    impact: negative
+    relevance: >
+      When CA real property is §1031-exchanged for non-CA replacement, CA
+      tracks the deferred gain and asserts jurisdiction when ultimately
+      recognized, regardless of taxpayer's then-residence. Annual Form 3840
+      filing required. Effectively extends California's reach indefinitely
+      for real estate investors rotating out of state.
+
+  - description: "Graduated LLC fee on gross California revenue (up to $11,790)"
+    impact: negative
+    relevance: >
+      LLC fee is based on GROSS revenue, not net income. A loss-making $5M
+      revenue LLC still owes $11,790 + $800 minimum franchise tax = $12,590.
+      For high-revenue low-margin operations (agencies, consulting, reseller),
+      this tax can exceed actual profit. Planning: S-corp election instead of
+      LLC for CA-heavy service businesses.
+
+  - description: "SaaS is NOT subject to California sales tax"
+    impact: positive
+    relevance: >
+      Major advantage vs Texas (taxable), New York (taxable), Washington
+      (taxable), Pennsylvania (taxable). California treats SaaS as a
+      non-taxable service. Bundled transactions with tangible components
+      can taint the exemption — invoice separately.
+
+  - description: "Water's-edge election required to avoid worldwide combined reporting"
+    impact: negative
+    relevance: >
+      CA's default is worldwide combined reporting — a global group with any
+      CA operations must include worldwide affiliates' income in the CA
+      apportionment base. Water's-edge election (Form 100-WE) limits this to
+      US and effectively-connected foreign income, but is an 84-month binding
+      election. Must be affirmatively made — trap for foreign parents first
+      establishing CA presence.
+
+  - description: "$800 minimum franchise tax applies to inactive / losing entities"
+    impact: negative
+    relevance: >
+      Any entity registered in CA (LLC, LP, LLP, corp) owes $800/yr regardless
+      of activity. Dormant holding entities, single-purpose SPVs, dissolved-
+      but-not-formally-terminated entities all accrue $800/yr plus penalties.
+      Clean up unused entities promptly via formal dissolution (Form LLC-3/4
+      for LLCs, corporate dissolution docs for corps).
+
+  - description: "No state estate or inheritance tax (Prop 6, 1982 constitutional protection)"
+    impact: positive
+    relevance: >
+      California's lack of a state estate tax is often overlooked given its
+      high income tax. For pure inheritance planning (absent the income-tax
+      context), California is benign at death. Federal estate tax still
+      applies — see usa_federal.
+
+  - description: "Proposition 19 (2020) narrowed parent-child property tax transfer exclusion"
+    impact: negative
+    relevance: >
+      Pre-2021: parents could transfer up to $1M assessed value + unlimited
+      principal residence to children without reassessment. Post-Prop 19:
+      only principal-residence transfers, only if child occupies as principal
+      residence within 1 year, and only up to $1M excess. Second homes and
+      investment property now reassess to market on parent-child transfer.
+      Major impact on multi-generational CA real estate wealth.
+
+  - description: "SDI wage cap removed (SB 951, effective 2024) — uncapped 1.2% on all wages"
+    impact: negative
+    relevance: >
+      Previously SDI was capped (~$160K wage base); now uncapped. Effective
+      1.2% surtax on all employment income above former cap. Compounds the
+      headline rate for high-income earners: top marginal CA tax on wage
+      income is effectively 13.3% PIT + 1.2% SDI = 14.5% state-level
+      (though SDI partially deductible federally).
+
+  - description: "California wealth tax proposals repeatedly introduced"
+    impact: neutral
+    relevance: >
+      AB 2088, AB 310, AB 259, ACA 3 — all proposed wealth tax with 10-year
+      trailing exit-tax feature. None enacted. Monitor biennial sessions.
+      If enacted, would require constitutional amendment (ACA 3) to get
+      around Prop 13 + Article XIIIA constraints. Medium-term tail risk.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "usa_federal"
+    type: "tax-credit"
+    details: >
+      State income tax paid to CA is deductible on federal Schedule A subject
+      to SALT cap ($10K TCJA, raised to $40K under OBBBA 2025). PTE tax
+      election (AB 150) is a workaround: entity pays CA tax, federally
+      deductible at entity level (no SALT cap), owners receive CA credit.
+      Federal QSBS (§1202) does NOT flow through to CA — major divergence.
+
+  - with: "usa_federal"
+    type: "info-exchange"
+    details: >
+      California participates in federal information sharing. FTB receives
+      IRS data on federal adjustments, 1099s, W-2s. CA conforms to federal
+      IRC as of specific conformity date (updated periodically via SB/AB).
+      Current CA conformity date: January 1, 2015 (last general conformity
+      under AB 154), with subsequent selective updates — CA does NOT
+      automatically adopt post-2015 federal changes. This creates "floating"
+      non-conformity items: bonus depreciation rules, §199A QBI deduction
+      (CA does not allow), §163(j) interest limitation differences, etc.
+
+  - with: "usa_nevada"
+    type: "comparison"
+    details: >
+      Nevada is the classic "leave California" destination. No NV state income
+      tax, no CGT, no corporate income tax. A CA resident changing domicile
+      to NV eliminates the 13.3% PIT on post-move income — but FTB
+      aggressively audits cross-border moves. NV requires genuine domicile
+      establishment (home, driver's license, voter registration, DMV, bank,
+      business ties). Popular destinations: Incline Village (Lake Tahoe side,
+      ~20 mi from CA line) — known FTB audit magnet; Reno / Las Vegas with
+      full relocation less contested. Stock option / RSU CA sourcing continues
+      to apply even after move.
+
+  - with: "usa_texas"
+    type: "comparison"
+    details: >
+      Texas is the #1 destination for CA tech exodus. No state income tax,
+      no CGT, no wealth tax (all constitutionally prohibited), franchise tax
+      only above $2.65M revenue. The tax savings on a $10M exit: ~$1.3M
+      (13.3% CA) vs $0 TX. Offset: TX property tax ~1.63% (higher nominal
+      than CA 1.10%) but on lower purchase prices in most markets. For
+      founders: TX domicile + TX operations + federal QSBS = cleanest exit
+      structure for CA-originated startups if migration completed before
+      recognition event and holding-period + factor tests satisfied.
+
+  - with: "usa_wyoming"
+    type: "comparison"
+    details: >
+      Wyoming is the opposite pole: zero income tax, zero franchise tax,
+      $60/yr LLC fee vs CA's $800 + graduated LLC fee up to $11,790.
+      Wyoming is a common holding-company situs for CA-operating founders —
+      but CA's doing-business and factor-presence rules mean a WY LLC with
+      CA customers, property, or employees still triggers CA franchise tax
+      and $800 minimum. WY residency + WY holding LLC + CA operating entity
+      is the typical structure; the operating entity pays CA tax on its
+      apportioned share, holdco at the WY level pays zero.
+
+  - with: "usa_delaware"
+    type: "comparison"
+    details: >
+      Delaware is the preferred incorporation state (Court of Chancery,
+      corporate law) for CA-headquartered startups. A DE Inc doing business
+      in CA registers as a foreign corporation, pays CA franchise tax on
+      CA-apportioned income (8.84%), and still owes DE franchise tax
+      (minimum $175-$400 based on authorized shares method or assumed par
+      value). Dual compliance is standard for venture-backed CA tech.
+
+  - with: "usa_puerto_rico"
+    type: "strategy"
+    details: >
+      Puerto Rico Act 60 (formerly Act 20/22) offers 4% corporate + 0% CGT
+      for bona fide PR residents — but requires 183+ days PR presence and
+      federal expatriation is NOT required (PR is US territory). A common
+      pattern: CA founder relocates to PR pre-exit, holds 2-year+ Act 60
+      residency, realizes gains at 0% PR CGT. Federal tax: crypto gains fully
+      taxable federally unless sourced to PR post-move (contested); QSBS
+      federally tax-free still. CA side: same departure documentation
+      required. CA doesn't lose jurisdiction just because the destination is
+      PR — FTB still audits.
+
+  - with: "usa_washington"
+    type: "regulatory"
+    details: >
+      Washington enacted a 7% capital gains tax (2022, upheld 2023) on gains
+      >$262K (2024 indexed). CA observers watched this as potential template
+      for CA wealth tax litigation — WA's tax survived state constitutional
+      challenge. Does not directly affect CA tax, but signals legal
+      feasibility of CA wealth tax proposals.
+
+  - with: "DFAL / California crypto license"
+    type: "regulatory"
+    details: >
+      California Digital Financial Assets Law (AB 39) crypto licensing
+      operational from July 2025. Not a tax, but creates state-level
+      operational/licensing layer for crypto businesses with CA customers.
+      Combined with CA tax rates, materially raises the cost of CA-facing
+      crypto operations relative to WY, TX, or PR.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "California Franchise Tax Board — 2025 Tax Rate Schedules: https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html"
+    - "California FTB — Publication 1031 Guidelines for Determining Resident Status: https://www.ftb.ca.gov/forms/misc/1031.html"
+    - "California FTB — Publication 1004 Stock Option Guidelines: https://www.ftb.ca.gov/forms/misc/1004.html"
+    - "California Revenue and Taxation Code §17041 (personal income tax rates)"
+    - "California Revenue and Taxation Code §17942 (LLC fee schedule)"
+    - "California Revenue and Taxation Code §23101 (doing business / factor presence thresholds)"
+    - "California Revenue and Taxation Code §17742-17745 (trust taxation)"
+    - "California Constitution Article XIII A (Proposition 13)"
+    - "California Proposition 19 (2020) — Property Tax Transfers: https://www.boe.ca.gov/prop19/"
+    - "California EDD — 2025 Payroll Tax Rates (DE 44): https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf"
+    - "California CDTFA — Sales and Use Tax Rates: https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm"
+    - "California FTB — Pass-Through Entity Elective Tax (AB 150): https://www.ftb.ca.gov/file/business/credits/pass-through-entity-elective-tax/"
+    - "California DFPI — Digital Financial Assets Law (AB 39 / DFAL): https://dfpi.ca.gov/digital-financial-assets-law/"
+    - "California Labor Code §2775 et seq. (AB 5 / ABC test)"
+    - "California Appeal Dynamex Operations West v. Superior Court (2018) 4 Cal.5th 903"
+    - "Tax Foundation — California State Tax Profile: https://taxfoundation.org/location/california"
+    - "Alex Lee ACA 3 / AB 259 (2023-24 wealth tax proposal): https://leginfo.legislature.ca.gov/"
+  last_updated: "2026-04-19"
+  sources:
+    - "California Franchise Tax Board (ftb.ca.gov)"
+    - "California Department of Tax and Fee Administration (cdtfa.ca.gov)"
+    - "California Employment Development Department (edd.ca.gov)"
+    - "California Department of Financial Protection and Innovation (dfpi.ca.gov)"
+    - "California Board of Equalization (boe.ca.gov) — property tax, Prop 19"
+    - "California State Board of Equalization — Prop 13 background"
+    - "California Office of Tax Appeals — residency audit case law"
+    - "Spidell Publishing — California Taxletter (practitioner source)"
+    - "Tax Foundation — 2026 State Business Tax Climate Index"
+    - "AICPA / CalCPA — California tax guidance"
+    - "Kiplinger, SmartAsset — California state taxes overview 2026"
+  confidence: "medium"
+  research_status: "complete"
+  next_review_due: "2027-01-31"
+  methodology: >
+    Drafted 2026-04-19 against primary sources (FTB, CDTFA, EDD, DFPI, R&TC
+    statutes) and peer repository files (tax_usa_wyoming.yaml,
+    tax_usa_texas.yaml). 2025 tax year bracket figures used (filed in 2026);
+    2026 figures typically published by FTB in August 2026. Confidence marked
+    "medium" given (a) California legislative churn on PTE/wealth tax, (b)
+    DFAL rollout still in early enforcement phase, (c) FTB residency case
+    law continuing to evolve. Re-verification target: January 2027 before
+    2026 tax year returns filed.

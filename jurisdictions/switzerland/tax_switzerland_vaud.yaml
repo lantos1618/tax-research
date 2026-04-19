@@ -1,0 +1,748 @@
+# =============================================================================
+# Tax Reference — Switzerland, Canton of Vaud (VD)
+# =============================================================================
+# Vaud is the second-largest French-speaking canton (after Geneva) — home to
+# Lausanne, EPFL, UNIL, the IOC, Nestle HQ (Vevey), and a dense biotech/
+# medtech cluster along the "Health Valley" arc (Lausanne-Vevey-Montreux).
+#
+# Tax profile: middle of the Swiss pack — meaningfully lower than Geneva,
+# substantially higher than Zug/Schwyz. Combined top marginal personal rate
+# for Lausanne residents is ~41-42% (federal + cantonal + communal).
+# Vaud is notable for KEEPING the lump-sum (forfait fiscal) regime — the
+# 2014 federal abolition referendum was rejected by Vaud voters (>66%),
+# contrasting with Zurich, Basel-Stadt, Basel-Landschaft, Schaffhausen, and
+# Appenzell Ausserrhoden which abolished it.
+#
+# Vaud was an early TRAF adopter: corporate tax reform voted in 2016
+# (effective 2019), reducing combined CIT to ~14% — one of the sharpest
+# cuts in French-speaking Switzerland and a key tool for retaining the
+# Lausanne biotech/medtech cluster.
+#
+# Federal-level items: see switzerland_federal.
+# =============================================================================
+
+jurisdiction:
+  name: "Switzerland — Canton of Vaud"
+  iso: "CH-VD"
+  type: canton
+  parent: "switzerland"
+  currency: "CHF"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Cantonal tax residency follows domicile (domicile fiscal) or habitual
+    residence (sejour) in a Vaud commune. Registration with the communal
+    bureau des etrangers / controle des habitants is the typical trigger.
+    Assessed by commune of residence at Dec 31. Federal 30-day (gainful) /
+    90-day (non-gainful) presence thresholds apply — see switzerland_federal.
+  residency_days_threshold: 30    # gainful activity; 90 days without
+  territorial_vs_worldwide: "worldwide"
+  notes: >
+    Three-tier system: federal + cantonal + communal. Vaud has 300 communes
+    (one of the highest commune counts in Switzerland — reduced from ~380
+    via ongoing communal mergers). Cantonal tax = "impot cantonal de base"
+    multiplied by the "coefficient cantonal" (155% for 2025-2026). Communal
+    tax = base cantonal tax multiplied by the "coefficient communal"
+    (ranges roughly 50%–86%; Lausanne 78.5%). Plus federal direct tax
+    (impot federal direct, IFD) and optional church tax (impot ecclesiastique)
+    for registered Protestant / Catholic / Orthodox members.
+    Primary working language: French. Official cantonal tax administration:
+    Administration Cantonale des Impots (ACI), Lausanne.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 41.5   # combined federal + cantonal + communal (Lausanne) max marginal, approx.
+    # Cantonal base tariff top marginal is ~15.5% (applied before coefficient multipliers).
+    # With coefficient cantonal 155% + coefficient communal Lausanne 78.5% = combined
+    # cantonal+communal ~15.5% * (1.55 + 1.55*0.785) = ~15.5% * 2.77 — but the actual
+    # computation uses simple cantonal tax * (coef_cantonal + coef_communal)/100.
+    # Effective combined top marginal ~41-42% in Lausanne; ~40% in lower-coefficient communes.
+    brackets:    # Cantonal base tariff ("bareme de base" / simple cantonal tax), single taxpayer, 2025/2026
+      # Source: Loi cantonale sur les impots directs (LI), Art. 47; ACI published scales.
+      # These are the rates applied BEFORE the coefficient cantonal (155%) is applied.
+      - { from: 0,       to: 18600,    rate: 0.0,  note: "exempt threshold (single); CHF 28,200 married splitting" }
+      - { from: 18601,   to: 21900,    rate: 1.0 }
+      - { from: 21901,   to: 30600,    rate: 2.0 }
+      - { from: 30601,   to: 41700,    rate: 3.0 }
+      - { from: 41701,   to: 54100,    rate: 4.0 }
+      - { from: 54101,   to: 68300,    rate: 5.5 }
+      - { from: 68301,   to: 84500,    rate: 6.5 }
+      - { from: 84501,   to: 103000,   rate: 7.5 }
+      - { from: 103001,  to: 124400,   rate: 8.5 }
+      - { from: 124401,  to: 149900,   rate: 10.0 }
+      - { from: 149901,  to: 181800,   rate: 11.5 }
+      - { from: 181801,  to: 245300,   rate: 13.0 }
+      - { from: 245301,  to: 353300,   rate: 14.0 }
+      - { from: 353301,  to: null,     rate: 15.5, note: "top simple cantonal marginal rate" }
+    exempt_threshold: 18600   # CHF, single; CHF 28,200 married under family quotient
+    special_regimes:
+      - name: "Lump-sum taxation (imposition d'apres la depense / forfait fiscal)"
+        status: "RETAINED — Vaud voters rejected abolition referendum in 2014 (>66% against)."
+        description: >
+          Expenditure-based taxation available to foreign nationals establishing
+          Swiss tax residency for the first time (or after 10+ years abroad) who
+          are NOT gainfully employed in Switzerland. Tax base is the higher of:
+          (a) 7x annual rental value of the Swiss residence (ownership or rent),
+          (b) declared annual global living expenditure,
+          (c) federal minimum taxable income CHF 434,700 (2025 indexed),
+          (d) Swiss-source income (actual income from Swiss assets / activity).
+          Vaud additionally applies a cantonal minimum taxable wealth and
+          minimum income thresholds set in the cantonal practice directive.
+          Advance ruling (tax ruling / accord prealable) with ACI is standard
+          practice before relocation. Must be re-confirmed on spousal changes
+          or change in Swiss employment. Vaud is one of the most active lump-sum
+          cantons: ~1,200-1,400 taxpayers historically on the regime (largest
+          share in Switzerland alongside Valais and Geneva).
+      - name: "Family quotient (quotient familial / splitting)"
+        description: >
+          Vaud uses a family-quotient (parts) system for married couples and
+          families: taxable income is divided by a "parts" coefficient
+          (1.0 single, 1.8 married, +0.5 per dependent child) before the
+          progressive tariff is applied, then the resulting tax is multiplied
+          back. Generates substantial progressivity relief for families —
+          more favourable than simple "splitting" used in other cantons.
+      - name: "Impatriate / cross-border frontalier regimes"
+        description: >
+          French frontaliers working in Vaud (and resident in France) are
+          typically taxed in France under the 1983 Franco-Swiss accord (Vaud
+          falls under the accord with the departments of Ain, Doubs, Jura
+          and Haute-Savoie): Switzerland pays France 4.5% of gross
+          frontalier wages as a lump transfer, and employee is taxed in
+          France. Unlike Geneva (which taxes at source and transfers a
+          share to France), Vaud follows the simple transfer model.
+    notes: >
+      Effective personal income tax = [simple cantonal tax] x [(coefficient
+      cantonal 155 + coefficient communal) / 100] + federal direct tax (IFD).
+      Example (Lausanne, 2026): simple cantonal tax x (155 + 78.5)/100
+      = simple cantonal tax x 2.335, plus IFD (up to 11.5% average).
+      Combined top marginal rate in Lausanne approx. 41-42%. Lower-coefficient
+      communes (e.g. Saint-Sulpice 65%, Epalinges 75%) can reduce this by
+      ~2-3 percentage points. Dividend partial-taxation: qualifying holdings
+      (>=10%) taxed on 70% of dividend at cantonal level (reduces effective
+      dividend tax for business owners).
+
+  capital_gains_tax:
+    short_term_rate: 0      # private movable assets — exempt (federal alignment)
+    long_term_rate: 0
+    holding_period_months: null
+    crypto_treatment: "exempt"    # private investor; professional trader -> income
+    real_estate: >
+      Cantonal real estate gains tax (impot sur les gains immobiliers) applies
+      to sale of Vaud real property. Progressive rate sharply dependent on
+      holding period: ~30% for holdings <1 year, declining to ~7% for holdings
+      >24 years. Separate from income tax — cannot be offset by ordinary
+      income losses. Taxed at the situs canton (Vaud) regardless of seller's
+      domicile. Primary residence reinvestment deferral available.
+    exemptions:
+      - "Private capital gains on movable assets (securities, crypto, funds) are tax-free"
+      - "Reinvestment deferral for owner-occupied primary residence sold and replaced within 2 years"
+      - "Gains on compulsory expropriation or land consolidation may be deferred"
+    loss_offset: >
+      Private movable-asset capital losses are not deductible (because gains
+      are exempt). Real estate losses may offset real estate gains in the same
+      canton within a 7-year window. Professional traders: losses offset
+      against business income, 7-year carry-forward.
+    notes: >
+      Vaud follows federal safe-harbour criteria to distinguish private
+      investor (tax-free) from professional trader (income tax): (1) holding
+      period >=6 months, (2) no debt financing, (3) trading volume <5x
+      portfolio opening balance, (4) gains <50% of net income, (5) derivatives
+      used only for hedging. ACI reviews crypto / active trading portfolios on
+      a case-by-case basis during ruling discussions.
+
+  wealth_tax:
+    applies: true
+    rate: "0.05% to 0.34%"   # approximate combined effective range (Lausanne), incl. coefficient
+    threshold: 58000          # CHF, single; CHF 116,000 married (cantonal base exemption)
+    brackets:    # Cantonal base tariff ("bareme de base" for wealth tax), single taxpayer
+      # These are simple cantonal rates — multiply by (coefficient cantonal 155 +
+      # coefficient communal) / 100 for effective tax.
+      - { from: 0,         to: 58000,     rate: 0.00,  note: "exempt (single); CHF 116,000 married" }
+      - { from: 58001,     to: 256000,    rate: 0.06 }
+      - { from: 256001,    to: 583000,    rate: 0.12 }
+      - { from: 583001,    to: 1170000,   rate: 0.19 }
+      - { from: 1170001,   to: 1755000,   rate: 0.26 }
+      - { from: 1755001,   to: 3340000,   rate: 0.32 }
+      - { from: 3340001,   to: null,      rate: 0.34,  note: "top simple cantonal wealth tax rate" }
+    notes: >
+      Combined effective wealth tax for a Lausanne resident: simple cantonal
+      rate x (155 + 78.5)/100 = ~2.335x. So top effective rate ~0.79%
+      of net wealth above CHF 3.34M in Lausanne. Lower-coefficient communes
+      drop this to ~0.70%. Wealth tax is additive to income tax — significant
+      cost for HNW individuals with low-yield assets (e.g. crypto holders who
+      pay wealth tax annually on FMV while enjoying zero CGT on gains).
+      Valuation: crypto at FTA-published year-end rates (Dec 31); listed
+      securities at closing price; unlisted at formula value (Wegleitung
+      ESTV / KS 28). Debts are fully deductible from gross wealth.
+      Vaud wealth tax burden is middle-of-the-pack: higher than Zug/Schwyz,
+      lower than Geneva (which has an additional "impot complementaire" on
+      net wealth producing effective top rates ~1.0%).
+
+  inheritance_tax:
+    applies: true
+    top_rate: 25            # unrelated persons top marginal (before communal surcharge)
+    exempt_threshold: null  # depends on relationship
+    spouse_exempt: true
+    lineal_rates:
+      - relationship: "Spouse / registered partner"
+        rate: 0
+        note: "Fully exempt (since 2005 reform)."
+      - relationship: "Direct descendants (children, grandchildren)"
+        rate: 0
+        note: "Fully exempt since the 2005 Vaud reform — major HNW attraction."
+      - relationship: "Direct ascendants (parents)"
+        rate: 0
+        note: "Generally exempt; check specific bracket for large estates."
+    non_lineal_rates:
+      # Progressive base tariff (2025); applies to the taxable share of each heir
+      # after the personal exemption (CHF 50,000 for siblings; CHF 10,000 for others).
+      # Relationship multipliers applied on top by degree of kinship. Source: LI VD Art. 140 ff.
+      - { relationship: "Siblings", base_rate_range: "2.64%–12.76%", effective_top: 12.76,
+          allowance_chf: 50000 }
+      - { relationship: "Nephews / nieces", base_rate_range: "5.28%–16.72%", effective_top: 16.72,
+          allowance_chf: 10000 }
+      - { relationship: "Uncles / aunts", base_rate_range: "7.92%–20.68%", effective_top: 20.68,
+          allowance_chf: 10000 }
+      - { relationship: "Cousins / more distant relatives", base_rate_range: "10.56%–25.0%",
+          effective_top: 25.0, allowance_chf: 10000 }
+      - { relationship: "Unrelated persons", base_rate_range: "13.2%–25.0%",
+          effective_top: 25.0, allowance_chf: 10000 }
+    communal_surcharge: >
+      Communes can add a communal surcharge of up to 100% of the cantonal
+      inheritance tax. Lausanne applies 100%. This can effectively double
+      the inheritance tax for non-exempt heirs in Lausanne.
+    notes: >
+      Vaud inheritance tax was reformed in 2005 to fully exempt spouses and
+      direct descendants (children, grandchildren). This was a deliberate
+      competitive move vs. Geneva (which retains direct-descendant taxation
+      above CHF 500k albeit at low rates). The reform kept non-lineal rates
+      progressive and relatively high (top 25% cantonal + up to 100%
+      communal surcharge). Cohabiting partners without registration: treated
+      as "unrelated" — highest rates. Situs rule: Vaud real estate is always
+      taxed in Vaud regardless of decedent's domicile. Same rates and
+      exemptions apply to gifts (impot sur les donations) with identical
+      structure.
+
+  gift_tax:
+    applies: true           # same regime as inheritance tax (impot sur les donations)
+    top_rate: 25            # before communal surcharge
+    annual_exemption: null  # no annual exemption; occasional customary gifts below reasonable threshold tolerated
+    lifetime_exemption: null
+    notes: >
+      Gift tax mirrors inheritance tax: same tariff scale, same relationship-
+      based multipliers, same exemptions for spouse and direct descendants.
+      Cumulation rule: gifts made within 5 years before death are cumulated
+      with the inheritance and taxed at the marginal bracket reached.
+      Communal surcharge up to 100% (Lausanne: 100%). Planning note:
+      because direct descendants are fully exempt, Vaud is competitive for
+      inter-generational wealth transfer even while ordinary income/wealth
+      taxes are middling.
+
+  social_security:
+    employee_rate: 6.4       # AHV/IV/EO 5.30% + ALV 1.1% (federal, uniform)
+    self_employed_rate: 10.0  # AHV/IV/EO sliding scale (5.371%-10.0%)
+    cap: 148200              # CHF — ALV cap; AHV/IV/EO uncapped
+    notes: >
+      Social security rates are federal, not cantonal — see switzerland_federal.
+      AHV/IV/EO: 5.30% employee + 5.30% employer. ALV: 1.1% each up to
+      CHF 148,200 (no contribution above cap since 2023). BVG occupational
+      pension: mandatory for employees earning above CHF 22,680/year.
+      Family allowances (allocations familiales) in Vaud: CHF 215/month per
+      child under 16, CHF 268/month for children 16-20 in education
+      (2025 figures). Vaud employer contribution to cantonal family
+      allowance fund (Caisse cantonale vaudoise d'allocations familiales):
+      approx. 2.25% of payroll.
+
+  exit_tax:
+    applies: false
+    trigger: "n/a"
+    rate: null
+    deferral_available: false
+    notes: >
+      Switzerland has no exit tax. Moving abroad ends Swiss tax residency —
+      see switzerland_federal. Pillar 2 / 3a lump-sum withdrawals on
+      departure are taxed at a reduced privileged rate (the source-tax rate
+      of the commune where the pension institution has its seat, often
+      optimised via Schwyz-based pension foundations).
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 14.0      # combined effective rate (federal + cantonal + communal), Lausanne, post-TRAF
+    effective_rate_range: "13.79% – 14.63%"  # varies by commune in Vaud
+    small_business_rate: null  # no separate SME rate — flat cantonal rate
+    brackets: []              # proportional (flat) cantonal tax for legal entities
+    notes: >
+      Federal CIT: 8.5% of profit after tax = ~7.83% effective on pre-tax profit.
+      Cantonal base CIT: 3.33% of profit, multiplied by coefficient cantonal
+      (155%) + commune coefficient. Lausanne combined effective: ~14.0%.
+      This rate was deliberately set under the 2016 cantonal TRAF reform
+      (effective 1 Jan 2019), which reduced Vaud CIT from ~21.4% to ~14% —
+      the largest cantonal CIT cut in French-speaking Switzerland. The
+      reform was voted in ahead of the federal TRAF package (2019/2020)
+      and is credited with retaining the Lausanne biotech/medtech cluster
+      (Debiopharm, Ferring, Sophia Genetics, Logitech, Nestle research
+      sites) despite the abolition of privileged holding/domicile regimes.
+      Capital tax: 0.135% cantonal base x coefficient, ~0.14% effective
+      in Lausanne; capital tax creditable against CIT (no double burden).
+
+  ip_box:
+    applies: true            # cantonal patent box (mandatory under TRAF)
+    rate: null               # effective rate depends on qualifying income and relief cap
+    qualifying_ip:
+      - "Patents (Swiss and foreign, including SPCs)"
+      - "Comparable rights (plant variety rights, topographies)"
+      - "Software copyrights to the extent based on qualifying R&D"
+    notes: >
+      Vaud implemented the federal TRAF patent box in 2019: 90% relief on
+      qualifying net patent income at cantonal/communal level. Combined
+      with a 50% R&D super-deduction on qualifying Swiss R&D expenses
+      (bonus of 50% on top of 100% actual cost = 150% deduction).
+      Cantonal relief cap: total reductions (patent box + R&D super-deduction
+      + step-up amortisation) cannot reduce cantonal taxable profit by more
+      than 70%. Effective combined CIT for IP-heavy companies can drop to
+      ~9-11% in Vaud. Key beneficiaries: Lausanne biotech/medtech cluster,
+      EPFL spin-offs (Logitech, Sophia Genetics, Pix4D, etc.).
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10      # or CHF 1M fair market value
+    min_holding_period: "1 year (for capital gains on participations)"
+    notes: >
+      Pre-TRAF cantonal "holding / domicile / mixed company" privileged regimes
+      were abolished 31 Dec 2019 (same as the rest of Switzerland). Replaced
+      by the federal participation deduction (Beteiligungsabzug /
+      reduction pour participations), available to all companies.
+      Qualifying participations: >=10% of share capital OR fair market value
+      >=CHF 1M. Dividends: effectively exempt via proportional tax reduction.
+      Capital gains on participations: exempt if held >=1 year and >=10%.
+      Step-up amortisation: companies that lost privileged regimes in 2019
+      could revalue hidden reserves and amortise over 10 years — many
+      Lausanne holding companies still enjoying this benefit through 2029.
+
+  vat_gst:
+    standard_rate: 8.1       # federal only — see switzerland_federal
+    reduced_rates: []        # federal
+    registration_threshold: 100000  # CHF, federal
+    digital_services: "see switzerland_federal"
+    notes: "VAT is a federal tax, not cantonal. See switzerland_federal."
+
+  payroll_taxes:
+    employer_rate: 6.4       # federal AHV/IV/EO + ALV
+    notes: >
+      Federal social security rates — see switzerland_federal. Vaud-specific
+      employer burdens: family allowance fund (Caisse cantonale vaudoise
+      d'allocations familiales) ~2.25% of payroll; occupational accident
+      (UVG/LAA) 0.5–3% depending on industry; cantonal professional training
+      fund ~0.058%. Total employer burden typically 13-18% including all
+      pillars and insurances. BVG (occupational pension) contributions vary
+      by plan design and workforce age structure.
+
+  withholding_taxes:
+    dividends: null          # federal 35% anticipatory tax — see switzerland_federal
+    interest: null           # federal 35% on bonds / bank deposits
+    royalties: null          # 0% — Switzerland has no royalty WHT
+    treaty_rates: "see switzerland_federal — 100+ DTAs"
+    notes: "Withholding taxes are federal. See switzerland_federal."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Switzerland does not levy a digital services tax."
+
+  transfer_pricing:
+    rules_exist: true       # federal rules apply
+    documentation_required: false  # no statutory master/local file; CbCR above CHF 900M turnover
+    safe_harbors: []
+    notes: "See switzerland_federal. Federal arm's-length principle applies. No cantonal TP rules."
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false        # no Swiss domestic trust law
+    taxation: "transparent"  # foreign trusts recognized via Hague Trust Convention
+    notes: >
+      Switzerland ratified the Hague Trust Convention (2007) — foreign-law
+      trusts recognized in Vaud. Taxation depends on structure: revocable =
+      transparent to settlor; irrevocable discretionary = may be opaque with
+      beneficiaries taxed on distributions. ACI assesses case-by-case;
+      advance rulings common. A Swiss domestic trust law has been under
+      federal legislative consultation since 2021 but has not progressed.
+
+  foundations:
+    recognized: true
+    taxation: "opaque — taxed as legal entity; charitable foundations can be exempt"
+    notes: >
+      Swiss foundations (fondations under Art. 80+ CC) are legal entities
+      taxed at corporate rates. Vaud hosts a very large number of family and
+      charitable foundations (historically attractive jurisdiction alongside
+      Geneva for philanthropic structures). Charitable / public-benefit
+      status available on application to ACI with cantonal supervisory
+      authority (Autorite de surveillance LPP et des fondations de Suisse
+      occidentale, AS-SO — covers VD, VS, FR, JU, NE). Family foundations
+      restricted under Swiss law (only education/support purposes allowed,
+      not asset protection — similar rules to rest of Switzerland).
+
+  llc_equivalents:
+    name: "Sarl (Societe a responsabilite limitee) / GmbH"
+    pass_through_available: false
+    notes: >
+      Sarl is the French-language equivalent of GmbH — same Swiss company
+      law, just French terminology (LI / CO). Minimum capital CHF 20,000
+      (fully paid up). Taxed as corporation (opaque). Alternative: SA
+      (Societe anonyme / AG), CHF 100,000 minimum capital (CHF 50,000 paid
+      up). Sole proprietorship (raison individuelle) and partnerships
+      (societe en nom collectif / societe en commandite) are transparent.
+      No pass-through election available for corporate entities. Vaud
+      commercial register: Registre du commerce du Canton de Vaud, Moudon.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 100   # federal — see switzerland_federal
+  crs_participating: true   # federal
+  fatca_iga: "Model 2"      # federal
+  cfc_rules:
+    applies: false          # Switzerland has no CFC rules
+    threshold: "n/a"
+    notes: "Switzerland does not have CFC legislation. See switzerland_federal."
+  permanent_establishment:
+    definition: "see switzerland_federal — OECD Model Art. 5"
+    digital_pe: false
+    notes: >
+      Federal PE rules apply. Vaud does not have unilateral digital PE
+      legislation. Construction PE typically 12 months; service PE per
+      applicable treaty.
+  frontalier_regime: >
+    Vaud is covered by the 1983 Franco-Swiss cross-border workers agreement
+    (shared with Bern, Basel-Land, Basel-Stadt, Jura, Neuchatel, Solothurn,
+    Valais). Unlike Geneva (which taxes at source and transfers 3.5% of
+    gross wages to neighbouring French departments), Vaud frontaliers are
+    taxed in FRANCE on Vaud-source employment income; Switzerland pays
+    France a lump transfer of 4.5% of total gross frontalier wages. French
+    residents working in Vaud: file French tax return, no Swiss employment
+    tax (Vaud-Geneva-Ain-Haute-Savoie commuter flows are material). This
+    simplifies payroll for Vaud employers but creates French tax residency
+    risk if frontaliers relocate to Switzerland. Note: the French Senate
+    and Federal Council have periodically discussed updating the accord;
+    2024-2025 discussions stalled.
+  substance_requirements: >
+    ACI expects genuine substance for companies claiming cantonal benefits
+    (patent box, participation exemption, step-up amortisation): physical
+    office, local employees, board meetings in Vaud, real decision-making
+    in Lausanne or the company's commune of registration. Advance rulings
+    (decisions prealables) are common for structures with cross-border
+    elements and are binding on ACI once issued. OECD Pillar Two: federal
+    QDMTT applies from 1 Jan 2024 for groups with EUR 750M+ consolidated
+    revenue; IIR from 1 Jan 2025. Vaud has not (yet) adopted a counterpart
+    to Zug's "Location Development Act" for qualifying subsidies — relies
+    instead on Innovation Vaud (innovation agency) grants and direct
+    Promotion economique Vaud project support.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property / movable asset (valeur patrimoniale)"
+  mining_taxation: >
+    Case-by-case in Vaud. Occasional / hobby mining: generally not taxed as
+    income, but mined coins are taxable as wealth. Regular mining: likely
+    self-employment income (taxed at FMV on receipt) plus wealth tax.
+    Corporate mining: ordinary business income.
+  staking_taxation: >
+    Vaud follows federal practice: staking rewards for private holders are
+    generally treated as investment income taxable at FMV on receipt
+    (not tax-free capital gain), unless the staking is incidental to
+    passive holding. Professional operators: business income. All staked
+    positions declared as wealth at Dec 31 FMV regardless.
+  defi_taxation: >
+    Swaps between crypto assets: typically not taxable for private investors
+    (gains exempt). LP provision and yield farming: income component
+    (fees / new tokens) taxable as investment income; capital gains
+    component exempt. ACI assesses case-by-case during rulings — emerging
+    area, little published formal guidance.
+  nft_taxation: >
+    No Vaud-specific NFT guidance. Follow federal approach: private sale
+    gains exempt (same as crypto); creator income taxable as self-employment;
+    wealth tax applies at Dec 31 FMV. NFTs with utility rights / revenue
+    streams may attract different characterization.
+  reporting_requirements: >
+    All crypto holdings must be declared in the annual tax return
+    (declaration d'impot) at Dec 31 FMV. FTA publishes official year-end
+    rates for major tokens. For unlisted tokens, taxpayer self-assesses FMV.
+    Switzerland signed on to the OECD CARF (Crypto-Asset Reporting Framework)
+    — automatic exchange with 74 partner jurisdictions from 2026/2027.
+    Vaud financial institutions will collect customer crypto data under
+    the framework.
+  travel_rule_implemented: true   # FINMA enforced since 2023 for Swiss VASPs
+  notes: >
+    Vaud is not a specialized "Crypto Valley" (that is Zug), but it hosts
+    a meaningful crypto and fintech research presence around EPFL. No
+    cantonal crypto-specific incentives; Vaud follows federal practice.
+    The combination of zero private CGT + federal crypto-friendly treatment
+    + EPFL research environment is attractive, but wealth tax in Vaud
+    (effective ~0.5-0.8% on large portfolios in Lausanne) is materially
+    higher than Zug (~0.14-0.21%) — relevant for large crypto holders
+    deciding on canton of residence.
+
+# ---------------------------------------------------------------------------
+# NOTABLE COMMUNES — VAUD
+# ---------------------------------------------------------------------------
+notable_communes:
+  coefficient_cantonal_pct: 155   # 2025-2026; set by Grand Conseil, revised annually
+  municipal_coefficients_2025:
+    - name: "Lausanne"
+      coefficient_communal: 78.5
+      note: "Cantonal capital, EPFL/UNIL, IOC HQ, highest population. Middle tax burden for Vaud."
+    - name: "Pully"
+      coefficient_communal: 68.0
+      note: "Affluent Lausanne suburb on Lac Leman, popular with HNWIs."
+    - name: "Lutry"
+      coefficient_communal: 66.0
+      note: "Vineyard commune east of Lausanne, premium residential."
+    - name: "Morges"
+      coefficient_communal: 71.0
+      note: "District capital west of Lausanne, biotech corridor."
+    - name: "Nyon"
+      coefficient_communal: 61.0
+      note: "Geneva commuter belt — low tax within VD, attractive vs. Geneva cantonal rates."
+    - name: "Aubonne"
+      coefficient_communal: 70.0
+      note: "Nestle Waters HQ, rural-suburban, moderate rates."
+    - name: "Saint-Sulpice"
+      coefficient_communal: 65.0
+      note: "EPFL-adjacent lakeside commune, low tax + proximity to academic cluster."
+    - name: "Epalinges"
+      coefficient_communal: 75.0
+      note: "Elevated Lausanne suburb, home to Ludwig Institute for Cancer Research (biotech)."
+    - name: "Blonay / Saint-Legier (merged)"
+      coefficient_communal: 73.0
+      note: "Montreux/Vevey area — Chaplin's World, retiree magnet."
+    - name: "Vevey"
+      coefficient_communal: 78.0
+      note: "Nestle global HQ, higher tax burden consistent with city status."
+    - name: "Rolle"
+      coefficient_communal: 67.5
+      note: "Lake-front, corporate / family-office domicile."
+    - name: "Ecublens"
+      coefficient_communal: 68.5
+      note: "Adjacent to EPFL; home to several biotech start-ups and corporate R&D."
+  notes: >
+    Effective personal tax = simple cantonal tax x (coefficient cantonal +
+    coefficient communal)/100 + federal direct tax. Coefficient cantonal
+    has been 155% since 2019; coefficient communal set annually by each
+    commune's municipal council and voted by communal assembly or electors.
+    Lower-coefficient communes (Saint-Sulpice, Nyon, Lutry) materially
+    reduce total tax for top-bracket individuals — commune selection matters.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Lump-sum taxation (forfait fiscal) RETAINED — 2014 abolition referendum rejected by Vaud voters"
+    impact: positive
+    relevance: >
+      Vaud is one of the premier Swiss cantons for HNW retirees and
+      non-working wealthy foreign nationals. The 2014 federal initiative
+      to abolish lump-sum was rejected nationally (59.2% against) and in
+      Vaud specifically by >66%. Vaud retains ~1,200-1,400 lump-sum
+      taxpayers (historically the highest share in Switzerland alongside
+      Valais and Geneva). Requires advance tax ruling with ACI; minimum
+      tax base >=7x annual rental value or CHF 434,700 federal (indexed)
+      floor, whichever higher. Must NOT be gainfully employed in Switzerland.
+
+  - description: "Direct descendants + spouses FULLY EXEMPT from inheritance/gift tax (since 2005)"
+    impact: positive
+    relevance: >
+      Unlike Geneva (which retains some descendant taxation at low rates)
+      and Neuchatel, Vaud fully exempts inter-generational transfers to
+      children, grandchildren, and spouses. Makes Vaud competitive for
+      family wealth transfer notwithstanding middle-of-pack income tax.
+      Siblings: CHF 50k allowance + 2.64-12.76% progressive; unrelated:
+      13.2-25% + up to 100% communal surcharge.
+
+  - description: "2019 TRAF corporate tax reform — combined CIT cut from ~21.4% to ~14%"
+    impact: positive
+    relevance: >
+      Vaud voted its TRAF reform package in 2016 (effective 1 Jan 2019),
+      ahead of the federal TRAF package. This was the largest cantonal CIT
+      reduction in French-speaking Switzerland and is credited with
+      retaining the Lausanne biotech/medtech/tech cluster (Nestle research,
+      Logitech, Debiopharm, Ferring, Sophia Genetics) when privileged
+      holding/domicile regimes were abolished. Current combined CIT ~14%
+      (Lausanne) vs. Geneva ~14%, Zurich ~19%, Zug ~11.85%.
+
+  - description: "Family quotient (parts) system — unusually family-friendly progressivity"
+    impact: positive
+    relevance: >
+      Vaud's family quotient system (1.0 single / 1.8 married / +0.5 per
+      child) offers meaningful progressivity relief for families with
+      children — more generous than simple married-splitting used in most
+      other cantons. Useful for founders with families relocating to
+      Switzerland.
+
+  - description: "Wealth tax materially higher than Zug/Schwyz — significant for crypto/low-yield holders"
+    impact: negative
+    relevance: >
+      Combined effective wealth tax in Lausanne reaches ~0.79% on wealth
+      above CHF 3.34M, vs. ~0.14-0.21% in Zug city. For a CHF 10M portfolio
+      held passively (e.g. BTC-heavy), this is a ~CHF 58,000/year delta vs.
+      Zug. HNW crypto holders should weigh Lausanne lifestyle + French
+      culture against Zug tax efficiency.
+
+  - description: "Franco-Swiss frontalier agreement — Vaud follows simple transfer model (not source tax)"
+    impact: neutral
+    relevance: >
+      Unlike Geneva (source tax + 3.5% transfer), Vaud frontaliers are taxed
+      in France; Switzerland pays France 4.5% of gross frontalier wages as
+      a lump-sum transfer. Simplifies payroll for Vaud employers hiring
+      French residents. Note: the 2020-2023 COVID-era telework accord
+      preserving frontalier status for remote work has been permanently
+      extended (25%/40% telework thresholds depending on employer).
+
+  - description: "No CFC rules, no exit tax, private CGT exempt — federal alignment"
+    impact: positive
+    relevance: >
+      Same federal advantages as all Swiss cantons: foreign subsidiary
+      income not attributed until distributed; no exit tax on relocation;
+      private movable-asset gains tax-free. Vaud does not degrade these
+      federal-level attractions.
+
+  - description: "Coefficient cantonal stable at 155% since 2019 — predictable planning environment"
+    impact: positive
+    relevance: >
+      Unlike Zurich (98% -> 95% in 2026) and Zug (82% -> 78% for 2026-2029),
+      Vaud's coefficient cantonal has been steady at 155% for 7+ years.
+      Makes multi-year tax modelling more reliable, though it also means
+      no imminent cut is priced in.
+
+  - description: "Hot of Swiss biotech / Health Valley + EPFL ecosystem — deep talent + corporate base"
+    impact: positive
+    relevance: >
+      EPFL (~12,000 students, #14 in QS 2025), UNIL (~17,000 students),
+      CHUV (university hospital), and the "Health Valley" cluster
+      (Lausanne-Vevey-Nyon arc: Nestle, Logitech, Debiopharm, Ferring,
+      Sophia Genetics, Merck Serono Geneva-Lausanne axis). Strong talent
+      pool for founders with biotech/AI/fintech businesses; commensurate
+      high cost of living and wages vs. Zug.
+
+  - description: "Lausanne is Olympic Capital — IOC HQ, sports-federation concentration"
+    impact: neutral
+    relevance: >
+      Lausanne hosts ~50+ international sports federations (IOC, UEFA,
+      FIBA, FIS, WADA, CAS). Specific tax ruling practice for international
+      sports bodies (partial exemptions for non-profit federations) and
+      an established legal/advisory ecosystem around sports governance.
+      Niche relevance — not for most founders.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "switzerland_federal"
+    type: "parent jurisdiction"
+    details: >
+      All federal taxes (CIT 8.5%, WHT 35%, VAT 8.1%, AHV/IV/EO/ALV social
+      security, federal direct tax up to 11.5% average / 13.2% marginal)
+      apply additively to Vaud cantonal/communal taxes. This file covers
+      Vaud-specific layers only. Federal QDMTT (Pillar Two) from 2024
+      applies to in-scope Vaud entities of large MNE groups.
+
+  - with: "france"
+    type: "treaty / cross-border"
+    details: >
+      1983 Franco-Swiss frontalier accord covers Vaud and neighbouring
+      French departments (Ain, Doubs, Jura, Haute-Savoie). Vaud follows
+      the "France taxes, CH transfers 4.5%" model (unlike Geneva's source
+      tax + 3.5% transfer model). Also: general Franco-Swiss DTA covers
+      dividends (15% portfolio / 0% qualifying), interest, royalties, and
+      allocates taxing rights on salaries, pensions, capital gains.
+      French exit tax (Art. 167 bis CGI) applies to French residents
+      relocating to Vaud holding >=CHF 800k in substantial participations.
+
+  - with: "geneva"
+    type: "co-cantonal / competitive"
+    details: >
+      Geographic neighbour along Lac Leman; shared Franco-Swiss frontalier
+      arrangements; overlapping economic geography (Lausanne-Geneva axis).
+      Geneva ABOLISHED lump-sum taxation in 2014 — Vaud retained it, which
+      has driven HNW relocations from Geneva to Vaud (especially around
+      Nyon and Rolle). Geneva has higher wealth tax and similar CIT (~14%).
+
+  - with: "valais"
+    type: "co-cantonal"
+    details: >
+      Lump-sum taxation competitor — Valais (especially Verbier, Crans-Montana,
+      Zermatt-Saas Fee) is the other major French-speaking lump-sum magnet.
+      Valais generally offers lower cantonal minimums and mountain lifestyle;
+      Vaud offers urban amenities, EPFL access, and Lac Leman.
+
+  - with: "liechtenstein"
+    type: "treaty / structuring"
+    details: >
+      DTA in force since 2017. Liechtenstein foundations (Stiftung) are
+      frequently used alongside Vaud domicile for wealth structuring —
+      especially for clients who want a separate asset-holding layer
+      outside Swiss law. Vaud ACI respects properly structured LI
+      foundations subject to beneficial ownership and substance review.
+
+  - with: "european_union"
+    type: "info-exchange"
+    details: >
+      CRS automatic exchange active. CARF for crypto from 2026/2027.
+      AFMP free movement of persons. Bilaterals III package (concluded
+      2025, parliamentary ratification 2026-2027) updates institutional
+      framework. No EU membership; Vaud not directly bound by EU directives.
+
+  - with: "united_states"
+    type: "FATCA / info-exchange"
+    details: >
+      FATCA Model 2 IGA. Vaud-based Swiss banks report US accounts to IRS.
+      Federal US-Swiss DTA applies (dividends 15% portfolio / 5% qualifying /
+      0% pension; interest 0% many cases). US persons resident in Vaud
+      continue to file US returns (citizenship-based taxation).
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2026"
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "https://www.vd.ch/themes/etat-droit-finances/impots"
+    - "https://www.vd.ch/fileadmin/user_upload/organisation/dfin/aci/fichiers_pdf/Baremes/Bareme_IR_2025.pdf"
+    - "https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income"
+    - "https://taxsummaries.pwc.com/switzerland/corporate/taxes-on-corporate-income"
+    - "https://www.kpmg.com/ch/en/insights/tax/clarity-swiss-taxes.html"
+    - "https://www.estv.admin.ch/estv/en/home/direct-federal-tax/direct-federal-tax.html"
+    - "https://www.bfs.admin.ch/bfs/en/home/statistics/cross-sectional-topics/city-statistics.html"
+  last_updated: "2026-04-19"
+  sources:
+    - "Canton de Vaud — Administration Cantonale des Impots (ACI) / vd.ch/impots"
+    - "PwC Tax Summaries — Switzerland Individual / Corporate / WHT (2026)"
+    - "KPMG Clarity on Swiss Taxes 2025 / 2026"
+    - "Fiduciaire Genevoise — Swiss Cantonal Tax Rates 2025"
+    - "Damalion — Swiss Cantonal Tax Rates 2025"
+    - "Credit Suisse / UBS Swiss cantonal tax competitiveness index"
+    - "Swiss Federal Tax Administration (ESTV/FTA) — estv.admin.ch"
+    - "Loi vaudoise sur les impots directs cantonaux (LI) — bdl.vd.ch"
+    - "KPMG — Swiss Lump-Sum Taxation (Pauschalbesteuerung / imposition d'apres la depense)"
+    - "Nomad Capitalist — Switzerland lump-sum taxation overview"
+    - "Centro Law — Swiss Inheritance Tax rules & cantonal comparison"
+    - "Convention franco-suisse relative a l'imposition des remunerations des travailleurs frontaliers (1983)"
+    - "Koinly / Blockpit / CoinTracking — Swiss Crypto Tax 2026 guides"
+    - "EPFL Innovation Park — Vaud tax + innovation ecosystem overview"
+    - "Greater Geneva Berne area (GGBa) — Vaud investment environment brief"
+  confidence: "medium"
+  research_status: "complete"
+  next_review_due: "2027-01-31"
+  corrections: ""
