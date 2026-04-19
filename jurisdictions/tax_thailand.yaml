@@ -1,0 +1,497 @@
+# =============================================================================
+# Tax Reference — Thailand
+# =============================================================================
+# High-mobility hub for digital nomads, retirees, and crypto wealth. Major 2024
+# rule change on foreign-source remittances (Por 161/162) is the dominant
+# planning consideration. LTR visa offers structural tax breaks. 5-year personal
+# crypto capital gains exemption (2025–2029) for trades on SEC-licensed venues.
+# =============================================================================
+
+jurisdiction:
+  name: "Thailand"
+  iso: "TH"
+  type: country
+  parent: null
+  currency: "THB"
+  fiscal_year: "calendar"
+  residency_rule: "Physical presence in Thailand for 180 days or more in a calendar year — even non-consecutive"
+  residency_days_threshold: 180
+  territorial_vs_worldwide: >
+    Hybrid. Thai-source income: always taxed. Foreign-source income: taxable in
+    the year it is REMITTED into Thailand (Por 161/2566, effective 1 Jan 2024).
+    Pre-2024 foreign income remitted later is exempt (Por 162/2566 grandfather).
+    Notable departure from the prior "remit in same year only" rule that
+    historically allowed deferral.
+  notes: >
+    Thailand's tax year is the calendar year. Tax residency is determined solely
+    by day count — there is no centre-of-vital-interests or domicile test for
+    individuals. Residency status applies to the entire calendar year if the
+    180-day threshold is crossed.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 35
+    brackets:
+      - { from: 0,        to: 150000,  rate: 0,  note: "Personal allowance equivalent — all individuals" }
+      - { from: 150001,   to: 300000,  rate: 5 }
+      - { from: 300001,   to: 500000,  rate: 10 }
+      - { from: 500001,   to: 750000,  rate: 15 }
+      - { from: 750001,   to: 1000000, rate: 20 }
+      - { from: 1000001,  to: 2000000, rate: 25 }
+      - { from: 2000001,  to: 5000000, rate: 30 }
+      - { from: 5000001,  to: null,    rate: 35 }
+    exempt_threshold: 150000             # THB — first 150k effectively zero-rated
+    special_regimes:
+      - name: "LTR (Long-Term Resident) Visa — Highly-Skilled Professional / Work-from-Thailand Pro"
+        description: >
+          Categories 3 (Highly-Skilled) and 4 (Work-from-Thailand Pro) of the LTR
+          visa qualify for a flat 17% personal income tax on Thai-source
+          employment income (instead of the progressive 5–35% scale). Administered
+          by the BOI, not the Revenue Department.
+        rate: 17
+      - name: "LTR Visa — Wealthy Global Citizen / Wealthy Pensioner"
+        description: >
+          Categories 1 and 2 enjoy full Thai tax EXEMPTION on foreign-source
+          income, regardless of whether/when remitted. This effectively
+          neutralises the Por 161 remittance trap for qualifying HNWs and
+          retirees with USD 80k+/yr passive income.
+    notes: >
+      Surcharges: a 0.5% local development tax may apply to certain rental income
+      but is rarely material. Marginal rate jumps every 250k–3M THB band — bracket
+      planning matters for THB 1M–2M earners. Spouses can elect joint or separate
+      filing; separate is usually optimal given the steep brackets.
+
+  capital_gains_tax:
+    short_term_rate: "as income"
+    long_term_rate: "as income"
+    holding_period_months: null
+    crypto_treatment: "exempt (2025–2029, conditions apply) — see crypto section"
+    real_estate: >
+      Sale of immovable property: subject to either special business tax (SBT)
+      at 3.3% of gross OR a withholding tax computed on a notional basis using
+      possession years. Personal residence held >5 years is generally lower-tax.
+      No separate flat CGT regime.
+    exemptions:
+      - "Sale of listed securities on the Stock Exchange of Thailand (SET): EXEMPT for individuals"
+      - "Sale of digital assets via SEC-licensed Thai operator: EXEMPT 1 Jan 2025 – 31 Dec 2029 (Ministerial Reg. 399)"
+      - "Sale of mutual fund units (most types): exempt for individuals"
+    loss_offset: >
+      No general capital loss carryforward for individuals (since most CG is
+      either exempt or taxed as ordinary income with no separate basket).
+      Foreign capital losses cannot offset Thai-source income.
+    notes: >
+      The SET exemption is one of the most attractive features of Thai personal
+      tax. Combined with the 5-year crypto exemption, a Thai-resident HNW can
+      compound stock and crypto gains domestically with zero capital gains tax,
+      provided trades are on SET / SEC-licensed venues.
+
+  wealth_tax:
+    applies: false
+    notes: "No wealth tax. A long-discussed land-and-buildings tax exists (0.01%–0.7% on assessed property value) but is real estate-specific."
+
+  inheritance_tax:
+    applies: true
+    top_rate: 10
+    exempt_threshold: 100000000           # THB 100M per heir
+    spouse_exempt: true
+    lineal_rates:
+      - { rate: 5, notes: "Direct ascendants/descendants: 5% on amount above THB 100M" }
+    non_lineal_rates:
+      - { rate: 10, notes: "All other heirs: 10% on amount above THB 100M" }
+    notes: >
+      Inheritance Tax Act 2015. Surprisingly modest — the THB 100M (~USD 2.8M)
+      per-heir threshold means most expat estates fall outside the regime.
+      Spouse transfers fully exempt. Foreign-situs assets transferred to non-Thai
+      heirs by a non-Thai-domiciled decedent may fall outside scope.
+
+  gift_tax:
+    applies: true
+    top_rate: 5
+    annual_exemption: 20000000            # THB 20M/year for direct ascendants/descendants/spouse
+    lifetime_exemption: null
+    notes: >
+      Gift tax mirrors inheritance: 5% above thresholds for lineal, 10% for
+      others. Annual exemptions: THB 20M between spouse/parents/children;
+      THB 10M from non-relatives. Below thresholds, fully exempt.
+
+  social_security:
+    employee_rate: 5
+    employer_rate: 5
+    self_employed_rate: 9                 # voluntary scheme
+    cap: 15000                            # THB monthly salary base — annual cap THB 750/month per side = THB 9,000/year each
+    notes: >
+      Statutory contribution: 5% of monthly salary capped at THB 15,000 base —
+      so max THB 750/month per side (~USD 21). Trivially small by international
+      standards. Provides healthcare, unemployment, disability, retirement.
+      LTR visa holders categories 1–2 are exempt from social security contributions.
+
+  exit_tax:
+    applies: false
+    notes: >
+      No formal exit tax. Tax residency simply ends when 180-day threshold is
+      not met. Unrealised gains are not deemed disposed. However, foreign income
+      remitted in the same calendar year departure occurred (while still
+      resident) remains taxable.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 20
+    effective_rate_range: "15–20% standard; 0–15% for qualifying SMEs; potentially 0% for BOI-promoted activities"
+    small_business_rate: 15
+    brackets:
+      - { from: 0,         to: 300000,  rate: 0,  note: "SME only (paid-up capital ≤ THB 5M and revenue ≤ THB 30M)" }
+      - { from: 300001,    to: 3000000, rate: 15, note: "SME only" }
+      - { from: 3000001,   to: null,    rate: 20, note: "Standard rate for all companies" }
+    notes: >
+      SME definition: paid-up capital ≤ THB 5M AND annual revenue ≤ THB 30M.
+      BOI-promoted businesses can receive corporate income tax holidays of
+      3–13 years depending on activity type and zone. Pillar Two QDMTT effective
+      1 Jan 2025 means MNEs >EUR 750M revenue face 15% top-up — BOI tax
+      holidays no longer reduce effective rate below this floor for in-scope groups.
+
+  ip_box:
+    applies: false
+    notes: >
+      No general IP box. BOI promotes specific activities (R&D, software, AI)
+      through targeted CIT holidays rather than a permanent reduced IP rate.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 25
+    min_holding_period: "6 months prior to dividend"
+    notes: >
+      Dividends received by a Thai company from another Thai company are 100%
+      exempt if (a) ≥25% voting rights are held, (b) for ≥6 months before and
+      after the dividend, with no cross-shareholding. Foreign dividends:
+      generally taxable but a credit method usually applies for taxes paid abroad.
+
+  vat_gst:
+    standard_rate: 7                       # Statutory rate is 10%, but reduced to 7% by annual royal decree since 1999
+    reduced_rates:
+      - { rate: 0, applies_to: "Exports, international transport, qualifying services to non-residents" }
+    registration_threshold: 1800000        # THB annual turnover
+    digital_services: >
+      Foreign digital service providers selling to Thai non-VAT-registered
+      consumers must register and collect 7% VAT (effective Sep 2021). B2B:
+      reverse-charge mechanism applies.
+    notes: >
+      The "7% VAT" is a temporary reduction of the 10% statutory rate that has
+      been extended annually for over 25 years. Renewal is essentially automatic
+      but technically political. Plan for 7% as the working rate.
+
+  payroll_taxes:
+    employer_rate: 5
+    notes: "Social security only — 5% of monthly salary capped at THB 15,000 base. No additional federal payroll tax."
+
+  withholding_taxes:
+    dividends: 10                          # to non-residents (domestic rate)
+    interest: 15                           # to non-residents (domestic rate)
+    royalties: 15                          # to non-residents (domestic rate)
+    treaty_rates: >
+      Extensive — 60+ DTAs in force. Common treaty rates: dividends 5–10%,
+      interest 10–15%, royalties 5–15%. Singapore DTA: 8% on most royalties.
+      Note: claiming treaty benefit requires Certificate of Tax Residence from
+      home jurisdiction PLUS Thailand's DTR form, submitted BEFORE payment —
+      not retroactively. Default domestic rate applies absent paperwork.
+    notes: >
+      Domestic 1% rate applies to interest paid to resident corporations
+      (other than banks). Dividends on listed securities to Thai individuals:
+      10% final WHT (with election to include in income).
+
+  digital_services_tax:
+    applies: false
+    notes: >
+      Thailand has not adopted a unilateral DST; relies on VAT registration
+      requirement for foreign digital service providers. Pillar One Amount A is
+      monitored but not domestically implemented yet.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Transfer Pricing Act 2018 effective from FY 2019. Disclosure form (TP
+      Disclosure Form) required for companies with revenue ≥ THB 200M.
+      Local file required for related-party transactions ≥ THB 200M. Master
+      file and CbCR for groups ≥ EUR 750M consolidated revenue.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    notes: >
+      Thailand is a civil-law jurisdiction and does not recognise common-law
+      trusts for domestic-law purposes, except for limited capital-markets
+      uses (Trust for Transactions in Capital Market Act 2007 — "TUCMA"
+      trusts, used mainly for REITs and infrastructure funds). Foreign trusts
+      with Thai-resident settlors/beneficiaries face complex characterisation;
+      seek Thai counsel.
+
+  foundations:
+    recognized: true
+    notes: >
+      Charitable foundations (มูลนิธิ) recognised under the Civil and Commercial
+      Code. Tax-exempt status requires Revenue Department registration and
+      strict charitable-purpose compliance. Not a useful private wealth vehicle.
+
+  llc_equivalents:
+    name: "Limited company (บริษัทจำกัด) / Public limited company / Partnership"
+    pass_through_available: false
+    notes: >
+      Thai limited companies are opaque entities (CIT taxable). No
+      check-the-box equivalent for US-style pass-through. Partnerships
+      (registered ordinary partnership / limited partnership) have legal
+      personality and are CIT-taxable. Genuine pass-through is via unregistered
+      partnerships only — rarely used commercially.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 61
+  crs_participating: true                  # Effective 2023, first reporting 2024
+  fatca_iga: "Model 1 IGA (signed 2016)"
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      Thailand does NOT have CFC rules for individuals or corporates. Foreign
+      subsidiaries' undistributed profits are not attributed to Thai parents.
+      This is unusual for an OECD/G20 BEPS participant and creates structural
+      planning opportunities for Thai-resident HNWs holding foreign passive
+      assets — gains are deferred until distribution AND only taxed if remitted
+      under Por 161.
+  permanent_establishment:
+    definition: >
+      Standard OECD-aligned PE definition in most treaties. Domestic law
+      "carrying on business in Thailand" test is broader and can capture
+      activities beyond a fixed place of business. Service PE common (typically
+      183-day threshold under treaties).
+    digital_pe: false
+    notes: "No domestic digital/significant economic presence rule. Thailand has not signed the OECD Pillar One MLC."
+  substance_requirements: >
+    BOI-promoted activities require demonstrable substance: local employees,
+    actual operations, qualifying capital expenditure. Standard companies have
+    no separate economic-substance regime. Banking and insurance licensing has
+    its own substance/capital requirements.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "digital asset (regulated by SEC under Digital Asset Business Decree 2018, BE 2561)"
+  mining_taxation: "income at receipt (fair market value); business activity if scaled"
+  staking_taxation: >
+    Income at receipt at fair market value. NOT covered by the 5-year capital
+    gains exemption (which applies only to disposals on SEC-licensed venues).
+  defi_taxation: >
+    No specific guidance. Income generally treated as ordinary at receipt.
+    Disposals of DeFi tokens via non-SEC-licensed venues do NOT qualify for
+    the capital gains exemption.
+  nft_taxation: >
+    Treated as digital assets. Sales via SEC-licensed marketplaces qualify for
+    the personal capital gains exemption through 2029. Off-chain or foreign
+    marketplace sales: ordinary income treatment for individuals.
+  reporting_requirements: >
+    Domestic SEC-licensed digital asset operators report customer transactions
+    to the Revenue Department. CRS reporting on crypto from 2026 (CARF
+    early adoption being assessed). Thai residents must self-report
+    foreign-platform crypto income on Form PND.90/91.
+  travel_rule_implemented: true
+  notes: >
+    The 5-year personal CGT exemption (1 Jan 2025 – 31 Dec 2029,
+    Ministerial Regulation No. 399, BE 2568) is the dominant feature. Strict
+    conditions:
+      (1) Transaction must be on a Thai SEC-licensed exchange, broker, or dealer
+      (2) Applies only to capital gains (not staking, mining, airdrops, yield)
+      (3) Applies only to PERSONAL holders (corporates pay normal 20% CIT)
+      (4) Transactions on foreign exchanges (Binance, Coinbase) are NOT covered
+      (5) Foreign-platform gains are taxable only if remitted to Thailand under
+          Por 161 — combined with the no-CFC regime, this allows substantial
+          deferral.
+
+    SEC-licensed venues as of 2026 include: Bitkub, Binance TH, Bitazza, Upbit
+    Thailand, Zipmex (suspended), GMO-Z.com Trade, Cryptomind Group ("OK")
+    and several others. Verify current SEC registration list before trading.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Por 161/2566 — foreign income taxed in year of REMITTANCE (effective 1 Jan 2024)"
+    impact: negative
+    relevance: >
+      The dominant 2024 change. Thai tax residents now owe income tax on
+      foreign-source income in the year it is brought into Thailand, regardless
+      of when earned (post-1-Jan-2024 income only). Under prior rules, foreign
+      income was tax-free if remitted in a different calendar year from when
+      earned — a major HNW planning crutch. Now any foreign salary, dividends,
+      capital gains, etc. become taxable (at progressive rates up to 35%) once
+      transferred onshore. Workarounds: (a) qualify for LTR Visa Cat 1/2;
+      (b) defer remittance indefinitely; (c) leverage pre-2024 grandfathered
+      income (Por 162); (d) live <180 days/year and avoid residency.
+
+  - description: "Proposed 2-year remittance grace period (status uncertain)"
+    impact: positive
+    relevance: >
+      In mid-2025, the Revenue Department proposed allowing tax-free remittance
+      of foreign income within 2 calendar years of earning. Cabinet approval
+      stalled with the August 2025 PM dismissal. Targeted Jan 2026 effective
+      date has NOT been confirmed by the current administration. Monitor.
+
+  - description: "5-year personal crypto CGT exemption (2025–2029)"
+    impact: positive
+    relevance: >
+      Ministerial Regulation 399 (Sep 2025) exempts personal capital gains on
+      digital asset disposals from 1 Jan 2025 to 31 Dec 2029, conditional on
+      use of SEC-licensed Thai venues. Combined with the SET exemption, makes
+      Thailand uniquely attractive for active personal crypto traders willing
+      to onshore custody. Sunset clause means structuring must consider 2030
+      reversion to ordinary income treatment.
+
+  - description: "LTR Visa is a structural planning lever"
+    impact: positive
+    relevance: >
+      Thailand's LTR Visa creates two tax tiers within the personal regime:
+      (Cat 1/2) full foreign-income exemption for HNW/retirees with USD 80k+
+      passive income; (Cat 3/4) flat 17% on Thai employment income for
+      qualifying skilled workers. 10-year visa with renewal. The single most
+      impactful structural choice for inbound HNWs/founders.
+
+  - description: "No CFC rules — uncommon among middle-income economies"
+    impact: positive
+    relevance: >
+      Thailand has not enacted CFC legislation. Combined with Por 161's
+      remittance trigger, a Thai-resident individual can hold foreign
+      subsidiaries indefinitely without current taxation, then choose when (or
+      whether) to repatriate. Major contrast with Singapore (no CFC but
+      worldwide for residents), HK (territorial), and most EU jurisdictions.
+
+  - description: "Inheritance tax threshold THB 100M per heir is generous"
+    impact: positive
+    relevance: >
+      ~USD 2.8M per heir before any IHT. Spouse fully exempt. Most expat
+      estates fall outside scope entirely. Compare UK (£325k NRB) or US
+      ($13.99M federal exemption — comparable scale but only for US persons).
+
+  - description: "Pillar Two (15% QDMTT) effective 1 Jan 2025"
+    impact: neutral
+    relevance: >
+      Only affects MNE groups with EUR 750M+ consolidated revenue. BOI tax
+      holidays remain available for in-scope groups but no longer reduce
+      effective rate below 15% — Thailand's QDMTT captures the difference.
+      Sub-threshold operations unaffected.
+
+  - description: "VAT 7% is a continually-renewed temporary rate"
+    impact: neutral
+    relevance: >
+      Statutory rate is 10%; a royal decree reduces to 7% annually. Has been
+      extended every year since 1999. Politically sensitive — any failure to
+      renew would represent a 43% effective increase. Plan as 7% but
+      acknowledge tail risk.
+
+  - description: "Land and Building Tax 2019 — graduated by use type"
+    impact: neutral
+    relevance: >
+      0.01%–0.7% on assessed property value depending on use (residential,
+      agricultural, commercial, vacant). Owner-occupied first home: significant
+      reductions. Foreign nationals can own condominium units (≤49% foreign
+      quota per building) but not land directly.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Singapore"
+    type: treaty
+    details: >
+      TH-SG DTA in force. Reduced WHT: dividends 10%, interest 10–15%,
+      royalties 5–15% depending on type (5% for copyright). Common structure:
+      Singapore holding above Thai operating company. Anti-treaty-shopping
+      principal purpose test (PPT) applies under MLI.
+
+  - with: "United States"
+    type: treaty
+    details: >
+      US-Thailand Income Tax Convention (1996). Dividends 10–15%, interest
+      0–15%, royalties 5–15%. US citizens in Thailand: face standard US
+      worldwide taxation, can claim FTC for Thai tax paid plus FEIE up to
+      ~$130k (2025). FATCA Model 1 IGA in place — Thai banks report to IRS
+      via Revenue Department.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      UK-Thailand DTA (1981) — relatively old. Dividends 0/15%, interest
+      10–25%, royalties 5–15%. Limited PE protection compared to modern
+      treaties. UK-resident-non-dom planning interacts complexly with Thai
+      remittance rules under Por 161.
+
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      CH-TH DTA in force. Dividends 10/15%, interest 10–15%, royalties 5–15%.
+      Useful for Swiss-resident individuals with Thai investment income;
+      Swiss participation exemption applies to qualifying Thai dividends.
+
+  - with: "Hong Kong"
+    type: treaty
+    details: >
+      HK-TH DTA in force since 2005. Dividends 10%, interest 10–15%,
+      royalties 5–15%. Both jurisdictions have territorial-leaning systems —
+      common combined structure for Asia-Pacific HNWs.
+
+  - with: "United Arab Emirates"
+    type: treaty
+    details: >
+      UAE-TH DTA in force. Dividends 10%, interest 10–15%, royalties 15%.
+      Useful for HNWs with UAE Free Zone holding entities and Thai personal
+      residence.
+
+  - with: "EU (CRS)"
+    type: info-exchange
+    details: >
+      Thailand joined CRS effective 2023, first reporting 2024. EU-resident
+      account holders' Thai bank accounts now reported. Combined with Por 161,
+      reduces utility of Thailand as an "opacity jurisdiction" for EU residents.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-04-19"
+  verified_against_sources:
+    - "PwC Tax Summaries — Thailand: https://taxsummaries.pwc.com/thailand"
+    - "Forvis Mazars (Thailand) — Por 161/162 guidance: https://www.forvismazars.com/th/en/insights/doing-business-in-thailand/tax/revenue-department-s-guidance-on-foreign-income"
+    - "BOI — LTR Visa official: https://ltr.boi.go.th/"
+    - "HLB Thailand — LTR Visa tax benefits"
+    - "Nishimura & Asahi — Capital Gains Tax Exemption Until 2029"
+    - "KPMG — Thailand Pillar Two implementation (Dec 2024)"
+    - "EY — Thailand Pillar Two BEPS 2.0 alert"
+    - "IRS — US-Thailand Tax Convention: https://www.irs.gov/pub/irs-trty/thailand.pdf"
+  last_updated: "2026-04-19"
+  sources:
+    - "Revenue Department Notification Por 161/2566 (foreign income remittance rule)"
+    - "Revenue Department Notification Por 162/2566 (pre-2024 grandfather)"
+    - "Ministerial Regulation No. 399 (BE 2568) — digital asset CGT exemption"
+    - "Emergency Decree on Top-up Tax BE 2567 (Pillar Two)"
+    - "Inheritance Tax Act BE 2558 (2015)"
+    - "Transfer Pricing Act BE 2561 (2018)"
+    - "Digital Asset Business Emergency Decree BE 2561 (2018)"
+    - "Land and Buildings Tax Act BE 2562 (2019)"
+    - "Acclime Thailand — Global Minimum Tax 2025"
+    - "ExpatTaxThailand — multiple guides on Por 161 and crypto exemption"
+  confidence: medium
+  research_status: complete
+  next_review_due: "2027-01-31"
+  corrections: ""

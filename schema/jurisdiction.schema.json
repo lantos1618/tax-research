@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lantos1618/tax-research/schema/jurisdiction.schema.json",
+  "title": "Tax research jurisdiction file",
+  "description": "Schema for tax_<country>.yaml files. Enforces required temporal metadata and the top-level structure of a jurisdiction document.",
+  "type": "object",
+  "required": ["jurisdiction", "meta"],
+  "additionalProperties": true,
+  "properties": {
+    "jurisdiction": {
+      "type": "object",
+      "required": ["name", "iso", "type", "currency"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "iso": { "type": "string", "minLength": 2 },
+        "type": {
+          "type": "string",
+          "enum": ["country", "state", "canton", "territory", "dependency", "free_zone", "special_administrative_region"]
+        },
+        "parent": { "type": ["string", "null"] },
+        "currency": { "type": "string", "minLength": 3 },
+        "fiscal_year": { "type": ["string", "null"] },
+        "residency_rule": { "type": ["string", "null"] },
+        "residency_days_threshold": { "type": ["integer", "null"] },
+        "territorial_vs_worldwide": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "personal": { "type": ["object", "null"] },
+    "corporate": { "type": ["object", "null"] },
+    "structures": { "type": ["object", "null"] },
+    "international": { "type": ["object", "null"] },
+    "crypto": { "type": ["object", "null"] },
+    "oddities": { "type": ["array", "null"] },
+    "interdependencies": { "type": ["array", "null"] },
+    "meta": {
+      "type": "object",
+      "required": ["applicable_tax_year", "last_verified", "verified_against_sources", "confidence", "research_status"],
+      "properties": {
+        "applicable_tax_year": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9]{4}(/[0-9]{2,4})?$" },
+            { "type": "integer", "minimum": 2020, "maximum": 2099 }
+          ],
+          "description": "Tax year the figures apply to. Either a calendar year ('2026') or a fiscal year notation ('2026/27')."
+        },
+        "last_verified": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date YYYY-MM-DD when figures were last cross-checked against primary sources."
+        },
+        "verified_against_sources": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Authoritative URLs/citations consulted at last_verified date. Empty array allowed for older files but PRs should populate."
+        },
+        "last_updated": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+            { "type": "string", "maxLength": 0 }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "HIGH", "MEDIUM", "LOW", "MEDIUM-HIGH", "MEDIUM-LOW"]
+        },
+        "research_status": {
+          "type": "string",
+          "enum": ["stub", "partial", "complete", "verified"]
+        },
+        "corrections": { "type": ["string", "null"] },
+        "next_review_due": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+            { "type": "string", "maxLength": 0 }
+          ]
+        },
+        "author": { "type": ["string", "null"] },
+        "validator": { "type": ["string", "null"] },
+        "validated_by": { "type": ["string", "null"] },
+        "validation_date": { "type": ["string", "null"] },
+        "methodology": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  }
+}

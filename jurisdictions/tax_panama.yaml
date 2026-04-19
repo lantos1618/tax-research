@@ -1,0 +1,800 @@
+# =============================================================================
+# Tax Reference — Panama
+# =============================================================================
+# Comprehensive tax profile for the Republic of Panama.
+# Rates are percentages unless noted. Thresholds in USD (Panama uses the USD
+# alongside the Balboa at 1:1 parity). Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Panama"
+  iso: "PA"
+  type: country
+  parent: ""
+  currency: "USD / PAB"                # US dollar is legal tender; Balboa pegged 1:1, coins only
+  fiscal_year: "calendar"              # Jan 1 – Dec 31
+  residency_rule: >
+    Individuals: tax resident if domiciled in Panama or present for more than
+    183 days in a calendar year. Obtaining a residence visa (e.g. Friendly
+    Nations, Pensionado, Qualified Investor) establishes domicile but does not
+    by itself create a tax obligation on foreign income — only Panama-source
+    income is taxed regardless of residency status. Residency is regulated by
+    Executive Decree 958 of 2013 and Resolution 201-0354 of 2016.
+    Companies: tax resident if incorporated under Panamanian law with effective
+    management and administrative presence in Panama. The place of central
+    management and control determines residency — where business activities are
+    performed and where the headquarters operates.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "territorial"
+  notes: >
+    Panama operates a strict territorial tax system. Only income arising from
+    activities conducted within the territory of Panama, or income from
+    operations that take economic effect within Panama, is subject to tax.
+    Foreign-source income is completely exempt for both individuals and
+    corporations — no remittance-based taxation, no CFC rules, no worldwide
+    reporting. This is the cornerstone of Panama's tax proposition.
+
+    The Balboa exists only as coins; all paper currency is US dollars. No
+    foreign exchange controls. Panama has no central bank — the banking system
+    is dollarised and self-regulating under the Superintendency of Banks (SBP).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 25
+    brackets:
+      - { from: 0, to: 11000, rate: 0, label: "Exempt" }
+      - { from: 11001, to: 50000, rate: 15, label: "Mid band" }
+      - { from: 50001, to: null, rate: 25, label: "Top marginal rate" }
+    exempt_threshold: 11000              # First USD 11,000 is tax-free
+    special_regimes:
+      - name: "Pensionado Visa (Jubilado/Pensionado)"
+        description: >
+          Retirees with a lifetime pension of at least USD 1,000/month qualify.
+          Benefits include import duty exemptions on household goods, discounts
+          on services (utilities, flights, hotels, restaurants), and property tax
+          exemptions on first property. Foreign pension income is not taxed under
+          the territorial system.
+      - name: "Friendly Nations Visa"
+        description: >
+          Citizens of ~50 designated countries can obtain permanent residency
+          with minimal requirements (professional/economic ties or bank deposit
+          of USD 5,000+). Provides path to tax residency without obligation to
+          pay tax on foreign-source income.
+      - name: "Qualified Investor Visa"
+        description: >
+          For individuals investing at least USD 300,000 in Panamanian real
+          estate, securities, or bank deposits. Grants immediate permanent
+          residency. Investment must be maintained for a minimum period.
+    notes: >
+      Only Panama-source employment and self-employment income is taxable.
+      Foreign-source salary, dividends, capital gains, rental income, and
+      pensions are completely exempt regardless of residency status. Non-
+      residents are taxed only on Panama-source income at the same progressive
+      rates. 13th month bonus (Décimo Tercer Mes) is mandatory for employers
+      and taxable to the employee as part of income.
+
+  capital_gains_tax:
+    short_term_rate: 10                  # 10% on capital gains (Panama-source)
+    long_term_rate: 10                   # No distinction by holding period
+    holding_period_months: null          # No long-term/short-term distinction
+    crypto_treatment: "unclear"          # No specific crypto CGT rules; territorial exemption likely applies to foreign crypto
+    real_estate: >
+      Sale of real estate: the buyer withholds 3% of the sale price (or
+      cadastral value, whichever is higher) as advance tax. The seller can
+      elect either: (a) pay 10% on the actual capital gain (sale price minus
+      cost basis), or (b) accept the 3% withholding as the final tax. In
+      addition, a 2% real estate transfer tax applies on the sale value or
+      cadastral value (whichever is higher), but this does not apply to
+      transfers of new properties within two years of the occupancy permit.
+      Primary residence exemption: first USD 120,000 of assessed value is
+      exempt from annual property tax.
+    exemptions:
+      - "Foreign-source capital gains are fully exempt (territorial system)"
+      - "Securities listed on the Panama Stock Exchange (BVP): 5% WHT on transfers, but gains on foreign securities are exempt"
+      - "Capital gains on government bonds and related interest are taxed at preferential rates or exempt"
+    loss_offset: >
+      Capital losses from Panama-source transactions can offset capital gains.
+      No carry-forward provisions for capital losses under the standard regime.
+      Net operating losses from business activity can be carried forward for
+      up to 5 years (limited to 20% of the loss per year), but not carried
+      back.
+    notes: >
+      The key feature: gains on foreign securities, foreign real estate, and
+      foreign assets of any kind are completely tax-free in Panama. This
+      includes trading profits on foreign exchanges, gains on foreign crypto
+      held offshore, and disposals of shares in foreign companies. Only
+      Panama-source gains are subject to the 10% rate (or the 3% advance
+      withholding alternative for real estate).
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Panama does not levy a wealth tax, net worth tax, or net assets tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Inheritance tax was abolished by Law No. 22 of December 20, 1985.
+      No estate, inheritance, or death tax applies in Panama regardless of
+      the size of the estate, the relationship to the deceased, or the
+      nationality of the beneficiaries. Only Panama-situs assets would have
+      been in scope historically; foreign assets were never taxed. The
+      Panamanian Civil Code contains forced heirship rules: a testator must
+      leave at least 50% of their estate to forced heirs (descendants, or
+      failing that, ascendants).
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      Gift tax (Impuesto Sobre Donaciones) was abolished on December 26,
+      2012. There are no taxes applicable to lifetime gifts in Panama. The
+      Civil Code allows unlimited gifts during one's lifetime, subject only
+      to the forced heirship rules on death (gifts made to defeat forced
+      heirship can be clawed back by forced heirs).
+
+  social_security:
+    employee_rate: 9.75                  # CSS contribution (from 1 April 2025, per Law 462)
+    self_employed_rate: null             # Self-employed contribute based on declared income
+    cap: null                            # No maximum ceiling on social security contributions
+    notes: >
+      Caja de Seguro Social (CSS) — Panama's social security system,
+      reformed by Law No. 462 of March 18, 2025:
+
+      Employee contributions (from 1 April 2025):
+        CSS: 9.75% | Educational Insurance: 1.25% | Total: 11.00%
+
+      Employer contributions (progressive schedule):
+        From 1 April 2025: CSS 13.25% + Educational Insurance 1.50% = 14.75%
+        From 1 March 2027: CSS 14.25% + Educational Insurance 1.50% = 15.75%
+        From 1 March 2029: CSS 15.25% + Educational Insurance 1.50% = 16.75%
+
+      No maximum cap on taxable wages. Contributions apply to all compensation
+      including bonuses and in-kind benefits. Workers in special economic
+      zones (Panama Pacifico, Colon Free Zone) are subject to the same CSS
+      rates. 13th month bonus is also subject to social security contributions.
+
+      Professional Risk Insurance: 1.62% - 5.67% depending on industry risk
+      classification, paid by employer.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      Panama has no exit tax, departure tax on unrealised gains, or deemed
+      disposal on emigration. Individuals and companies can change tax
+      residence without triggering any Panamanian tax liability. Given the
+      territorial system, there is no concept of "fleeing" a worldwide tax
+      net. Assets can be transferred out freely.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25
+    effective_rate_range: "0–25%"        # 0% on foreign-source income, 25% on domestic
+    small_business_rate: null            # No separate small business rate
+    brackets:
+      - { type: "Standard CIT", rate: 25, notes: "Flat rate on all Panama-source net taxable income" }
+      - { type: "Alternative Minimum Tax (CAIR)", rate: null, notes: "For companies with gross taxable income >USD 1.5M: tax base is the greater of (a) normal net taxable income or (b) 4.67% of gross taxable income. Ensures minimum effective rate." }
+      - { type: "Small enterprises", rate: null, notes: "Companies with gross income ≤USD 1.5M are exempt from CAIR and pay only on normal taxable income" }
+      - { type: "SEM regime", rate: 5, notes: "Multinational HQ regime — 5% CIT on qualifying services income" }
+      - { type: "Panama Pacifico", rate: 5, notes: "Special economic zone — 5% CIT on qualifying activities" }
+      - { type: "Colon Free Zone", rate: null, notes: "Exempt from income tax on operations involving re-export and foreign-source activities" }
+    notes: >
+      The 25% headline rate applies only to Panama-source income. Foreign-
+      source income is completely exempt — not deferred, not taxed on
+      remittance, simply not in scope. This makes the effective rate for
+      internationally-oriented businesses potentially 0%.
+
+      The CAIR (Calculo Alternativo del Impuesto sobre la Renta) is an
+      alternative minimum tax that applies when gross taxable income exceeds
+      USD 1.5M. The taxpayer pays the higher of: (a) 25% on net taxable
+      income, or (b) 25% on 4.67% of gross taxable income (effective
+      minimum ~1.17% of gross). Foreign-source and exempt income is excluded
+      from the CAIR calculation.
+
+      Net operating losses can be carried forward for 5 years, with a
+      maximum deduction of 20% of the loss per year. No loss carry-back.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      Panama does not have a formal IP/patent box regime. However, the
+      territorial system achieves a similar result: royalties from foreign-
+      source IP are completely exempt from Panama tax. Only royalties arising
+      from Panama-source use of IP are taxable at the standard 25% rate
+      (or subject to 12.5% WHT if paid to non-residents). The EMMA/SEM
+      regime can provide a 5% rate on certain services including IP-related
+      management services to group affiliates abroad.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true        # De facto — foreign dividends are exempt (territorial)
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      Panama has no formal holding company regime, but its territorial tax
+      system creates a de facto one:
+        - Foreign-source dividends received by a Panamanian company: exempt
+        - Capital gains on disposal of shares in foreign companies: exempt
+        - No CFC rules — no deemed income inclusion for retained foreign profits
+        - Dividends paid out of foreign-source or export income: 5% dividend WHT
+          (vs 10% on domestic-source dividends)
+        - No thin capitalisation rules
+
+      The combination of territorial taxation, no CFC rules, no thin cap, and
+      reduced dividend WHT on foreign-source income makes Panama a viable
+      holding jurisdiction, though the limited treaty network (17 DTAs) and
+      EU Annex I listing are significant drawbacks compared to Netherlands,
+      Luxembourg, or Singapore.
+
+      Sociedad Anónima (S.A.) is the standard corporate vehicle — bearer
+      shares were nominally abolished in 2015 (must be held by an authorized
+      custodian). Bearer share companies can still exist but shares must be
+      registered with a custodial agent.
+
+  vat_gst:
+    standard_rate: 7                     # ITBMS (Impuesto de Transferencia de Bienes Muebles y Servicios)
+    reduced_rates:
+      - { rate: 10, applies_to: "Alcoholic beverages and hotel accommodation" }
+      - { rate: 15, applies_to: "Tobacco and tobacco-derived products" }
+      - { rate: 0, applies_to: "Exports of goods and services" }
+    registration_threshold: null         # All businesses making taxable supplies must register
+    digital_services: >
+      Non-resident companies selling digital services directly to Panamanian
+      consumers are currently exempt from ITBMS — no reverse charge mechanism
+      or non-resident registration requirement in force. Bill 229 (proposed
+      2019) sought to tax foreign digital service providers under ITBMS and
+      income tax, but has not been enacted. The digital tax framework remains
+      under development with no definitive implementation date.
+
+      SaaS sold by Panama-resident companies is subject to the standard 7%
+      ITBMS. Free zone companies (Colon FZ, Panama Pacifico) are exempt from
+      ITBMS on services rendered within or from the zone.
+    notes: >
+      ITBMS applies to the transfer of movable goods (tangible property),
+      the rendering of services, and the importation of goods into Panama.
+      Key exemptions: basic food items, medicines, books, educational
+      services, medical services, financial services (interest, insurance
+      premiums), and residential rentals. ITBMS returns are filed monthly,
+      due by the 15th of the following month. Credit system: input ITBMS
+      can be offset against output ITBMS.
+
+  payroll_taxes:
+    employer_rate: 14.75                 # CSS 13.25% + Educational Insurance 1.50% (from Apr 2025)
+    notes: >
+      See social_security section for full breakdown. The employer total
+      burden is 14.75% from April 2025 (rising to 16.75% by March 2029),
+      plus Professional Risk Insurance (1.62%–5.67% depending on industry).
+      Additionally, employers must fund the 13th month bonus (equivalent to
+      one month's salary, paid in three installments). No other payroll tax
+      beyond CSS, educational insurance, and occupational risk.
+
+  withholding_taxes:
+    dividends: 10                        # 10% on dividends from domestic-source income
+    interest: 12.5                       # WHT on interest paid to non-residents
+    royalties: 12.5                      # WHT on royalties paid to non-residents
+    treaty_rates: >
+      Limited treaty network: 17 DTAs in force — Mexico, Barbados, Qatar,
+      Spain, Luxembourg, Netherlands, Singapore, France, South Korea,
+      Portugal, Ireland, Czech Republic, UAE, UK, Israel, Italy, Vietnam.
+      Treaty rates typically reduce WHT on dividends (5-10%), interest
+      (5-10%), and royalties (5-10%). Treaty benefits require application
+      by the Panamanian withholding agent to the DGI (Dirección General de
+      Ingresos), supported by documentation proving the recipient satisfies
+      treaty conditions. The DGI examines and issues a decision. The TIEA
+      with the US does not provide WHT reductions. Panama has ratified the
+      OECD MLI (Multilateral Instrument), which modifies certain treaty
+      provisions.
+    notes: >
+      Dividend WHT: 10% on distributions from Panama-source income; 5% on
+      distributions from foreign-source, export, or certain preferential
+      income (government bonds, bank deposit interest). Panama Pacifico
+      companies pay 2% WHT on dividends from exempt income.
+
+      Interest WHT: 12.5% on interest paid to non-residents (on the basis
+      of 50% of the gross amount being deemed Panama-source, effectively
+      a 25% rate on 50% = 12.5% of gross). Interest on government bonds
+      and bank deposits is generally exempt.
+
+      Royalties/Services WHT: 12.5% on payments to non-residents (same
+      50% deemed-source mechanism). Technical assistance and management
+      fees follow the same rule.
+
+      Payments for services rendered entirely outside Panama are exempt
+      from WHT (foreign-source).
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Panama has not enacted a digital services tax. Bill 229 (2019)
+      proposed taxing foreign digital service providers but remains stalled.
+      No political consensus exists and implementation faces technical
+      hurdles around taxing entities without physical presence. Panama has
+      not participated in OECD Pillar One (Amount A) reallocation.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Panama's transfer pricing regime follows OECD guidelines and BEPS
+      Action 13 documentation standards:
+
+      - Transfer Pricing Study (Report 930): required for all related-party
+        transactions with entities abroad or in special economic zones.
+        Filed annually with the income tax return.
+      - Master File: required, consistent with OECD Annex I to Chapter V.
+      - Local File: required upon DGI request (45-day response window).
+      - Country-by-Country Report (CbCR): required for MNE groups with
+        consolidated revenue ≥EUR 750M (Executive Decree N°43 of 2019).
+      - Arm's length principle applies. OECD TP methods accepted.
+      - Penalties: B/.1,000–5,000 for first failure to file; B/.5,000–
+        10,000 for repeat offences.
+      - Advance Pricing Agreements (APAs): available but rarely used.
+      - Related-party transactions with Colon Free Zone and other special
+        zone entities are subject to TP rules.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"              # Panama trusts are generally transparent; income taxed to settlor/beneficiaries
+    notes: >
+      Panama recognises trusts under Law 1 of 1984 (Trust Law). Both
+      revocable and irrevocable trusts are available. Panamanian trusts
+      enjoy full territorial exemption on foreign-source income. A trust
+      holding only foreign assets and generating only foreign income pays
+      zero Panamanian tax. Trust assets are legally separated from the
+      settlor's personal estate and the trustee's assets. Trusts must
+      have a licensed trust company (licensed by the SBP) as trustee if
+      operating commercially. Common uses: asset protection, succession
+      planning, real estate holding. No registration requirement for
+      private trusts, though bank-administered trusts must comply with
+      SBP regulations.
+
+  foundations:
+    recognized: true
+    taxation: "exempt on foreign-source"
+    notes: >
+      The Fundación de Interés Privado (Private Interest Foundation or PIF)
+      is Panama's signature estate planning vehicle, created under Law No. 25
+      of June 12, 1995. Key features:
+
+      - Hybrid entity: elements of both a trust and a corporation, with its
+        own legal personality.
+      - Governed by a Foundation Charter and Regulations (private document).
+      - Foundation Council (Consejo de Fundación) manages the entity — no
+        shareholders, no members.
+      - Beneficiaries can be named or identifiable by class.
+      - Cannot engage in commercial activity habitually (but can hold shares
+        in operating companies, real estate, bank accounts, brokerage
+        accounts, IP, etc.).
+      - Tax treatment: exempt from income tax on foreign-source income and
+        on assets located outside Panama. Activities conducted abroad do
+        not generate Panamanian tax. No tax on distributions to beneficiaries
+        (foreign-source).
+      - Annual franchise tax: USD 250 (USD 400 if paid late; struck off after
+        3 years of non-payment).
+      - No accounting or audit requirements (unless holding Panama-source
+        income-producing assets).
+      - Protector role available but not required.
+      - Used extensively for: wealth preservation, succession planning,
+        holding foreign investments, privacy (beneficiary details are in
+        the private Regulations, not the public Charter).
+
+      Caution for US persons: IRS may classify a PIF as a foreign trust or
+      CFC depending on control structure, triggering Form 3520, 3520-A,
+      5471, or FBAR reporting obligations plus potential GILTI/Subpart F
+      inclusions. Structure carefully with US tax counsel.
+
+  llc_equivalents:
+    name: "Sociedad Anónima (S.A.) / Sociedad de Responsabilidad Limitada (S.R.L.)"
+    pass_through_available: false        # All companies are opaque for Panama tax purposes
+    notes: >
+      Sociedad Anónima (S.A.): the dominant corporate vehicle. Minimum 2
+      shareholders (can be nominees), 3 directors (can all be non-resident).
+      No minimum capital requirement. Bearer shares nominally exist but must
+      be held by an authorised custodian since 2015 — effectively registered.
+      Annual franchise tax: USD 300 (USD 500 if late). No requirement to file
+      financial statements publicly unless engaging in Panama-source commercial
+      activity.
+
+      Sociedad de Responsabilidad Limitada (S.R.L.): limited liability company,
+      less commonly used. Maximum 20 partners. Interests are not freely
+      transferable (other partners have pre-emptive rights). Used occasionally
+      for professional practices or small joint ventures.
+
+      Sociedad en Comandita por Acciones (S.C.A.): limited partnership by
+      shares — used rarely.
+
+      Branch offices: foreign companies can register a branch in Panama. The
+      branch is taxed only on Panama-source income at 25%. No separate legal
+      personality.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 17                 # 17 DTAs in force + TIEA with US
+  crs_participating: true                # CRS adopted 2016, first exchanges 2018 (late adopter)
+  fatca_iga: "Model 1"                  # Panama-US FATCA IGA (Law 51 of 2016, Decree 124 of 2017)
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      Panama has no controlled foreign company (CFC) rules. Consistent with
+      the territorial tax system, there is no deemed income inclusion for
+      profits retained in foreign subsidiaries. A Panamanian parent company
+      can hold foreign subsidiaries indefinitely without triggering any
+      Panamanian tax on undistributed foreign profits. This is a key
+      attraction for holding structures but means Panama offers no domestic
+      anti-avoidance protection against profit shifting — the system relies
+      on the territorial principle as its core logic.
+  permanent_establishment:
+    definition: >
+      Panama follows the OECD Model Treaty PE definition in its DTAs: fixed
+      place of business through which the business of an enterprise is wholly
+      or partly carried on. Includes branch, office, factory, workshop.
+      Agent PE where a dependent agent habitually concludes contracts.
+      Domestic law also taxes non-residents who provide services in Panama
+      for more than 183 days in a 12-month period.
+    digital_pe: false
+    notes: >
+      Panama has no unilateral digital PE concept. PE definition follows
+      individual treaty provisions and domestic tax code. Panama has ratified
+      the MLI, which modifies PE provisions in covered tax agreements
+      (anti-fragmentation, anti-contract splitting). No specific rules for
+      digital or virtual PE outside of treaty context.
+  substance_requirements: >
+    Panama has implemented economic substance requirements aligned with
+    OECD BEPS Action 5:
+      (1) Core income-generating activities (CIGA) must be carried out and
+          performed in Panama;
+      (2) An adequate number of suitably qualified employees in Panama;
+      (3) A minimum level of operating expenditure proportionate to activities;
+      (4) The majority of the board involved in strategic decision-making must
+          be present in Panama when decisions are made;
+      (5) The company must have effective management and administrative
+          presence in Panama.
+    These requirements are enforced through the DGI and are particularly
+    relevant for companies in special regimes (SEM, Panama Pacifico, Colon
+    Free Zone). Shell companies with no substance risk losing regime benefits.
+    Tax residence is determined by incorporation under Panamanian law plus
+    central management and control in Panama (Executive Decree 958 of 2013,
+    Resolution 201-0354 of 2016).
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "unregulated"            # No specific crypto legislation enacted; not prohibited
+  mining_taxation: "unclear"             # No specific rules; general income tax principles apply
+  staking_taxation: "unclear"            # No guidance; territorial exemption likely applies to foreign staking
+  defi_taxation: >
+    No specific guidance on DeFi. General principles apply: if activity
+    constitutes a trade or business conducted in Panama, profits are taxable
+    as income at 25% (corporate) or progressive rates (individual). If
+    activity is conducted entirely outside Panama (foreign exchanges, foreign
+    protocols), income is foreign-source and exempt under the territorial
+    system. Most crypto DeFi activity by Panama residents on foreign
+    protocols would likely be exempt.
+  nft_taxation: >
+    No specific guidance. Same territorial principles apply. NFT creation
+    and sales conducted through foreign platforms would likely be treated as
+    foreign-source income (exempt). Panama-source NFT sales would be subject
+    to income tax and potentially ITBMS.
+  reporting_requirements: >
+    No Panama-specific crypto reporting form. Businesses dealing with virtual
+    assets must comply with AML/KYC requirements under the Financial Analysis
+    Unit (UAF). The SBP (Superintendency of Banks) oversees financial
+    institutions that interact with crypto. FATCA and CRS reporting applies
+    to financial institutions holding crypto assets — the 2026 CRS amendments
+    bring digital assets (e-money wallets, CBDCs, crypto derivatives,
+    stablecoin accounts) into scope.
+  travel_rule_implemented: false         # No specific travel rule implementation for crypto
+  notes: >
+    Panama has no comprehensive crypto legislation. Bill No. 247 (introduced
+    March 20, 2025) proposes a legal framework for crypto-asset transactions
+    and a special tax regime under DGI authority, but it has not been enacted.
+
+    Key practical implications:
+      - Crypto is not legal tender but is not prohibited.
+      - Panama City municipality authorised crypto payments for municipal
+        taxes and fees (Municipal Agreement No. 133, May 29, 2025).
+      - No crypto-specific licensing regime (unlike Singapore or Dubai).
+      - The territorial system means most international crypto activity by
+        Panama residents is tax-free: trading on foreign exchanges, staking
+        on foreign protocols, holding foreign tokens.
+      - Crypto activity constituting a Panama-source business would be
+        taxable at standard rates.
+      - No capital gains tax on foreign crypto — the 10% CGT only applies
+        to Panama-source gains.
+
+    The regulatory gap is both an opportunity (freedom) and a risk (no legal
+    certainty, potential for retroactive regulation, reputational concerns
+    given EU Annex I listing).
+
+# ---------------------------------------------------------------------------
+# SPECIAL ECONOMIC ZONES / REGIMES
+# ---------------------------------------------------------------------------
+# (Non-standard section — added for Panama's uniquely important zone regimes)
+special_zones:
+
+  sem_regime:
+    name: "SEM — Sistema de Empresas Multinacionales (Multinational HQ Regime)"
+    description: >
+      Established to attract multinational enterprises to set up regional
+      headquarters in Panama providing services exclusively to group
+      affiliates abroad.
+    cit_rate: 5                          # 5% CIT on net taxable income from qualifying services
+    dividend_tax: "exempt"
+    vat: "exempt on services to foreign affiliates"
+    eligibility: >
+      The MNE group must have: (a) assets ≥USD 200M globally, OR (b) provide
+      services to at least 7 group subsidiaries. The SEM entity must render
+      services exclusively to related group entities outside Panama.
+    investment_stability: >
+      SEM licensees from 1 January 2019 receive automatic Legal Stability of
+      Investments: tax stability on national taxes for 10 years, municipal
+      taxes for 5 years, including indirect taxes, customs, and labour
+      stability.
+    notes: >
+      The SEM regime has attracted close to USD 8 billion in investment and
+      ~5,500 jobs in 15 years. Qualifying activities include: management
+      and administrative services, treasury and financial services, accounting
+      and compliance, marketing and advertising coordination, technical
+      support, logistics coordination. SEM companies are exempt from dividend
+      and complementary taxes and branch taxes. Labour incentives include
+      the ability to hire up to 15% of staff as foreign nationals (vs the
+      standard 10% limit).
+
+  panama_pacifico:
+    name: "Panama Pacifico Special Economic Area"
+    description: >
+      Located on the former Howard Air Force Base, Panama Pacifico is a
+      mixed-use special economic zone for corporate offices, logistics,
+      manufacturing, aviation, and call centres.
+    cit_rate: 5                          # 5% CIT on qualifying activities
+    dividend_tax: 5                      # 5% on dividends from exempt income (vs 10% standard)
+    vat: "exempt"
+    property_tax: "exempt on land and commercial/industrial improvements"
+    withholding_tax: 2                   # Reduced 2% WHT on payments
+    notes: >
+      Key benefits: 5% CIT, ITBMS exemption on internal transactions, import/
+      export duty exemptions, 5% dividend WHT (on exempt income), property tax
+      exemption, reduced WHT of 2%, centralised permitting through the Panama
+      Pacifico Agency (representing 17+ government agencies). Investment
+      Stability Law: benefits locked in for 10 years even if underlying law
+      changes. Qualifying activities: logistics, manufacturing, offshore
+      services, call centres, aviation, film/media.
+
+  colon_free_zone:
+    name: "Colón Free Zone (Zona Libre de Colón — ZLC)"
+    description: >
+      The largest free trade zone in the Americas and second largest globally.
+      Located at the Atlantic entrance to the Panama Canal. Primarily used for
+      import, storage, repackaging, and re-export of goods.
+    cit_rate: null                       # Exempt from income tax on re-export and foreign operations
+    vat: "exempt"
+    import_duties: "exempt"
+    notes: >
+      100% exemption from national and provincial taxes on re-export operations
+      and foreign-source activities. Goods can be imported, stored, modified,
+      repackaged, and re-exported without customs duties (except firearms and
+      petroleum). Income from sales to the local Panama market is subject to
+      normal CIT (25%) and ITBMS (7%). Setup costs: ~USD 5,560 warranty deposit
+      (one-time) + ~USD 4,900 annual renewal. Governed by Law 32 of 2011.
+      Economic activity grew 13.3% in Q1 2025.
+
+  other_free_zones:
+    description: >
+      Panama has 16 active free trade zones and 6 under development, all
+      governed by Law 32 of 2011. Beyond Colon Free Zone and Panama Pacifico,
+      these include City of Knowledge (Ciudad del Saber), Panama Canal Free
+      Zone, and various sectoral zones. Common benefits: import/export duty
+      exemptions, ITBMS exemptions, reduced CIT rates or full exemptions on
+      qualifying activities.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      EU Annex I (non-cooperative jurisdictions for tax purposes): Panama
+      remains on the EU's Annex I blacklist as of February 2026. This is
+      separate from the FATF grey list (exited October 2023) and the EU
+      AML high-risk list (exited July 2025). The Annex I listing relates
+      to tax transparency and fair taxation criteria, not money laundering.
+      Panama aims to exit by late 2026 or early 2027.
+    impact: negative
+    relevance: >
+      EU Annex I listing triggers defensive measures in EU member states:
+      enhanced scrutiny of transactions with Panama entities, potential non-
+      deductibility of payments to Panama in some EU countries, and CbCR
+      notification requirements. This is the single biggest reputational
+      headwind for Panama as a corporate domicile. the entity should be
+      cautious about having EU-facing entities domiciled in Panama while
+      this listing persists.
+
+  - description: >
+      Strict territorial taxation with no CFC rules, no exit tax, no wealth
+      tax, no inheritance tax, no gift tax, and no tax on foreign-source
+      income makes Panama one of the most tax-efficient jurisdictions
+      globally for internationally-oriented individuals and businesses.
+    impact: positive
+    relevance: >
+      Core advantage for founders and investors with income from global
+      sources. A Panama-resident individual with all investment income
+      from foreign sources pays zero Panamanian income tax. Combined with
+      no estate/gift taxes, excellent for wealth accumulation.
+
+  - description: >
+      The Private Interest Foundation (PIF/Fundación de Interés Privado) is
+      a uniquely powerful vehicle combining corporate-like legal personality
+      with trust-like flexibility. Foreign assets held by a PIF are completely
+      tax-free. No public disclosure of beneficiaries. Annual cost: USD 250
+      franchise tax.
+    impact: positive
+    relevance: >
+      Could serve as a holding vehicle for founder assets, family wealth
+      planning, or holding non-operating investments. The USD 250 annual
+      cost is negligible. However, US/EU-connected persons must consider
+      home-country reporting obligations and the EU Annex I risk.
+
+  - description: >
+      Banking system is fully dollarised — no currency risk, no FX controls,
+      no central bank. The Superintendency of Banks (SBP) regulates ~70
+      licensed banks. Panama's banking centre is the largest in Central
+      America. Banking secrecy has been significantly eroded by CRS, FATCA,
+      and FATF/EU compliance — traditional secrecy no longer exists in
+      practice, though accounts still offer more privacy than in most OECD
+      jurisdictions.
+    impact: neutral
+    relevance: >
+      The dollarised economy eliminates FX risk for USD-denominated businesses.
+      Banking infrastructure is developed. However, the erosion of banking
+      secrecy means Panama should not be chosen primarily for privacy —
+      automatic information exchange now applies.
+
+  - description: >
+      Panama Canal generates enormous economic activity and positions Panama
+      as a global logistics hub. The country's GDP per capita is the highest
+      in Central America. However, inequality is significant and the tax base
+      is narrow, which creates pressure for new taxes (potential digital
+      services tax, expanded ITBMS base, higher property taxes).
+    impact: neutral
+    relevance: >
+      The territorial system is politically entrenched but not invulnerable.
+      Watch for pressure from OECD BEPS, EU Annex I conditions, and domestic
+      revenue needs. The 2025 CSS reform (raising employer contributions)
+      signals willingness to increase the tax burden when needed.
+
+  - description: >
+      SEM regime at 5% CIT with 10-year tax stability is one of the most
+      attractive multinational HQ regimes in the Americas, directly competing
+      with Costa Rica, Colombia, and Uruguay for regional HQ mandates.
+    impact: positive
+    relevance: >
+      If the entity establishes a LatAm/Americas management hub, the SEM
+      regime offers a highly competitive 5% rate locked in for a decade.
+      Requires genuine substance (employees, office, services to 7+ group
+      entities or group assets ≥USD 200M).
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: "info-exchange"
+    details: >
+      No full DTA — only a Tax Information Exchange Agreement (TIEA). No
+      WHT reductions under TIEA. FATCA Model 1 IGA in force (Law 51 of
+      2016). Panamanian financial institutions report US account holders
+      to the DGI, which exchanges with the IRS. US persons controlling
+      Panamanian entities face extensive reporting (Form 5471, 3520, FBAR,
+      8865) and potential GILTI/Subpart F inclusions. Panama is a popular
+      jurisdiction for US persons but carries high compliance burden.
+
+  - with: "European Union"
+    type: "PE-risk"
+    details: >
+      Panama is on EU Annex I (non-cooperative jurisdictions for tax
+      purposes) as of February 2026. EU member states may impose defensive
+      measures: non-deductibility of costs, enhanced WHT, stricter
+      documentation. Separately, Panama was removed from the EU AML high-
+      risk list in July 2025. Exit from Annex I is targeted for late 2026/
+      early 2027. Until then, EU-connected structures involving Panama
+      face heightened scrutiny.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      UK-Panama DTA in force. Provides reduced WHT rates on dividends,
+      interest, and royalties. UK is a key trade and investment partner.
+      Post-Brexit, the UK maintains its own non-cooperative jurisdictions
+      assessment independent of the EU list.
+
+  - with: "Singapore"
+    type: "treaty"
+    details: >
+      SG-PA DTA in force. Both are territorial tax systems with no CGT.
+      Singapore has a much larger treaty network (98 DTAs vs 17) and is
+      not on any grey/blacklist. Singapore is generally preferred for
+      APAC-facing structures; Panama for Americas-facing.
+
+  - with: "Netherlands"
+    type: "treaty"
+    details: >
+      NL-PA DTA in force. Relevant for the entity's EU access strategies.
+      Netherlands participation exemption + Panama territorial system could
+      create an efficient holding chain, but Panama's EU Annex I status
+      may trigger Dutch anti-abuse rules and enhanced scrutiny.
+
+  - with: "Switzerland"
+    type: "info-exchange"
+    details: >
+      No DTA between Panama and Switzerland. CRS automatic exchange of
+      information applies between both jurisdictions. Swiss banks may apply
+      enhanced due diligence to Panama-linked structures given the EU
+      Annex I listing. No direct treaty relief on cross-border payments.
+
+  - with: "Colombia"
+    type: "PE-risk"
+    details: >
+      No DTA. Colombia is Panama's nearest major neighbour and the Colon
+      Free Zone's largest trading partner. Colombian tax authorities
+      scrutinise Panama structures aggressively. Colombian CFC rules can
+      capture income parked in Panamanian entities controlled by Colombian
+      residents.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — taxsummaries.pwc.com/panama (corporate, individual, WHT, other taxes)"
+    - "Kraemer & Kraemer — kraemerlaw.com/en (ITBMS, PIF guide, Colon FZ, SEM, free zones, TP)"
+    - "Morgan & Morgan — morimor.com (CSS reform Law 462, country guide)"
+    - "KPMG — Panama FATCA/CRS guidance (2025), EU list removal, corporate tax news"
+    - "BDO Global — Corporate Tax News Issue 59 (SEM regime changes)"
+    - "Pardini & Asociados — pardinilaw.com (DTA guide, tax residency substance)"
+    - "Dentons — Global Tax Guide to Doing Business in Panama"
+    - "EU Council — consilium.europa.eu (Annex I/II non-cooperative jurisdictions, Feb 2026 update)"
+    - "FATF — fatf-gafi.org (Panama grey list removal October 2023)"
+    - "Panama MEF — mef.gob.pa (EU high-risk list removal July 2025)"
+    - "OECD — Transfer Pricing Country Profile Panama (2022)"
+    - "Lexology — Crypto Assets and Tax Impact in Panama"
+    - "The World Law Group — Crypto tax impact in Panama"
+    - "Limitless Legal — Panama Pacifico taxes, digital taxes 2025"
+    - "Healy Consultants — Panama free trade zones 2026"
+    - "GSL — gsl.org/en/taxes/panama (tax system overview)"
+    - "ImmigrantInvest — Panama Tax Rate Guide 2026"
+    - "Panama Life Hub — Taxes in Panama complete 2026 guide"
+  confidence: "medium"
+  research_status: "partial"

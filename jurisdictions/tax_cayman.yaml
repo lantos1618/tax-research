@@ -1,0 +1,402 @@
+# =============================================================================
+# Tax Reference — Cayman Islands
+# =============================================================================
+# Zero direct taxation jurisdiction. Revenue from duties, fees, and stamps.
+# Key for fund structuring, holding companies, and crypto-asset vehicles.
+# =============================================================================
+
+jurisdiction:
+  name: "Cayman Islands"
+  iso: "KY"
+  type: "territory"                    # British Overseas Territory
+  parent: "gb"                         # UK sovereign, but full fiscal autonomy
+  currency: "KYD"                      # Cayman Islands Dollar, pegged 1 KYD = 1.20 USD
+  fiscal_year: "calendar"              # Jan 1 – Dec 31
+  residency_rule: "Physical presence + permit type. No automatic tax residency by days alone — requires residency certificate (investment-based or employment-based). Tax residency certificate available for persons legally and ordinarily resident."
+  residency_days_threshold: null       # No days-based tax residency trigger (no income tax exists). Permit presence minimums: 1 day/yr (permanent residence via real estate), 30 days/yr (independent means CI$1M+), 90 days/yr (direct investment or substantial business presence).
+  territorial_vs_worldwide: "territorial" # Moot — no direct taxes levied on any income regardless of source
+  notes: "Zero direct taxation: no income tax, no corporate tax, no capital gains tax, no withholding tax, no inheritance/estate tax, no gift tax. Government revenue derived from import duties (22-27% general rate), stamp duty on property transfers, work permit and immigration fees, financial services licensing fees, and tourism-related fees. The Cayman Islands has maintained tax neutrality since its founding as a financial centre."
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []                       # No brackets — rate is 0% on all income
+    exempt_threshold: null             # Not applicable — no income tax
+    special_regimes: []
+    notes: "No personal income tax of any kind. No tax on salaries, wages, dividends, interest, rental income, pensions, or any other form of personal income. This applies to residents and non-residents alike."
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null        # No distinction — all gains untaxed
+    crypto_treatment: "exempt"         # No capital gains tax applies to crypto disposals
+    real_estate: "No capital gains tax on property sales. However, stamp duty of 7.5% (or 10% for properties CI$2M+) applies on transfers."
+    exemptions: []                     # Not applicable — blanket 0% rate
+    loss_offset: "n/a"                 # No gains tax means no loss regime
+    notes: "No capital gains tax on any asset class — equities, property, crypto, or otherwise."
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: "No inheritance tax, estate duty, or succession tax. Exempted trusts can obtain a Tax Exemption Certificate (TEC) guaranteeing no future estate/inheritance tax for up to 50 years from establishment."
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No gift tax."
+
+  social_security:
+    employee_rate: 5.0                 # Pension contribution only — not a tax per se
+    self_employed_rate: null            # No mandatory self-employed pension contribution framework
+    cap: 87000                         # CI$87,000 maximum pensionable earnings (~USD 104,400)
+    notes: "No social security system. However, mandatory private pension contributions apply: 5% employee + 5% employer = 10% total, on earnings up to CI$87,000/yr. Employers must enroll employees in an approved pension plan. Non-Caymanians eligible after 9 months of employment. There is also a mandatory health insurance requirement (employer-provided) but no government social insurance tax."
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No exit tax. No tax on departure or relinquishment of residency."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0
+    effective_rate_range: "0%"
+    small_business_rate: null
+    brackets: []
+    notes: >
+      No corporate income tax, profits tax, or business tax of any kind.
+      Applies to all entity types: exempted companies, ordinary companies, LLCs, partnerships, and foreign branches.
+
+      PILLAR TWO WARNING: The Cayman Islands is considering implementation of the OECD Pillar Two
+      global minimum tax (15% on MNEs with consolidated revenue >= EUR 750M). As of March 2026,
+      legislation is pending but not yet enacted. Most Cayman entities (funds, SPVs, sub-threshold
+      companies) would be unaffected due to the Excluded Entities exemption and revenue threshold.
+      Exempted companies can obtain a tax undertaking guaranteeing no future income tax for 20 years
+      (exempted companies) or 50 years (exempted limited partnerships).
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "Not applicable — no corporate tax means no need for preferential IP regime."
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: false     # N/A — no tax on dividends or gains regardless
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal participation exemption regime because there is no tax to exempt from.
+      Cayman exempted companies are widely used as holding vehicles precisely because of
+      the zero-tax environment. Holding company business is one of the 9 Relevant Activities
+      under the Economic Substance Act — pure equity holding companies face a reduced
+      substance test (adequate employees and premises, comply with filing obligations).
+
+  vat_gst:
+    standard_rate: 0
+    reduced_rates: []
+    registration_threshold: null
+    digital_services: "No VAT/GST on any goods or services, including digital services."
+    notes: "No VAT, GST, sales tax, or turnover tax. Import duties (see oddities) are the primary indirect revenue source."
+
+  payroll_taxes:
+    employer_rate: 5.0                 # Pension contribution (not technically a payroll tax)
+    notes: >
+      No payroll tax. Employer costs consist of: mandatory 5% pension contribution (on earnings
+      up to CI$87,000), mandatory health insurance (varies by plan, typically CI$500-800/month
+      per employee), and work permit fees (varies by category, significant increases from 2026:
+      admin fees rising from $100 to $500, temporary permits up 150-200%).
+
+  withholding_taxes:
+    dividends: 0
+    interest: 0
+    royalties: 0
+    treaty_rates: "Only 1 DTA (with the UK). 19 Tax Information Exchange Agreements (TIEAs). No withholding tax exists to reduce, so treaty network is minimal."
+    notes: "No withholding tax on any payment — dividends, interest, royalties, management fees, or any other outbound or inbound payment."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No digital services tax."
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: "No transfer pricing rules. No corporate tax base to protect. However, entities subject to economic substance requirements must demonstrate that transactions are conducted at arm's length to satisfy the substance test for certain Relevant Activities (e.g., IP business, financing and leasing)."
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"            # No tax at trust or beneficiary level
+    notes: >
+      Robust trust law based on English common law. Key trust types:
+
+      1. Ordinary trusts — standard common law trusts, governed by the Trusts Act (2025 Revision).
+      2. STAR trusts — Special Trusts (Alternative Regime) under Part VIII of the Trusts Act.
+         Extremely flexible: can be for purposes and/or persons, restricts beneficiary enforcement
+         rights, requires licensed trust company as trustee and appointed enforcer(s). Widely used
+         for orphan SPV structures, private trust companies, and charitable/non-charitable purposes.
+      3. Exempted trusts — can obtain a Tax Exemption Certificate (TEC) from the Governor in Cabinet
+         guaranteeing no estate duty or inheritance tax for up to 50 years.
+
+      No tax on trust income, distributions, or capital at any level. Trusts subject to economic
+      substance requirements only if they are a Relevant Entity conducting a Relevant Activity.
+
+  foundations:
+    recognized: true
+    taxation: "transparent"            # No tax at foundation level
+    notes: >
+      Foundation Companies Act (2017, revised 2025). Hybrid vehicle combining features of
+      companies (separate legal personality, limited liability) with foundation/trust characteristics
+      (no mandatory members, no dividends, private by-laws). Requires at least 2 directors and a
+      licensed company secretary. May have a supervisor instead of members. Used for: estate planning,
+      holding structures, decentralized governance (DAOs), and charitable purposes. No taxation on
+      the foundation, its members, or its beneficiaries.
+
+  llc_equivalents:
+    name: "LLC (Limited Liability Company), Exempted Company, SPC (Segregated Portfolio Company), ELP (Exempted Limited Partnership)"
+    pass_through_available: true       # LLCs and partnerships are tax-transparent (no tax anyway)
+    notes: >
+      Key entity types:
+
+      1. EXEMPTED COMPANY — Most common vehicle. Limited liability, no requirement to hold AGMs
+         in Cayman, minimal public disclosure (no public register of shareholders pre-BOT Act),
+         can obtain 20-year tax undertaking. Annual fee based on authorized share capital.
+
+      2. LLC (Limited Liability Company) — Governed by the LLC Act (2025 Revision). Flexible
+         membership structure, can be managed by members or managers. No requirement for share
+         capital. Tax-transparent for US check-the-box purposes. Conversion to/from exempted
+         company available from 2026.
+
+      3. SEGREGATED PORTFOLIO COMPANY (SPC) — Exempted company with legally ring-fenced portfolios.
+         Assets and liabilities of each segregated portfolio are statutorily separated. Widely used
+         for: multi-class funds, insurance, securitization. Each portfolio can have different
+         investors/strategies while sharing a single legal entity.
+
+      4. EXEMPTED LIMITED PARTNERSHIP (ELP) — Primary vehicle for PE/VC funds. No legal personality
+         (in most cases). At least one general partner (unlimited liability) and one limited partner.
+         50-year tax undertaking available. No filing of partnership agreement.
+
+      5. FOREIGN COMPANY — Can register in Cayman as a foreign company to conduct business locally.
+         Subject to economic substance requirements if conducting Relevant Activities.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 1                # Only with the UK (since 2010, in force April 2011)
+  crs_participating: true              # Early adopter, exchanges with 100+ jurisdictions
+  fatca_iga: "Model 1B"               # Model 1 (non-reciprocal) — signed 2013. Cayman FIs report to TIA which exchanges with US IRS.
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: "No CFC rules — no corporate tax base to protect. However, Cayman entities may be caught by CFC rules of OTHER jurisdictions (e.g., US Subpart F / GILTI, UK CFC rules, EU ATAD). This is a key planning consideration."
+  permanent_establishment:
+    definition: "No PE concept in domestic law — no corporate tax means PE is irrelevant domestically."
+    digital_pe: false
+    notes: "Cayman entities may create PE exposure in OTHER jurisdictions through their activities. Economic substance requirements partially address this by requiring CIGAs and management in Cayman."
+  substance_requirements: >
+    International Tax Co-operation (Economic Substance) Act, 2018 (in force 1 Jan 2019, amended 2020).
+
+    SCOPE: Applies to all Cayman Relevant Entities (companies, LLCs, LLPs, partnerships, registered
+    foreign companies) EXCEPT investment funds or entities through which funds directly/indirectly
+    invest or operate.
+
+    9 RELEVANT ACTIVITIES:
+    1. Banking business
+    2. Insurance business
+    3. Fund management business
+    4. Financing and leasing business
+    5. Shipping business
+    6. Distribution and service centre business
+    7. Headquarters business
+    8. Intellectual property business (highest substance bar)
+    9. Holding company business (reduced substance test)
+
+    SUBSTANCE TEST (3 limbs):
+    (a) Core income-generating activities (CIGAs) conducted in Cayman
+    (b) Directed and managed in an appropriate manner in Cayman
+    (c) Adequate: operating expenditure, physical presence, and qualified employees in Cayman
+
+    REDUCED TEST for pure equity holding companies: adequate employees and premises in Cayman,
+    compliance with Companies Act filing obligations.
+
+    HIGH-RISK IP ENTITIES face a rebuttable presumption of non-compliance and must demonstrate
+    high degree of control and substantive activities.
+
+    REPORTING: Annual Economic Substance Return to DITC within 12 months of financial year-end.
+    Penalties for non-compliance: fines (CI$10,000 first year, CI$100,000 subsequent years)
+    and ultimately strike-off from the register.
+
+    SPONTANEOUS EXCHANGE: DITC may exchange information with relevant foreign tax authorities
+    if an entity fails the substance test.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Regulated activity"   # Not legal tender, but regulated under VASP Act
+  mining_taxation: "exempt"            # No income or business tax on mining proceeds
+  staking_taxation: "exempt"           # No income tax on staking rewards
+  defi_taxation: "exempt"              # No tax on DeFi activities — swaps, LPs, yield farming
+  nft_taxation: "exempt"               # No tax on NFT creation, sale, or purchase
+  reporting_requirements: >
+    CARF (Crypto-Asset Reporting Framework): Enacted via Tax Information Authority (International
+    Tax Compliance) (CARF) Regulations, 2025. Effective 1 January 2026. Cayman Reporting
+    Crypto-Asset Service Providers (RCASPs) must identify Reportable Users, perform due diligence,
+    and file annual returns using OECD CARF XML schema. First reporting deadline: 30 June 2027
+    for 2026 data. Automatic exchange with partner jurisdictions from 2027.
+
+    VASP registration/licensing with CIMA is also a reporting obligation (see notes).
+  travel_rule_implemented: true        # FATF Travel Rule implemented via VASP Act and CIMA rules
+  notes: >
+    VIRTUAL ASSET (SERVICE PROVIDERS) ACT (VASP ACT):
+    Originally enacted 2020, significantly amended April 2025 (Phase Two) and further amended 2026.
+
+    Phase One (2020): Registration regime for VASPs with CIMA. Covers: virtual asset exchange,
+    transfer, safekeeping/administration, and participation in financial services related to
+    virtual assets.
+
+    Phase Two (April 2025): Full licensing regime for virtual asset custody providers and
+    virtual asset trading platform operators. Requirements include: CIMA license, minimum 3
+    directors, enhanced prudential standards, governance frameworks, non-refundable fees.
+    Existing VASPs had 90 days (by 29 June 2025) to submit license applications.
+
+    2026 Amendment: Updated definition of "issuance of virtual assets" to mean sale of newly
+    created virtual assets to the public in/from Cayman in exchange for fiat, other virtual
+    assets, or other consideration. CIMA issued Market Conduct Rule and Statement of Guidance
+    (MC-RSOG) in February 2026 applicable to all authorized VASPs.
+
+    CIMA is the sole regulator. Sandbox/innovation framework available for emerging activities.
+    AML/CFT obligations apply to all VASPs under the Proceeds of Crime Act and Anti-Money
+    Laundering Regulations.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Import duties at 22-27% general rate are the primary revenue source"
+    impact: "negative"
+    relevance: "High cost of living for any Cayman-based operations. Electronics 20%, food 22%, jewelry 12%, boats >18ft 12%. EVs capped at 10%, hybrids at 15%. Books duty-free. CIF-based valuation (includes shipping costs in duty calculation)."
+
+  - description: "Stamp duty on property transfers: 7.5% (under CI$2M) or 10% (CI$2M+) from Jan 2026"
+    impact: "neutral"
+    relevance: "Relevant if establishing physical premises. Also applies to land holding company share transfers at same rates. Mortgage stamp duty: 1-1.5%."
+
+  - description: "Work permit fees substantially increasing from 2026"
+    impact: "negative"
+    relevance: "Admin fees rising from $100 to $500. Temporary permits up 150-200%. Immigration fees expected to generate extra $15.4M in 2026 and $17M in 2027. First major fee hike in 15+ years. Increases cost of employing non-Caymanian staff."
+
+  - description: "EU blacklist history (Feb 2020 – Oct 2020)"
+    impact: "neutral"
+    relevance: "Cayman was added to the EU list of non-cooperative jurisdictions in February 2020 for failing to regulate collective investment vehicles with adequate economic substance. Removed in October 2020 after enacting the Private Funds Law and Mutual Funds (Amendment) Law. Currently NOT on the EU blacklist. Reputational scar has largely faded but worth noting to counterparties."
+
+  - description: "Beneficial Ownership Transparency Act (BOT Act) — full regime from July 2024"
+    impact: "neutral"
+    relevance: "All in-scope entities (companies, LLCs, foundation companies, partnerships) must maintain a beneficial ownership register and file with the General Registry. Legitimate interest access available to journalists, academics, civil society, and business counterparties. Full compliance required from 1 January 2025. Aligns with FATF standards and helps defend against 'secrecy jurisdiction' criticism."
+
+  - description: "No VAT/GST — but Pillar Two looming"
+    impact: "positive"
+    relevance: "Zero VAT/GST is a major advantage for financial services and SaaS. Pillar Two (15% minimum tax on MNEs > EUR 750M revenue) is pending legislation — would affect very few Cayman entities due to Excluded Entities exemption (most funds exempt) and high revenue threshold. Sub-threshold the entity operations unaffected for the foreseeable future."
+
+  - description: "Exempted company/ELP tax undertakings (20 years / 50 years)"
+    impact: "positive"
+    relevance: "Governor in Cabinet can issue undertakings guaranteeing no future income, capital gains, or profit tax for 20 years (exempted companies) or 50 years (ELPs and exempted trusts). Provides long-term certainty even if Pillar Two or other tax laws are introduced."
+
+  - description: "CIMA-regulated fund structures — world's largest offshore fund domicile"
+    impact: "positive"
+    relevance: "Cayman is the dominant offshore fund jurisdiction globally. CIMA regulates mutual funds, private funds, and SPC structures. Key structures for the entity: SPC (segregated portfolios for multi-strategy), LLC (flexible, US check-the-box), ELP (PE/VC standard). Private Funds Act (2025 Revision) requires CIMA registration within 21 days of accepting capital commitments. Annual return fees increasing from US$366 to US$549 for AIVs from 2026."
+
+  - description: "CARF implementation from 2026 — crypto transparency regime"
+    impact: "neutral"
+    relevance: "Crypto-Asset Reporting Framework (CARF) effective 1 Jan 2026. RCASPs must report to TIA, automatic exchange with partner jurisdictions from 2027. Combined with VASP licensing, Cayman is positioning itself as a regulated (not wild west) crypto jurisdiction. Good for legitimacy, but adds compliance overhead for any Cayman-based VASP operations."
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "gb"
+    type: "treaty"
+    details: "Only DTA — UK-Cayman Double Taxation Arrangement (2010, in force 6 April 2011). Covers corporation tax, income tax, and capital gains tax. Limited practical significance given Cayman's zero rates."
+
+  - with: "us"
+    type: "info-exchange"
+    details: "FATCA IGA Model 1B (non-reciprocal, signed 2013). Cayman FIs report US account holder information to TIA, which exchanges with IRS. Also have a TIEA with the US. US persons holding Cayman entities face Subpart F, GILTI, PFIC, and FBAR/FATCA reporting obligations."
+
+  - with: "eu"
+    type: "info-exchange"
+    details: "CRS participating jurisdiction — automatic exchange with 100+ jurisdictions including all EU member states. Was on EU blacklist Feb-Oct 2020, now fully compliant. Economic substance requirements enacted in direct response to EU/OECD pressure."
+
+  - with: "us"
+    type: "CFC-risk"
+    details: "Cayman entities owned by US persons are prime targets for Subpart F (passive income), GILTI (global intangible low-taxed income at 10.5-13.125%), and PFIC (passive foreign investment company) classification. Zero Cayman tax means full US top-up. Check-the-box elections for LLCs can mitigate some issues."
+
+  - with: "global"
+    type: "PE-risk"
+    details: "Economic substance requirements mitigate PE risk by requiring CIGAs, management, and physical presence in Cayman. However, if key decisions are made or services performed in another jurisdiction, PE exposure arises there. Cayman-incorporated entities must be careful about where directors meet, where employees work, and where contracts are negotiated/executed."
+
+  - with: "global"
+    type: "info-exchange"
+    details: "19 TIEAs (Australia, Canada, Denmark, Faroe Islands, Finland, France, Germany, Greece, Greenland, Iceland, Ireland, Mexico, Netherlands, New Zealand, Norway, South Africa, Sweden, UK, USA). CRS exchanges with 100+ jurisdictions. CARF exchanges from 2027. The Cayman Islands is fully committed to global tax transparency standards."
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — Cayman Islands (taxsummaries.pwc.com)"
+    - "Ogier — Cayman Islands Economic Substance Requirements Overview"
+    - "Walkers — Cayman Economic Substance Duties Explained (July 2025)"
+    - "CIMA — Virtual Asset Service Providers (cima.ky)"
+    - "KPMG Cayman — VASP Phase Two Implementation (April 2025)"
+    - "Maples Group — Virtual Asset (Service Providers) (Amendment) Act, 2025"
+    - "Carey Olsen — Crypto-Asset Reporting Framework Implications for Cayman"
+    - "RSM US — Cayman Islands Adoption of CARF and CRS 2.0 (2026)"
+    - "EU Council — Press Release: Cayman Islands Removed from EU Blacklist (6 Oct 2020)"
+    - "Kirkland & Ellis — Cayman Islands Removed From EU Blacklist (Oct 2020)"
+    - "Ogier — Guide to Cayman's Beneficial Ownership Transparency Regime"
+    - "Bedell Cristin — 2025 Update: Cayman Islands BOT Act"
+    - "Cayman Islands Government (gov.ky) — Customs Duty and Import Regulations"
+    - "Cayman Islands Government (gov.ky) — Stamp Duty Legislation (2025)"
+    - "ERA Cayman — Understanding Stamp Duty 2025"
+    - "Carey Olsen — Types and Uses of Cayman Islands Law Trusts"
+    - "Conyers — Practical Guide to STAR Trusts 2025"
+    - "Carey Olsen — Overview of Cayman Islands Foundation Companies"
+    - "ICLG — Alternative Investment Funds: Cayman Islands 2025-2026"
+    - "Appleby — Segregated Portfolio Companies in the Cayman Islands"
+    - "Cayman Islands DITC — Economic Substance Guidance"
+    - "Cayman Islands DITC — CARF Quick Guide"
+    - "Mourant — CARF in the Cayman Islands (2025)"
+    - "Mourant — CRS 2.0 in Cayman (2025)"
+    - "Cayman Resident — Duty Rates in the Cayman Islands"
+    - "Cayman Independent — Government Unveils Sweeping Fee Increases for 2026 and 2027"
+  confidence: "high"
+  research_status: "partial"

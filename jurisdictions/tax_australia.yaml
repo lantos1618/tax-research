@@ -1,0 +1,821 @@
+# =============================================================================
+# Tax Reference — Australia
+# =============================================================================
+# Comprehensive tax profile for the Commonwealth of Australia.
+# Rates are percentages unless noted. Thresholds in AUD + USD equiv where useful.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Australia"
+  iso: "AU"
+  type: country
+  parent: ""
+  currency: "AUD"
+  fiscal_year: "Jul 1 - Jun 30"           # Income year runs 1 July to 30 June
+  residency_rule: >
+    Individuals: four statutory tests under the Income Tax Assessment Act 1936:
+    (1) Resides test (primary) — considers physical presence, domicile, family,
+    economic ties, and intention; (2) Domicile test — resident if domicile is in
+    Australia unless permanent place of abode is established overseas;
+    (3) 183-day test — present in Australia for 183+ days in the income year
+    (rebuttable if usual place of abode is outside Australia); (4) Commonwealth
+    Superannuation test — government employees overseas in certain super schemes.
+    Companies: tax resident if incorporated in Australia, OR if carrying on
+    business in Australia and central management and control (CMC) is exercised
+    in Australia, OR voting power is controlled by Australian resident shareholders.
+    ATO updated PCG 2018/9 on corporate CMC test in June 2025.
+    Proposed reform: bright-line 183-day test for individuals expected from
+    1 July 2026, but not yet legislated as of March 2026.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide"
+  notes: >
+    Australia taxes residents on worldwide income and non-residents on
+    Australian-source income only. Foreign income tax offsets (FITOs) provide
+    credit for foreign taxes paid up to the Australian tax otherwise payable
+    on that income. No foreign exchange controls. AUD is freely convertible.
+    Australia operates a self-assessment system. The ATO is highly digitised
+    with pre-fill data and extensive data-matching programmes (including crypto
+    from 2014-15 onwards). Tax file number (TFN) system. Australian Business
+    Number (ABN) for businesses. Goods and Services Tax (GST) is a separate
+    federal indirect tax. States/territories levy payroll tax, stamp duty,
+    and land tax independently.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 47                            # 45% marginal + 2% Medicare levy
+    brackets:
+      - { from: 0, to: 18200, rate: 0, label: "Tax-free threshold" }
+      - { from: 18201, to: 45000, rate: 16, label: "Stage 3 rate (was 19% pre Jul 2024)" }
+      - { from: 45001, to: 135000, rate: 30, label: "Stage 3 rate (was 32.5% pre Jul 2024)" }
+      - { from: 135001, to: 190000, rate: 37 }
+      - { from: 190001, to: null, rate: 45, label: "Top marginal rate" }
+    exempt_threshold: 18200                  # A$18,200 tax-free threshold
+    special_regimes:
+      - name: "Temporary Resident Exemption"
+        description: >
+          Temporary residents (temporary visa holders who are not Australian
+          residents for social security purposes) are only taxed on Australian-
+          source income and employment income earned overseas from Australian
+          employment. Foreign investment income (dividends, interest, capital
+          gains on non-Australian assets) is exempt. No CGT on disposal of
+          foreign assets. Temporary resident exemption does not require an
+          election — it applies automatically to qualifying visa holders.
+      - name: "Working Holiday Maker Rate"
+        description: >
+          Working holiday makers (subclass 417 and 462 visa holders) pay a flat
+          15% on the first $45,000 of income, then normal resident marginal
+          rates above that threshold. Not eligible for the tax-free threshold.
+    notes: >
+      Medicare levy: 2% of taxable income for most residents. Low-income
+      phase-in: singles earning below $26,000 pay a reduced levy (10% of
+      excess over $24,276). Medicare levy surcharge (MLS): additional 1%
+      to 1.5% for high-income earners ($101,000+ singles / $202,000+ families)
+      who do not hold appropriate private hospital cover. MLS tiers: 1% for
+      $101,001-$134,000, 1.25% for $134,001-$168,000, 1.5% above $168,000.
+      Non-residents: no tax-free threshold, taxed from the first dollar at
+      30% (up to $135,000), 37% ($135,001-$190,000), 45% (above $190,000).
+      Non-residents do not pay the Medicare levy.
+      From 1 July 2026: the 16% bracket drops to 15% (announced in 2025-26
+      Budget, subject to legislation).
+
+  capital_gains_tax:
+    short_term_rate: "as income"             # No separate CGT rate; included in assessable income
+    long_term_rate: "as income (50% discount)" # 50% discount means effective top rate ~23.5%
+    holding_period_months: 12                # 12 months to qualify for 50% CGT discount
+    crypto_treatment: "property"             # ATO treats crypto as property / CGT asset
+    real_estate: >
+      Main residence exemption: CGT-free for your primary residence (conditions
+      apply — must be your home, lived in it as soon as practical, etc.). Partial
+      exemptions for periods of absence (up to 6 years if no other main residence
+      nominated). Foreign residents lost the main residence exemption from
+      9 May 2017 (no grandfathering). Investment property gains are taxable as
+      CGT events. From 1 January 2025, foreign resident CGT withholding
+      increased to 15% on all real property sales (previous $750,000 threshold
+      removed). Negative gearing: interest deductions on investment property
+      loans remain deductible against other income (as of 2025-26).
+    exemptions:
+      - "Main residence exemption (primary home) — CGT-free for Australian residents"
+      - "50% CGT discount for individuals and trusts holding assets 12+ months"
+      - "33.33% CGT discount for complying superannuation funds (15 months for some indexation transitional)"
+      - "Small business CGT concessions (Division 152): 50% active asset reduction, retirement exemption ($500k lifetime), 15-year exemption, rollover"
+      - "Personal use asset exemption: CGT-free if acquisition cost $10,000 or less"
+      - "Collectibles exemption: CGT-free if acquisition cost $500 or less"
+    loss_offset: >
+      Capital losses can only be offset against capital gains, not against
+      ordinary income. Net capital losses carry forward indefinitely (no time
+      limit) but cannot be carried back. No loss-refreshing (wash sale rules
+      apply — ATO actively targets schemes to generate artificial losses).
+      Trust losses are subject to the trust loss provisions (income injection
+      test, 50% stake test).
+    notes: >
+      Australia does not have a separate CGT rate — capital gains are included
+      in assessable income and taxed at the taxpayer's marginal rate. The 50%
+      discount for individuals holding 12+ months effectively halves the rate.
+      At the top marginal rate (45% + 2% Medicare), the effective long-term
+      CGT rate is 23.5%. Companies do not receive the 50% discount — they pay
+      CGT at the full corporate rate (25% or 30%). The CGT discount has been
+      under political review: a Senate Select Committee reported in March 2026.
+      Potential reforms to the discount may appear in the May 2026 Budget.
+      CGT Event I1: deemed disposal on ceasing Australian tax residency (exit
+      tax) — see exit_tax section.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Australia does not levy a wealth tax or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Australia abolished federal estate duty in 1979 and the last state death
+      duty (Queensland) was abolished in 1981. No inheritance, estate, or death
+      tax applies at any level of government. However, assets passing to
+      beneficiaries generally carry over the deceased's CGT cost base (no
+      step-up). When a beneficiary subsequently sells the inherited asset, CGT
+      may apply on the gain since the deceased's original acquisition date
+      (or 20 September 1985 for pre-CGT assets).
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      Australia does not impose a gift tax. However, gifts may trigger CGT
+      events — the donor is treated as having disposed of the asset at market
+      value (CGT event A1). No exemption from CGT on gifts except for the
+      main residence exemption and gifts to deductible gift recipients (DGRs).
+      Centrelink gifting rules apply for social security purposes: gifts above
+      $10,000 per financial year or $30,000 over 5 years are assessed as
+      deprived assets.
+
+  social_security:
+    employee_rate: null                      # No employee social security contribution (super is employer-funded)
+    self_employed_rate: null                 # Self-employed not required to contribute (but can voluntarily)
+    cap: null
+    notes: >
+      Superannuation Guarantee (SG): employers must contribute 12% of an
+      employee's ordinary time earnings (OTE) to a complying superannuation
+      fund from 1 July 2025 (increased from 11.5%). This is the final
+      legislated increase — the rate has risen incrementally from 9% in 2013.
+      Maximum contribution base: $62,500 per quarter (2025-26), meaning SG
+      is capped for high earners. No employee social security contribution
+      (unlike many countries). Employees do not have mandatory payroll
+      deductions for social security/pension. Voluntary concessional
+      (pre-tax) contributions capped at $30,000 per year. Non-concessional
+      (after-tax) contributions capped at $120,000 per year ($360,000 using
+      bring-forward rule). Superannuation is taxed at 15% on contributions
+      and earnings within the fund. Withdrawals after age 60 are generally
+      tax-free. Division 293 tax: additional 15% on concessional contributions
+      for individuals with income + contributions above $250,000.
+
+  exit_tax:
+    applies: true
+    trigger: "Ceasing to be an Australian tax resident (CGT event I1)"
+    rate: null                               # Taxed at marginal rates on deemed gain
+    deferral_available: true
+    notes: >
+      CGT event I1: when an individual ceases to be an Australian tax resident,
+      they are deemed to have disposed of all non-Taxable Australian Property
+      (non-TAP) assets at market value. This includes Australian and foreign
+      shares (unless land-rich), foreign business interests, crypto assets,
+      and other investments. TAP assets (Australian real property, assets used
+      in Australian business) are excluded from the deemed disposal and remain
+      subject to CGT upon actual sale.
+      Deferral election: taxpayers can choose to disregard the deemed disposal
+      at the time of emigration and instead be subject to CGT when the asset
+      is actually sold. If no choice is made, CGT is triggered on departure.
+      The 50% CGT discount is available if the asset was held for 12+ months
+      at the time of deemed disposal. From 1 January 2025, foreign resident
+      CGT withholding increased to 15% on all TAP disposals.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 30
+    effective_rate_range: "25-30%"           # 25% for base rate entities, 30% for others
+    small_business_rate: 25                  # Base rate entity rate
+    brackets:
+      - { type: "Standard CIT", rate: 30, notes: "Default rate for all companies" }
+      - { type: "Base Rate Entity", rate: 25, notes: "Aggregated turnover <$50M and <=80% passive income" }
+      - { type: "Pillar Two QDMTT (from FY 2024)", rate: 15, notes: "Minimum effective rate for MNE groups with consolidated revenue >= EUR 750M" }
+    notes: >
+      The 30% headline rate applies to all companies that do not qualify as
+      base rate entities. Base rate entity qualification requires: (1) aggregated
+      turnover in the prior year below $50 million, AND (2) no more than 80%
+      of assessable income is base rate entity passive income (dividends where
+      <10% voting power, interest, rent, royalties, net capital gains, trust
+      distributions traceable to passive income). The $50M threshold has been
+      in place since 2018-19.
+
+      Franking/Imputation system: Australia operates a full imputation system.
+      When a company pays tax at 25% or 30%, it generates franking credits
+      attached to dividends. Resident shareholders include the grossed-up
+      dividend in assessable income and receive a tax offset equal to the
+      franking credit. If the shareholder's marginal rate is below the company
+      rate, excess franking credits are refundable (since 2000). This eliminates
+      double taxation of corporate profits distributed as dividends. Non-
+      resident shareholders cannot claim franking credits but fully franked
+      dividends are exempt from dividend WHT. The imputation system is a
+      distinctive feature of the Australian tax system and heavily influences
+      corporate distribution policy. Maximum franking rate: 25% for base rate
+      entities, 30% for others.
+
+      Tax consolidation: groups of wholly-owned Australian resident entities
+      can form a tax consolidated group, filing a single return. Losses,
+      franking credits, and other tax attributes are pooled. The head entity
+      is liable for the group's tax obligations.
+
+  ip_box:
+    applies: true
+    rate: 17                                 # Concessionary 17% rate on qualifying patent income
+    qualifying_ip:
+      - "Medical and biotechnology patents granted after 11 May 2021"
+      - "Agricultural and veterinary chemical patents (registered on APVMA/PubCRIS)"
+      - "Plant Breeder's Rights"
+      - "Low emissions technology patents granted after 29 March 2022"
+    notes: >
+      The Patent Box regime provides a concessionary effective corporate tax
+      rate of 17% on income attributable to qualifying patents. Introduced
+      in the 2021-22 Budget for medical/biotech patents, expanded in 2022-23
+      Budget to agricultural, veterinary chemical, and low emissions technology
+      patents. Patents must be granted by IP Australia (or recognised foreign
+      equivalents). The income must be derived from the commercialisation
+      (licensing, sale, or use) of the qualifying patent. The regime uses a
+      modified nexus approach consistent with OECD BEPS Action 5. R&D must
+      be undertaken in Australia. Applies from income years commencing on or
+      after 1 July 2022, but practical benefit only materialises once patents
+      are granted — meaningful impact expected from ~2026 onwards. Legislation
+      has been enacted for biotech/medical; agricultural/low emissions
+      provisions are also enacted.
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      Australia does not have a participation exemption or dedicated holding
+      company regime in the European sense. Dividends received by Australian
+      companies from other Australian companies are generally not assessable
+      income (inter-company dividend exclusion under the imputation system).
+      Foreign dividends: if received from a company in which the Australian
+      entity holds a non-portfolio interest (10%+ voting power), the dividend
+      is non-assessable non-exempt (NANE) income. Below 10%, foreign dividends
+      are assessable. Foreign branch profits of Australian companies are
+      generally exempt if derived through a PE in a country with which
+      Australia has a DTA. However, capital gains on disposal of shares in
+      foreign companies are fully taxable (no participation exemption for
+      capital gains). This makes Australia less attractive as a pure holding
+      company jurisdiction compared to Singapore, Netherlands, or Luxembourg.
+      The CGT treatment of share disposals is a significant weakness for
+      holding structures.
+
+  vat_gst:
+    standard_rate: 10                        # GST at 10% since 1 July 2000
+    reduced_rates:
+      - { rate: 0, applies_to: "Exports, some food (basic/fresh), health, education, childcare, some financial supplies, water/sewerage" }
+    registration_threshold: 75000            # A$75,000 annual turnover (A$150,000 for non-profits)
+    digital_services: >
+      Non-resident businesses supplying digital products and services to
+      Australian consumers must register for GST if turnover from Australian
+      sales exceeds A$75,000. Applies since 1 July 2017 for B2C digital
+      supplies (the "Netflix tax"). Reverse charge mechanism applies for B2B
+      supplies of imported services. Low-value imported goods (under $1,000)
+      are subject to GST from 1 July 2018. Offshore platform operators may
+      be required to collect GST on behalf of merchants.
+    notes: >
+      GST is a broad-based consumption tax on most goods and services.
+      Introduced 1 July 2000 at 10%, unchanged since. GST-free supplies
+      include basic food (fresh fruit, vegetables, meat, bread, dairy),
+      health services, education, exports, and some financial supplies.
+      Input-taxed supplies (no GST charged, no input tax credits):
+      financial supplies (lending, securities dealing) and residential rent.
+      BAS (Business Activity Statement) lodged monthly, quarterly, or
+      annually. GST registration voluntary below the threshold. A New Tax
+      System (Goods and Services Tax) Act 1999. State-based stamp duties
+      and insurance levies exist separately.
+
+  payroll_taxes:
+    employer_rate: null                      # Varies by state — see notes
+    notes: >
+      Payroll tax is levied by each state and territory independently on
+      employer wage bills exceeding state-specific thresholds. There is no
+      federal payroll tax. Approximate rates and thresholds for 2025-26:
+        NSW: 5.45%, threshold $1,200,000
+        VIC: 4.85% (+ 0.5% surcharge > $10M, + 0.5% > $100M mental health levy), threshold $900,000
+        QLD: 4.75% (4.95% if wages > $6.5M), threshold $1,300,000
+        WA: 5.5%, threshold $1,000,000
+        SA: 4.95%, threshold $1,500,000
+        TAS: 4.0% (6.1% above $2M), threshold $1,250,000
+        NT: 5.5%, threshold $1,500,000
+        ACT: 6.85% (8.75% if wages > $150M from 1 Jan 2026), threshold $2,000,000
+      Employers operating across multiple states must register in each
+      jurisdiction where wages are paid. Grouping provisions apply to
+      related entities.
+
+  withholding_taxes:
+    dividends: 30                            # Unfranked dividend WHT; fully franked dividends: 0%
+    interest: 10                             # Default WHT on interest to non-residents
+    royalties: 30                            # Statutory rate; typically reduced by treaty
+    treaty_rates: >
+      Extensive treaty network: 46+ comprehensive DTAs in force. Typical treaty
+      rates: dividends 0-15% (often 5% for substantial holdings, 15% otherwise),
+      interest 0-10%, royalties 5-10%. Key treaty rates include:
+        US: dividends 0-15%, interest 10%, royalties 5%
+        UK: dividends 0-15%, interest 0-10%, royalties 5%
+        Singapore: dividends 0-15%, interest 10%, royalties 10%
+        NZ: dividends 0-15%, interest 10%, royalties 5%
+        Japan: dividends 0-15%, interest 10%, royalties 5%
+        Germany: dividends 0-15%, interest 10%, royalties 5%
+      Fully franked dividends are exempt from WHT regardless of treaty status.
+      Conduit foreign income (CFI) dividends (from foreign profits flowing
+      through Australian companies) are also exempt from WHT.
+    notes: >
+      Unfranked dividends: 30% WHT (may be reduced by DTA). Fully franked
+      dividends: 0% WHT. Partly franked dividends: WHT applies only to the
+      unfranked portion. Interest: 10% default (one of the lower statutory
+      rates globally). Royalties: 30% statutory rate, almost always reduced
+      by DTA to 5-10%. Managed Investment Trust (MIT) withholding: 15% for
+      fund payments to residents of information exchange countries (10% for
+      clean building MITs). ATO Taxpayer Alert TA 2025/1 targets restructures
+      to inappropriately access MIT WHT rates.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Australia has not implemented a unilateral Digital Services Tax (DST).
+      Australia participates in the OECD Inclusive Framework on BEPS and has
+      adopted Pillar Two. The MAAL and DPT (see oddities) address digital
+      multinational profit-shifting. Australia has indicated it will not
+      introduce a DST while Pillar One negotiations continue.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors:
+      - "Simplified transfer pricing record-keeping for small taxpayers (aggregated turnover < $25M, international related-party dealings < $2M)"
+    notes: >
+      Division 815 of the Income Tax Assessment Act 1997. Arm's length
+      principle based on OECD Transfer Pricing Guidelines. Australia actively
+      enforces TP rules — the ATO is one of the most aggressive TP enforcement
+      authorities globally.
+
+      Documentation: mandatory for all international related-party dealings.
+      Local file, master file, and CbC reporting required for large MNEs
+      (CbC for groups with consolidated revenue >= A$1 billion). Simplified
+      record-keeping concession for small taxpayers.
+
+      Thin capitalisation (from 1 July 2023): new earnings-based rules replaced
+      the former 60% safe harbour debt-to-asset ratio. Key tests:
+        (1) Fixed ratio test: net interest deductions limited to 30% of tax EBITDA
+        (2) Group ratio test: based on the group's worldwide interest-to-EBITDA
+        (3) Third-party debt test (arm's length): TP analysis required
+      The ATO released Draft PCG 2025/D2 on determining debt quantum under the
+      new thin cap rules — transfer pricing must be properly applied to support
+      cross-border related-party debt before applying the 30% fixed ratio.
+
+      Advance Pricing Arrangements (APAs) available — unilateral, bilateral,
+      multilateral. Penalties: up to 50% shortfall penalty (25% base + 25%
+      for lack of reasonably arguable position) plus interest on TP adjustments.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid"                       # Generally flow-through, but can be taxed at trustee level
+    notes: >
+      Australia has a highly developed trust law regime, widely used for
+      investment, business, and family wealth planning. Key types:
+
+      Discretionary (family) trusts: income distributed to beneficiaries is
+      taxed in their hands at their marginal rates. Trustee taxed at top
+      marginal rate (47%) on undistributed income. Capital gains retain their
+      character and the 50% CGT discount flows through to individual
+      beneficiaries. Division 7A applies to loans/payments from trusts with
+      corporate beneficiaries.
+
+      Unit trusts: fixed entitlements; treated as flow-through for tax
+      purposes. Widely used for commercial ventures and property investments.
+
+      Managed Investment Trusts (MITs): special regime for collective
+      investment vehicles. Attribution MIT (AMIT) regime allows character
+      and amount of income/gains to flow through to members. MIT WHT: 15%
+      on fund payments to residents of information exchange countries (10%
+      for clean building MITs). ATO actively scrutinising restructures to
+      access concessional MIT rates (TA 2025/1).
+
+      Superannuation funds: trust structures taxed at concessional 15% on
+      contributions and earnings (0% in pension phase for earnings up to
+      $1.9M transfer balance cap). Self-managed super funds (SMSFs) are
+      a significant vehicle for Australian investors.
+
+      Trust losses: the trust loss provisions require a fixed entitlement
+      and 50% stake test (or income injection test) to deduct prior-year
+      losses. Streaming of capital gains and franked dividends is permitted
+      under Division 115 and 207.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: >
+      Australia does not have a civil law foundation regime. Charitable
+      purposes are served through public and private ancillary funds,
+      deductible gift recipients (DGRs), and companies limited by guarantee.
+      No equivalent to Liechtenstein Stiftung or Dutch STAK.
+
+  llc_equivalents:
+    name: "Proprietary Limited Company (Pty Ltd)"
+    pass_through_available: false            # No pass-through/check-the-box for companies
+    notes: >
+      Primary business vehicle: Proprietary limited company (Pty Ltd) —
+      minimum 1 director (Australian resident director required), 1 shareholder,
+      maximum 50 non-employee shareholders. No minimum capital. ASIC
+      registration. Annual review fee.
+
+      Public companies (Ltd): for listed entities or those raising capital
+      from the public. Minimum 3 directors (at least 2 Australian residents).
+
+      Partnerships: general and limited partnerships. Tax-transparent — income
+      flows through to partners. Limited partnerships widely used for PE/VC
+      fund structures (Venture Capital Limited Partnership / Early Stage VCMLP
+      provide CGT exemptions for qualifying investments).
+
+      No pass-through election for companies (unlike US check-the-box).
+      Companies are always taxed as separate entities at 25%/30%.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 46                     # ~46 comprehensive DTAs in force + 2 signed not yet in force (Ukraine, Croatia)
+  crs_participating: true                    # CRS reporting since 2018
+  fatca_iga: "Model 1"                      # Australia-US FATCA IGA (Model 1A) signed 28 April 2014
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC rules apply where Australian residents (alone or with associates)
+      control a foreign company (broadly, 40%+ single controller, or 50%+
+      by 5 or fewer Australian entities). Attribution of tainted income
+      (passive income, tainted sales income, tainted services income) to
+      Australian controllers. Active income test: if less than 5% of gross
+      turnover is tainted income, no attribution. Listed country CFCs
+      (broadly, comparable tax jurisdictions) have narrower attribution.
+      Unlisted country CFCs have broader attribution.
+    notes: >
+      Part X of the Income Tax Assessment Act 1936. Complex regime with
+      multiple control tests and income character analysis. Tainted income
+      includes: passive income (dividends, interest, rent, royalties),
+      tainted sales income (sales to/from Australian associates), and
+      tainted services income (services provided to Australian associates).
+      Active income test exemption: if tainted income is less than 5% of
+      gross turnover (or A$50,000 if turnover is below A$1M), the CFC's
+      income is not attributed. The CFC rules interact with the MAAL and
+      DPT provisions. Attribution is on an accruals basis — Australian
+      shareholders include the attributable income in their assessable
+      income in the year it is derived by the CFC, regardless of
+      distribution.
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty definition as modified by individual DTAs
+      and the Multilateral Instrument (MLI). Fixed place of business through
+      which the business of an enterprise is wholly or partly carried on.
+      Includes branch, office, factory, workshop, mine/quarry, construction
+      site (12 months+). Agent PE where a dependent agent habitually
+      concludes contracts on behalf of the enterprise. The MLI (ratified
+      by Australia, in force 1 January 2019) modifies PE provisions in
+      many of Australia's DTAs — anti-fragmentation rules, anti-splitting
+      of contracts, and tightened agency PE definition.
+    digital_pe: false
+    notes: >
+      Australia does not have a standalone digital PE concept in domestic law.
+      However, the MAAL effectively creates a quasi-PE for significant global
+      entities (A$1B+ global revenue) that supply goods/services to Australian
+      customers through related foreign entities without a taxable presence.
+      The DPT at 40% targets profit-shifting arrangements that lack economic
+      substance. Between the MAAL, DPT, and GST on digital supplies, Australia
+      has comprehensive coverage of digital economy taxation without a formal
+      digital PE provision.
+  substance_requirements: >
+    Australia does not have a specific "economic substance" law in the style
+    of the Cayman Islands, BVI, or IoM. However, substance is embedded
+    throughout the tax system:
+      (1) Corporate residency requires central management and control (CMC)
+          to be exercised in Australia (if not incorporated here). The ATO's
+          PCG 2018/9 (updated June 2025) sets out expectations for CMC —
+          board meetings in Australia, key management decisions made here,
+          qualified local personnel.
+      (2) Transfer pricing: arm's length principle requires functions,
+          assets, and risks to be properly allocated. Shell entities with
+          no substance will face TP adjustments.
+      (3) MAAL/DPT: target arrangements lacking economic substance that
+          divert profits from Australia.
+      (4) CFC rules: tainted services and sales income attribution targets
+          arrangements with associates that lack commercial substance.
+      (5) General anti-avoidance rule (Part IVA): applies to schemes entered
+          into for the dominant purpose of obtaining a tax benefit. Broad
+          and flexible — covers any arrangement lacking genuine commercial
+          substance.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"                   # ATO treats crypto as property / CGT asset, not currency
+  mining_taxation: "income"                  # Crypto mining treated as business income if conducted as a trade
+  staking_taxation: "income at receipt"      # Staking rewards are ordinary income at fair market value at receipt
+  defi_taxation: >
+    No specific legislation for DeFi. ATO applies existing CGT and income
+    tax principles. Token swaps (including via DEXs and liquidity pools) are
+    CGT events — each swap triggers a disposal. Providing liquidity to a pool
+    is a CGT event (disposal of deposited tokens, acquisition of LP tokens).
+    Yield farming rewards are likely assessable income at receipt. Wrapping/
+    unwrapping tokens may be a CGT event depending on whether a new asset
+    is created. Each DeFi interaction must be analysed on its specific facts.
+    The ATO has not issued comprehensive DeFi guidance but applies substance-
+    over-form principles.
+  nft_taxation: >
+    NFTs are treated as CGT assets by the ATO. Acquisition, disposal, and
+    exchange of NFTs are CGT events. If held for 12+ months, the 50% CGT
+    discount may apply. NFTs acquired for personal use (e.g., digital art
+    for enjoyment, gaming items) may qualify for the personal use asset
+    exemption if acquired for less than $10,000. Creators of NFTs who sell
+    them in the course of a business are taxed on the proceeds as ordinary
+    income. Royalty income from secondary NFT sales is assessable income.
+    GST may apply on NFT sales by registered businesses.
+  reporting_requirements: >
+    No separate crypto reporting form (unlike US Form 8949). Crypto
+    capital gains and losses are reported in the CGT schedule of the
+    individual tax return. Business crypto income reported as business
+    income. The ATO operates an extensive crypto data-matching programme
+    (2014-15 to 2025-26), collecting data from Australian and international
+    exchanges. From 2026, the ATO is expanding data collection under the
+    OECD Crypto-Asset Reporting Framework (CARF). Designated crypto
+    exchanges must provide customer transaction data to the ATO. MyTax
+    pre-fill includes some crypto data from exchanges.
+  travel_rule_implemented: true              # AUSTRAC enforces Travel Rule for VASPs
+  notes: >
+    The ATO's position is clear and well-documented: cryptocurrency is
+    property, not currency, for tax purposes. Every disposal (sale, swap,
+    gift, payment for goods/services, conversion to fiat) is a CGT event.
+    The 50% CGT discount applies for assets held 12+ months. For individuals
+    investing passively, gains are capital gains. For traders (frequent,
+    high-volume, profit-seeking), gains may be assessed as ordinary income
+    (no 50% discount, but business deductions available).
+
+    Personal use asset exemption: if crypto is acquired for less than
+    $10,000 and used directly to pay for personal goods/services within a
+    short period, no CGT. This exemption is narrowly applied by the ATO
+    and does not cover holding/investment.
+
+    GST: cryptocurrency is not "money" for GST purposes but is not subject
+    to GST when bought/sold as an investment (treated as input-taxed
+    financial supply since amendments effective 1 July 2017). GST applies
+    to goods/services purchased with crypto.
+
+    AUSTRAC: digital currency exchange providers must register with AUSTRAC
+    and comply with AML/CTF obligations. Travel rule implemented under
+    AUSTRAC guidance.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      Franking/imputation system is unique and powerful. Fully franked
+      dividends carry tax credits that eliminate double taxation for resident
+      shareholders. Excess franking credits are refundable to individuals and
+      complying super funds — meaning low-tax investors effectively get a
+      government rebate on corporate tax already paid. This creates a strong
+      domestic bias: Australian companies and investors strongly prefer
+      domestic equities and fully franked dividends. Foreign companies
+      distributing to Australian shareholders cannot frank dividends.
+    impact: positive
+    relevance: >
+      Understanding franking is essential for any Australian corporate
+      structure. the entity's Australian operations (if any) should consider
+      franking credit management. The imputation system also means Australian
+      corporate tax is not truly "double taxation" for resident shareholders.
+
+  - description: >
+      Superannuation is a massive, mandatory savings system. 12% employer
+      contribution (from 1 July 2025) creates one of the world's largest
+      pools of managed assets (~A$4 trillion). Super funds invest heavily
+      in domestic and international equities, property, and infrastructure.
+      Tax rate inside super: 15% on contributions and earnings (0% in pension
+      phase up to $1.9M transfer balance cap). Division 293: extra 15% on
+      concessional contributions for high earners (income + contributions
+      >$250,000).
+    impact: positive
+    relevance: >
+      The superannuation system is a key feature of the Australian financial
+      landscape. Any fintech or payment product targeting Australian consumers
+      or employers must understand super obligations. Super funds are also
+      potential institutional investors for the entity.
+
+  - description: >
+      Multinational Anti-Avoidance Law (MAAL) and Diverted Profits Tax (DPT)
+      are aggressive anti-avoidance measures targeting significant global
+      entities (SGEs, A$1B+ global revenue). MAAL (from 2016): targets
+      arrangements where foreign multinationals structure to avoid PE in
+      Australia. DPT (from 2017): 40% penalty tax rate on profits deemed
+      artificially diverted from Australia — applies when the effective
+      foreign tax rate is less than 80% of the Australian rate (i.e., less
+      than 24%). These provisions, sometimes called Australia's "Google tax,"
+      give the ATO significant enforcement power. Australia's DPT has
+      attracted US retaliatory attention under the 2025 "One Big Beautiful
+      Bill" provisions.
+    impact: negative
+    relevance: >
+      the entity is well below the A$1B SGE threshold. However, these
+      provisions signal Australia's aggressive stance on international tax
+      avoidance and inform the regulatory environment for any cross-border
+      structuring involving Australia.
+
+  - description: >
+      Pillar Two implementation: Australia enacted the global minimum tax
+      (GloBE Rules) through the Treasury Laws Amendment (Global Minimum Tax)
+      Act 2024. Income Inclusion Rule (IIR) and Qualified Domestic Minimum
+      Top-Up Tax (QDMTT) apply from FY starting 1 January 2024. Undertaxed
+      Profits Rule (UTPR) applies from FY starting 1 January 2025. Only
+      affects MNE groups with consolidated revenue >= EUR 750M. Australia's
+      30% headline rate (25% for base rate entities) is well above the 15%
+      minimum, so QDMTT top-up is unlikely for most entities. The QDMTT
+      gives Australia first claim on any top-up revenue.
+    impact: neutral
+    relevance: >
+      the entity well below Pillar Two threshold. Relevant only if acquired
+      by a large MNE group. Australia's early adoption signals alignment with
+      global tax reform.
+
+  - description: >
+      R&D Tax Incentive: two-tier system providing significant support for
+      innovation. (1) Refundable offset: 43.5% for companies with aggregated
+      turnover < $20M (i.e., company tax rate 25% + 18.5% premium = 43.5%).
+      This means a cash refund even if the company has no taxable income.
+      (2) Non-refundable offset: base rate of 38.5% (company tax rate 30% +
+      8.5% premium) for companies with turnover >= $20M. An intensity premium
+      applies: if R&D spend exceeds 2% of total expenses, the rate increases
+      to 46.5% (30% + 16.5%). R&D activities must be registered with the
+      Department of Industry, Science, Energy and Resources (now DISR) within
+      10 months of financial year end. Core R&D activities must involve
+      generating new knowledge where the outcome cannot be known in advance.
+    impact: positive
+    relevance: >
+      Directly relevant for the entity's technology development in Australia.
+      The 43.5% refundable offset for sub-$20M turnover companies is one of
+      the most generous R&D incentives globally — effectively a 18.5% cash
+      subsidy on qualifying R&D spend. Could significantly reduce the cost
+      of Australian-based product development.
+
+  - description: >
+      No inheritance/estate tax and no wealth tax. Combined with the
+      superannuation system (tax-free withdrawals after 60) and the main
+      residence CGT exemption, Australia is structurally favourable for
+      long-term wealth accumulation — particularly through property and
+      super. However, inherited assets carry over the deceased's cost base
+      (no step-up), creating a deferred CGT liability.
+    impact: positive
+    relevance: >
+      Relevant for founder/investor planning. No estate tax simplifies
+      succession. The superannuation system provides a tax-advantaged
+      retirement vehicle. However, the worldwide taxation system and exit
+      tax provisions mean Australian residents cannot easily shift wealth
+      offshore without triggering CGT.
+
+  - description: >
+      Part IVA general anti-avoidance rule is one of the broadest in the
+      world. Applies to any scheme entered into for the "dominant purpose"
+      of obtaining a tax benefit. The ATO actively uses Part IVA and has
+      successfully challenged a wide range of structures. Penalty rates up
+      to 50% plus interest. Part IVA creates significant uncertainty for
+      aggressive tax planning — the ATO has a strong track record of winning
+      Part IVA cases in court.
+    impact: negative
+    relevance: >
+      Any Australian tax structuring must be robust and commercially
+      motivated. The ATO is one of the most sophisticated and well-resourced
+      tax authorities globally. Aggressive positions carry real risk.
+
+  - description: >
+      Venture Capital Limited Partnership (VCLP) and Early Stage VCLP (ESVCLP)
+      regimes: provide CGT exemptions for qualifying investments by foreign
+      and Australian fund investors. ESVCLP: complete tax exemption on capital
+      gains and income from qualifying investments for all partners. VCLP:
+      CGT exemption for eligible venture capital investments for foreign
+      partners. Maximum committed capital: $200M for VCLP, $200M for ESVCLP.
+      Must be registered with Innovation Investment Committee.
+    impact: positive
+    relevance: >
+      Directly relevant for the entity's fundraising. Australian venture
+      capital structures (ESVCLP in particular) provide significant tax
+      incentives for investors in early-stage companies. Could be attractive
+      for structuring an Australian fundraising vehicle.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: "treaty"
+    details: >
+      US-Australia DTA (1983, amended by protocol): dividends 0-15%,
+      interest 10%, royalties 5%. FATCA Model 1A IGA. Australia's DPT has
+      attracted US attention under the OBBBA (2025) retaliatory tax
+      provisions — potential 5% surtax on US-source income of Australian
+      companies. No totalization agreement for social security (but
+      superannuation has a limited agreement). Key trading partner.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      UK-Australia DTA (2003): dividends 0-15%, interest 0-10%, royalties 5%.
+      Australia-UK FTA (signed 2021, in force 2023) enhances trade and
+      investment flows. Both are Pillar Two early adopters with DPT regimes.
+
+  - with: "New Zealand"
+    type: "treaty"
+    details: >
+      NZ-Australia DTA: dividends 0-15%, interest 10%, royalties 5%.
+      Trans-Tasman mutual recognition. CER (Closer Economic Relations)
+      agreement. Imputation credit streaming between NZ and Australian
+      companies (limited). Superannuation portability arrangement for
+      KiwiSaver/Australian super transfers.
+
+  - with: "Singapore"
+    type: "treaty"
+    details: >
+      SG-Australia DTA: dividends 0-15%, interest 10%, royalties 10%.
+      Key investment corridor — Singapore is a major source of investment
+      into Australia and a common holding company jurisdiction for APAC
+      structures. No CGT in Singapore makes SG-AU holding structures
+      attractive (but Australian CGT applies on disposal by Australian
+      entities/residents).
+
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      CH-Australia DTA: dividends 0-15%, interest 10%, royalties 5%.
+      Relevant for the entity's Swiss connections. Both CRS participants.
+      Swiss-Australian investment flows primarily in mining, banking, and
+      insurance sectors.
+
+  - with: "China"
+    type: "treaty"
+    details: >
+      CN-Australia DTA: dividends 15%, interest 10%, royalties 10%.
+      Australia's largest trading partner. Significant Chinese investment
+      in Australian real estate, mining, and infrastructure. FIRB (Foreign
+      Investment Review Board) screening applies to Chinese investments
+      above thresholds.
+
+  - with: "Japan"
+    type: "treaty"
+    details: >
+      JP-Australia DTA (revised 2008): dividends 0-15%, interest 10%,
+      royalties 5%. Major economic partnership. Japan is a key investor in
+      Australian LNG, mining, and real estate.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: "2025/26"
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "ATO — ato.gov.au (official rates, thresholds, CGT, franking, CFC, MAAL, DPT, Pillar Two, crypto)"
+    - "PwC Tax Summaries — taxsummaries.pwc.com/australia"
+    - "Australian Treasury — treasury.gov.au (tax treaties, patent box, thin cap reform)"
+    - "ATO — R&D Tax Incentive rates and thresholds"
+    - "ATO — Transfer Pricing guidelines and Draft PCG 2025/D2 (thin capitalisation)"
+    - "ATO — Managed Investment Trusts overview and TA 2025/1"
+    - "ATO — Superannuation guarantee rates 2025-26"
+    - "ATO — Medicare levy and surcharge thresholds 2025-26"
+    - "EY Global Tax Alert — Australia Pillar Two legislation enacted"
+    - "Wolters Kluwer — BEPS Pillar Two Australian legislation analysis"
+    - "KPMG — Australia CFC rules and updated corporate residency guidelines"
+    - "King & Wood Mallesons — Patent Box regime analysis"
+    - "Koinly / CoinLedger — Australia crypto tax guides 2026"
+    - "Payroll Tax Australia — payrolltax.gov.au (state/territory rates)"
+    - "Services Australia — Medicare levy information"
+    - "Ashurst — Australia Federal Budget 2025-2026 key tax measures"
+  confidence: "medium"
+  research_status: "partial"

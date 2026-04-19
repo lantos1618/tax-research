@@ -1,0 +1,522 @@
+# =============================================================================
+# Tax Reference — Switzerland, Canton of Zurich (ZH)
+# =============================================================================
+# Zurich is Switzerland's most populous canton and financial center.
+# Tax is levied at three levels: federal, cantonal, and communal (municipal).
+# Federal-level fields reference "see switzerland_federal" where applicable.
+# Cantonal rates shown are the "einfache Steuer" (simple/base tax) unless noted.
+# Effective rates depend on cantonal multiplier (95% for 2026-2027, reduced
+# from 98% following Cantonal Council vote) and communal Steuerfuss
+# (ranges 72%–130%; City of Zurich: 119%).
+# =============================================================================
+
+jurisdiction:
+  name: "Switzerland — Canton of Zurich"
+  iso: "CH-ZH"
+  type: canton
+  parent: "switzerland"
+  currency: "CHF"
+  fiscal_year: "calendar"
+  residency_rule: >
+    Tax residency arises by registration with a ZH municipality (Wohnsitz)
+    or by staying 30+ consecutive days with gainful activity, or 90+ days
+    without. Determined by center of life interests, not a simple day-count.
+  residency_days_threshold: 30    # with gainful activity; 90 without
+  territorial_vs_worldwide: "worldwide"
+  notes: >
+    Three-tier system: federal + cantonal + communal. The cantonal tax is
+    the base tariff multiplied by the cantonal Steueranlage (95% for 2026-2027,
+    reduced from 98% by Cantonal Council vote). Communal tax is the base
+    tariff multiplied by the municipal Steuerfuss. Church tax applies to
+    registered members of recognized churches (factor 0.08–0.14).
+    Zurich abolished lump-sum (expenditure-based) taxation by popular vote
+    in 2009, effective Jan 2010. Federal lump-sum still applies but is
+    unattractive without cantonal relief.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 13.0   # cantonal base tariff top marginal rate (einfache Steuer)
+    # Combined top marginal rate (fed + cantonal + City of Zurich communal):
+    # ~39.7% for City of Zurich residents at highest bracket.
+    brackets:  # Cantonal base tariff (einfache Steuer), single taxpayer, 2025/2026
+      - { from: 0,       to: 7000,    rate: 0 }
+      - { from: 7000,    to: 12000,   rate: 2 }
+      - { from: 12000,   to: 16800,   rate: 3 }
+      - { from: 16800,   to: 24800,   rate: 4 }
+      - { from: 24800,   to: 34500,   rate: 5 }
+      - { from: 34500,   to: 45700,   rate: 6 }
+      - { from: 45700,   to: 58800,   rate: 7 }
+      - { from: 58800,   to: 76400,   rate: 8 }
+      - { from: 76400,   to: 110400,  rate: 9 }
+      - { from: 110400,  to: 144100,  rate: 10 }
+      - { from: 144100,  to: 197400,  rate: 11 }
+      - { from: 197400,  to: 266700,  rate: 12 }
+      - { from: 266700,  to: null,    rate: 13 }
+    exempt_threshold: 7000  # CHF, first bracket at 0%
+    special_regimes:
+      - name: "Lump-sum (expenditure-based) taxation"
+        status: "ABOLISHED at cantonal level (2010). Federal lump-sum still assessed but unattractive."
+    notes: >
+      Rates above are the cantonal base tariff (§35 StG ZH). Multiply by
+      0.95 (cantonal Steueranlage 2026-2027) for cantonal tax, then by communal
+      Steuerfuss for municipal tax. City of Zurich Steuerfuss: 119%.
+      Married couples use a separate (more favorable) tariff.
+      Effective combined rates (fed+cantonal+communal, City of Zurich, 2026):
+      ~16.2% at CHF 150K taxable income, ~31.0% at CHF 500K.
+
+  capital_gains_tax:
+    short_term_rate: 0     # private capital gains on movable assets: exempt
+    long_term_rate: 0
+    holding_period_months: null
+    crypto_treatment: "exempt"   # private investor; professional traders taxed as income
+    real_estate: >
+      Cantonal Grundstueckgewinnsteuer (real estate gains tax). Progressive rates
+      based on gain amount and holding period. Short holding (<2 years) surcharged
+      up to 50%; long holding (>20 years) reduced up to 50%. Separate from income tax.
+    exemptions:
+      - "Private capital gains on movable assets (securities, crypto) are tax-free"
+      - "Deferral on reinvestment for owner-occupied property"
+    loss_offset: >
+      Real estate losses offset only against real estate gains in same canton.
+      No general capital loss offset for private investors (gains are exempt anyway).
+    notes: >
+      Professional securities traders are taxed on gains as income. Criteria include:
+      holding period <6 months, trading volume >5x portfolio, leveraged positions,
+      capital gains >50% of net income. Cantonal practice follows federal guidance.
+
+  wealth_tax:
+    applies: true
+    rate: "0.00% to 0.30%"   # cantonal base tariff range (einfache Steuer)
+    threshold: 81000           # CHF, single; CHF 161,000 married
+    brackets:  # Cantonal base tariff, single taxpayer, 2025/2026
+      - { from: 0,         to: 81000,    rate: 0.000 }
+      - { from: 81000,     to: 322000,   rate: 0.050 }
+      - { from: 322000,    to: 726000,   rate: 0.100 }
+      - { from: 726000,    to: 1371000,  rate: 0.150 }
+      - { from: 1371000,   to: 2339000,  rate: 0.200 }
+      - { from: 2339000,   to: 3304000,  rate: 0.250 }
+      - { from: 3304000,   to: null,     rate: 0.300 }
+    notes: >
+      These are cantonal base rates. Multiply by cantonal Steueranlage (95%)
+      and communal Steuerfuss for effective rate. City of Zurich effective:
+      ~0.11% at CHF 500K, ~0.46% at CHF 5M net wealth.
+      Crypto holdings valued at market price on Dec 31 and included in wealth.
+      Married threshold: CHF 161,000.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 36.0   # max effective: 6% base * 6x multiplier for unrelated persons
+    exempt_threshold: null  # varies by relationship
+    spouse_exempt: true
+    lineal_rates:
+      - relationship: "Spouse / registered partner"
+        rate: "Exempt"
+      - relationship: "Direct descendants (children, grandchildren)"
+        rate: "Exempt"
+    non_lineal_rates:
+      # Base tariff is progressive; then multiplied by relationship factor.
+      # Base tariff:
+      #   First CHF 30,000:   2%
+      #   Next CHF 60,000:    3%
+      #   Next CHF 90,000:    4%
+      #   Next CHF 180,000:   5%
+      #   Next CHF 480,000:   6%
+      #   Next CHF 660,000:   7%
+      #   Above CHF 1,500,000: 6%
+      # Relationship multipliers:
+      - relationship: "Parents"
+        multiplier: 1
+        allowance_chf: 200000
+        effective_max_rate: 6.0
+      - relationship: "Grandparents"
+        multiplier: 2
+        allowance_chf: 0
+        effective_max_rate: 12.0
+      - relationship: "Siblings"
+        multiplier: 3
+        allowance_chf: 15000
+        effective_max_rate: 18.0
+      - relationship: "Aunts / Uncles"
+        multiplier: 5
+        allowance_chf: 0
+        effective_max_rate: 30.0
+      - relationship: "Unrelated persons"
+        multiplier: 6
+        allowance_chf: 0
+        effective_max_rate: 36.0
+    notes: >
+      Zurich uses a two-step system: progressive base tariff on the amount,
+      then multiplied by a factor based on degree of kinship.
+      Base tariff brackets: CHF 0–30K at 2%, 30K–90K at 3%, 90K–180K at 4%,
+      180K–360K at 5%, 360K–840K at 6%, 840K–1.5M at 7%, >1.5M at 6%.
+      Example: CHF 500K to siblings = CHF 22,500 base * 3 = CHF 67,500.
+
+  gift_tax:
+    applies: true
+    top_rate: 36.0   # same structure as inheritance tax
+    annual_exemption: 5000    # CHF, customary occasional gifts under CHF 5,000 exempt
+    lifetime_exemption: null  # no lifetime exemption; same rates as inheritance
+    notes: >
+      Gift tax mirrors inheritance tax: same base tariff, same relationship
+      multipliers, same exemptions for spouses and direct descendants.
+      Occasional gifts <CHF 5,000 are not subject to gift tax.
+
+  social_security:
+    employee_rate: 6.4       # AHV/IV/EO 5.3% + ALV 1.1% = 6.4%
+    self_employed_rate: 10.6  # AHV/IV/EO (sliding scale up to 10.6%)
+    cap: 148200              # CHF, ALV ceiling; AHV/IV/EO has no ceiling
+    notes: >
+      See switzerland_federal. Rates are federal, not cantonal. Breakdown:
+      AHV/IV/EO: 5.3% employee + 5.3% employer = 10.6% total (no cap).
+      ALV: 1.1% employee + 1.1% employer = 2.2% (capped at CHF 148,200).
+      BVG (occupational pension): 7–18% of insured salary depending on age,
+      employer pays at least 50%. Non-occupational accident: 1–4% employee.
+      Family allowances (Familienzulage) in ZH: CHF 200/month per child.
+
+  exit_tax:
+    applies: false
+    trigger: "n/a"
+    rate: null
+    deferral_available: false
+    notes: >
+      Switzerland does not impose exit taxes. All privately held assets
+      (movable, securities, claims) may be moved out without tax, customs,
+      or excise. Departure does not trigger taxation on Swiss real estate
+      either. One of Switzerland's key advantages for HNWIs.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 19.0      # combined effective, City of Zurich (2026, Steueranlage 95%)
+    effective_rate_range: "16.8% – 20.0%"  # depends on commune; Kilchberg ~16.8%, City ~19.0% (2026)
+    small_business_rate: null  # no separate SME rate
+    brackets: []              # flat rate at cantonal level (8% base), not bracketed
+    notes: >
+      Federal CIT: 8.5% on profit after tax = ~7.83% effective on pre-tax profit.
+      Cantonal base rate: 8% (simple tax). Multiply by cantonal Steueranlage (95%)
+      and communal Steuerfuss for total cantonal+communal. Tax is deductible from
+      its own base (circular deduction). City of Zurich combined effective: ~19.0%
+      (reduced from ~19.6% due to Steueranlage cut to 95%).
+      Low-tax ZH communes (e.g., Kilchberg): ~16.8%.
+      Capital tax: 0.075% (simple cantonal rate) on equity; ~0.17% effective in City of ZH.
+
+  ip_box:
+    applies: true
+    rate: null   # effective rate depends on base; 90% of qualifying income excluded
+    qualifying_ip:
+      - "Patents (Swiss and foreign)"
+      - "Comparable rights (supplementary protection certificates, topographies)"
+      - "Patentable inventions (if entry costs documented)"
+    notes: >
+      TRAF patent box (effective 1 Jan 2020). Up to 90% of net income from
+      qualifying IP excluded from cantonal/communal tax base. Effective rate
+      on qualifying income can drop to ~2% cantonal (before federal).
+      Combined relief cap: total reductions (patent box + R&D super-deduction)
+      cannot reduce cantonal taxable profit by more than 70% (Zurich).
+      Entry costs offset against patent box profits in first 5 years.
+      Additional R&D super-deduction: 50% of qualifying R&D expenditure in ZH.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10      # or CHF 1M fair market value
+    min_holding_period: "1 year (for capital gains on participations)"
+    notes: >
+      See switzerland_federal for full participation exemption rules.
+      Dividends from qualifying participations (>=10% or FMV >= CHF 1M) are
+      effectively exempt via proportional tax reduction. Capital gains on
+      participations exempt if held >=1 year and >=10%. No separate holding
+      company status since TRAF 2020 abolished old privileged regimes.
+
+  vat_gst:
+    standard_rate: 8.1       # see switzerland_federal
+    reduced_rates:
+      - { rate: 3.8, applies_to: "Hotel accommodation" }
+      - { rate: 2.6, applies_to: "Food, non-alcoholic beverages, books, newspapers, medicines, cultural events" }
+      - { rate: 0.0, applies_to: "Exports, international air transport" }
+    registration_threshold: 100000  # CHF global turnover, with any Swiss sales
+    digital_services: >
+      Foreign providers of digital/electronic services (SaaS, streaming, apps)
+      to Swiss consumers must register if global turnover > CHF 100K and any
+      Swiss sales. B2B-only suppliers may be exempt if buyer status verified.
+      Platform taxation rules extended to digital services (consultation opened Dec 2025).
+    notes: "See switzerland_federal. VAT is federal, not cantonal."
+
+  payroll_taxes:
+    employer_rate: 6.4       # AHV/IV/EO 5.3% + ALV 1.1%; plus BVG/UVG on top
+    notes: >
+      See switzerland_federal. Federal rates. Employer pays: AHV/IV/EO 5.3%,
+      ALV 1.1%, occupational accident (UVG) 0.17–3% depending on industry,
+      BVG minimum 50% of total contribution. Zurich family allowance fund
+      contributions: ~1.2% of payroll (employer-funded).
+
+  withholding_taxes:
+    dividends: 35            # see switzerland_federal; fully refundable if declared
+    interest: 35             # on bank deposits and bonds; not on ordinary loans
+    royalties: 0             # Switzerland does not levy WHT on royalties
+    treaty_rates: >
+      80+ DTAs. Typical treaty rates: dividends 0–15% (often 0% for 25%+
+      qualifying holdings), interest 0–10%, royalties 0% domestic (treaty
+      rates 0–10% rarely apply since base is 0%).
+    notes: >
+      See switzerland_federal. WHT (Verrechnungssteuer) is federal.
+      35% is fully refundable to Swiss residents who properly declare income.
+      Notification procedure available for inter-company dividends (qualifying
+      participations) to avoid upfront 35% withholding.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Switzerland has not introduced a digital services tax (DST)."
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: false  # no statutory master/local file requirement
+    safe_harbors: []
+    notes: >
+      See switzerland_federal. Arm's length principle applies based on OECD
+      Transfer Pricing Guidelines. No statutory requirement for master file
+      or local file, but strongly recommended and increasingly expected by
+      tax authorities in audits. CbCR required for MNE groups with Swiss
+      parent and >CHF 900M consolidated turnover. Filing within 12 months
+      of period end. Penalties: CHF 200/day late (max CHF 50K);
+      CHF 100K for willfully incorrect CbCR.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false        # Swiss law does not have trust legislation
+    taxation: "transparent"  # foreign trusts: look-through to settlor or beneficiaries
+    notes: >
+      Switzerland ratified the Hague Trust Convention (2007) but has no
+      domestic trust law. Foreign trusts recognized; taxation depends on
+      trust type (revocable = transparent to settlor, irrevocable discretionary
+      = may be taxed at beneficiary level on distributions).
+
+  foundations:
+    recognized: true
+    taxation: "opaque"       # taxed as legal entity; charitable foundations exempt
+    notes: >
+      Swiss Stiftung (foundation) is a legal entity under Art. 80 ff. CC.
+      Taxed on income and capital like a corporation. Charitable/public-benefit
+      foundations may be tax-exempt if meeting public purpose criteria.
+      Family foundations (Familienstiftung) are restricted by law.
+
+  llc_equivalents:
+    name: "GmbH (Gesellschaft mit beschraenkter Haftung)"
+    pass_through_available: false
+    notes: >
+      GmbH is the closest to an LLC. Minimum capital CHF 20,000 (fully paid up).
+      Taxed as a corporation (opaque). No pass-through election available in
+      Swiss tax law. Alternative: Einzelfirma (sole proprietorship) or
+      Kollektivgesellschaft (general partnership) for pass-through taxation.
+      AG (Aktiengesellschaft) is the public company form, min capital CHF 100,000.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 80     # 80+ DTAs as of Dec 2025
+  crs_participating: true
+  fatca_iga: "Model 2"       # Swiss banks report to IRS via Swiss tax authority
+  cfc_rules:
+    applies: false
+    threshold: "n/a"
+    notes: >
+      Switzerland has NO CFC rules — unique in Europe. Undistributed income
+      of foreign subsidiaries is not taxed in Switzerland. However, structures
+      set up solely for tax avoidance may be challenged under general
+      anti-avoidance doctrine (Federal Supreme Court jurisprudence).
+  permanent_establishment:
+    definition: >
+      Fixed place of business through which the business of an enterprise is
+      wholly or partly carried on. Follows OECD Model Tax Convention Art. 5.
+    digital_pe: false         # no digital PE concept in Swiss domestic law
+    notes: >
+      Swiss PE determination follows OECD principles. Construction PE:
+      typically 12 months. Service PE: per applicable DTA (often 183 days
+      in 12-month period). No unilateral digital PE rules.
+  substance_requirements: >
+    No codified substance requirements, but anti-avoidance doctrine requires
+    genuine economic substance. Shell structures without management, staff, or
+    real activity risk being disregarded. Advance tax rulings commonly obtained
+    to confirm tax treatment. Transfer pricing must reflect arm's length.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"   # treated as movable property/assets
+  mining_taxation: "income"  # taxed as self-employment income at market value when received
+  staking_taxation: "income" # taxed as income at market value when distributed
+  defi_taxation: >
+    Swaps between crypto assets are generally not taxable events for private
+    investors (treated as asset-for-asset exchange). LP provision and yield
+    farming income likely treated as taxable income if received as new tokens.
+    Evolving area; FTA guidance limited.
+  nft_taxation: >
+    No specific NFT rules. Treated as movable property. Private sale gains
+    exempt (same as other crypto). Creator income taxable as self-employment.
+    Wealth tax applies to NFTs valued at market on Dec 31.
+  reporting_requirements: >
+    All crypto holdings must be declared in annual tax return at market value
+    (Dec 31). The Swiss Federal Tax Administration publishes official crypto
+    valuations for major tokens. No separate crypto-specific reporting form.
+  travel_rule_implemented: true  # FINMA travel rule effective 1 Jan 2023
+  notes: >
+    Switzerland is highly crypto-friendly for private investors. Capital gains
+    on crypto held as private wealth are tax-free. Key risk: reclassification
+    as professional trader (frequent trading, leverage, >5x portfolio turnover,
+    short holding periods). Zurich follows federal FTA guidance on crypto.
+    Wealth tax applies annually on all crypto holdings.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Lump-sum taxation abolished at cantonal level"
+    impact: negative
+    relevance: >
+      HNWIs seeking expenditure-based taxation cannot use Zurich. Must choose
+      Vaud, Geneva, Valais, Ticino, or other cantons that still permit it.
+
+  - description: "Church tax applies to registered members and corporations"
+    impact: negative
+    relevance: >
+      Corporates and individuals registered with a recognized church pay an
+      additional ~8–14% surcharge on cantonal base tax. Deregister to avoid.
+      Corporations cannot deregister — mandatory church tax for juridical persons in ZH.
+
+  - description: "Communal tax variation is extreme (72%–130% Steuerfuss)"
+    impact: neutral
+    relevance: >
+      A company in Kilchberg (low-tax ZH commune) pays ~16.8% CIT vs ~19.0%
+      in City of Zurich (2026 rates with 95% Steueranlage). Commune selection
+      is a real lever for optimization.
+
+  - description: "No CFC rules — rare in Europe"
+    impact: positive
+    relevance: >
+      Foreign subsidiary profits not attributed to Swiss parent. Useful for
+      structuring offshore operations, subject to substance and anti-avoidance.
+
+  - description: "Private crypto gains tax-free"
+    impact: positive
+    relevance: >
+      Zurich (and all of Switzerland) does not tax private capital gains on
+      crypto. Combined with no exit tax, very attractive for crypto holders.
+      Wealth tax is the main ongoing cost.
+
+  - description: "Cantonal Steueranlage further reduced to 95% for 2026-2027"
+    impact: positive
+    relevance: >
+      Cantonal Steueranlage reduced from 98% (2025) to 95% (2026-2027) by
+      Cantonal Council vote. Combined with the Nov 2024 referendum reduction
+      from 100% to 98%, this represents a significant cumulative cut.
+      Improves competitiveness vs. Zug and Schwyz.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "switzerland_federal"
+    type: "tax-credit"
+    details: >
+      Federal income tax (up to 11.5% individuals, 8.5% corporate) applies
+      on top of cantonal/communal. Not a credit — additive layers.
+      WHT, VAT, social security are all federal. This file focuses on
+      cantonal/communal specifics.
+
+  - with: "germany"
+    type: "treaty"
+    details: >
+      DTA in force. Dividends: 15% (0% for qualifying 10%+ holdings).
+      Key concern: German exit tax (Wegzugsbesteuerung) on departure to CH.
+
+  - with: "united_kingdom"
+    type: "treaty"
+    details: >
+      DTA in force. Dividends: 15%. Interest: 0%. Royalties: 0%.
+
+  - with: "european_union"
+    type: "info-exchange"
+    details: >
+      CRS automatic exchange of financial account information with 100+ jurisdictions.
+      Swiss-EU savings agreement replaced by CRS. No EU membership but bilateral
+      agreements cover many tax cooperation areas.
+
+  - with: "liechtenstein"
+    type: "treaty"
+    details: >
+      DTA in force since 2017. Close economic ties. Liechtenstein foundations
+      used for wealth structuring — Swiss tax treatment depends on substance
+      and beneficiary residence.
+
+# ---------------------------------------------------------------------------
+# NOTABLE COMMUNES (selected)
+# ---------------------------------------------------------------------------
+# Not in template but useful for the entity reference.
+notable_communes:
+  - name: "City of Zurich"
+    steuerfuss_pct: 119
+    combined_individual_top_rate: 38.8   # reduced from 39.7% due to Steueranlage 95%
+    combined_corporate_effective: 19.0   # reduced from 19.6% due to Steueranlage 95%
+    capital_tax_effective: 0.16
+    notes: "Financial center; highest population; moderate tax burden for ZH. Rates reflect 2026 Steueranlage of 95%."
+
+  - name: "Kilchberg"
+    steuerfuss_pct: 77
+    combined_corporate_effective: 16.8   # reduced from 17.3% due to Steueranlage 95%
+    notes: "Low-tax commune on Lake Zurich. Popular for company domiciliation."
+
+  - name: "Zollikon"
+    steuerfuss_pct: 82
+    notes: "Low-tax Goldcoast commune."
+
+  - name: "Kuesnacht"
+    steuerfuss_pct: 82
+    notes: "Low-tax Goldcoast commune, popular with HNWIs."
+
+  - name: "Rueschlikon"
+    steuerfuss_pct: 72
+    notes: "Lowest Steuerfuss in Canton Zurich. Gottlieb Duttweiler Institute."
+
+  - name: "Winterthur"
+    steuerfuss_pct: 122
+    notes: "Second-largest ZH city. Higher tax burden."
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — Switzerland Individual (2026)"
+    - "PwC Tax Summaries — Switzerland Corporate (2026)"
+    - "PwC Tax Summaries — Switzerland WHT (2025)"
+    - "Reichlin Hess — Corporate and Individual Tax Rates 2025 (ZH, ZG, LU, SZ)"
+    - "Canton of Zurich — Taxation in the Canton of Zurich overview (zh.ch)"
+    - "Centro Law — Swiss Inheritance Tax: Rules, Exemptions & Calculations"
+    - "Koinly / Blockpit — Switzerland Crypto Tax Guides 2026"
+    - "Swiss Federal Tax Administration (estv.admin.ch)"
+    - "Fiduciaire Genevoise — Income Tax Rates in Switzerland 2025"
+    - "Damalion — Swiss Cantonal Tax Rates 2025"
+    - "KPMG — Swiss Lump-Sum Taxation"
+    - "Greater Zurich Area — Corporate and Individual Taxes"
+  confidence: "medium"
+  research_status: "partial"
+  corrections: >
+    2026-03-26: Updated cantonal Steueranlage from 98% to 95% for 2026-2027
+    (Cantonal Council vote). Recalculated affected effective rates for
+    corporate CIT and individual income tax.

@@ -1,0 +1,459 @@
+# =============================================================================
+# Tax Reference — British Virgin Islands
+# =============================================================================
+# Zero direct taxation jurisdiction (rates set at 0%). Revenue from payroll tax,
+# import duties, company fees, and financial services licensing fees.
+# Key for holding companies, fund structures, and international business vehicles.
+# =============================================================================
+
+jurisdiction:
+  name: "British Virgin Islands"
+  iso: "VG"
+  type: "territory"                    # British Overseas Territory
+  parent: "gb"                         # UK sovereign, but full fiscal autonomy
+  currency: "USD"                      # US Dollar is the official currency
+  fiscal_year: "calendar"              # Jan 1 – Dec 31
+  residency_rule: "No formal individual tax residency definition (since no income tax). Immigration residency via work permits, permanent residence (10 years continuous presence, absent no more than 90 days/year), or Belonger status (ancestry/marriage). For corporate economic substance purposes, a BVI entity is tax-resident in BVI unless its only income from relevant activities is taxed in another jurisdiction."
+  residency_days_threshold: null       # No days-based tax residency trigger (no income tax). Immigration permanent residence requires 10 years continuous presence, absent no more than 90 days/year.
+  territorial_vs_worldwide: "territorial" # Moot — no direct taxes on income. Payroll tax applies to BVI-source employment income only.
+  notes: "Zero direct taxation: income tax rate set at 0%, no corporate tax, no capital gains tax, no withholding tax, no inheritance/estate tax, no gift tax, no VAT/GST. The primary revenue sources are payroll tax on employment income (8-14%), social security contributions (8.5%), NHI contributions (7.5%), import duties, stamp duty on land transfers, company registration/annual fees, and financial services licensing fees. The BVI Business Companies Act, 2004 (as amended) is the principal corporate legislation."
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []                       # Income tax rate set at 0% on all income
+    exempt_threshold: null             # Not applicable — rate is 0%
+    special_regimes: []
+    notes: "The Income Tax Ordinance technically exists but the rate has been set at 0% since 1984. No tax on salaries, wages, dividends, interest, rental income, pensions, or any other personal income. This applies to residents and non-residents alike. However, payroll tax (separate from income tax) applies to employment remuneration — see payroll_taxes."
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null        # No distinction — all gains untaxed
+    crypto_treatment: "exempt"         # No capital gains tax applies to crypto disposals
+    real_estate: "No capital gains tax on property sales. However, stamp duty of 4% (Belongers) or 12% (non-Belongers) applies on land transfers."
+    exemptions: []                     # Not applicable — blanket 0% rate
+    loss_offset: "n/a"                 # No gains tax means no loss regime
+    notes: "No capital gains tax on any asset class — equities, property, crypto, or otherwise."
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: "No inheritance tax, estate duty, or succession tax."
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No gift tax."
+
+  social_security:
+    employee_rate: 7.75                # 4% Social Security + 3.75% NHI
+    self_employed_rate: 15.5           # Self-employed pay both sides: 8% SS + 7.5% NHI
+    cap: null                          # Two separate caps: SS on $51,000, NHI on $102,000
+    notes: >
+      Two mandatory contribution systems:
+
+      1. SOCIAL SECURITY (Social Security Board): Total 8.5% — employee 4%, employer 4.5%.
+         Insurable earnings cap: $51,000/year (2025). Covers sickness, maternity, retirement,
+         survivors, and funeral benefits.
+
+      2. NATIONAL HEALTH INSURANCE (NHI): Total 7.5% — employee 3.75%, employer 3.75%.
+         Insurable earnings cap: $102,000/year (2025). Provides universal healthcare coverage.
+
+      Combined employee burden: 7.75% (4% + 3.75%).
+      Combined employer burden: 8.25% (4.5% + 3.75%).
+      Combined total: 16% on employment income (up to respective caps).
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No exit tax. No tax on departure or relinquishment of residency."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0
+    effective_rate_range: "0%"
+    small_business_rate: null
+    brackets: []
+    notes: >
+      No corporate income tax, profits tax, or business tax of any kind. The income tax rate
+      has been set at 0% since 1984. Applies to all entity types: BVI Business Companies,
+      limited partnerships, segregated portfolio companies, and foreign branches.
+
+      Annual government fees apply based on entity type:
+      - BVI BC (up to 50,000 shares): $550/year
+      - BVI BC (over 50,000 shares): $1,350/year
+      - Limited Partnership: $500/year
+      - Restricted Purpose Company: ~$8,000/year
+      - Segregated Portfolio Company: ~$1,000 + $250/portfolio (capped ~$10,000)
+
+      PILLAR TWO: The BVI has not announced domestic implementation of the OECD Pillar Two
+      global minimum tax (15% on MNEs with consolidated revenue >= EUR 750M). As a zero-tax
+      jurisdiction, BVI entities held by in-scope MNE groups could face top-up tax in the
+      parent jurisdiction. Sub-threshold the entity operations would be unaffected.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "Not applicable — no corporate tax means no need for preferential IP regime."
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: false     # N/A — no tax on dividends or gains regardless
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal participation exemption because there is no tax to exempt from. BVI Business
+      Companies are one of the most widely used holding vehicles globally due to the zero-tax
+      environment, flexible corporate law, and minimal public disclosure. Holding company business
+      is one of the 9 Relevant Activities under the Economic Substance Act — pure equity holding
+      companies face a reduced substance test (adequate employees and premises in BVI, compliance
+      with BVI Business Companies Act filing obligations).
+
+  vat_gst:
+    standard_rate: 0
+    reduced_rates: []
+    registration_threshold: null
+    digital_services: "No VAT/GST on any goods or services, including digital services."
+    notes: "No VAT, GST, sales tax, or turnover tax. Import duties are a primary indirect revenue source. Customs duties apply on goods imported into BVI."
+
+  payroll_taxes:
+    employer_rate: null                # 2% (Class 1) or 6% (Class 2) — see notes
+    notes: >
+      BVI levies a payroll tax on employment remuneration (the primary direct tax in the territory).
+
+      CLASS 1 EMPLOYERS (small): Total rate 10% — employee 8%, employer 2%.
+      Qualifies if: annual payroll <= $150,000, annual turnover <= $300,000, and <= 7 employees.
+
+      CLASS 2 EMPLOYERS (large): Total rate 14% — employee 8%, employer 6%.
+      All employers not meeting Class 1 criteria.
+
+      EXEMPTION: First $10,000 of each employee's annual remuneration is exempt from payroll tax.
+
+      Employee always pays 8% regardless of employer class. The employer portion varies (2% or 6%).
+
+      In addition to payroll tax, employers must pay:
+      - Social Security: 4.5% of insurable earnings (cap $51,000/year)
+      - NHI: 3.75% of insurable earnings (cap $102,000/year)
+      Total employer cost for Class 2: 6% payroll tax + 4.5% SS + 3.75% NHI = 14.25%
+
+  withholding_taxes:
+    dividends: 0
+    interest: 0
+    royalties: 0
+    treaty_rates: "No DTAs except with UK (and extensions to Japan, Switzerland). No WHT exists to reduce via treaty. 28+ TIEAs for information exchange."
+    notes: "No withholding tax on any payment — dividends, interest, royalties, management fees, or any other outbound or inbound payment. Since BVI levies no income tax, there is nothing to withhold."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No digital services tax."
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: "No transfer pricing rules, no deduction limitation rules, no anti-hybrid rules. No corporate tax base to protect. However, entities subject to economic substance requirements should demonstrate arm's-length pricing to satisfy substance tests for certain Relevant Activities (e.g., IP business, financing and leasing). BVI entities may be caught by transfer pricing rules of OTHER jurisdictions."
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"            # No tax at trust or beneficiary level
+    notes: >
+      Robust trust law based on English common law. Key trust types:
+
+      1. EXPRESS TRUSTS — Standard common law trusts governed by the Trustee Ordinance (Cap. 303).
+         Most common type formed. Maximum perpetuity period of 360 years (extended from 100 years
+         by the Trustee (Amendment) Act, 2003).
+
+      2. VISTA TRUSTS — Created under the Virgin Islands Special Trusts Act, 2003. Designed
+         specifically for holding shares in BVI Business Companies. Trustee's role is primarily
+         custodial — no duty to interfere with company management. Removes the traditional
+         trustee obligation of prudent investment. Settlor/beneficiaries retain effective control
+         of the underlying company while achieving estate planning objectives. Unique to BVI —
+         no direct equivalent in Cayman (different from STAR trusts, which are purpose trusts).
+
+      3. PURPOSE TRUSTS — BVI permits non-charitable purpose trusts. Must have specific,
+         reasonable, and lawful purposes. Requires an appointed enforcer. Charitable purposes
+         may also be included. Functionally similar to Cayman STAR trusts but under separate
+         BVI legislation.
+
+      No tax on trust income, distributions, or capital at any level. Trusts subject to economic
+      substance requirements only if they are a Relevant Entity conducting a Relevant Activity.
+
+  foundations:
+    recognized: false
+    taxation: "n/a"
+    notes: "BVI does not have foundation legislation. Unlike Cayman (Foundation Companies Act 2017), the BVI has not enacted a statutory framework for foundations. Purpose trusts and VISTA trusts serve some of the same functions."
+
+  llc_equivalents:
+    name: "BVI Business Company (BC), Limited Partnership (LP), Segregated Portfolio Company (SPC)"
+    pass_through_available: true       # LPs and certain BCs can be tax-transparent for US check-the-box
+    notes: >
+      Key entity types under the BVI Business Companies Act, 2004 (as amended):
+
+      1. BVI BUSINESS COMPANY (BC) — The standard and most common vehicle. Replaced the former
+         International Business Company (IBC). Limited by shares (most common), guarantee, or
+         unlimited. Flexible: single director, single shareholder permitted. No requirement for
+         AGMs in BVI. No minimum capital. Annual fee: $550 (up to 50,000 shares) or $1,350
+         (over 50,000 shares). Can elect pass-through treatment for US check-the-box purposes
+         (if single member).
+
+      2. SEGREGATED PORTFOLIO COMPANY (SPC) — BC with legally ring-fenced portfolios. Assets
+         and liabilities of each segregated portfolio are statutorily separated. Requires prior
+         FSC approval. Must include "(SPC)" in name. Used for: multi-class funds, insurance,
+         securitization.
+
+      3. LIMITED PARTNERSHIP (LP) — Governed by the Limited Partnership Act, 2017. At least
+         one general partner and one limited partner. Widely used for PE/VC fund structures.
+         Annual fee: $500. No legal personality (in most cases).
+
+      4. RESTRICTED PURPOSE COMPANY — Used for bankruptcy-remote SPV structures (securitization,
+         structured finance). Restricted objects prevent ultra vires activities. Annual fee: ~$8,000.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 1                # DTA with UK only (extended to Japan, Switzerland)
+  crs_participating: true              # Early adopter — first reporting year 2016, exchanges with 100+ jurisdictions
+  fatca_iga: "Model 1B"               # Model 1 (non-reciprocal) — signed June 30, 2014. BVI FIs report to ITA, which exchanges with US IRS.
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: "No CFC rules — no corporate tax base to protect. However, BVI entities are frequently caught by CFC rules of OTHER jurisdictions (e.g., US Subpart F / GILTI / PFIC, UK CFC rules, EU ATAD). This is a critical planning consideration for any BVI structure."
+  permanent_establishment:
+    definition: "No PE concept in domestic law — no corporate tax means PE is irrelevant domestically."
+    digital_pe: false
+    notes: "BVI entities may create PE exposure in OTHER jurisdictions through their activities. Economic substance requirements partially address this by requiring CIGAs, management, and physical presence in BVI."
+  substance_requirements: >
+    Economic Substance (Companies and Limited Partnerships) Act, 2018 (in force 1 January 2019,
+    commonly cited as the Economic Substance Act 2019). Amended by the Economic Substance
+    (Companies and Limited Partnerships) (Amendment) Act, 2020.
+
+    SCOPE: Applies to all BVI legal entities (companies and limited partnerships) that are
+    tax-resident in BVI and carry on any Relevant Activity. An entity is exempt if it can
+    demonstrate it is tax-resident outside BVI (i.e., its income from relevant activities is
+    taxed in another jurisdiction).
+
+    9 RELEVANT ACTIVITIES:
+    1. Banking business
+    2. Insurance business
+    3. Fund management business
+    4. Financing and leasing business
+    5. Shipping business
+    6. Distribution and service centre business
+    7. Headquarters business
+    8. Intellectual property business (highest substance bar)
+    9. Holding company business (reduced substance test)
+
+    SUBSTANCE TEST (3 limbs):
+    (a) Core income-generating activities (CIGAs) conducted in BVI
+    (b) Directed and managed in an appropriate manner in BVI
+    (c) Adequate: operating expenditure, physical presence, and qualified employees in BVI
+
+    REDUCED TEST for pure equity holding companies: adequate employees and premises in BVI,
+    compliance with BVI Business Companies Act filing obligations.
+
+    HIGH-RISK IP ENTITIES face a rebuttable presumption of non-compliance and must demonstrate
+    a high degree of control and substantive activities.
+
+    REPORTING: Annual Economic Substance Return to the International Tax Authority (ITA)
+    within 6 months of financial year-end. All entities must file, including those claiming
+    exemptions.
+
+    PENALTIES for non-compliance:
+    - First offence: up to $20,000 ($50,000 for high-risk IP entities)
+    - Subsequent offence: up to $200,000 ($400,000 for high-risk IP entities)
+    - Ultimate sanction: strike-off from the register
+
+    SPONTANEOUS EXCHANGE: ITA may exchange information with relevant foreign tax authorities
+    if an entity fails the substance test.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Regulated activity"   # Not legal tender, but regulated under VASP Act 2022
+  mining_taxation: "exempt"            # No income or business tax on mining proceeds
+  staking_taxation: "exempt"           # No income tax on staking rewards
+  defi_taxation: "exempt"              # No tax on DeFi activities — swaps, LPs, yield farming
+  nft_taxation: "exempt"               # No tax on NFT creation, sale, or purchase
+  reporting_requirements: >
+    CRS 2.0: Effective 1 January 2026. Expanded definition of "financial assets" now includes
+    crypto-assets held in custody, derivatives, and indirect crypto-asset investments. Reporting
+    FIs must collect 2026 data and report to BVI ITA by May 2027.
+
+    CARF (Crypto-Asset Reporting Framework): BVI has committed to CARF implementation with
+    reporting beginning in 2027 and first automatic exchange between tax authorities in 2028.
+    This is a later timeline than CRS 2.0. Crypto-Asset Service Providers will need to identify
+    reportable users, perform due diligence, and file annual returns.
+
+    VASP registration/licensing with FSC is also a reporting obligation (see notes).
+  travel_rule_implemented: true        # FATF Travel Rule implemented via VASP Act and AML Regulations
+  notes: >
+    VIRTUAL ASSET SERVICE PROVIDERS ACT, 2022 (VASP ACT):
+    In force 1 February 2023. Provides a registration regime for any person carrying on in or
+    from within the BVI the business of providing a "virtual asset service."
+
+    COVERED ACTIVITIES: Exchange between virtual assets and fiat currencies; exchange between
+    one or more forms of virtual assets; transfer of virtual assets; safekeeping and/or
+    administration of virtual assets; and participation in and provision of financial services
+    related to an issuer's offer and/or sale of a virtual asset.
+
+    REGISTRATION: All VASPs must register with the BVI Financial Services Commission (FSC).
+    Application fee: $10,000-$15,000. Processing time: 4-6 months. As of July 2025, 14
+    registered VASPs. No minimum capital requirement, but FSC requires proof of 6-12 months
+    operating expense coverage.
+
+    AML/CFT: All VASPs are "relevant business" under the Anti-Money Laundering Regulations,
+    2008 (as amended). Must implement robust KYC/CDD procedures, suspicious activity reporting,
+    and recordkeeping. The Regulatory Code amendment to formally incorporate the VASP Act is
+    pending (expected late 2025/2026).
+
+    STABLECOINS & TOKEN ISSUANCE: The FSC has issued guidance on token issuances. Stablecoins
+    and payment tokens may trigger additional regulatory requirements depending on structure.
+    BVI's tax neutrality (0% on all income) combined with VASP registration makes it attractive
+    for crypto businesses.
+
+    FSC conducts thematic AML/CTF inspections, IT infrastructure reviews (key management,
+    audit logs, MFA), and business continuity plan evaluations.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Payroll tax is the only significant direct tax — 10% (Class 1) or 14% (Class 2) on employment remuneration"
+    impact: "neutral"
+    relevance: "Unlike Cayman (no payroll tax), BVI imposes payroll tax on local employment. Combined with Social Security (8.5%) and NHI (7.5%), the total employment burden is substantial (up to ~30% of remuneration). Relevant if establishing BVI-based operations with local employees."
+
+  - description: "FATF grey list — added June 2025, removal expected late 2026/2027"
+    impact: "negative"
+    relevance: "BVI was added to the FATF Jurisdictions Under Increased Monitoring list on 13 June 2025. CFATF confirmed BVI is Compliant or Largely Compliant with all 40 FATF Recommendations — a level few EU/G20 members achieve. No penalties or sanctions result from grey-listing, but it creates reputational friction with banking counterparties and compliance teams. Earliest removal: late 2026. Key watch item for any BVI structuring."
+
+  - description: "EU Annex II (grey list) status — removed from Annex I in October 2023"
+    impact: "negative"
+    relevance: "BVI was on the EU blacklist (Annex I) and removed in October 2023, moved to Annex II (grey list). As of the February 2026 EU Council update, BVI appears to no longer be on the main blacklist. Annex II status depends on OECD supplementary review findings. Reputational factor for European counterparties."
+
+  - description: "Beneficial Ownership regime — central registry from January 2025, moratorium until March 2026"
+    impact: "neutral"
+    relevance: "BVI Business Companies Act amended effective 2 January 2025 to require beneficial ownership filing with the Registrar of Corporate Affairs (via VIRRGIN system). Filing deadline for existing entities was 1 January 2026. Moratorium on filing fees/penalties until 31 March 2026. From 1 April 2026, public access available under 'legitimate interest' regime (25% ownership/control threshold). Four-tiered penalty system: $10,000 to $75,000. Aligns BVI with FATF standards and counters 'secrecy jurisdiction' criticism."
+
+  - description: "Stamp duty on land transfers: 4% (Belongers) or 12% (non-Belongers)"
+    impact: "neutral"
+    relevance: "Significant cost differential between Belongers and non-Belongers for property acquisition. Mortgage stamp duty at 0.15%. Relevant if establishing physical premises."
+
+  - description: "No VAT/GST — competitive advantage for financial services and SaaS"
+    impact: "positive"
+    relevance: "Zero VAT/GST is a major advantage for financial services, digital services, and SaaS operations. No customs duties on services. Combined with zero corporate/income tax, the BVI offers total tax neutrality on business operations (aside from payroll tax on local employees)."
+
+  - description: "BVI Business Companies Act flexibility — single director, single shareholder, no AGM requirement"
+    impact: "positive"
+    relevance: "The BVI BC is one of the most flexible corporate vehicles globally. Minimal governance requirements, no minimum capital, no public register of shareholders (beyond BO filing). Ideal for holding structures, SPVs, and quick incorporation. Annual fees modest ($550-$1,350)."
+
+  - description: "VISTA trusts — unique BVI product for share-holding"
+    impact: "positive"
+    relevance: "The Virgin Islands Special Trusts Act, 2003 creates a trust regime uniquely suited to holding shares in BVI companies. Trustee has no duty to diversify or interfere with company management. Useful for succession planning while preserving founder control. No equivalent in Cayman (STAR trusts serve a different purpose)."
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "gb"
+    type: "treaty"
+    details: "Only DTA — UK-BVI Double Taxation Arrangement. Extended to Japan and Switzerland. Limited practical significance given BVI's zero rates, but establishes the framework for information exchange."
+
+  - with: "us"
+    type: "info-exchange"
+    details: "FATCA IGA Model 1B (non-reciprocal, signed June 30, 2014). BVI FIs report US account holder information to ITA, which exchanges with IRS. Also have a TIEA with the US."
+
+  - with: "us"
+    type: "CFC-risk"
+    details: "BVI entities owned by US persons are prime targets for Subpart F (passive income), GILTI (global intangible low-taxed income at 10.5-13.125%), and PFIC (passive foreign investment company) classification. Zero BVI tax means full US top-up. Check-the-box elections for single-member BVI BCs can mitigate some issues."
+
+  - with: "eu"
+    type: "info-exchange"
+    details: "CRS participating jurisdiction — early adopter, automatic exchange with 100+ jurisdictions including all EU member states. Was on EU blacklist (Annex I) until October 2023, now on Annex II. Economic substance requirements enacted in direct response to EU/OECD pressure."
+
+  - with: "global"
+    type: "info-exchange"
+    details: "28+ Tax Information Exchange Agreements (TIEAs) with jurisdictions worldwide. Over 1,000 information requests processed. CRS exchanges with 100+ jurisdictions. CARF exchanges from 2028. BVI is committed to full global tax transparency standards despite zero-tax status."
+
+  - with: "global"
+    type: "PE-risk"
+    details: "Economic substance requirements mitigate PE risk by requiring CIGAs, management, and physical presence in BVI. However, if key decisions are made or services performed in another jurisdiction, PE exposure arises there. BVI-incorporated entities must ensure directors meet in BVI, employees work in BVI, and contracts are negotiated/executed in BVI for substance purposes."
+
+  - with: "ky"
+    type: "info-exchange"
+    details: "BVI and Cayman are the two dominant offshore British Overseas Territories. Both have similar economic substance regimes (enacted 2018/2019), zero-tax environments, and CRS/FATCA compliance. BVI is generally cheaper (lower fees, simpler structures) but Cayman has stronger fund infrastructure and more developed financial services ecosystem. Both on FATF grey list as of 2025."
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "BVI Government — Payroll Tax Guide (bvi.gov.vg)"
+    - "BVI Social Security Board — Contributions (vissb.vg)"
+    - "BVI National Health Insurance — NHI Contribution Breakdown (vinhi.vg)"
+    - "BVI Government — Tax Information Exchange Agreements (bvi.gov.vg)"
+    - "BVI ITA — Common Reporting Standard (bviita.vg)"
+    - "BVI ITA — FATCA (bviita.vg)"
+    - "BVI ITA — CRS 2.0 and CARF (bviita.vg, October 2025)"
+    - "BVI FSC — Virtual Assets and VASP Regulation FAQs (Industry Circular 43 of 2025)"
+    - "BVI FSC — Corporate Structures (bvifsc.vg)"
+    - "BVI Government — Economic Substance (bvi.gov.vg)"
+    - "Maples Group — BVI Economic Substance: Updated Rules on Tax Residency"
+    - "Maples Group — BVI Business Companies Act and Beneficial Ownership Regime Changes (January 2025)"
+    - "Maples Group — BVI to Implement CRS 2.0 from 1 January 2026, CARF Targeted for 2028"
+    - "Maples Group — BVI and the FATF Monitoring List"
+    - "Appleby — BVI Added to FATF AML Grey List (June 2025)"
+    - "Walkers — BVI Crypto Asset Regulation (August 2025)"
+    - "Walkers — Update on EU AML List Limited Impact for BVI (December 2025)"
+    - "Harneys — FATF and CFATF October 2025: Jurisdiction Updates and BVI's Progress"
+    - "Harneys — Overview of Tax Information Exchange in the BVI"
+    - "Mourant — BVI Economic Substance Legislation (January 2020)"
+    - "Mourant — Finance Lawyer's Guide to BVI Business Companies Act Changes in 2025"
+    - "Mourant — Stablecoin and Token Issuances in the BVI"
+    - "Carey Olsen — Blockchain and Cryptocurrency Laws BVI 2026 (GLI)"
+    - "Conyers — Comparison of Trust Laws: Bermuda, BVI and Cayman Islands"
+    - "Collas Crill — Changes to BVI Beneficial Ownership Rules"
+    - "Astra Trust — Reforms to BVI Beneficial Ownership Rules 2026"
+    - "BBCIncorp — Guide to BVI Economic Substance Requirements 2026"
+    - "KPMG — BVI Implementation of CRS 2.0 and CARF (October 2025)"
+    - "EU Council — EU List of Non-Cooperative Jurisdictions (consilium.europa.eu)"
+    - "FATF — Jurisdictions Under Increased Monitoring (June 2025)"
+    - "Wikipedia — Taxation in the British Virgin Islands"
+    - "GLI — Blockchain and Cryptocurrency Laws BVI 2026"
+    - "PBL Legal — BVI VISTA Trusts: Understanding Purpose and Benefits"
+    - "Ocorian — VISTA Trusts FAQs"
+  confidence: "high"
+  research_status: "partial"

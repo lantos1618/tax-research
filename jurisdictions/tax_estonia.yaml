@@ -1,0 +1,540 @@
+# =============================================================================
+# Tax Reference — Estonia
+# =============================================================================
+# Comprehensive tax profile for the Republic of Estonia.
+# Rates are percentages unless noted. Thresholds in EUR + USD equiv where useful.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Estonia"
+  iso: "EE"
+  type: country
+  parent: ""
+  currency: "EUR"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31
+  residency_rule: >
+    183 days of physical presence in Estonia during any 12 consecutive calendar months.
+    Partial days (arrival/departure) count. Alternatively, having a registered place of
+    residence in Estonia triggers tax residency. Legal entities are resident if incorporated
+    or established under Estonian law. e-Residency does NOT create tax residency.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide"  # residents taxed on worldwide income
+  notes: >
+    Estonia is an EU member state (since 2004) and eurozone member (since 2011).
+    Unique corporate tax system: 0% CIT on retained/reinvested profits, tax only on
+    distributions. Pioneer of digital governance — e-Residency program allows non-residents
+    to incorporate and manage Estonian companies remotely. Digital Nomad Visa available.
+    Member of OECD, NATO, Schengen Area.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 22
+    brackets:
+      - { from: 0, to: null, rate: 22, label: "Flat rate — all taxable income" }
+    exempt_threshold: 8400               # €700/month = €8,400/year universal basic exemption from 2026
+    special_regimes:
+      - name: "e-Residency"
+        description: >
+          Digital identity card allowing non-residents to establish and manage an Estonian
+          company remotely. Does NOT grant tax residency, visa, or right to enter Estonia.
+          Company profits retained in Estonia are tax-free (0% CIT). Personal income
+          (salary, board fees) paid by the Estonian company is subject to Estonian withholding
+          tax but may be credited against home-country tax under applicable DTT.
+      - name: "Digital Nomad Visa"
+        description: >
+          Type D long-stay visa for remote workers. Up to 1 year, non-renewable (can
+          reapply later). Minimum gross monthly income €4,500 from foreign sources for
+          6 months preceding application. If staying 183+ days, triggers Estonian tax
+          residency and worldwide taxation at 22% flat rate. Cost: €100.
+      - name: "Basic exemption reform 2026"
+        description: >
+          From 2026, universal flat basic exemption of €700/month (€8,400/year) for all
+          residents regardless of income level. Replaces the previous income-dependent
+          "tax hump" system where the exemption phased out at higher incomes.
+    notes: >
+      Flat 22% rate — no progressive brackets. The "tax hump" (income-dependent basic
+      exemption phase-out) was abolished from 2026. A planned increase to 24% was
+      cancelled by the Riigikogu in December 2025, so the rate remains 22%.
+      NOTE: The 2% defense tax was passed by the Riigikogu in 2024 but was
+      subsequently abolished by Parliament on 19 June 2025 and NEVER took effect.
+      Effective marginal rate for employees: 22% income tax + 1.6%
+      unemployment insurance = 23.6% (before employer-side 33% social tax + 0.8%
+      unemployment insurance). If participating in II pillar pension: additional
+      2%/4%/6% voluntary contribution.
+
+  capital_gains_tax:
+    short_term_rate: 22                  # No separate CGT — gains taxed as income at 22%
+    long_term_rate: 22                   # No holding period discount
+    holding_period_months: null          # No distinction between short and long term
+    crypto_treatment: "property"         # Treated as property; gains taxed at 22% on disposal
+    real_estate: >
+      Sale of real estate subject to 22% income tax on gain. Primary residence exemption:
+      tax-free if the property was the seller's residence and the land does not exceed
+      the plot size limit (typically 2 hectares). Investment account regime can defer
+      taxation on financial asset gains.
+    exemptions:
+      - "Primary residence exemption (owner-occupied, plot ≤2 ha)"
+      - "Investment account (securities account) — tax deferred while reinvested within the account"
+      - "Inherited property — no tax on receipt; gain calculated from decedent's acquisition cost on subsequent sale"
+      - "Gifted property — no tax on receipt; gain calculated from donor's acquisition cost on subsequent sale"
+    loss_offset: >
+      Capital losses on securities can be offset against capital gains on securities
+      in the same year. Unused losses can be carried forward indefinitely, but only
+      against future securities gains. Losses must be declared in the income tax return
+      to be carried forward. Investment account regime allows netting within the account.
+    notes: >
+      Estonia has no separate capital gains tax — all gains are taxed as personal income
+      at the flat 22% rate. The investment account (securities account) regime is a
+      powerful deferral tool: gains within the account are not taxed until withdrawn
+      beyond the invested amount.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Estonia does not levy a wealth tax. The only property-related tax is land tax
+      (0.1–2% of land value depending on use type and municipality). Land tax is set
+      by local governments. No tax on buildings or improvements — only the land itself.
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Estonia does not levy inheritance tax. Property received through succession is
+      not subject to taxation upon receipt. However, subsequent disposal of inherited
+      property is subject to income tax on the gain (calculated from the decedent's
+      original acquisition cost).
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: >
+      Estonia does not levy gift tax. Gifts between natural persons are tax-exempt.
+      However, subsequent disposal of gifted property is subject to income tax on the
+      gain (calculated from the donor's original acquisition cost). Gifts from legal
+      entities to natural persons are treated as fringe benefits and taxed at the
+      corporate level.
+
+  social_security:
+    employee_rate: 1.6                   # Unemployment insurance only; social tax is employer-side
+    self_employed_rate: 0                # Self-employed pay social tax themselves at 33% (employer equivalent)
+    cap: null                            # No income ceiling for social tax
+    notes: >
+      Social tax (33%) is paid entirely by the employer — not deducted from salary.
+      Comprises: 20% pension insurance + 13% health insurance. Minimum social tax base:
+      €886/month in 2026 (min obligation €292.38/month). Unemployment insurance:
+      1.6% employee + 0.8% employer. II pillar pension: voluntary 2%/4%/6% from gross
+      salary (optional since 2021). Self-employed persons pay social tax themselves
+      at 33% on their business income (with quarterly advance payments). The 33% social
+      tax makes the total employer cost of labor approximately 33.8% above gross salary
+      (33% social tax + 0.8% unemployment insurance).
+
+  exit_tax:
+    applies: true
+    trigger: >
+      Corporate exit tax: applies when a resident company transfers assets to a PE in
+      another EU/EEA member state or third country, or when a PE transfers assets out
+      of Estonia. Taxed on the difference between market value and carrying amount.
+      Implements EU ATAD exit tax provisions.
+    rate: 22                             # Same as CIT distribution rate
+    deferral_available: true             # EU/EEA transfers may be deferred over 5 years
+    notes: >
+      Exit tax under §54⁵ of the Income Tax Act. For transfers within the EU/EEA,
+      payment can be deferred in instalments over 5 years (ATAD compliant). No personal
+      exit tax on emigration for individuals — but ceasing Estonian tax residency means
+      future gains on Estonian-source assets remain taxable in Estonia (e.g., Estonian
+      real estate). The unique Estonian CIT system means there is generally no unrealised
+      corporate profit to tax on exit, as CIT only applies to distributions.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0                     # 0% on retained/reinvested profits
+    effective_rate_range: "0–22%"        # 0% retained, 22% on distributions
+    small_business_rate: null            # Same regime for all — no separate SME rate
+    brackets:
+      - { type: "Retained/reinvested profits", rate: 0, notes: "No CIT until distribution" }
+      - { type: "Distributed profits (dividends)", rate: 22, notes: "22/78 of net distribution; planned 24% increase cancelled Dec 2025" }
+    notes: >
+      Estonia's unique CIT system taxes only distributed profits. Retained and reinvested
+      earnings are completely tax-free — no annual CIT filing for profits. The 22% rate
+      applies as 22/78 of the net dividend (effective gross rate). The previous reduced
+      rate of 14/86 for regular dividend distributions was abolished from 1 Jan 2025 —
+      all distributions now taxed at 22/78. A planned increase to 24% was cancelled in
+      Dec 2025. NOTE: The 2% defense tax was abolished by Parliament on 19 June 2025
+      before it ever took effect. The CIT rate on distributions is 22%, not 24%.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      Estonia does not have a formal IP box regime. However, the 0% CIT on retained
+      profits means IP royalties and licensing income retained in the company are
+      effectively untaxed. This creates a de facto IP holding advantage without needing
+      a dedicated IP box. Tax only applies when profits are distributed.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: null                # No minimum holding percentage specified
+    min_holding_period: ""               # No minimum holding period
+    notes: >
+      Estonia's CIT system functions as a de facto holding company regime. Dividends
+      received from subsidiaries (both Estonian and foreign) that have already been
+      subject to corporate tax are exempt from further Estonian CIT when redistributed
+      (to avoid double taxation). Specifically: dividends received from Estonian
+      subsidiaries that paid CIT on distribution are exempt. Foreign-source dividends
+      are exempt if underlying profits were subject to tax abroad (credit method or
+      exemption). Capital gains on disposal of subsidiary shares are not separately
+      taxed — they increase retained profits, which are only taxed on distribution.
+
+  vat_gst:
+    standard_rate: 24                    # Increased from 22% to 24% on 1 Jul 2025; now permanent
+    reduced_rates:
+      - { rate: 13, applies_to: "Accommodation services, certain listed goods" }
+      - { rate: 9, applies_to: "Pharmaceuticals, medical equipment, books, periodicals, certain social welfare goods" }
+      - { rate: 5, applies_to: "Certain hygiene products (from 2025)" }
+      - { rate: 0, applies_to: "Exports, intra-EU supplies, international transport" }
+    registration_threshold: 40000        # EUR per calendar year
+    digital_services: >
+      Digital services (SaaS, streaming, e-books, etc.) subject to standard 24% VAT.
+      B2C: charge destination country VAT if above €10k EU cross-border threshold;
+      One-Stop Shop (OSS) available. B2B: reverse charge mechanism applies.
+      Estonia follows EU VAT rules for electronically supplied services.
+    notes: >
+      VAT rate history: 20% → 22% (1 Jan 2024) → 24% (1 Jul 2025, now permanent).
+      VAT registration mandatory within 3 business days of exceeding €40,000 turnover
+      threshold. EU VAT system applies — intra-community supplies zero-rated, OSS/MOSS
+      for digital services. No further VAT rate changes planned for 2026.
+
+  payroll_taxes:
+    employer_rate: 33.8                  # 33% social tax + 0.8% unemployment insurance
+    notes: >
+      Employer pays: 33% social tax (20% pension + 13% health insurance) + 0.8%
+      unemployment insurance = 33.8% on top of gross salary. Minimum social tax base
+      €886/month in 2026. If employee earns less than minimum, employer still pays
+      minimum social tax of €292.38/month. No upper cap on social tax. This is one
+      of the highest employer-side payroll burdens in the EU.
+
+  withholding_taxes:
+    dividends: 0                         # No WHT on dividends (tax paid at corporate level on distribution)
+    interest: 0                          # No WHT on interest payments to non-residents
+    royalties: 10                        # 10% WHT on royalties to non-residents (domestic law)
+    treaty_rates: >
+      63–65 DTTs in force. No WHT on dividends or interest under domestic law.
+      Royalties: 10% domestic rate, often reduced to 0–5% under treaties. EU Interest
+      & Royalties Directive: 0% WHT between 25%+ associated EU companies. EU Parent-
+      Subsidiary Directive: effectively N/A as Estonia already charges 0% WHT on
+      dividends. Key treaty partners include all major EU states, US, UK, Switzerland,
+      Singapore, Japan, China, Canada, Australia.
+    notes: >
+      Estonia's system is unusual — CIT is paid at the corporate level on distribution
+      rather than withheld from recipients. This means no WHT on dividends to either
+      residents or non-residents. Interest payments are also WHT-free. Only royalties
+      carry a 10% domestic WHT rate, reducible by treaty. This makes Estonia attractive
+      for dividend-paying holding structures.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Estonia has not implemented a Digital Services Tax. As an EU member, Estonia
+      supports the OECD Pillar Two multilateral approach rather than unilateral DSTs.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Ministry of Finance Regulation No. 53 governs transfer pricing. Follows OECD
+      Transfer Pricing Guidelines (advisory, not legally binding, but encouraged).
+      All five OECD methods accepted (CUP, resale price, cost plus, TNMM, profit split).
+      Documentation (master file + local file) required primarily for large groups:
+      annual turnover ≥€50M and ≥250 employees, or balance sheet ≥€43M. CbC reporting
+      for groups with consolidated revenue ≥€750M. Documentation must be provided
+      within 60 days of tax authority request. In practice, Estonia's 0% CIT on retained
+      profits significantly reduces transfer pricing risk — no annual profit tax means
+      less incentive to shift profits. TP becomes relevant mainly on distributions.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: ""
+    notes: >
+      Estonia does not have a domestic trust law. Trusts are not a recognized legal
+      structure under Estonian law. Foreign trusts holding Estonian assets may be
+      subject to Estonian tax on Estonian-source income.
+
+  foundations:
+    recognized: true
+    taxation: "opaque"
+    notes: >
+      Estonian foundations (sihtasutus) are legal entities, primarily used for non-profit
+      and charitable purposes. They are subject to the same CIT rules as companies
+      (0% on retained, 22% on distributions/non-purpose expenditures). Private
+      foundations for wealth management (comparable to Liechtenstein Stiftung) are
+      not common in Estonian practice.
+
+  llc_equivalents:
+    name: "OÜ (osaühing — Private Limited Company)"
+    pass_through_available: false        # All Estonian companies are opaque for tax
+    notes: >
+      OÜ is the standard vehicle for SMEs and startups. Minimum share capital: €0.01
+      (€2,500 requirement abolished 1 Feb 2023). Can be formed entirely online via
+      e-Residency in hours. Other entities: AS (aktsiaselts — public limited company,
+      min €25,000 capital), FIE (sole proprietor — pass-through, taxed as personal
+      income). Partnerships (TÜ, UÜ) exist but are uncommon. No transparent/pass-through
+      election available for OÜ or AS — all are taxed as opaque entities under the
+      distribution-based CIT system.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 63                 # ~63 in force as of 2026; 69 concluded per Ministry of Finance
+  crs_participating: true
+  fatca_iga: "Model 1"
+  cfc_rules:
+    applies: true
+    threshold: >
+      Estonian CFC rules implement the EU ATAD. Apply where an Estonian resident (individual
+      or company) controls a foreign entity (directly or indirectly >50% voting rights,
+      capital, or profit entitlement) and the entity is in a jurisdiction with a tax rate
+      less than half the Estonian rate that would apply. Since Estonia's effective rate on
+      retained profits is 0%, the CFC rules focus on whether the foreign entity's income
+      is taxed at a sufficiently low rate.
+    notes: >
+      In practice, Estonia's CFC rules are less aggressive than many EU peers because
+      Estonia's own CIT system only taxes distributions. The bigger CFC risk is the
+      reverse: other countries' CFC rules targeting Estonian OÜs. If the beneficial
+      owner is tax-resident in a country with CFC rules (e.g., France, Germany, UK),
+      that country may tax the Estonian company's undistributed profits as if distributed.
+      This is the primary risk for e-Residents using Estonian OÜs to defer tax.
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty definition: fixed place of business through which
+      business is wholly or partly carried on. Includes branch, office, factory,
+      construction site (12+ months). Dependent agent PE where agent habitually
+      concludes contracts on behalf of the enterprise.
+    digital_pe: false
+    notes: >
+      Estonia follows the traditional PE definition. No unilateral digital PE concept.
+      e-Residency does NOT create a PE — managing an Estonian company remotely from
+      abroad does not constitute a PE in Estonia. However, if the e-resident's home
+      country determines the company is managed from their country, a PE may arise
+      there. Key risk for e-Residents operating from abroad.
+  substance_requirements: >
+    Minimal formal substance requirements compared to many jurisdictions, reflecting
+    Estonia's digital-first approach. However, for the company to be genuinely Estonian
+    tax-resident, management and control should be exercised from Estonia (or at least
+    not demonstrably from another jurisdiction). For e-Resident companies: having an
+    Estonian registered address, Estonian bank account, and Estonian-resident contact
+    person is standard. Revenue authorities increasingly cooperate with other EU tax
+    authorities under DAC frameworks. Substance is more of a concern for the
+    e-resident's home jurisdiction than for Estonia itself.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"               # Treated as property/asset for tax purposes
+  mining_taxation: "business"            # Mining is a business activity; taxed on transfer/disposal
+  staking_taxation: "income at receipt"  # Taxed as income when received; further gains on disposal also taxed
+  defi_taxation: >
+    Each swap, exchange, or conversion is a separate taxable event. LP entry/exit
+    likely treated as disposal/acquisition. Yield farming rewards taxed as income.
+    No specific DeFi guidance from EMTA, but general principles apply: every transfer
+    (including crypto-to-crypto) is taxable.
+  nft_taxation: >
+    NFTs treated the same as other crypto assets — disposal subject to 22% income
+    tax on gain. Creation and sale may be treated as business income if done
+    professionally. No specific NFT guidance from EMTA.
+  reporting_requirements: >
+    DAC8/CARF reporting effective 1 Jan 2026 — all crypto-asset service providers
+    (CASPs) in Estonia must collect and report data on users' purchases, sales, and
+    transfers of crypto-assets to EMTA. Data collected on both Estonian and foreign
+    residents. Individual taxpayers must self-declare crypto gains in annual income
+    tax return. Investment account regime can be used for crypto held through
+    qualifying platforms.
+  travel_rule_implemented: true          # EU Transfer of Funds Regulation (TFR) applies
+  notes: >
+    Crypto Asset Market Act (CAMA) effective 1 Jul 2024 governs crypto activities
+    in Estonia. All CASPs must obtain a license from the Estonian Financial Supervision
+    Authority (FSA). Estonia was an early crypto licensing jurisdiction (since 2017)
+    but tightened regulations significantly in 2022–2024 — many licenses were revoked
+    or not renewed. MiCA fully applicable as EU member. Flat 22% tax on all crypto
+    gains (no holding period discount). The investment account regime is a useful
+    tool for deferring crypto-related capital gains tax.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      0% CIT on retained profits is globally unique (only Georgia has a similar system).
+      Companies can accumulate and reinvest profits indefinitely without tax. Tax only
+      triggers on distribution (dividends, fringe benefits, gifts, non-business expenses).
+    impact: positive
+    relevance: >
+      Ideal for the entity if operations or a subsidiary are structured in Estonia —
+      profits can compound tax-free while reinvested into growth. Distributions to
+      shareholders are the only taxable event.
+
+  - description: >
+      e-Residency allows fully remote company formation and management. Over 100,000
+      e-residents from 170+ countries. Entire lifecycle (incorporation, banking, tax
+      filing, accounting) can be done digitally.
+    impact: positive
+    relevance: >
+      the entity could establish an Estonian OÜ via e-Residency without physical
+      presence. Useful for EU market access, EU banking, or holding structure.
+      However, substance and home-country CFC rules must be carefully managed.
+
+  - description: >
+      CFC risk from home jurisdictions is the primary pitfall of Estonian OÜ structures.
+      Countries like France, Germany, UK, and others will tax undistributed Estonian
+      profits as if distributed, negating the 0% retention benefit.
+    impact: negative
+    relevance: >
+      Any Estonian OÜ structure for the entity must account for the beneficial
+      owner's home country CFC rules. The 0% retention benefit only works if the
+      owner's jurisdiction doesn't have aggressive CFC provisions — or if the Estonian
+      company has genuine substance and activity.
+
+  - description: >
+      33% employer-side social tax is among the highest in the EU. Combined with 0.8%
+      employer unemployment insurance, total employer cost is 33.8% above gross salary.
+      No upper income cap.
+    impact: negative
+    relevance: >
+      Hiring employees in Estonia is expensive on the employer side. Board member fees
+      (management fees) are an alternative for e-Resident founders — subject to social
+      tax only if the board member is an Estonian tax resident.
+
+  - description: >
+      No inheritance tax, no gift tax, no wealth tax. One of very few EU countries
+      with this combination. Only land tax applies (0.1–2% on land value, not buildings).
+    impact: positive
+    relevance: >
+      Attractive for personal wealth structuring. No tax on intergenerational transfers.
+      Combined with 0% CIT on retained profits, Estonia is an efficient jurisdiction
+      for long-term wealth accumulation within a company.
+
+  - description: >
+      Defense tax (2% additional on income and distributions) was legislated in 2024
+      but abolished by Parliament on 19 June 2025 before it ever took effect. The
+      CIT on distributions remains 22%, and the personal income tax rate remains 22%.
+    impact: positive
+    relevance: >
+      The abolition of the defense tax before it took effect means Estonia's effective
+      rates remain at 22% for both personal income and corporate distributions.
+      No additional surcharge applies.
+
+  - description: >
+      EU membership provides passporting for financial services (PSD2, EMD2, MiCA,
+      CRD, MiFID II). Estonia's FSA is a recognized EU regulator. Strong fintech
+      ecosystem (Wise, Bolt, Veriff all Estonian).
+    impact: positive
+    relevance: >
+      Relevant for the entity's banking/payments infrastructure ambitions. Estonian
+      financial license provides EU-wide passporting. Fintech-friendly regulator.
+      However, obtaining a banking license from Estonian FSA may be more scrutinized
+      post-Danske Bank money laundering scandal.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      EE-CH DTT in force. Where Switzerland is the founder's base, key consideration: Swiss CFC
+      rules (TRAF regime) and whether an Estonian OÜ controlled by a Swiss tax resident
+      would trigger Swiss taxation of undistributed profits. Swiss cantons vary in CFC
+      application.
+
+  - with: "Ireland"
+    type: "treaty"
+    details: >
+      EE-IE DTT. Both are EU members with competitive corporate tax regimes (Estonia
+      0%/22% vs Ireland 12.5%). Different philosophies: Estonia taxes distributions,
+      Ireland taxes current profits at low rate. Could be complementary in a holding
+      structure (Estonian holding + Irish operating company or vice versa).
+
+  - with: "United States"
+    type: "treaty"
+    details: >
+      EE-US DTT. Treaty rates: dividends 5%/15%, interest 0%/10%, royalties 5%/10%.
+      FATCA Model 1 IGA. GENIUS Act intersection: Estonian company could provide EU
+      infrastructure for US stablecoin partnerships via MiCA compliance.
+
+  - with: "Germany"
+    type: "CFC-risk"
+    details: >
+      Germany has aggressive CFC rules (AStG §7-14). German tax residents controlling
+      Estonian OÜs face deemed distribution taxation on passive income. Active business
+      income may be exempt under the activity test. Significant risk for any German-
+      connected structure.
+
+  - with: "EU/EEA (general)"
+    type: "info-exchange"
+    details: >
+      Full EU automatic exchange: CRS, DAC6 (mandatory disclosure), DAC7 (platform
+      reporting), DAC8 (crypto reporting from 2026). ATAD implementation including
+      exit tax, CFC rules, interest limitation, GAAR. Pillar Two QDTT not yet
+      implemented by Estonia but may come for large MNE groups.
+
+  - with: "Georgia"
+    type: "tax-credit"
+    details: >
+      Only other country with a similar distribution-based CIT system. No DTT between
+      Estonia and Georgia. Comparison jurisdiction for the entity's tax planning —
+      Georgia offers 0% on retained profits and lower labor costs, but lacks EU
+      membership and passporting.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "Estonian Tax and Customs Board (EMTA) — emta.ee (official rates, thresholds, guidance)"
+    - "PwC Tax Summaries — taxsummaries.pwc.com/estonia"
+    - "EY Estonia — Significant tax changes 2025-2026 alert"
+    - "Grant Thornton Estonia — 2025-2026 tax change overviews"
+    - "Estonian Ministry of Finance — fin.ee (DTT list)"
+    - "e-Residency official — e-resident.gov.ee (corporate taxes, cross-border taxation)"
+    - "OECD — Estonia Transfer Pricing Country Profile (Oct 2025)"
+    - "Kryptos / Divly — Estonia crypto tax guides 2026"
+    - "TPA Global — Transfer Pricing Guide for Estonia"
+    - "Tax Foundation — Estonia tax rates and rankings"
+    - "Corpenza — Estonia 2026 tax rates guide"
+    - "1Office — Estonia tax changes 2026"
+    - "TEGOS Legal — Employment law and tax updates Estonia 2026"
+  confidence: "medium"
+  research_status: "partial"
+  corrections: >
+    2026-03-26: Removed all references to 2% defense tax — abolished by Parliament
+    on 19 June 2025, never took effect. CIT on distributions is 22% (not 24%),
+    personal income tax is 22% (not 24%).

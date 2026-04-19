@@ -1,0 +1,477 @@
+# =============================================================================
+# Tax Reference — Guernsey (Channel Islands)
+# =============================================================================
+# Crown Dependency of the British Crown. Self-governing, not part of UK or EU.
+# Separate customs territory (unlike IoM, does NOT share VAT regime with UK).
+# Key attraction: 0% standard CIT, no CGT, no VAT, no IHT, no wealth tax.
+# World-leading captive insurance centre. PCC pioneer. Strong trust law.
+# =============================================================================
+
+jurisdiction:
+  name: "Guernsey (Channel Islands)"
+  iso: "GG"
+  type: "dependency"                    # Crown Dependency
+  parent: ""                            # Self-governing; UK responsible for defence/foreign affairs only
+  currency: "GBP"                       # Guernsey pound at 1:1 parity with GBP; GBP accepted everywhere
+  fiscal_year: "calendar"               # 1 Jan – 31 Dec
+  residency_rule: >
+    Three-tier system: (1) Resident — present 91+ days in calendar year, or 35+ days
+    and 365+ days in prior 4 years. (2) Principally Resident — present 182+ days, or
+    91+ days and 730+ days in prior 4 years. (3) Solely Resident — resident (per above)
+    and not resident anywhere else (i.e. not 91+ days in any other jurisdiction).
+    Tax treatment varies by residency class: solely/principally resident = worldwide;
+    resident only = worldwide but with some reliefs; non-resident = Guernsey-source only.
+  residency_days_threshold: 91          # Basic residence threshold; 182 for principally resident
+  territorial_vs_worldwide: "worldwide" # Solely/principally resident taxed on worldwide income; non-residents on Guernsey-source only
+  notes: >
+    Crown Dependency — not part of the UK, not part of the EU, not an Overseas Territory.
+    Has its own parliament (States of Deliberation). UK is responsible for defence and
+    international relations. Guernsey sets its own tax and regulatory policy.
+    Unlike IoM, Guernsey does NOT share a VAT territory with the UK — no VAT at all.
+    The Bailiwick of Guernsey includes Guernsey, Alderney, Sark, and Herm. Alderney
+    shares Guernsey's tax system; Sark has its own (no income tax on individuals).
+    British citizenship applies; no separate Guernsey citizenship.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 20                        # Flat 20% on all income
+    brackets:
+      - { from: 0, to: 15200, rate: 0, note: "Personal allowance (2026)" }
+      - { from: 15201, to: null, rate: 20, note: "Flat rate on all income above allowance" }
+    exempt_threshold: 15200             # £15,200 per person for 2026; tapers £1 per £5 over £85,000 income
+    special_regimes:
+      - name: "Tax Cap — Non-Guernsey Income"
+        description: >
+          Election for a liability cap of £160,000 (individual or couple) on non-Guernsey-source
+          income only. Guernsey-source income still taxed at 20% on top.
+      - name: "Tax Cap — Worldwide Income"
+        description: >
+          Election for a liability cap of £320,000 (individual or couple) on worldwide income
+          including Guernsey-source. Total tax cannot exceed £320,000 regardless of earnings.
+      - name: "New Resident Tax Cap"
+        description: >
+          Individuals purchasing open market property on the island in excess of £1,500,000
+          in the year they take up permanent residence can elect for a £60,000 cap on worldwide
+          income for that year and the three consecutive years after arrival.
+      - name: "Personal Allowance Taper"
+        description: >
+          Allowance reduced by £1 for every £5 of income exceeding £85,000 p.a.
+          Fully tapered out at £161,000 income (2026 figures).
+    notes: >
+      Flat 20% rate — no progressive bands. Unused personal allowances are transferable
+      between spouses/civil partners. From 2024, each individual files their own return
+      (no more joint taxation). The personal allowance for 2026 is £15,200.
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null
+    crypto_treatment: "exempt"          # No CGT at all; crypto gains not taxed as capital gains
+    real_estate: "No CGT on property disposals"
+    exemptions:
+      - "All capital gains exempt — no CGT regime exists"
+    loss_offset: "n/a"
+    notes: >
+      No capital gains tax of any kind. One of the core attractions. However, as with IoM,
+      if activity constitutes a trade (frequent, systematic, commercial), profits may be
+      recharacterised as trading income and taxed at 20%.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth tax, net worth tax, or similar levy."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      No inheritance tax, estate duty, death duty, or succession tax.
+      Probate fees apply (nominal, value-based). No stamp duty on transfers of
+      Guernsey real property either (abolished for most transactions).
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No gift tax or transfer tax of any kind."
+
+  social_security:
+    employee_rate: 7.5                  # 2026: 6.9% GIF + 0.5% LTCIF + 0.1% secondary pensions = 7.5%
+    self_employed_rate: 12.4            # 2026: Class 2 self-employed rate
+    cap: 196560                         # Upper earnings limit: £3,780/week × 52 = £196,560 p.a. (2026)
+    notes: >
+      Guernsey social security contributions are split across: Guernsey Insurance Fund (GIF),
+      Long-Term Care Insurance Fund (LTCIF), and from 2024 mandatory Secondary Pensions.
+      Employee: 7.5% total (2026). Employer: 7.1% total (2026). Self-employed: 12.4% (2026).
+      Upper weekly earnings limit: £3,780 (2026). Contributions only payable up to the cap.
+      Rates are increasing by 0.1%/year for both employee and employer under a decade-long plan.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No exit tax. No deemed disposal on ceasing Guernsey residence."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0                    # 0% is the standard rate
+    effective_rate_range: "0–20%"       # 0% standard; 10% regulated finance; 20% property/cannabis/utilities/large retail
+    small_business_rate: null            # No separate SME rate — 0% applies to all non-specified income
+    brackets:
+      - { category: "Standard (all other income)", rate: 0 }
+      - { category: "Banking business", rate: 10 }
+      - { category: "Domestic insurance business", rate: 10 }
+      - { category: "Insurance intermediary/management business", rate: 10 }
+      - { category: "Custody services business", rate: 10 }
+      - { category: "Licensed fund administration", rate: 10 }
+      - { category: "Regulated fiduciary activities", rate: 10 }
+      - { category: "Regulated investment management (individual clients)", rate: 10 }
+      - { category: "Operating an investment exchange", rate: 10 }
+      - { category: "Compliance/related services to regulated financial services", rate: 10 }
+      - { category: "Trading activities regulated by CICRA (utilities)", rate: 20 }
+      - { category: "Importation/supply of gas or hydrocarbon oil", rate: 20 }
+      - { category: "Large retail business (taxable profit > £500k)", rate: 20 }
+      - { category: "Ownership of Guernsey land/buildings", rate: 20 }
+      - { category: "Property development and exploitation of land", rate: 20 }
+      - { category: "Cannabis cultivation/use and controlled drugs production", rate: 20 }
+    notes: >
+      The 0% rate is the default for all income not in a specified category.
+      The 10% intermediate rate covers a broad range of regulated financial services activities
+      overseen by the GFSC. The 20% higher rate targets property, utilities, large retail,
+      and cannabis. For Pillar Two MNE groups (EUR 750M+ global revenue): Guernsey enacted
+      a Domestic Top-up Tax (DTT) effective 1 Jan 2025, designed as a Qualified DMTT with
+      QDMTT Safe Harbour status from the OECD. Ensures 15% minimum effective rate for in-scope MNEs.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      No formal IP box regime. IP income earned by Guernsey companies generally falls under
+      the 0% standard rate. However, companies with intellectual property income face enhanced
+      economic substance scrutiny under the relevant activities framework.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: false      # No formal participation exemption — but 0% rate achieves the same result
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal participation exemption, but the 0% standard corporate rate means dividends
+      and capital gains received by Guernsey holding companies are effectively untaxed.
+      Pure equity holding companies face reduced economic substance requirements: adequate
+      compliance with filing and basic corporate governance. No stamp duty on share transfers.
+
+  vat_gst:
+    standard_rate: null                 # No VAT/GST
+    reduced_rates: []
+    registration_threshold: null
+    digital_services: "No VAT — digital services not subject to any consumption tax in Guernsey"
+    notes: >
+      Guernsey has NO VAT, GST, or any form of sales/consumption tax. This is a major
+      differentiator vs IoM (which shares UK's 20% VAT) and Jersey (which has 5% GST).
+      Guernsey is the only Crown Dependency with zero consumption tax. This makes it
+      attractive for B2C digital services and e-commerce businesses.
+
+  payroll_taxes:
+    employer_rate: 7.1                  # Employer social security contribution rate (2026)
+    notes: >
+      Employer social security at 7.1% (2026) on earnings up to the upper earnings limit
+      (£3,780/week). No additional payroll taxes beyond social security contributions.
+      Significantly lower than IoM's 12.8% employer NI or UK's 15%.
+
+  withholding_taxes:
+    dividends: 0                        # No WHT on dividends to non-residents
+    interest: 0                         # No WHT on interest
+    royalties: 0                        # No WHT on royalties
+    treaty_rates: "Limited treaty network but WHT is already 0% domestically on outbound payments"
+    notes: >
+      No withholding tax on dividends, interest, or royalties paid to non-residents.
+      Guernsey companies paying dividends to Guernsey-resident individuals must deduct
+      20% WHT (or 10% if paid from 10%-rate income). This is a credit against the
+      individual's income tax liability, not an additional tax. Non-resident recipients
+      and all corporate recipients receive dividends gross.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No digital services tax. Pillar Two QDMTT applies to MNEs with EUR 750M+ turnover instead."
+
+  transfer_pricing:
+    rules_exist: false                  # No formal TP legislation
+    documentation_required: false
+    safe_harbors: []
+    notes: >
+      No formal transfer pricing legislation. No thin capitalisation rules. No CFC rules.
+      However, the Director of the Revenue Service has broad general anti-avoidance powers:
+      if the effect of a transaction or series of transactions is the avoidance, reduction,
+      or deferral of a tax liability, adjustments may be made. Country-by-Country Reporting
+      (CbCR) required for constituent entities of MNE groups (from 1 Jan 2016 accounting periods).
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"             # Generally transparent; tax follows the beneficiaries
+    notes: >
+      Well-established trust law (Trusts (Guernsey) Law 2007, as amended). Guernsey is one of
+      the world's leading trust jurisdictions. Trusts can last indefinitely (no perpetuity period
+      restriction — abolished in 2007). Purpose trusts available. Trustee exemption from income
+      tax available where all beneficiaries are non-Guernsey-resident and income is non-Guernsey-source.
+      Strong asset protection provisions including firewall provisions protecting against foreign
+      court orders. Forced heirship rules of other jurisdictions do not apply.
+
+  foundations:
+    recognized: true
+    taxation: "hybrid"                  # Separate legal personality; tax treatment depends on structure
+    notes: >
+      Foundations (Guernsey) Law 2012. Hybrid entity with separate legal personality
+      (like a company) but structured for succession/asset protection (like a trust).
+      Particularly useful for clients from civil law jurisdictions that do not recognise trusts.
+      Can be used for philanthropic or private wealth purposes.
+
+  llc_equivalents:
+    name: "Protected Cell Company (PCC), Incorporated Cell Company (ICC), Limited Partnership"
+    pass_through_available: true
+    notes: >
+      Guernsey pioneered Protected Cell Companies (PCCs) in 1997 — the first jurisdiction
+      to do so. A PCC has a core and multiple cells, each with legally segregated assets.
+      Creditors of one cell have no recourse to another cell's assets. Widely used for
+      captive insurance, investment funds, and securitisation. Incorporated Cell Companies
+      (ICCs) introduced in 2006 give each cell separate legal personality.
+      Also available: Companies (Guernsey) Law 2008 companies, Limited Partnerships
+      (including limited liability partnerships), and open-ended/closed-ended investment companies.
+      Private Investment Funds (PIFs) — light-touch regulated fund structure with one-business-day
+      registration. Two routes: Qualifying PIF (QPIF) and Family PIF (2025 PIF Rules).
+      No cap on investor numbers under current rules. PIF does not need to be audited.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 87               # ~14 full DTAs + 12 partial DTAs + 61 TIEAs = ~87 agreements
+  crs_participating: true               # Early adopter; first reporting 2017
+  fatca_iga: "Model 1"                  # Signed 13 Dec 2013; ratified; operative from 30 Jun 2014
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: "No CFC rules. Guernsey does not tax foreign income of subsidiaries of Guernsey companies."
+  permanent_establishment:
+    definition: "Follows OECD model — fixed place of business, dependent agent"
+    digital_pe: false
+    notes: >
+      No specific digital PE concept. Standard OECD PE definition applies in DTAs.
+      For Pillar Two purposes, the QDMTT may capture low-taxed income regardless of PE status.
+  substance_requirements: >
+    Economic substance rules effective 1 Jan 2019 (Income Tax (Substance Requirements)
+    (Implementation) Regulations 2021, originally 2018, amended 15 Jun 2021).
+    Apply to Guernsey tax-resident companies/partnerships with gross income from
+    'relevant activities': banking, insurance, fund management, financing and leasing,
+    headquartering, shipping, distribution and service centres, holding companies, and IP.
+    Requirements: (1) relevant activities directed and managed in the island;
+    (2) Core Income Generating Activities (CIGA) conducted in the island;
+    (3) adequate people, premises, and expenditure in the island.
+    Pure equity holding companies face reduced requirements (basic governance only).
+    Penalties for non-compliance: fines, information exchange with foreign authorities,
+    and ultimately strike-off. Annual economic substance report required.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"              # Treated as property/asset; not legal tender
+  mining_taxation: "income"             # Mining income taxable if constitutes a trade
+  staking_taxation: "income at receipt"  # If activity constitutes a trade; otherwise no CGT on disposal
+  defi_taxation: "unclear"              # No specific DeFi guidance; general principles apply
+  nft_taxation: "unclear"               # No specific NFT guidance
+  reporting_requirements: "CARF expected; no specific crypto reporting forms currently"
+  travel_rule_implemented: true         # AML/CFT rules apply to VASPs
+  notes: >
+    No capital gains tax means buy-and-hold crypto is tax-free for individuals.
+    Frequent/systematic crypto trading may be recharacterised as trading income (20%).
+    GFSC Digital Finance Initiative (DFI) positions Guernsey for blockchain, tokenisation,
+    stablecoins, and emerging fintech. In June 2025, GFSC adopted a more permissive approach
+    to crypto funds, recognising that some cryptocurrencies (e.g. Bitcoin) are entering a
+    mature period. Crypto funds allowed under collective investment scheme framework with
+    appropriate investor protections.
+    The Lending, Credit and Finance (LCF) Law (July 2023) established a dedicated VASP
+    licensing regime (Part III VASP License) with enhanced substance requirements.
+    GFSC expects regulated custodians, professional advice for retail investors, and
+    business risk assessments for crypto-exposed funds.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "No VAT/GST — unique among Crown Dependencies"
+    impact: "positive"
+    relevance: >
+      Guernsey has zero consumption tax. IoM has 20% VAT (shared with UK), Jersey has 5% GST.
+      This is a major advantage for B2C digital services, e-commerce, and any business where
+      end-user pricing matters. No VAT registration, compliance, or filing burden.
+
+  - description: "0% corporate tax is the standard, not a special regime"
+    impact: "positive"
+    relevance: >
+      Unlike most 'low tax' jurisdictions where you need to qualify for a special rate,
+      Guernsey's 0% is the default. Only banking/regulated finance (10%), and property/
+      utilities/cannabis/large retail (20%) pay more. For a fintech/payments company,
+      the key question is whether the entity would be classified under one of the 10%
+      regulated financial services categories. If structured as a tech company without
+      GFSC-regulated activities, 0% should apply.
+
+  - description: "Tax cap at £160k/£320k makes Guernsey attractive for HNW individuals"
+    impact: "positive"
+    relevance: >
+      Founder relocation play: the £320,000 worldwide income cap means total tax is capped
+      regardless of earnings above ~£1.6M. The £60,000 new-resident cap (4 years, requires
+      £1.5M+ open market property purchase) is extremely competitive for the first years.
+      Lower caps than IoM's £220k/£440k on the non-Guernsey income option (£160k vs £220k).
+
+  - description: "Pioneer of Protected Cell Companies (PCCs) — first jurisdiction worldwide (1997)"
+    impact: "positive"
+    relevance: >
+      PCCs are ideal for captive insurance, multi-cell fund structures, and securitisation.
+      Each cell's assets are legally ring-fenced. GFSC offers fast-track 48-hour cell
+      authorisation for captive insurance cells in established PCCs. Incorporated Cell
+      Companies (ICCs) go further — each cell has its own legal personality. Could be
+      relevant for structuring the entity's multi-entity or multi-product operations.
+
+  - description: "World-leading captive insurance centre — 100+ years of history"
+    impact: "positive"
+    relevance: >
+      Guernsey is one of the top 3 global captive insurance domiciles. Deep expertise in
+      insurance-linked securities, reinsurance, and alternative risk transfer. Relevant if
+      the entity needs captive insurance structures for risk management or client offerings.
+
+  - description: "Pillar Two QDMTT from Jan 2025 — 15% minimum for large MNEs"
+    impact: "neutral"
+    relevance: >
+      Only applies to MNE groups with EUR 750M+ consolidated revenue. Not relevant for
+      the entity at current stage. But worth noting for future scaling.
+
+  - description: "No stamp duty on share transfers or most property transactions"
+    impact: "positive"
+    relevance: "Corporate restructuring, share transfers, and M&A — all stamp-duty-free."
+
+  - description: "Housing market is permission-based (Open Market vs Local Market)"
+    impact: "neutral"
+    relevance: >
+      Guernsey has a dual housing market. Non-locals can only buy Open Market properties
+      (limited stock, premium prices). The £60,000 new-resident tax cap requires purchasing
+      Open Market property worth £1.5M+. This is a barrier to entry for founder relocation
+      but also ensures genuine substance.
+
+  - description: "Employer social security at 7.1% — much lower than IoM (12.8%) or UK (15%)"
+    impact: "positive"
+    relevance: >
+      Significant payroll cost advantage. For a team of 20 at £80k avg salary, saving
+      vs UK is ~£126k/year; vs IoM ~£91k/year. Scales linearly with headcount.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      Comprehensive DTA with UK (in force from 2018). Generally 0% WHT on dividends
+      (15% on property investment vehicle dividends). UK residents with Guernsey income
+      get treaty relief. Key risk: HMRC may challenge Guernsey residence if substance is thin.
+
+  - with: "United Kingdom"
+    type: "info-exchange"
+    details: >
+      UK-Guernsey IGA signed 22 Oct 2013. Automatic exchange of information under CRS
+      and Crown Dependencies framework. HMRC has full visibility into Guernsey financial
+      accounts held by UK tax residents. Guernsey is NOT a secrecy jurisdiction.
+
+  - with: "United States"
+    type: "info-exchange"
+    details: >
+      FATCA Model 1 IGA signed 13 Dec 2013. Guernsey financial institutions report
+      US-person accounts to Guernsey authorities, who forward to IRS. In force from
+      30 Jun 2014.
+
+  - with: "European Union"
+    type: "info-exchange"
+    details: >
+      Guernsey participates in CRS with all EU member states (first reporting 2017).
+      Not subject to EU directives (ATAD, DAC6, etc.) but voluntarily aligns with OECD
+      standards. No EU passporting for financial services — needs bilateral arrangements.
+
+  - with: "OECD / Global"
+    type: "info-exchange"
+    details: >
+      61 TIEAs signed. 14 full DTAs + 12 partial DTAs. Multilateral Convention on Mutual
+      Administrative Assistance in Tax Matters effective 1 Aug 2014 — broadened exchange
+      network significantly. OECD Global Forum peer review: rated 'Compliant' (top tier).
+      Pillar Two QDMTT implemented. CARF commitment expected.
+
+  - with: "Jersey"
+    type: "treaty"
+    details: >
+      Fellow Crown Dependency. No DTA between them but close regulatory alignment.
+      Jersey has 5% GST; Guernsey has none — competitive dynamic. Both compete for
+      funds, trusts, and captive insurance business.
+
+  - with: "Isle of Man"
+    type: "treaty"
+    details: >
+      Full DTA in place. Similar 0% corporate tax structure. IoM has VAT (shared with UK);
+      Guernsey does not. IoM has higher employer NI (12.8% vs 7.1%). Guernsey has broader
+      10% categories for regulated finance.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — Guernsey Corporate (taxsummaries.pwc.com/guernsey)"
+    - "PwC Tax Summaries — Guernsey Individual (taxsummaries.pwc.com/guernsey)"
+    - "States of Guernsey — Income Tax Rates and Allowances (gov.gg/RStax-rates-and-allowances)"
+    - "States of Guernsey — Tax Cap (gov.gg/taxcap)"
+    - "States of Guernsey — Tax Residency (gov.gg/residency)"
+    - "States of Guernsey — Company Tax Information (gov.gg/RevenueService/Companies)"
+    - "States of Guernsey — Economic Substance (gov.gg/economicsubstance)"
+    - "States of Guernsey — FATCA (gov.gg/fatca)"
+    - "States of Guernsey — CRS (gov.gg/crs)"
+    - "States of Guernsey — TIEAs (gov.gg/tiea)"
+    - "States of Guernsey — DTAs (gov.gg/dta)"
+    - "States of Guernsey — Social Security Contributions 2026 (gov.gg)"
+    - "Carey Olsen — Guernsey Taxation Law Summary (careyolsen.com)"
+    - "Carey Olsen — Protected Cell Companies in Guernsey (careyolsen.com)"
+    - "Carey Olsen — Economic Substance Guide (careyolsen.com)"
+    - "KPMG — Tax in Guernsey (kpmg.com/dp)"
+    - "Locate Guernsey — Understanding Guernsey's Tax Regime (locateguernsey.com)"
+    - "Locate Guernsey — Corporate Tax & Social Insurance (locateguernsey.com)"
+    - "Mourant — Guernsey Private Investment Fund Guide (mourant.com)"
+    - "Mourant — Protected Cell Companies Guide (mourant.com)"
+    - "GFSC — Digital Finance Initiative (gfsc.gg/dfi)"
+    - "GFSC — Insurance Industry Sectors (gfsc.gg)"
+    - "Orbitax — Guernsey Social Security Rates 2026 (orbitax.com)"
+    - "IRS — FATCA Governments / Guernsey IGA (irs.gov)"
+    - "Grant Thornton — Guernsey Budget Update 2025 (grantthorntonci.com)"
+    - "PwC — Guernsey Enacts Pillar Two Rules (pwc.com)"
+  confidence: "medium"
+  research_status: "partial"

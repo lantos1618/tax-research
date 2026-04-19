@@ -1,0 +1,208 @@
+# =============================================================================
+# Tax Reference — Normalized Template
+# =============================================================================
+# Every tax_<jurisdiction>.yaml follows this structure.
+# Fields left blank or marked "n/a" mean the jurisdiction doesn't levy that tax.
+# Rates are percentages unless noted. Thresholds in local currency + USD equiv.
+# =============================================================================
+
+jurisdiction:
+  name: ""                        # e.g. "United States — Federal"
+  iso: ""                         # ISO 3166-1 alpha-2 (or alpha-2 + sub for states)
+  type: ""                        # country | state | canton | territory | dependency
+  parent: ""                      # parent jurisdiction if sub-national (e.g. "usa")
+  currency: ""
+  fiscal_year: ""                 # e.g. "calendar" or "Apr 6 – Apr 5"
+  residency_rule: ""              # how tax residency is determined
+  residency_days_threshold: null  # days of presence triggering residency
+  territorial_vs_worldwide: ""    # worldwide | territorial | remittance-based
+  notes: ""
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: null
+    brackets: []                  # list of {from, to, rate}
+    exempt_threshold: null
+    special_regimes: []           # e.g. NHR, non-dom, lump-sum
+    notes: ""
+
+  capital_gains_tax:
+    short_term_rate: null         # or "as income"
+    long_term_rate: null
+    holding_period_months: null   # months to qualify as long-term
+    crypto_treatment: ""          # property | currency | securities | exempt | unclear
+    real_estate: ""               # separate regime?
+    exemptions: []                # e.g. primary residence, annual allowance
+    loss_offset: ""               # can losses offset gains? carry-forward?
+    notes: ""
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: ""
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []              # rates for children/parents
+    non_lineal_rates: []          # rates for unrelated parties
+    notes: ""
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: ""
+
+  social_security:
+    employee_rate: null
+    self_employed_rate: null
+    cap: null                     # income ceiling
+    notes: ""
+
+  exit_tax:
+    applies: false
+    trigger: ""                   # what triggers it
+    rate: null
+    deferral_available: false
+    notes: ""
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: null
+    effective_rate_range: ""      # typical effective range
+    small_business_rate: null
+    brackets: []
+    notes: ""
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: ""
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: ""
+
+  vat_gst:
+    standard_rate: null
+    reduced_rates: []
+    registration_threshold: null
+    digital_services: ""          # how digital/SaaS is treated
+    notes: ""
+
+  payroll_taxes:
+    employer_rate: null
+    notes: ""
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: ""              # note if treaty network is extensive
+    notes: ""
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: ""
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: ""
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: ""                  # transparent | opaque | hybrid
+    notes: ""
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: ""
+
+  llc_equivalents:
+    name: ""                      # e.g. GmbH, Sarl, LLC
+    pass_through_available: false
+    notes: ""
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: null
+  crs_participating: false        # Common Reporting Standard
+  fatca_iga: ""                   # Model 1 | Model 2 | none
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: ""
+  permanent_establishment:
+    definition: ""
+    digital_pe: false
+    notes: ""
+  substance_requirements: ""      # description of what's required
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: ""                # legal tender | property | commodity | unregulated
+  mining_taxation: ""             # income | business | exempt
+  staking_taxation: ""            # income at receipt | income at sale | exempt
+  defi_taxation: ""               # how swaps/LPs/yield farming treated
+  nft_taxation: ""
+  reporting_requirements: ""      # specific crypto reporting (e.g. form 8949)
+  travel_rule_implemented: false
+  notes: ""
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities: []
+  # - description: ""
+  #   impact: ""                  # positive | negative | neutral
+  #   relevance: ""               # why this matters for the entity
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies: []
+  # - with: ""                    # other jurisdiction
+  #   type: ""                    # treaty | CFC-risk | PE-risk | info-exchange | tax-credit
+  #   details: ""
+
+# ---------------------------------------------------------------------------
+# META  (all fields REQUIRED — CI will reject files missing these)
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: ""         # REQUIRED. e.g. "2026" or "2026/27" — the tax year these figures apply to
+  last_verified: ""               # REQUIRED. ISO date YYYY-MM-DD when figures were last cross-checked against primary sources
+  verified_against_sources: []    # REQUIRED. List of authoritative URLs/citations consulted at last_verified date
+  last_updated: ""                # ISO date YYYY-MM-DD of last edit (any kind, including formatting)
+  sources: []                     # General reference list (broader than verified_against_sources)
+  confidence: ""                  # high | medium | low — author's confidence in figures' current accuracy
+  research_status: ""             # stub | partial | complete | verified
+  corrections: ""                 # Optional. Free-text history of material corrections applied
+  next_review_due: ""             # Optional. ISO date when this file should be re-verified (default: last_verified + 12 months)

@@ -1,0 +1,536 @@
+# =============================================================================
+# Tax Reference — United States (Federal)
+# =============================================================================
+# Rates as of tax year 2025, with 2026 changes noted where applicable.
+# OBBBA (One Big Beautiful Bill Act, signed Jul 4 2025) changes flagged.
+# This is research, not legal advice.
+# =============================================================================
+
+jurisdiction:
+  name: "United States — Federal"
+  iso: "US"
+  type: country
+  parent: ""
+  currency: "USD"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31 (corps may elect different FY)
+  residency_rule: >
+    US citizen or green card holder = worldwide tax regardless of residence.
+    Non-citizens: substantial presence test (183-day weighted formula over 3 years).
+    Treaty tie-breaker provisions may override.
+  residency_days_threshold: 183          # weighted across current + 2 prior years
+  territorial_vs_worldwide: "worldwide"  # citizens/residents taxed on worldwide income
+  notes: >
+    The US is unique in taxing based on citizenship, not just residency.
+    US citizens abroad remain liable for US tax on worldwide income (with FEIE
+    exclusion up to $130,000 for 2025 and foreign tax credit relief).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 37.0
+    brackets:  # 2025 — Single filers (MFJ thresholds roughly double)
+      - { from: 0, to: 11925, rate: 10.0 }
+      - { from: 11925, to: 48475, rate: 12.0 }
+      - { from: 48475, to: 103350, rate: 22.0 }
+      - { from: 103350, to: 206700, rate: 24.0 }
+      - { from: 206700, to: 413350, rate: 32.0 }
+      - { from: 413350, to: 626350, rate: 35.0 }
+      - { from: 626350, to: null, rate: 37.0 }
+    exempt_threshold: 16100              # 2026 standard deduction (single); 2025 = $15,000
+    special_regimes:
+      - name: "Qualified Business Income (QBI) deduction"
+        details: >
+          Section 199A — 20% deduction on pass-through income (S-corps, partnerships,
+          sole proprietorships). Subject to W-2 wage and UBIA limits above income
+          thresholds. Made permanent by OBBBA.
+      - name: "Foreign Earned Income Exclusion (FEIE)"
+        details: >
+          Section 911 — US citizens/residents abroad can exclude up to $130,000 (2025)
+          of foreign earned income plus housing costs. Requires bona fide residence or
+          physical presence test (330 days in 12-month period).
+      - name: "Net Investment Income Tax (NIIT)"
+        details: >
+          3.8% surtax on net investment income for individuals with MAGI above
+          $200,000 (single) / $250,000 (MFJ). Applies to interest, dividends,
+          capital gains, rental/royalty income. NOT indexed for inflation.
+    notes: >
+      2026 brackets adjusted ~2.7% for inflation under OBBBA. Bottom two brackets
+      (10%, 12%) get 4% inflation adjustment; higher brackets get 2.3%. TCJA rate
+      structure made permanent by OBBBA (no reversion to pre-2018 rates).
+
+  capital_gains_tax:
+    short_term_rate: "as income"         # taxed at ordinary income rates (10-37%)
+    long_term_rate: 20.0                 # top rate; 0%/15%/20% based on income
+    holding_period_months: 12            # >12 months = long-term
+    crypto_treatment: "property"         # IRS Notice 2014-21; IRC general property rules
+    real_estate: >
+      Section 121 exclusion: $250K gain ($500K MFJ) on primary residence (2 of 5 years).
+      Section 1031 like-kind exchanges: real property only (crypto excluded since TCJA).
+      Depreciation recapture taxed at 25% (Section 1250).
+      Qualified Opportunity Zones (Section 1400Z-2): deferral/reduction on invested gains.
+    exemptions:
+      - "Primary residence: $250K single / $500K MFJ (Section 121)"
+      - "0% rate on LTCG for taxable income up to $48,350 single / $96,700 MFJ (2025)"
+      - "Qualified Small Business Stock (QSBS Section 1202): 100% exclusion up to $10M or 10x basis"
+      - "Opportunity Zone investments: partial deferral and step-up"
+    loss_offset: >
+      Capital losses offset capital gains dollar-for-dollar. Net capital losses can
+      offset up to $3,000/year of ordinary income ($1,500 MFS). Unlimited carry-forward
+      of unused losses. No carry-back for individuals.
+    notes: >
+      Long-term capital gains thresholds for 2025 (single): 0% up to $48,350;
+      15% from $48,351 to $533,400; 20% above $533,400. Plus 3.8% NIIT if
+      applicable, making effective top rate 23.8%. Collectibles taxed at 28%.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No federal wealth tax. Some proposals have been floated but none enacted."
+
+  inheritance_tax:
+    applies: false                       # Estate tax is on the estate, not the heir
+    top_rate: 40.0
+    exempt_threshold: 13990000           # 2025; $15,000,000 for 2026 (OBBBA permanent)
+    spouse_exempt: true                  # unlimited marital deduction
+    lineal_rates:
+      - { description: "Same graduated rates apply regardless of relationship", rate: "18-40%" }
+    non_lineal_rates:
+      - { description: "Same graduated rates; no relationship-based distinction", rate: "18-40%" }
+    notes: >
+      Federal estate tax, not inheritance tax (levied on the estate, not the recipient).
+      OBBBA made the $15M (2026, inflation-indexed) exemption permanent — no sunset.
+      Married couples can shield $30M combined via portability. Generation-skipping
+      transfer tax (GSTT) also has $15M exemption for 2026.
+
+  gift_tax:
+    applies: true
+    top_rate: 40.0
+    annual_exemption: 19000              # per recipient, 2025 and 2026
+    lifetime_exemption: 13990000         # 2025; unified with estate tax exemption
+    notes: >
+      Lifetime gift tax exemption is unified with the estate tax exemption ($13.99M
+      for 2025, $15M for 2026 under OBBBA). Annual exclusion $19,000 per recipient
+      (2025-2026). Gifts to non-citizen spouse: $190,000 annual exclusion (2025),
+      $194,000 (2026). Gifts of future interests don't qualify for annual exclusion.
+      Tuition and medical payments made directly are unlimited and exempt.
+
+  social_security:
+    employee_rate: 7.65                  # 6.2% SS + 1.45% Medicare
+    self_employed_rate: 15.3             # 12.4% SS + 2.9% Medicare (deduct half)
+    cap: 176100                          # 2025 SS wage base; $184,500 for 2026
+    notes: >
+      Social Security (OASDI) 6.2% capped at wage base ($176,100 for 2025, $184,500
+      for 2026). Medicare 1.45% uncapped. Additional Medicare Tax 0.9% on earnings
+      above $200K single / $250K MFJ (not employer-matched). Self-employed pay both
+      halves but deduct employer-equivalent portion.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      Renunciation of US citizenship or abandonment of green card (if held 8+ of
+      prior 15 years). Applies to "covered expatriates" meeting any of: (1) average
+      annual net income tax >$206,000 (2025) for 5 years before expatriation,
+      (2) net worth >= $2M, or (3) failure to certify 5-year tax compliance.
+    rate: null                           # taxed at applicable capital gains rates
+    deferral_available: true             # can elect deferral with adequate security/bond
+    notes: >
+      IRC 877A mark-to-market regime: all property deemed sold at FMV day before
+      expatriation. Exclusion of $890,000 (2025) / $910,000 (2026) on deemed gain.
+      Deferred compensation and specified tax-deferred accounts subject to 30% flat
+      withholding. Must file Form 8854. IRS enforcement has intensified since 2024.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 21.0
+    effective_rate_range: "15-21%"       # after deductions/credits; varies widely
+    small_business_rate: null             # no reduced rate; flat 21% for all C-corps
+    brackets: []                         # flat rate since TCJA 2018 (was graduated 15-35%)
+    notes: >
+      Flat 21% on all C-corporation taxable income since TCJA (2018). No graduated
+      brackets. AMT for corporations was repealed by TCJA but a new 15% Corporate
+      Alternative Minimum Tax (CAMT) applies to corporations with avg. adjusted
+      financial statement income >$1B (Inflation Reduction Act 2022). Fiscal year
+      elections available for C-corps. Pass-throughs (S-corps, partnerships, LLCs)
+      are not subject to corporate tax — income flows to owners.
+
+  ip_box:
+    applies: true
+    rate: 14.0                           # effective rate on FDDEI after OBBBA (was 13.125%)
+    qualifying_ip:
+      - "Patents and inventions"
+      - "Know-how and trade secrets"
+      - "Software and digital products"
+      - "Services provided to foreign persons"
+    notes: >
+      FDII (renamed FDDEI under OBBBA) — Section 250 deduction of 33.34% on
+      foreign-derived deduction eligible income, yielding ~14% effective rate
+      (21% * (1 - 0.3334)). OBBBA eliminated QBAI routine return from calculation,
+      potentially increasing benefit. Effective for tax years beginning after
+      Dec 31, 2025. Not a traditional patent box but functionally similar for
+      export income.
+
+  holding_company_regime:
+    applies: false                       # no formal holding company regime
+    participation_exemption: false       # dividends from foreign subs taxed (with DRD/FTC)
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No participation exemption per se. Section 245A provides 100% dividends
+      received deduction (DRD) for foreign-source dividends from 10%-owned foreign
+      corporations (enacted by TCJA). Does not apply to hybrid dividends or
+      dividends from PFICs. Effectively creates a territorial-like system for
+      repatriation of foreign earnings to US corporate parents.
+
+  vat_gst:
+    standard_rate: null                  # no federal VAT/GST
+    reduced_rates: []
+    registration_threshold: null
+    digital_services: "No federal sales tax or VAT. Sales tax is state/local only."
+    notes: >
+      The US has no federal consumption tax (VAT/GST). Sales taxes are levied at
+      state and local level only (range 0-10.25% combined). No federal digital
+      services tax. Wayfair v. South Dakota (2018) enabled states to tax remote
+      sellers based on economic nexus.
+
+  payroll_taxes:
+    employer_rate: 7.65                  # 6.2% SS + 1.45% Medicare (matches employee)
+    notes: >
+      Employer pays matching 6.2% SS (capped at wage base) + 1.45% Medicare
+      (uncapped). FUTA (federal unemployment) is 6.0% on first $7,000 of wages,
+      but effectively 0.6% after state credit. Employers do NOT pay the additional
+      0.9% Medicare tax.
+
+  withholding_taxes:
+    dividends: 30.0                      # default rate on US-source dividends to NRAs
+    interest: 30.0                       # default; portfolio interest exemption applies
+    royalties: 30.0                      # default rate
+    treaty_rates: >
+      Extensive treaty network (~66 in force). Common treaty rates: dividends
+      5-15% (often 5% for 10%+ corporate shareholders, 15% otherwise); interest
+      0-15% (often 0% or 10%); royalties 0-15% (often 0-10%). Portfolio interest
+      exemption (Section 871(h)/881(c)) eliminates WHT on qualifying debt interest
+      regardless of treaty.
+    notes: >
+      Default 30% WHT on FDAP income to non-resident aliens and foreign corps.
+      Reduced by treaty or statutory exemptions. Bank deposit interest paid to NRAs
+      is exempt. Qualified intermediary (QI) and withholding agent framework under
+      Chapters 3 and 4 (FATCA). FIRPTA: 15% withholding on real property dispositions
+      by foreign persons.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No federal DST. The US has actively opposed foreign DSTs (e.g., France, UK,
+      India) through USTR investigations and threatened retaliatory tariffs.
+      OBBBA Section 899 authorizes increased taxes on residents of countries that
+      impose discriminatory taxes on US companies — effectively a retaliatory mechanism.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors:
+      - name: "Simplified Successive Adjustments (SSA)"
+        details: "IRS Notice 2025-04 — elective safe harbor for baseline marketing/distribution activities"
+      - name: "Services Cost Method (SCM)"
+        details: "Treas. Reg. 1.482-9(b) — cost-only for qualifying low-value services"
+      - name: "Qualified Cost Sharing Arrangement"
+        details: "Treas. Reg. 1.482-7 — cost sharing for intangible development"
+    notes: >
+      Section 482 — arm's length standard. Contemporaneous documentation required
+      (Treas. Reg. 1.6662-6(d)(2)(iii)), must be provided within 30 days of IRS
+      request. No materiality threshold. Penalties: 20% for substantial valuation
+      misstatement (200%+ or 50%- of correct price), 40% for gross valuation
+      misstatement (400%+ or 25%- of correct price). Country-by-Country Reporting
+      (CbCR) required for MNEs with >$850M consolidated revenue. Advance Pricing
+      Agreements (APAs) available — unilateral, bilateral, multilateral.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "hybrid"                   # grantor trusts = transparent; non-grantor = opaque
+    notes: >
+      Grantor trusts: income taxed to grantor (transparent). Non-grantor trusts:
+      separate taxpayer with highly compressed brackets (37% kicks in at $15,650
+      for 2025). Irrevocable trusts used extensively for estate planning. Foreign
+      trusts with US beneficiaries have onerous reporting (Forms 3520/3520-A) and
+      throwback tax rules. Incomplete non-grantor trusts (INGs) used for state tax
+      planning. Trust income generally must be distributed or taxed at trust level.
+
+  foundations:
+    recognized: true
+    taxation: "opaque"
+    notes: >
+      Private foundations: 1.39% excise tax on net investment income (reduced from
+      historic 2% by SECURE Act). Public charities are tax-exempt under 501(c)(3).
+      Donor-advised funds (DAFs) increasingly popular as alternative to private
+      foundations. Foundations have mandatory 5% annual distribution requirement.
+
+  llc_equivalents:
+    name: "LLC (Limited Liability Company)"
+    pass_through_available: true
+    notes: >
+      LLCs are state-law entities with federal tax classification flexibility.
+      Default: single-member = disregarded entity; multi-member = partnership.
+      Can elect C-corp or S-corp treatment via Form 8832 or 2553. S-corps limited
+      to 100 shareholders, US persons only, single class of stock. Partnerships
+      have flexible allocation rules. Pass-through income subject to self-employment
+      tax (partnerships) or W-2 + distributions (S-corps). Section 199A QBI
+      deduction available to pass-through owners (20% deduction, made permanent by OBBBA).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 66                 # ~66 in force; 69 signed but 3 suspended/terminated
+  crs_participating: false               # US is NOT a CRS participant
+  fatca_iga: "originator"                # US created FATCA; has Model 1 and Model 2 IGAs with 100+ countries
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC = foreign corporation with >50% vote/value owned by US shareholders
+      (each owning >=10% by vote or value). Constructive ownership rules apply
+      broadly (attribution through family, entities, options).
+    notes: >
+      Subpart F (Sections 951-965): US shareholders include pro rata share of
+      CFC's subpart F income (passive income, certain related-party transactions,
+      insurance income, etc.) currently, regardless of distribution.
+
+      GILTI/NCTI (Section 951A, renamed by OBBBA): US shareholders include CFC's
+      net tested income. OBBBA changes for TY beginning after Dec 31, 2025:
+      (1) Renamed to Net CFC Tested Income (NCTI);
+      (2) Section 250 deduction reduced to 33.34% (effective corporate rate ~14%);
+      (3) QBAI "routine return" subtraction eliminated;
+      (4) Indirect FTC cap raised to 90% (from 80%);
+      (5) High-tax exception threshold rises to ~25.2% (from ~18.9%);
+      (6) Pro rata share based on any-day ownership (not just last-day);
+      (7) CFC taxable year must align with majority US shareholder (repeal of
+          one-month deferral under Section 898(c)(2)).
+
+      BEAT (Section 59A): Minimum tax on base erosion payments to foreign related
+      parties. Rate: 10% (2025), 10.5% (2026+, OBBBA permanent; 11.5% for banks).
+      Applies to corps with avg. gross receipts >$500M and base erosion percentage
+      >3% (2% for banks).
+  permanent_establishment:
+    definition: >
+      Generally follows US model treaty: fixed place of business through which
+      business is wholly or partly carried on. Includes offices, branches, factories,
+      workshops, mines/wells. Agent PE: dependent agent habitually concluding
+      contracts. Construction PE typically 12-month threshold.
+    digital_pe: false                    # US does not recognize digital PE concept
+    notes: >
+      US does not adopt digital PE or significant economic presence concepts in
+      its treaty practice. US model treaty closely follows (pre-MLI) OECD model.
+      However, OECD Pillar One (Amount A) reallocation remains under negotiation.
+      ECI (effectively connected income) analysis used for non-treaty situations.
+      Services PE: some treaties have specific services PE provisions (183 days
+      in any 12-month period).
+  substance_requirements: >
+    No general substance requirements for US entities per se, but:
+    (1) Check-the-box entity classification requires consistency;
+    (2) Transfer pricing requires functions, assets, risks to support pricing;
+    (3) Treaty benefits require limitation on benefits (LOB) compliance;
+    (4) Section 7874 anti-inversion rules require substantial business activity
+        in the US for post-inversion domestic corps;
+    (5) State-level: some states require registered agent, filings.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"              # IRS Notice 2014-21; not legal tender, not currency
+  mining_taxation: >
+    Ordinary income at FMV upon receipt (when miner gains dominion and control).
+    If mining is a trade/business, subject to self-employment tax. Deductible
+    business expenses (electricity, hardware depreciation). If hobby, limited
+    deduction rules apply. Reported on Schedule C (business) or Schedule 1 (hobby).
+  staking_taxation: >
+    Ordinary income at FMV upon receipt (when taxpayer gains dominion and control).
+    Per IRS Rev. Rul. 2023-14: staking rewards are income in the year received,
+    not upon sale. Self-employment tax may apply if staking is a trade/business.
+    Cost basis = FMV at time of receipt.
+  defi_taxation: >
+    Token swaps: taxable dispositions (capital gain/loss). Liquidity pool deposits:
+    likely taxable if tokens are exchanged for LP tokens. Yield farming rewards:
+    ordinary income at FMV upon receipt. Wrapping/unwrapping: IRS position unclear
+    but likely taxable events. Governance token airdrops: ordinary income at receipt.
+    No 1099-DA reporting required for DeFi protocols (Trump signed repeal of DeFi
+    broker rules Apr 10, 2025). Self-reporting responsibility remains.
+  nft_taxation: >
+    NFTs treated as property. Sales subject to capital gains. If NFT represents a
+    collectible (art, gems, antiques), long-term gains taxed at 28% collectibles
+    rate (vs. standard 20% LTCG rate). Creating/minting NFTs: ordinary income if
+    received as compensation. Royalties on secondary sales: ordinary income.
+    IRS Notice 2023-27 provided guidance on NFT-as-collectible analysis.
+  reporting_requirements: >
+    Form 8949: all crypto dispositions (sales, swaps, payments). New boxes G/H/I
+    (short-term digital assets) and J/K/L (long-term digital assets) added for 2025.
+    Form 1040 digital asset question (yes/no checkbox). Form 1099-DA: brokers must
+    report gross proceeds from Jan 1, 2025; cost basis reporting from Jan 1, 2026.
+    Applies to centralized exchanges and custodial platforms only. DeFi protocols
+    exempted from broker reporting (Apr 2025 repeal). FBAR (FinCEN 114): foreign
+    crypto exchange accounts may require reporting if aggregate >$10K. Form 8938
+    (FATCA): foreign digital asset accounts above thresholds. Revenue Procedure
+    2024-28: cost basis must be tracked per-account/per-wallet (no global pooling).
+  travel_rule_implemented: true          # FinCEN Travel Rule applied to VASPs since 2020
+  notes: >
+    Travel Rule: $3,000 threshold for originator/beneficiary information sharing
+    (FinCEN guidance 2019/2020, enforced 2025). Proposed reduction to $250 for
+    international transfers still under review. Wash sale rules do NOT currently
+    apply to crypto (unlike securities) — but Congress has proposed extending them.
+    Like-kind exchanges (Section 1031) do NOT apply to crypto since TCJA 2018
+    (real property only). IRS has been aggressively pursuing crypto enforcement
+    via John Doe summonses to exchanges (Coinbase, Kraken, Circle, etc.).
+    Constructive receipt doctrine applies to hard forks and airdrops.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Citizenship-based taxation"
+    impact: negative
+    relevance: >
+      US is one of only two countries (with Eritrea) that taxes based on citizenship.
+      Any US person involved with the entity carries worldwide US tax obligations
+      regardless of where they live or where the entity is based.
+
+  - description: "FATCA — global reach"
+    impact: negative
+    relevance: >
+      FATCA requires foreign financial institutions worldwide to report US account
+      holders to IRS. the entity as a financial platform handling US persons' funds
+      must either be FATCA-compliant or risk 30% withholding on US-source payments.
+      Over 100 countries have FATCA IGAs. The US does NOT reciprocate under CRS.
+
+  - description: "PFIC trap for non-US funds"
+    impact: negative
+    relevance: >
+      Any foreign investment vehicle (fund, ETF, holding company) that meets passive
+      income/asset tests is a PFIC. US shareholders face punitive excess distribution
+      tax + interest charges under default rules. the entity's corporate structure
+      must avoid PFIC classification for any US investor-facing entities.
+
+  - description: "Section 1202 QSBS — 100% capital gains exclusion"
+    impact: positive
+    relevance: >
+      Up to $10M (or 10x basis) of gain on qualified small business stock held >5 years
+      is 100% excluded from federal tax. Requires C-corp with <$50M gross assets at
+      issuance. Extremely valuable for startup equity — the entity US entity could
+      potentially qualify if structured as C-corp.
+
+  - description: "No federal VAT/GST"
+    impact: positive
+    relevance: >
+      Unlike virtually every other major economy, no federal consumption tax on
+      services. Payment processing fees, SaaS, and digital services have no federal
+      VAT layer. State sales tax nexus applies case-by-case.
+
+  - description: "OBBBA Section 899 — retaliatory tax on discriminatory foreign taxes"
+    impact: neutral
+    relevance: >
+      New provision authorizes increased US taxes on persons connected to countries
+      imposing discriminatory taxes on US companies (targeting foreign DSTs).
+      Could create tax friction for the entity if operating in jurisdictions
+      that are targeted, but also potentially shields US-based operations from
+      foreign DST exposure.
+
+  - description: "Section 245A DRD — quasi-territorial repatriation"
+    impact: positive
+    relevance: >
+      100% dividends received deduction for 10%-owned foreign subsidiary dividends.
+      Effectively makes repatriation of foreign earnings to a US parent tax-free
+      at federal level. Key for the entity's multi-jurisdiction structure.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Switzerland"
+    type: treaty
+    details: >
+      US-Switzerland tax treaty (1996, protocol 2009). Dividends: 15% (5% for 10%+
+      corporate holders). Interest: 0%. Royalties: 0%. Pension/social security
+      articles. LOB provision. Competent authority for MAP. Swiss bank secrecy
+      effectively ended for US persons via FATCA IGA (Model 2) and DOJ enforcement.
+
+  - with: "United Kingdom"
+    type: treaty
+    details: >
+      US-UK tax treaty (2001, protocol 2006). Dividends: 15% (0% for 80%+ corporate
+      with LOB). Interest: 0%. Royalties: 0%. Comprehensive PE provisions. Teachers/
+      researchers article. UK-US FATCA IGA (Model 1).
+
+  - with: "All jurisdictions"
+    type: CFC-risk
+    details: >
+      Any foreign entity >50% owned by US shareholders (10%+ each) is a CFC.
+      Subpart F income and NCTI (post-2025 GILTI) inclusions apply. Must evaluate
+      CFC status for every foreign subsidiary in the entity structure.
+
+  - with: "All jurisdictions"
+    type: info-exchange
+    details: >
+      FATCA IGAs with 100+ countries. US does NOT participate in CRS but demands
+      inbound reporting. Bilateral exchange under treaty EOI articles and TIEAs.
+      MLATs for criminal tax matters.
+
+  - with: "All jurisdictions"
+    type: PE-risk
+    details: >
+      US treaty PE provisions follow OECD model closely. Remote workers, servers,
+      and agents in foreign jurisdictions can create PE exposure. the entity must
+      map employee/contractor locations against treaty PE thresholds.
+
+  - with: "EU / Pillar Two jurisdictions"
+    type: tax-credit
+    details: >
+      OECD Pillar Two (GloBE) 15% global minimum tax. US GILTI/NCTI at ~14%
+      effective rate may not satisfy Pillar Two in some calculations. Top-up tax
+      exposure possible for the entity entities in Pillar Two adopting jurisdictions.
+      QDMTT in foreign jurisdictions may apply before IIR/UTPR.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "IRS — Federal income tax rates and brackets: https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
+    - "IRS — Tax inflation adjustments for 2026 (OBBBA): https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    - "Tax Foundation — 2025 Tax Brackets: https://taxfoundation.org/data/all/federal/2025-tax-brackets/"
+    - "Tax Foundation — 2026 Tax Brackets: https://taxfoundation.org/data/all/federal/2026-tax-brackets/"
+    - "IRS — Topic 409, Capital gains and losses: https://www.irs.gov/taxtopics/tc409"
+    - "IRS — Digital assets: https://www.irs.gov/filing/digital-assets"
+    - "IRS — Expatriation tax: https://www.irs.gov/individuals/international-taxpayers/expatriation-tax"
+    - "IRS — US income tax treaties A-Z: https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z"
+    - "IRS — Instructions for Form 8949 (2025): https://www.irs.gov/instructions/i8949"
+    - "IRS — Publication 515, Withholding on NRAs: https://www.irs.gov/publications/p515"
+    - "PWC Tax Summaries — US Corporate WHT: https://taxsummaries.pwc.com/united-states/corporate/withholding-taxes"
+    - "PWC Tax Summaries — US Corporate Income Tax: https://taxsummaries.pwc.com/united-states/corporate/taxes-on-corporate-income"
+    - "SSA — 2026 COLA Fact Sheet: https://www.ssa.gov/news/en/cola/factsheets/2026.html"
+    - "IRS — Transfer pricing documentation FAQs: https://www.irs.gov/businesses/international-businesses/transfer-pricing-documentation-best-practices-frequently-asked-questions-faqs"
+    - "Chambers — Transfer Pricing 2025 USA: https://practiceguides.chambers.com/practice-guides/transfer-pricing-2025/usa"
+    - "Morgan Lewis — IRS Announces Increased Gift and Estate Tax Exemption Amounts for 2026: https://www.morganlewis.com/pubs/2025/10/irs-announces-increased-gift-and-estate-tax-exemption-amounts-for-2026"
+    - "Arnold & Porter — OBBBA Estate and Gift Tax Exemption: https://www.arnoldporter.com/en/perspectives/advisories/2025/07/increases-to-the-federal-estate-and-gift-tax-exemption-under-the-obbba"
+    - "BDO — FDII Transformed: OBBBA Reshapes FDDEI: https://www.bdo.com/insights/tax/fdii-transformed-how-the-obbba-reshapes-the-deduction-for-foreign-derived-income"
+    - "Tax Foundation — BEAT Tax Changes OBBBA Section 899: https://taxfoundation.org/blog/beat-tax-changes-obbba-section-899/"
+    - "EY — Final reconciliation legislation GILTI/FDII/BEAT: https://www.ey.com/en_gl/technical/tax-alerts/united-states-changes-to-gilti-fdii-and-beat-among-others-included-in-final-reconciliation-legislation-but-not-previously-proposed-remedy-for-unfair-foreign-taxes"
+    - "Greenback — PFIC Tax Rules: https://www.greenbacktaxservices.com/knowledge-center/pfic/"
+    - "21 Analytics — US Crypto Travel Rule: https://www.21analytics.co/travel-rule-regulations/united-states-travel-rule-regulation/"
+    - "Koinly — Crypto Taxes Expert Guide 2026: https://koinly.io/guides/crypto-taxes/"
+    - "TokenTax — DeFi Tax Guide 2026: https://tokentax.co/blog/defi-tax-guide"
+  confidence: "medium"
+  research_status: "partial"

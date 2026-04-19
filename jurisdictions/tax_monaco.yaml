@@ -1,0 +1,683 @@
+# =============================================================================
+# Tax Reference — Principality of Monaco
+# =============================================================================
+# Sovereign city-state on the French Riviera. No personal income tax (except
+# French nationals under 1963 Franco-Monegasque Convention). 25% CIT (ISB)
+# only on companies with >25% revenue from outside Monaco. No CGT, no wealth
+# tax, no inheritance tax for direct heirs/spouses. VAT aligned with France
+# (20%). Social charges ~35-45% total. Residency requires ~EUR 500k+ bank
+# deposit. Limited DTA network (~10 full treaties). CRS participating, no
+# formal FATCA IGA. Crypto regulation under development (Law 1491/SO 8258).
+# Key jurisdiction for UHNW individuals but limited corporate utility for
+# international businesses due to the ISB >25% foreign revenue trigger.
+# =============================================================================
+
+jurisdiction:
+  name: "Principality of Monaco"
+  iso: "MC"
+  type: "country"                       # Sovereign city-state, not EU member
+  parent: ""
+  currency: "EUR"                       # Uses euro; not an EU member but in eurozone via agreement with France
+  fiscal_year: "calendar"               # Jan 1 – Dec 31
+  residency_rule: >
+    Individual tax residency is established by habitual residence in Monaco.
+    Applicants must obtain a Carte de Sejour (residence permit) which requires:
+    (1) Proof of accommodation — purchase or lease of property in Monaco (min 12-month lease).
+    (2) Financial means — deposit of approximately EUR 500,000+ at a Monaco-licensed bank
+        (no legally defined minimum, but banks typically require EUR 500k–1M+ before issuing
+        the attestation bancaire needed for the application). The deposit is NOT frozen —
+        it is the applicant's funds held at the bank.
+    (3) Clean criminal record (casier judiciaire vierge).
+    (4) Health insurance valid in Monaco.
+    (5) Non-EU citizens additionally require a French long-stay visa (visa de long sejour)
+        since Monaco is within the French immigration zone.
+    Physical presence: No strict days-of-presence test, but residents are generally expected
+    to maintain Monaco as their primary/habitual residence and spend a meaningful portion
+    of the year there (commonly cited as 3+ months). The Monaco authorities and foreign tax
+    authorities may challenge residency if presence is minimal.
+    Corporate: Companies are subject to ISB based on activity (>25% foreign revenue), not
+    on management and control test. No separate concept of corporate tax residency per se.
+  residency_days_threshold: null        # No formal statutory day count; "habitual residence" standard
+  territorial_vs_worldwide: "territorial" # ISB applies only to qualifying business profits; no personal income tax system to classify
+  notes: >
+    Monaco is a sovereign city-state (2.02 km2, ~40,000 residents) with a customs union
+    with France (Convention of 18 May 1963). Not an EU member but applies EU VAT rules via
+    France. Euro is the official currency under a monetary agreement with the EU. The
+    Principality's tax system is designed around attracting high-net-worth individuals —
+    zero personal income tax is the headline draw. The 1963 Franco-Monegasque Convention
+    is the critical exception: French nationals who moved to Monaco after 13 October 1957
+    (i.e., did not have 5+ years continuous residency as of 13 October 1962) remain subject
+    to French income tax on worldwide income as if domiciled in France. This effectively
+    excludes French nationals from Monaco's zero-tax benefit unless they fall within the
+    narrow historical exception. Monaco is not on the EU or OECD tax blacklists. It is a
+    member of the Council of Europe and MONEYVAL.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []                         # No brackets — 0% on all personal income
+    exempt_threshold: null               # Not applicable — no personal income tax
+    special_regimes:
+      - name: "French Nationals Exception (1963 Convention)"
+        description: >
+          Under the Franco-Monegasque Tax Convention of 18 May 1963, French nationals
+          who transferred their domicile to Monaco after 13 October 1957 remain subject
+          to French personal income tax on their worldwide income, as if they were
+          domiciled in France. The same applies to French nationals with dual nationality
+          and those who were resident in Monaco for less than 5 years as of 13 October
+          1962. Only "privileged French citizens" (continuous Monaco residence since before
+          13 October 1957, maintained to present day) are exempt. In practice, virtually
+          all French nationals in Monaco today are subject to French income tax (top
+          marginal rate 45% + 4% exceptional contribution on high incomes). This is the
+          single most important exception to Monaco's 0% personal tax regime.
+    notes: >
+      Since 1869, Monaco has not levied any personal income tax on individuals. This
+      applies to employment income, self-employment income, investment income (dividends,
+      interest), rental income, pensions, and all other forms of personal income. The
+      exemption applies regardless of nationality (except French nationals per the 1963
+      Convention) and regardless of source (Monaco-sourced or foreign-sourced). There is
+      no distinction between residents and non-residents for this purpose — Monaco simply
+      does not have a personal income tax system.
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null          # No distinction — all personal capital gains untaxed
+    crypto_treatment: "exempt"           # No personal CGT applies; crypto gains untaxed for individuals
+    real_estate: >
+      No capital gains tax on property sales for individuals. However, property transfer
+      tax (droits de mutation) applies: 4.5% on the sale price for existing properties
+      (6% for new-build sales including the land). These are transfer duties, not capital
+      gains taxes. No annual property tax (taxe fonciere) exists in Monaco.
+    exemptions: []                       # Not applicable — blanket 0% for individuals
+    loss_offset: "n/a"                   # No personal gains tax
+    notes: >
+      Monaco does not levy capital gains tax on individuals for any asset class — shares,
+      real estate, crypto, collectibles, or any other investments. This is a blanket
+      exemption inherent in the absence of a personal income tax system. Note that
+      French nationals subject to the 1963 Convention will owe French CGT on disposals
+      (flat 30% prelevement forfaitaire unique or progressive rates).
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No wealth tax, net worth tax, or annual property tax in Monaco."
+
+  inheritance_tax:
+    applies: true                        # Applies to non-direct-line heirs
+    top_rate: 16
+    exempt_threshold: null               # No monetary threshold — exemption is by relationship
+    spouse_exempt: true                  # Spouses and direct-line heirs (ascendants/descendants) are fully exempt
+    lineal_rates:
+      - { relationship: "Spouse / registered partner (PACS)", rate: 0 }
+      - { relationship: "Direct line (children, parents, grandchildren)", rate: 0 }
+      - { relationship: "Siblings", rate: 8 }
+      - { relationship: "Uncles/aunts, nephews/nieces", rate: 10 }
+      - { relationship: "Other collateral relatives", rate: 13 }
+    non_lineal_rates:
+      - { relationship: "Unrelated parties / legal entities", rate: 16 }
+    notes: >
+      Inheritance tax (droits de mutation par deces) applies only to assets SITUATED IN
+      MONACO, regardless of the domicile, residence, or nationality of the deceased or
+      the heirs. The territorial situs rule means: Monaco real estate, Monaco bank
+      accounts, shares in Monaco companies, and other Monaco-located movable property
+      are subject. Assets located outside Monaco are not taxed, even if the deceased was
+      a Monaco resident. Direct-line heirs (parents, children, grandchildren) and spouses
+      (including PACS partners) pay 0%. This makes Monaco highly attractive for
+      intergenerational wealth transfer within the family.
+
+  gift_tax:
+    applies: true                        # Same rates as inheritance tax
+    top_rate: 16
+    annual_exemption: null               # No annual exemption — rate depends on relationship
+    lifetime_exemption: null
+    notes: >
+      Gift tax (droits de donation) applies at the same rates as inheritance tax,
+      based on the relationship between donor and recipient. Gifts must be formalized
+      by notarized deed (acte notarie) and registered. Direct-line gifts (parents to
+      children, between spouses) are at 0%. Gifts between siblings at 8%, unrelated
+      parties at 16%. The tax applies to Monaco-situated assets only (same territorial
+      rule as inheritance tax).
+
+  social_security:
+    employee_rate: 14                    # Approximate total employee share (CAR + CCSS + unemployment + supplementary)
+    self_employed_rate: null             # Self-employed persons contribute to CARTI (separate regime, rates vary)
+    cap: null                            # Different caps per fund — see notes
+    notes: >
+      Monaco's social security system is managed by the Caisses Sociales de Monaco and
+      follows the French model. Four main funds with separate rate structures:
+
+      1. CAR (Caisse Autonome des Retraites) — Pension:
+         Employer: 7.04% | Employee: 6.15% | Total: 13.19%
+         Ceiling: EUR 4,760/month (~EUR 57,120/year)
+
+      2. CCSS (Caisse de Compensation des Services Sociaux) — Health/sickness:
+         Employer: 13.40% (as of Oct 2025) | Employee: 0% | Total: 13.40%
+         Ceiling: EUR 8,500/month (~EUR 102,000/year)
+         Covers illness, maternity, invalidity, and death benefits.
+
+      3. ASSEDIC — Unemployment insurance:
+         Employer: 4.05% | Employee: 2.40% | Total: 6.45%
+
+      4. Supplementary pension (UGRR/AMSF):
+         Rates vary by tranche; approximately 3-6% employer + 3-6% employee.
+
+      TOTAL APPROXIMATE RATES:
+        Employer: ~28-35% of gross salary (depending on salary level and fund ceilings)
+        Employee: ~12-15% of gross salary
+        Combined: ~40-50% on salary up to ceilings
+
+      Contributions are declared monthly and due by the 10th of the following month.
+      All employees working in Monaco are covered regardless of nationality or residence
+      (many employees commute from France or Italy). Monaco has bilateral social security
+      agreements with France and several other countries to avoid double contributions.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      No exit tax. No deemed disposal on departure from Monaco. No tax on emigration
+      of assets or change of residence. Individuals can leave Monaco freely without
+      triggering any departure-related tax. However, the receiving jurisdiction may
+      impose arrival/acquisition taxes.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25.0
+    effective_rate_range: "0-25%"        # 0% if >=75% Monaco-sourced revenue; 25% otherwise
+    small_business_rate: null            # No separate small business rate
+    brackets:
+      - { type: "Standard ISB rate", rate: 25, notes: "Applies to companies with >25% of turnover from outside Monaco" }
+      - { type: "New company — Year 1-2", rate: 0, notes: "Full exemption for first two fiscal years" }
+      - { type: "New company — Year 3", rate: 6.25, notes: "25% of the standard rate" }
+      - { type: "New company — Year 4", rate: 12.5, notes: "50% of the standard rate" }
+      - { type: "New company — Year 5", rate: 18.75, notes: "75% of the standard rate" }
+      - { type: "New company — Year 6+", rate: 25, notes: "Full standard rate applies" }
+    notes: >
+      The Impot sur les Benefices (ISB) is Monaco's corporate income tax, governed by
+      Ordonnance Souveraine n. 3.152 of 19 March 1964 (as amended). The ISB applies
+      ONLY to companies that derive MORE THAN 25% of their turnover from activities
+      conducted outside Monaco. If a company earns 75%+ of its revenue from Monaco-based
+      activities, it pays NO corporate tax whatsoever.
+
+      The rate was reduced from 33.33% (aligned with historical French CIT rate) to 25%,
+      mirroring France's own CIT rate reduction. Monaco's CIT is explicitly modeled on
+      and aligned with the French system.
+
+      The >25% foreign revenue test is the critical trigger. "Outside Monaco" means the
+      customer/activity is located outside the Principality. For an internationally-trading
+      fintech like the entity, the ISB would almost certainly apply at 25% since revenue
+      would predominantly come from outside Monaco.
+
+      Taxable base: Computed similarly to French rules — revenue minus deductible expenses.
+      Losses can be carried forward for 5 years. No loss carry-back.
+
+      Important: ISB applies to companies (SAM, SARL, SCS, SCA, branches of foreign
+      companies) regardless of the nationality or residence of their shareholders.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "Monaco does not have a dedicated IP box or patent box regime."
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      Monaco does not have a formal holding company regime or participation exemption.
+      However, a pure holding company that derives all its income from Monaco-based
+      subsidiaries (dividends from Monaco companies) and has less than 25% foreign revenue
+      may fall outside the ISB scope entirely. In practice, Monaco is rarely used as a
+      holding jurisdiction — Luxembourg, Netherlands, or Malta are more common choices
+      with formal participation exemptions and extensive treaty networks.
+
+  vat_gst:
+    standard_rate: 20.0
+    reduced_rates:
+      - { category: "Renovation works, restaurants, accommodation, transport", rate: 10 }
+      - { category: "Food, books, cultural events, energy (electricity/gas)", rate: 5.5 }
+      - { category: "Pharmaceuticals (reimbursable), press, certain cultural goods", rate: 2.1 }
+    registration_threshold: null         # Aligned with French thresholds; micro-entreprise regime may apply
+    digital_services: >
+      VAT on digital services follows French rules. Non-resident providers of digital
+      services to Monaco consumers must register for VAT (via the French OSS/IOSS system
+      since Monaco is in the French VAT territory). B2B reverse charge applies for
+      imported services. SaaS and digital subscriptions are subject to the standard 20% rate.
+    notes: >
+      Monaco applies VAT (TVA — Taxe sur la Valeur Ajoutee) on the same basis and at the
+      same rates as France, pursuant to the Franco-Monegasque Customs Convention of 18 May
+      1963. Monaco and France form a single customs territory and a single VAT territory.
+      French VAT law (Code General des Impots) applies directly in Monaco. VAT returns are
+      filed with the French tax administration (Direction des Services Fiscaux). VAT
+      registered businesses in Monaco have a French-format VAT number (FR prefix). All
+      four French VAT rates apply: 20% (standard), 10% (intermediate), 5.5% (reduced),
+      2.1% (super-reduced).
+
+  payroll_taxes:
+    employer_rate: null                  # No separate payroll tax beyond social security contributions
+    notes: >
+      No separate payroll tax. Employer costs are limited to social security contributions
+      (~28-35% of gross salary — see personal.social_security). No employer income tax
+      withholding obligation (since there is no personal income tax). However, for French
+      national employees, the employer may need to coordinate with French tax authorities
+      for withholding at source (prelevement a la source) under the 1963 Convention.
+
+  withholding_taxes:
+    dividends: 0
+    interest: 0
+    royalties: 0
+    treaty_rates: >
+      Very limited treaty network (~10 full DTAs). Monaco has DTAs in force with: France
+      (1963, special convention), Guernsey, Liechtenstein, Luxembourg, Mali, Malta,
+      Mauritius, Qatar, Saint Kitts and Nevis, and Seychelles. Additional DTAs signed
+      but awaiting ratification with Montenegro and UAE. No DTA with the US or UK
+      (only TIEAs). Treaty rates are largely irrelevant domestically since Monaco levies
+      0% WHT, but the lack of treaties means Monaco entities RECEIVING income from abroad
+      cannot benefit from reduced WHT rates in most source countries.
+    notes: >
+      Monaco does not levy any withholding tax on outbound payments — dividends, interest,
+      royalties, management fees, or any other payment made by a Monaco entity to a
+      non-resident. This is a consequence of having no personal income tax and a narrow
+      corporate tax (ISB) that does not include a WHT mechanism. The 0% WHT is structural,
+      not treaty-dependent.
+
+      However, the LACK of treaty coverage is a significant disadvantage: income flowing
+      INTO Monaco from foreign sources will often suffer full WHT in the source country
+      with no treaty relief. For example, US-source dividends would suffer 30% WHT with
+      no reduction. This makes Monaco inefficient as a corporate holding location for
+      international investments.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No digital services tax. Digital services subject to standard 20% VAT (French rules)."
+
+  transfer_pricing:
+    rules_exist: true                    # Via BEPS commitments and ISB alignment with French rules
+    documentation_required: true
+    safe_harbors: []
+    notes: >
+      Monaco committed to BEPS Actions 5, 6, 13, and 14. Transfer pricing principles
+      aligned with French rules apply to ISB-liable companies. Country-by-Country
+      Reporting (CbCR) is enforceable under the multilateral CbCR MCAA. Monaco signed
+      the MLI (BEPS Multilateral Instrument) on 7 June 2017, which entered into force
+      on 1 May 2019. Documentation requirements follow OECD guidelines (master file,
+      local file) for ISB-liable entities with related-party cross-border transactions.
+      No specific domestic GAAR (General Anti-Avoidance Rule) exists.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true                     # Via Law 214 (1936) and Hague Trust Convention (2008)
+    taxation: "transparent"              # No income tax on trust income for Monaco-resident trusts
+    notes: >
+      Monaco has no domestic substantive trust law, but recognizes trusts through two
+      mechanisms:
+
+      1. LAW 214 (27 February 1936): Allows Monaco residents who are nationals of a
+         jurisdiction with trust law (e.g., UK, US, common law countries) to create
+         inter vivos or testamentary trusts governed by their national law. The trust
+         must be registered with the Monaco authorities.
+
+      2. HAGUE TRUST CONVENTION: Monaco acceded to the Hague Convention on the Law
+         Applicable to Trusts and on their Recognition (entered into force 2008).
+         Foreign trusts validly constituted under the applicable law designated by
+         the Convention are recognized by Monegasque courts.
+
+      Tax treatment: Since Monaco has no personal income tax, trust income distributed
+      to Monaco-resident beneficiaries is untaxed. The trust itself is not a taxable
+      entity in Monaco. However, trusts must be registered in the Register of Trusts
+      (Registre des Trusts) established by Law 1.381 of 2011, with information on
+      settlors, trustees, beneficiaries, and protectors. This register feeds into
+      CRS/AEOI reporting. Inheritance and gift taxes at Monaco rates apply to
+      Monaco-situated assets held in trust.
+
+  foundations:
+    recognized: true
+    taxation: ""                         # No specific tax regime — depends on activity
+    notes: >
+      Monaco recognizes foundations (fondations) under Monegasque law. A foundation
+      requires government authorization (arrete ministeriel) and must appoint a
+      resident administrator. Foundations can hold private assets or pursue charitable
+      purposes. Registration can take several months as authorities review the
+      application. Monaco foundations are distinct from Liechtenstein Stiftungen or
+      Panama foundations — they are more heavily regulated and less commonly used for
+      private wealth structuring.
+
+  llc_equivalents:
+    name: "SAM (Societe Anonyme Monegasque), SARL (Societe a Responsabilite Limitee), SCS, SCA"
+    pass_through_available: false        # All companies are opaque for ISB purposes
+    notes: >
+      Key entity types in Monaco:
+
+      1. SAM (Societe Anonyme Monegasque) — Public limited company. Minimum share
+         capital EUR 150,000. Minimum 2 shareholders. Board of directors (administrateurs)
+         required. Used for larger enterprises and regulated activities. Government
+         authorization required for incorporation.
+
+      2. SARL (Societe a Responsabilite Limitee) — Limited liability company. Lower
+         capital requirements than SAM. Maximum 50 associates (associes). Most common
+         vehicle for SMEs. Government authorization required.
+
+      3. SCS (Societe en Commandite Simple) — Limited partnership with general partners
+         (unlimited liability) and limited partners (limited liability).
+
+      4. SCA (Societe en Commandite par Actions) — Partnership limited by shares. Hybrid
+         of SCS and SAM.
+
+      5. SNC (Societe en Nom Collectif) — General partnership. All partners jointly and
+         severally liable.
+
+      CRITICAL: ALL new business activities in Monaco require prior government authorization
+      from the Direction du Developpement Economique (DDE). The application must include
+      a detailed business plan justifying WHY the activity needs to be conducted from Monaco
+      (not just any jurisdiction). The Minister of State must respond within 3 months.
+      Authorization is personal, activity-specific, and non-transferable. This is a
+      significant barrier to entry and a de facto substance filter.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 10                 # ~10 full DTAs in force; ~35 total tax agreements (incl. TIEAs)
+  crs_participating: true                # CRS MCAA signed 15 December 2015; first exchanges 2018
+  fatca_iga: "none"                      # No formal IGA with the US; Monaco FFIs comply via direct IRS registration
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      Monaco does not have CFC (Controlled Foreign Company) rules. The ISB regime only
+      taxes profits from companies with >25% foreign revenue — it does not deem or
+      attribute income from foreign subsidiaries. However, Monaco entities may be caught
+      by CFC rules of OTHER jurisdictions (e.g., US Subpart F/GILTI, UK CFC rules, EU
+      ATAD CFC provisions) if held by taxpayers in those countries.
+  permanent_establishment:
+    definition: >
+      Under the ISB (Ordonnance n. 3.152, Article 1.2), the taxable base of Monaco
+      companies does NOT include foreign-source income derived from: (i) a foreign
+      permanent establishment, (ii) a complete commercial cycle (cycle commercial
+      complet) carried out outside Monaco, or (iii) operations conducted outside Monaco
+      through foreign dependent intermediaries without separate legal personality who
+      have authority to conclude contracts in the company's name. This effectively
+      exempts foreign PE income from Monaco taxation — a territorial carve-out.
+    digital_pe: false                    # No digital PE concept
+    notes: >
+      Monaco does not unilaterally assert taxing rights over foreign companies based on
+      a PE concept. The PE provisions in Monaco law are primarily relevant for EXCLUDING
+      foreign PE income from the ISB base (favorable to taxpayers). Monaco's limited DTA
+      network means few treaty-based PE definitions apply.
+  substance_requirements: >
+    Monaco has strong de facto substance requirements through its government authorization
+    system:
+
+    1. ALL new businesses must obtain prior authorization from the DDE (Direction du
+       Developpement Economique). The business plan must demonstrate economic justification
+       for operating specifically from Monaco — not merely tax reasons.
+
+    2. Companies must maintain a real office/premises in Monaco (registered office and
+       operational presence).
+
+    3. Key management personnel should be based in or connected to Monaco.
+
+    4. The Ministerial Decree authorizing the business is personal, non-transferable,
+       and activity-specific. Changing the business activity requires new authorization.
+
+    5. Annual reporting obligations apply — companies must file financial statements
+       with the Commerce and Industry Registry.
+
+    6. Banks perform enhanced due diligence on business accounts, requiring demonstration
+       of genuine economic activity.
+
+    Monaco's approach is less about formal "substance regulations" (like UAE ESR or EU
+    Pillar Two SBIE) and more about gatekeeping at the point of entry. The authorization
+    requirement IS the substance filter.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "regulated"              # Regulated under Law 1491 and Sovereign Ordinance 8258
+  mining_taxation: "exempt"              # No personal income tax; corporate mining income subject to ISB if >25% foreign revenue
+  staking_taxation: "exempt"             # Same — no personal tax; ISB if corporate
+  defi_taxation: "exempt"               # No specific DeFi rules; no personal tax; ISB if corporate activity
+  nft_taxation: "exempt"                # No specific NFT rules; no personal tax
+  reporting_requirements: >
+    No Monaco-specific crypto reporting form for individuals (no personal income tax).
+    ISB-liable companies must include crypto-related business profits in ISB returns.
+    Licensed crypto operators must comply with AML/CFT obligations under Law 1362
+    (as amended), including KYC, suspicious transaction reporting, and enhanced due
+    diligence. CRS 2.0 (Protocol signed October 2025 with EU) will extend reporting
+    to digital currencies and electronic money products. Trusts holding crypto must
+    be registered in the Trust Register.
+  travel_rule_implemented: true          # Via AML/CFT framework under AMSF supervision
+  notes: >
+    Monaco has a developing but specific legal framework for digital assets:
+
+    LAW 1491 (2020) — Establishes the legal framework for token offerings and digital
+    asset service provision in Monaco. Covers tokenization of both financial and
+    non-financial assets.
+
+    SOVEREIGN ORDINANCE 8258 (2020) — Implementing regulations for Law 1491. Token
+    issuers must submit a detailed technical and legal dossier to the authorities,
+    including token nature/function, issuance conditions, risk controls, and traceability
+    of underlying assets. Only approved tokens receive legal recognition in Monaco.
+
+    CCAF (Commission de Controle des Activites Financieres) — The independent financial
+    supervisory authority. Each crypto operator must apply for individual authorization;
+    there is no automatic or general license. The CCAF assesses legal, financial, and
+    technical suitability.
+
+    AMSF (Autorite Monegasque de Securite Financiere) — Supervises AML/CFT compliance
+    for crypto operators under Law 1362 (as amended). KYC, suspicious transaction
+    reporting, and enhanced diligence obligations apply.
+
+    TAX TREATMENT: For individuals, crypto gains are untaxed (no personal income tax or
+    CGT). For ISB-liable companies, crypto trading profits are part of the taxable base
+    at 25%. VAT treatment follows French rules — crypto-to-crypto swaps likely exempt
+    as financial transactions; services (exchange fees, custody) subject to 20% VAT.
+
+    Monaco is NOT applying MiCA (EU Markets in Crypto-Assets Regulation) since it is
+    not an EU member state. Its framework under Law 1491/SO 8258 is independent.
+    However, the October 2025 EU-Monaco protocol on AEOI extends CRS 2.0 reporting
+    to include digital currencies and e-money products, increasing transparency
+    requirements.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "French nationals excluded from 0% personal tax regime"
+    impact: "negative"
+    relevance: >
+      The 1963 Franco-Monegasque Convention means French nationals in Monaco pay French
+      income tax (up to 45%+) on worldwide income. This is the most significant exception
+      to Monaco's tax-free status. Any the entity team members or investors who are
+      French nationals would receive zero tax benefit from Monaco residency. The reference
+      date (13 October 1962) means virtually all living French nationals are caught.
+
+  - description: "ISB applies to >25% foreign revenue — catches any international business"
+    impact: "negative"
+    relevance: >
+      the entity, as an internationally-trading fintech/payment infrastructure company,
+      would almost certainly derive >25% of revenue from outside Monaco. The 25% ISB rate
+      would apply in full. Monaco offers no corporate tax advantage for businesses with
+      international operations — it is designed for local service companies (restaurants,
+      boutiques, real estate agencies) serving Monaco's domestic market.
+
+  - description: "Government authorization required for ALL business activities"
+    impact: "neutral"
+    relevance: >
+      The DDE authorization process is a gatekeeper. Business plans must justify economic
+      rationale for operating from Monaco. This creates long lead times (2-4 months),
+      uncertainty, and the risk of rejection. The authorization is non-transferable —
+      selling a Monaco company is complex because the new owner needs fresh authorization.
+      For the entity, this is a barrier but also a quality signal if obtained.
+
+  - description: "Very limited DTA network — only ~10 full treaties"
+    impact: "negative"
+    relevance: >
+      Monaco's lack of DTAs means: (a) no reduced WHT on income received from most countries,
+      (b) no MAP (Mutual Agreement Procedure) for dispute resolution with most jurisdictions,
+      (c) potential double taxation risk for ISB-liable companies with foreign-source income.
+      The ~25 TIEAs provide information exchange but NOT tax relief. For a company like
+      the entity operating across multiple jurisdictions, this is a material disadvantage
+      versus Ireland, Luxembourg, Singapore, or UAE.
+
+  - description: "No DTA with the US or UK — only TIEAs"
+    impact: "negative"
+    relevance: >
+      No treaty relief on US-source or UK-source income flowing to Monaco entities. US
+      dividends would suffer 30% WHT, UK dividends 0% (UK abolished dividend WHT) but
+      interest/royalties at full domestic rates. US persons with Monaco connections face
+      full US taxation with only foreign tax credits for ISB paid (limited utility). No
+      totalization agreement for social security.
+
+  - description: "Social charges are high — ~40-50% combined on employment"
+    impact: "negative"
+    relevance: >
+      Despite zero personal income tax, total social security contributions (~28-35%
+      employer + ~12-15% employee) significantly increase the cost of employment in
+      Monaco. For a team of employees, this erodes much of the apparent tax advantage.
+      The combined social charge burden is comparable to France and higher than many
+      competing jurisdictions (UAE, Singapore, Hong Kong).
+
+  - description: "Property and living costs are among the highest globally"
+    impact: "negative"
+    relevance: >
+      Average property prices ~EUR 50,000-55,000/m2 (most expensive in the world).
+      Minimum lease costs for a studio ~EUR 3,000-4,000/month. Combined with the
+      EUR 500k+ bank deposit requirement, the financial barrier to establishing Monaco
+      residency is EUR 1M+ in practice. This is relevant for individual tax planning
+      but not for corporate structuring.
+
+  - description: "CRS 2.0 protocol signed with EU — crypto reporting expanding"
+    impact: "neutral"
+    relevance: >
+      The October 2025 EU-Monaco protocol extends AEOI to cover digital currencies
+      and electronic money products under CRS 2.0. This increases transparency and
+      reduces any perceived "opacity" advantage Monaco may have had for crypto
+      holdings. Aligns with OECD CARF direction.
+
+  - description: "Monaco is within the French VAT territory — 20% VAT applies"
+    impact: "neutral"
+    relevance: >
+      Despite zero income tax, Monaco applies full French VAT at 20% standard rate.
+      This affects consumer-facing businesses and adds compliance complexity (French
+      VAT returns). For B2B SaaS/fintech, reverse charge often applies, but for any
+      Monaco-based consumer product, 20% VAT is unavoidable.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "fr"
+    type: "treaty"
+    details: >
+      Franco-Monegasque Convention of 18 May 1963 — the defining relationship. Monaco is
+      in a customs union with France, applies French VAT law, and French nationals in
+      Monaco remain subject to French income tax. Monaco uses the euro under EU monetary
+      agreement (via France). French immigration rules apply to non-EU nationals entering
+      Monaco. The 1963 Convention also covers corporate tax alignment (ISB modeled on
+      French CIT). Monaco's tax and regulatory system is fundamentally intertwined with
+      France.
+
+  - with: "us"
+    type: "info-exchange"
+    details: >
+      TIEA (Tax Information Exchange Agreement) in force. No DTA — so no reduced WHT
+      or double tax relief. No formal FATCA IGA — Monaco FFIs comply via direct IRS
+      registration (FFI agreements). US persons in Monaco face full US taxation on
+      worldwide income. 30% WHT on US-source dividends with no treaty reduction.
+      FBAR and Form 8938 reporting applies to US persons with Monaco accounts.
+
+  - with: "gb"
+    type: "info-exchange"
+    details: >
+      TIEA in force (signed 2009). No DTA. Limited tax cooperation beyond information
+      exchange. UK residents with Monaco connections face UK worldwide taxation. No reduced
+      WHT on UK-source interest/royalties flowing to Monaco.
+
+  - with: "eu"
+    type: "info-exchange"
+    details: >
+      CRS exchanges with EU member states (CRS MCAA signed 2015, first exchanges 2018).
+      EU-Monaco Savings Tax Agreement (replaced by CRS-based AEOI agreement). October 2025
+      protocol extends AEOI to CRS 2.0, including digital currencies and e-money. Monaco
+      is NOT in the EU and does NOT apply EU directives (including MiCA, PSD2, ATAD)
+      directly — but the customs union with France means EU trade rules apply via France.
+      Not on the EU tax blacklist (Annex I) or greylist (Annex II) as of 2026.
+
+  - with: "ch"
+    type: "info-exchange"
+    details: >
+      CRS exchange in place. No DTA between Monaco and Switzerland. Both are small,
+      wealthy European jurisdictions competing for UHNW residents. Switzerland has
+      lump-sum taxation (forfait fiscal) as an alternative; Monaco offers outright
+      0% personal tax. For the entity's Swiss connections, the lack of a DTA means
+      no treaty relief on cross-border flows between Monaco and Switzerland.
+
+  - with: "lu"
+    type: "treaty"
+    details: >
+      DTA in force. Luxembourg-Monaco treaty provides reduced WHT rates and mutual
+      agreement procedures. Relevant if using Luxembourg as a holding/IP company
+      jurisdiction with Monaco-based principals. Luxembourg's participation exemption
+      and extensive treaty network complement Monaco's personal tax advantages.
+
+  - with: "global"
+    type: "info-exchange"
+    details: >
+      CRS exchanges with 75+ jurisdictions. ~35 tax agreements total (TIEAs + DTAs).
+      BEPS MLI signatory (in force since 1 May 2019). CbCR reporting under BEPS
+      Action 13. MONEYVAL member for AML/CFT assessment. Monaco is increasingly
+      transparent but retains structural tax advantages for individuals through
+      the absence of personal income tax rather than through opacity.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "Government of Monaco — Tax Agreements (en.gouv.mc/Policy-Practice/Monaco-Worldwide/International-Tax-Compliance/Tax-agreements-signed-by-Monaco)"
+    - "Government of Monaco — Corporate Income Tax (monentreprise.gouv.mc/en/themes/accounting-obligations-and-tax/tax/other-taxes-and-duties/corporate-income-tax)"
+    - "Government of Monaco — VAT (monentreprise.gouv.mc/en/themes/accounting-obligations-and-tax/tax/vat/vat)"
+    - "Government of Monaco — Inheritance Tax (monservicepublic.gouv.mc/en/themes/tax/information/general-information/inheritance-tax)"
+    - "Caisses Sociales de Monaco — Contribution Rates (en.caisses-sociales.mc)"
+    - "CGO Legal — Taxes in Monaco in 2025 (cgolegal.com/taxes-in-monaco)"
+    - "Legal 500 — Monaco Tax Country Comparative Guide (legal500.com/guides/chapter/monaco-tax)"
+    - "Mondaq — Monaco Corporate Tax Comparative Guide (mondaq.com/tax/1689148/corporate-tax-comparative-guide)"
+    - "ICLG — Private Client Laws and Regulations 2025: Monaco (iclg.com)"
+    - "EBC Trust — Monaco Tax Treaties, Law 214, Social Security (ebc-trust.com/why-monaco)"
+    - "Rivermate — Employment Taxes in Monaco (rivermate.com/guides/monaco/taxes)"
+    - "TaxRavens — Social Security Contributions Monaco 2026 (taxravens.com/en/monaco/social-contributions)"
+    - "The Global Wealth — Monaco Corporate Tax Rate Guide 2026 (theglobalwealth.com/guides/monaco-corporate-tax)"
+    - "The Global Wealth — Monaco Tax Residency Requirements (theglobalwealth.com/guides/monaco-tax-residency-requirements)"
+    - "OECD — BEPS MLI Position: Monaco (oecd.org/tax/treaties/beps-mli-position-monaco.pdf)"
+    - "CMS Law — Taxation of Law 214 Trusts and Foreign Trusts in Monaco (cms.law)"
+    - "O2K — Cryptocurrencies and Taxation in Monaco (o2k.tech)"
+    - "Gordon Blair — Crypto Assets and Metaverse in Monaco: New Legal Framework (gordonblair.com)"
+    - "Metlabs — Blockchain Regulation in Monaco 2025 (metlabs.io)"
+    - "KPMG — Protocol Signed with EU Amending AEOI Agreement (Oct 2025)"
+    - "Valeri Agency — 1963 Franco-Monegasque Tax Treaty (valeri-agency.com)"
+    - "Petrini — Tax Residence France Monaco (petrini.mc)"
+  confidence: "medium"
+  research_status: "partial"

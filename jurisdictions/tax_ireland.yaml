@@ -1,0 +1,549 @@
+# =============================================================================
+# Tax Reference — Ireland
+# =============================================================================
+# Comprehensive tax profile for the Republic of Ireland.
+# Rates are percentages unless noted. Thresholds in EUR + USD equiv where useful.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Ireland"
+  iso: "IE"
+  type: country
+  parent: ""
+  currency: "EUR"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31
+  residency_rule: >
+    183 days in a tax year; OR 280 days over two consecutive years (min 31 days each year).
+    Distinct concepts of residence, ordinary residence (3 consecutive years resident),
+    and domicile. Non-domiciled residents may use remittance basis for foreign income.
+  residency_days_threshold: 183
+  territorial_vs_worldwide: "worldwide"  # but remittance basis available for non-doms
+  notes: >
+    Ireland distinguishes between domicile and residence. Domicile is broadly your
+    permanent home (domicile of origin at birth, changeable only by clear intent to
+    settle permanently elsewhere). Unlike the UK, Ireland has NO deemed domicile rules —
+    a non-dom can remain on remittance basis indefinitely provided they do not acquire
+    an Irish domicile of choice. Ordinary residence (3+ years resident) triggers
+    continued worldwide taxation for 3 years after departure.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 40
+    brackets:
+      - { from: 0, to: 44000, rate: 20, label: "Standard rate (single)" }
+      - { from: 44001, to: null, rate: 40, label: "Higher rate (single)" }
+      # Married one-income: standard band €53,000
+      # Married two-income: standard band up to €88,000 (€44k each, max transferable €53k)
+    exempt_threshold: null               # No general exemption; personal tax credit €1,875 (single)
+    special_regimes:
+      - name: "Non-domicile remittance basis"
+        description: >
+          Irish-resident non-doms taxed only on Irish-source income and foreign income
+          remitted to Ireland. No annual charge (unlike UK). No time limit — available
+          indefinitely if domicile of choice is not acquired.
+      - name: "Special Assignee Relief Programme (SARP)"
+        description: >
+          30% income tax relief on employment income between €100,001 and €1,000,000
+          for qualifying assignees relocated to Ireland by their employer. Must have
+          been employed by relevant employer for 6+ months before arrival. Minimum
+          €125,000 relevant income. Relief available for up to 5 consecutive tax years.
+          Employer must file SARP 1A within 90 days of arrival (4 years if 90-180 days late).
+      - name: "Foreign Earnings Deduction (FED)"
+        description: >
+          Deduction for individuals who spend qualifying workdays in certain developing
+          countries. Max deduction €35,000 per year.
+      - name: "Trans-border workers' relief"
+        description: >
+          Available to Irish residents who commute daily to work in Northern Ireland
+          or another country, subject to conditions.
+    notes: >
+      USC and PRSI are levied on top of income tax (see social_security below).
+      Effective marginal rate for high earners: 40% IT + 8% USC + 4.2% PRSI = 52.2%.
+      From 1 Oct 2026 employee PRSI rises to 4.35%, pushing marginal to 52.35%.
+
+  capital_gains_tax:
+    short_term_rate: 33
+    long_term_rate: 33                   # No distinction — flat 33% on all gains
+    holding_period_months: null           # No holding period discount
+    crypto_treatment: "property"         # Treated as asset; disposals subject to 33% CGT
+    real_estate: >
+      Same 33% rate. Principal private residence exemption available. No separate
+      real estate gains tax.
+    exemptions:
+      - "Annual exemption: first €1,270 of gains per individual"
+      - "Principal private residence relief"
+      - "Entrepreneur relief: 10% rate on first €1M of lifetime qualifying business gains"
+      - "Retirement relief: full relief on disposal of qualifying business assets if aged 55+ and value ≤€750k (to child) or ≤€500k (others)"
+    loss_offset: >
+      Capital losses can offset capital gains in the same year. Unused losses carry
+      forward indefinitely. Losses cannot offset income.
+    notes: >
+      CGT is paid in two instalments: initial payment by 15 Dec in year of disposal
+      (for gains Jan-Nov), balance by 31 Jan following year (for Dec gains).
+      Crypto: each swap/trade is a disposal. Mining and staking income taxed as
+      income (20/40% + USC + PRSI). DAC8/CARF reporting from 1 Jan 2026.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Ireland does not levy a wealth tax."
+
+  inheritance_tax:
+    applies: true
+    top_rate: 33                         # Capital Acquisitions Tax (CAT) rate
+    exempt_threshold: null               # Depends on group — see below
+    spouse_exempt: true                  # Spouse/civil partner fully exempt
+    lineal_rates:
+      - { group: "A", relationship: "child from parent", threshold_eur: 400000, rate: 33 }
+      - { group: "B", relationship: "sibling, niece, nephew, grandchild, parent (from child)", threshold_eur: 40000, rate: 33 }
+    non_lineal_rates:
+      - { group: "C", relationship: "all other relationships (cousin, friend, etc.)", threshold_eur: 16250, rate: 33 }
+    notes: >
+      Capital Acquisitions Tax (CAT) applies to both gifts and inheritances.
+      Thresholds are lifetime cumulative within each group. Small gift exemption:
+      first €3,000 from any one person in any year is exempt. Dwelling house
+      exemption available if beneficiary lived in property 3+ years and has no
+      other property. Business relief: 90% reduction for qualifying business assets.
+      Agricultural relief: 90% reduction for qualifying agricultural property.
+
+  gift_tax:
+    applies: true                        # Same regime as inheritance (CAT)
+    top_rate: 33
+    annual_exemption: 3000               # €3,000 per donor per donee per year (small gift exemption)
+    lifetime_exemption: null             # Uses same group thresholds as inheritance
+    notes: >
+      Gift tax and inheritance tax are unified under Capital Acquisitions Tax (CAT).
+      Same group thresholds, same 33% rate. Lifetime thresholds are cumulative
+      across all gifts and inheritances within the same group.
+
+  social_security:
+    employee_rate: 4.2                   # PRSI Class A; rises to 4.35% from 1 Oct 2026
+    self_employed_rate: 4.0              # PRSI Class S (min €500 contribution)
+    cap: null                            # No income ceiling for PRSI
+    notes: >
+      PRSI (Pay Related Social Insurance) has no upper income ceiling.
+      Employee rate: 4.2% (rising to 4.35% from 1 Oct 2026). Exempt if weekly
+      earnings ≤€352. Employer rate: 11.25% (rising to 11.40% from 1 Oct 2026);
+      reduced 9%/9.15% rate where weekly income ≤€441.
+
+      Universal Social Charge (USC) is a separate levy on gross income:
+        0.5% on first €12,012
+        2% on €12,013–€28,700
+        3% on €28,701–€70,044
+        8% on income above €70,044
+      Exempt from USC if total income ≤€13,000. Reduced rates for medical card
+      holders and over-70s with income under €60,000. Self-employed surcharge:
+      additional 3% USC on income above €100,000 (total 11% on that tranche).
+
+  exit_tax:
+    applies: true
+    trigger: >
+      For companies: deemed disposal of assets on ceasing Irish tax residence or
+      transferring assets outside Irish tax net (ATAD exit tax). For individuals:
+      deemed disposal on investment funds every 8 years (8-year deemed disposal rule).
+    rate: 12.5                           # Corporate exit tax on trading income
+    deferral_available: true             # EU/EEA companies may defer in instalments
+    notes: >
+      Corporate exit tax: 12.5% on trading assets, 33% on chargeable gains assets.
+      Individual fund exit tax reduced from 41% to 38% from 1 Jan 2026 for
+      chargeable events on regulated funds. The 8-year deemed disposal rule for
+      investment funds remains in place — unrealised gains taxed every 8 years.
+      No personal CGT exit tax on emigration for direct share holdings (unlike
+      some EU countries), but ordinary residence rules mean worldwide CGT liability
+      continues for 3 years after leaving if ordinarily resident.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 12.5                  # Trading income
+    effective_rate_range: "12.5–15%"     # 15% for Pillar Two in-scope groups
+    small_business_rate: null            # No separate SME rate; 12.5% applies to all trading income
+    brackets:
+      - { type: "Trading income", rate: 12.5, notes: "Active trade or business" }
+      - { type: "Non-trading (passive) income", rate: 25, notes: "Investment income, rental, interest, royalties, dividends (domestic)" }
+      - { type: "Chargeable gains", rate: 33, notes: "Capital gains at corporate level" }
+      - { type: "Pillar Two top-up (QDTT)", rate: 15, notes: "Effective rate for groups with consolidated revenue ≥€750M in 2 of 4 prior years" }
+    notes: >
+      The 12.5% trading rate remains one of Europe's lowest. For large MNE groups
+      within scope of OECD Pillar Two (consolidated revenue ≥€750M), Ireland enacted
+      a Qualified Domestic Top-Up Tax (QDTT) bringing the effective rate to 15%.
+      The QDTT is 2.5% on top of the 12.5% headline rate. Pillar Two Income
+      Inclusion Rule (IIR) also applies for Irish-parented groups. Finance Act 2025
+      incorporated latest OECD safe harbours and simplifications.
+
+  ip_box:
+    applies: true
+    rate: 10                             # Increased from 6.25% — see notes
+    qualifying_ip:
+      - "Patents"
+      - "Copyrighted software"
+      - "Supplementary protection certificates"
+      - "Plant breeders' rights"
+      - "Other IP certified as novel, non-obvious, useful by the Controller of Patents"
+    notes: >
+      Knowledge Development Box (KDB): effective rate increased from 6.25% to 10%
+      (Finance Act 2025, effective for accounting periods beginning on or after
+      1 Jan 2026). Applies the OECD modified nexus approach — must have qualifying
+      expenditure on R&D activities in Ireland. R&D tax credit (30% on first €50k
+      qualifying expenditure, 25% thereafter) can be claimed alongside KDB.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 5                   # 5% of ordinary share capital
+    min_holding_period: "12 months continuously in 24 months prior to distribution"
+    notes: >
+      Participation exemption for foreign dividends introduced 1 Jan 2025.
+      Irish-resident companies can receive qualifying foreign dividends tax-free.
+      Conditions: ≥5% holding in subsidiary resident in a treaty/EU/EEA country
+      (or where WHT paid, from 2026 non-treaty countries also qualify).
+      "Relevant period" reduced from 5 to 3 years from 1 Jan 2026. Elective —
+      companies can choose between participation exemption and existing credit
+      system year by year. For capital gains: no general participation exemption
+      on disposal of shares (gains taxed at 33%), but substantial shareholding
+      exemption may apply for certain IP-rich holding structures. Section 626B
+      provides exemption for gains on disposal of shares in trading companies
+      where ≥5% held for 12+ months (conditions apply).
+
+  vat_gst:
+    standard_rate: 23
+    reduced_rates:
+      - { rate: 13.5, applies_to: "Construction, energy supply, certain services" }
+      - { rate: 9, applies_to: "Tourism, hospitality, newspapers; catering/hairdressing from 1 Jul 2026" }
+      - { rate: 4.8, applies_to: "Livestock, certain agricultural products" }
+      - { rate: 0, applies_to: "Most food, children's clothing, books, medicines, exports" }
+    registration_threshold:
+      goods: 85000                       # EUR
+      services: 42500                    # EUR
+    digital_services: >
+      Digital services (SaaS, streaming, e-books, etc.) subject to 23% VAT.
+      B2C: Irish VAT applies if customer is in Ireland. EU-wide €10k threshold
+      for cross-border B2C digital services; above that, charge destination country
+      VAT. One-Stop Shop (OSS) scheme available. B2B: reverse charge applies.
+    notes: >
+      Ireland operates the EU VAT system. Intra-community supplies zero-rated.
+      MOSS/OSS for digital services. Reduced 9% rate for hospitality extended;
+      catering and hairdressing drop from 13.5% to 9% from 1 Jul 2026.
+      Electricity and natural gas at 9% until 31 Dec 2030.
+
+  payroll_taxes:
+    employer_rate: 11.25                 # PRSI Class A employer rate; 11.40% from 1 Oct 2026
+    notes: >
+      Employer PRSI: 11.25% (rising to 11.40% from 1 Oct 2026). Reduced rate
+      of 9% (9.15% from Oct 2026) where employee weekly income ≤€441.
+      No other employer-side payroll taxes beyond PRSI.
+
+  withholding_taxes:
+    dividends: 25                        # Domestic DWT rate
+    interest: 20                         # Domestic WHT on interest
+    royalties: 20                        # WHT on patent royalties and certain annual payments
+    treaty_rates: >
+      Extensive treaty network (78 signed, 75 in force). Treaty rates typically:
+      Dividends 5-15% (often 5% for 10%+ holdings, 15% portfolio), Interest 0-10%
+      (often 0%), Royalties 0-10% (often 0%). EU Interest & Royalties Directive:
+      0% WHT between 25%+ associated EU companies. EU Parent-Subsidiary Directive:
+      0% WHT on dividends to 10%+ EU parent. Many treaties reduce to 0% across
+      the board for qualifying recipients.
+    notes: >
+      Key exemption: no WHT on dividends paid to residents of treaty countries,
+      EU/EEA countries, or countries with which Ireland has signed a TIEA, provided
+      the recipient is not controlled by Irish residents and is the beneficial owner.
+      Section 110 SPVs: interest payments generally deductible (see structures).
+      From 1 Jan 2026, dividends to qualifying EEA partnerships equivalent to Irish
+      ILPs are exempt from DWT.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Ireland has not implemented a Digital Services Tax. Given the significant
+      presence of US tech companies in Ireland, the government has resisted DST
+      in favour of the OECD Pillar Two multilateral approach. DSTs paid by Irish
+      companies in other jurisdictions are tax-deductible against Irish CT.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors:
+      - "Small/medium enterprise exclusion for non-material transactions"
+      - "Pillar Two transitional safe harbours (CBCR-based, simplified ETR, routine profits)"
+    notes: >
+      Part 35A TCA 1997. Arm's length principle. Applies to arrangements between
+      associated persons. OECD Transfer Pricing Guidelines incorporated by reference.
+      Substance-over-form provisions: Revenue can look through to economic substance
+      and recharacterise transactions. Documentation must be prepared (master file
+      and local file for large enterprises). Penalties for non-compliance.
+      Advance Pricing Agreements (APAs) available — bilateral preferred.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "opaque"                   # Generally taxed as separate entities
+    notes: >
+      Irish-resident trusts are subject to income tax at 20% (standard) or 40%
+      (discretionary trust surcharge of 20% on top of standard 20% = 40% effective).
+      Discretionary Trust Tax: 6% initial levy on trust assets + 1% annual levy.
+      Trusts can hold assets tax-efficiently for non-Irish beneficiaries in some cases.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: >
+      Ireland does not have a specific foundations regime. Charitable trusts and
+      companies limited by guarantee serve similar purposes. No private foundation
+      vehicle comparable to Liechtenstein Stiftung or Dutch STAK.
+
+  llc_equivalents:
+    name: "DAC / LTD (Designated Activity Company / Private Company Limited by Shares)"
+    pass_through_available: false        # No pass-through taxation for Irish companies
+    notes: >
+      Most common vehicles: LTD (private company limited by shares, most flexible),
+      DAC (designated activity company, objects clause). No pass-through/transparent
+      taxation available for companies — all are opaque for Irish tax.
+
+      Special purpose vehicles:
+
+      Section 110 SPV: Qualifying company holding "qualifying assets" (financial
+      assets, commodities, plant/machinery, carbon offsets). Achieves tax neutrality —
+      profits reduced to nil via deductible profit-participating notes. Must have
+      qualifying assets of at least €10M. Widely used for securitisation, CLOs,
+      aircraft leasing, real estate debt. Anti-avoidance rules tightened for Irish
+      property-backed SPVs (Section 110(5A) — profit participating notes to
+      connected parties on Irish property income taxed at 25%).
+
+      ICAV (Irish Collective Asset-management Vehicle): Bespoke fund vehicle.
+      Not subject to Irish income tax or CGT on investments. Non-Irish investors
+      exempt from WHT on distributions/redemptions. Irish taxable investors:
+      exit tax reduced from 41% to 38% from 1 Jan 2026. Can "check-the-box"
+      for US tax purposes (treated as transparent). Available as UCITS or AIF
+      (QIAIF/RIAIF). QIAIFs: €100k minimum subscription, no investment restrictions,
+      can access Irish treaty network. Regulated by Central Bank of Ireland.
+
+      L-QIAIF: Limited liquidity QIAIF, increasingly the vehicle of choice for
+      private credit, real estate, and PE fund structures.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 78                 # 78 signed, 75 in force as of early 2026
+  crs_participating: true
+  fatca_iga: "Model 1"
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC charge arises where a CFC has undistributed income attributable to
+      "relevant Irish activities" — significant people functions (SPFs) or key
+      entrepreneurial risk-taking (KERT) functions performed in Ireland. Applies
+      to Irish-resident companies controlling (directly or indirectly) ≥50% of
+      the CFC's profits, capital, or voting rights.
+    notes: >
+      Implements EU ATAD CFC rules (effective 1 Jan 2019). Five exemptions:
+      (1) Effective tax rate ≥50% of Irish rate; (2) Low profit exemption
+      (≤€750k or ≤€75k + ≤10% of operating costs); (3) Low profit margin
+      (≤10%); (4) Essential purpose test; (5) Transfer pricing exemption.
+      CFC charge is at the Irish rate that would apply to the income type
+      (12.5% trading, 25% non-trading).
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty definition: fixed place of business through which
+      business is wholly or partly carried on. Includes office, branch, factory,
+      workshop. Agent PE where dependent agent habitually concludes contracts.
+    digital_pe: false
+    notes: >
+      Ireland follows the traditional PE definition. No unilateral digital PE concept.
+      Post-MLI, some treaties incorporate the revised Article 12 (anti-fragmentation,
+      anti-splitting). Service PE threshold typically 183 days in 12-month period
+      under some treaties.
+  substance_requirements: >
+    Critical for all Irish structures. Revenue focuses on: (1) Board meetings held
+    in Ireland with majority of directors Irish-resident; (2) Key management and
+    commercial decisions made in Ireland; (3) Adequate employees with relevant
+    qualifications; (4) Office space and infrastructure in Ireland; (5) Arm's
+    length transfer pricing for all related-party transactions. Section 110 SPVs:
+    must have Irish-resident directors, Irish administrator, Irish bank account.
+    Holding companies: central management and control must be exercised in Ireland
+    to claim Irish tax residence. Post-BEPS, Revenue increasingly scrutinises
+    substance — "brass plate" structures are risky.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"               # Treated as asset/property for tax purposes
+  mining_taxation: "income"              # Taxed as trading income (IT + USC + PRSI) or Case IV
+  staking_taxation: "income at receipt"  # Income at fair market value when received
+  defi_taxation: >
+    Each swap, LP entry/exit, and yield farming reward is a taxable event.
+    Swaps: disposal for CGT. LP tokens: Revenue has not issued specific guidance
+    but likely treated as disposal/acquisition. Yield: income at receipt.
+  nft_taxation: >
+    Disposal subject to 33% CGT. Creation and sale by artist may be trading
+    income (IT rates). No specific NFT guidance from Revenue.
+  reporting_requirements: >
+    DAC8 (EU Directive on Administrative Cooperation, 8th amendment) effective
+    1 Jan 2026 — crypto-asset service providers (CASPs) must report transactions
+    to Revenue. OECD Crypto-Asset Reporting Framework (CARF) also effective
+    1 Jan 2026. Self-assessment: individuals must declare crypto gains in
+    annual tax return. No specific form equivalent to US Form 8949, but gains
+    reported under CGT section of Form 11/Form 12.
+  travel_rule_implemented: true          # EU TFR (Transfer of Funds Regulation) applies
+  notes: >
+    Revenue published guidance (Tax and Duty Manual Part 02-01-03) treating
+    crypto as chargeable assets for CGT. No special crypto exemptions.
+    MiCA (Markets in Crypto-Assets Regulation) fully applicable in Ireland
+    from 30 Dec 2024 — CASPs must be authorised by Central Bank of Ireland.
+    Ireland is a strong jurisdiction for regulated crypto businesses due to
+    EU passporting under MiCA.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      Non-dom remittance basis has NO annual charge and NO time limit — uniquely
+      generous compared to UK (which abolished non-dom from April 2025). Ireland
+      is now the premier English-speaking non-dom jurisdiction.
+    impact: positive
+    relevance: >
+      Founders and key hires relocating to Ireland can shelter foreign investment
+      income/gains indefinitely if non-domiciled. Highly relevant for the entity
+      team structuring.
+
+  - description: >
+      8-year deemed disposal rule on investment funds — unrealised gains taxed
+      every 8 years at 38% (reduced from 41% in 2026). Applies to ETFs, UCITS,
+      and other regulated funds held by Irish residents.
+    impact: negative
+    relevance: >
+      Penalises long-term passive investing for Irish-resident individuals.
+      Workaround: direct equity holdings not subject to deemed disposal.
+
+  - description: >
+      Section 110 SPV regime enables tax-neutral securitisation and structured
+      finance. Widely used by global banks, aircraft lessors, PE firms.
+      Anti-avoidance tightened for Irish real estate income but remains powerful
+      for financial assets.
+    impact: positive
+    relevance: >
+      Potential vehicle for the entity treasury or structured product issuance.
+      Irish SPVs can issue notes listed on Euronext Dublin for WHT exemptions.
+
+  - description: >
+      EU passporting from Ireland covers banking (CRD), investment services (MiFID II),
+      payment services (PSD2), e-money (EMD2), insurance (Solvency II), fund
+      management (UCITS/AIFMD), and crypto (MiCA). Single authorisation serves
+      entire EU/EEA.
+    impact: positive
+    relevance: >
+      Core to the entity's banking license strategy. Irish authorisation provides
+      access to 450M+ EU consumers. Post-Brexit, Ireland is the English-speaking
+      EU gateway. CRD VI transposition by 10 Jan 2026.
+
+  - description: >
+      GENIUS Act (US stablecoin regulation) creates complementary opportunity —
+      Irish-licensed entities can potentially serve US stablecoin issuers needing
+      EU-compliant banking partners, while MiCA provides the EU framework.
+    impact: positive
+    relevance: >
+      Ireland as dual bridge: EU banking license for passporting + treaty access
+      to US for stablecoin infrastructure partnerships.
+
+  - description: >
+      Pillar Two QDTT means the effective 12.5% rate is now 15% for large MNEs.
+      However, this only affects groups with ≥€750M consolidated revenue.
+      Sub-threshold companies (including most startups) still benefit from 12.5%.
+    impact: neutral
+    relevance: >
+      the entity well below Pillar Two threshold. 12.5% rate intact for foreseeable
+      future. Only relevant if acquired by or partnered with large MNE group.
+
+  - description: >
+      KDB rate increase from 6.25% to 10% reduces Ireland's IP box competitiveness
+      relative to Luxembourg (5.2%), Netherlands (9%), and Cyprus (2.5%).
+    impact: negative
+    relevance: >
+      If the entity develops qualifying IP in Ireland, the effective rate on IP
+      income is now 10% rather than the previous 6.25%. Still competitive but
+      gap has narrowed.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "United States"
+    type: "treaty"
+    details: >
+      US-Ireland DTA: dividends 5%/15%, interest 0%, royalties 0%. FATCA Model 1
+      IGA. US tech sector presence in Ireland creates deep financial and regulatory
+      ties. GENIUS Act intersection with MiCA for stablecoin.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      UK-Ireland DTA. Common Travel Area provides special status. Post-Brexit,
+      Ireland is the EU alternative for UK-based financial services firms seeking
+      EU passporting. Northern Ireland protocol creates unique cross-border dynamics.
+
+  - with: "Netherlands"
+    type: "treaty"
+    details: >
+      IE-NL DTA. Both major holding company jurisdictions. Dutch BV + Irish OpCo
+      is common MNE structure. Competitive tension on IP box rates.
+
+  - with: "Luxembourg"
+    type: "treaty"
+    details: >
+      IE-LU DTA. Luxembourg for fund admin/holding, Ireland for trading operations.
+      ICAV vs Luxembourg RAIF/SCSp competition for fund structuring.
+
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      IE-CH DTA. 0% WHT on dividends in many cases. Swiss holding + Irish trading
+      subsidiary is established structure. Relevant for the entity's Swiss connections.
+
+  - with: "EU/EEA (general)"
+    type: "info-exchange"
+    details: >
+      CRS, DAC6 (mandatory disclosure of cross-border arrangements), DAC7
+      (platform reporting), DAC8 (crypto reporting from 2026). Full EU regulatory
+      harmonisation. State aid risk — Ireland's tax rulings have been challenged
+      by EU Commission (Apple case, ultimately won at CJEU).
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "Irish Revenue Commissioners — revenue.ie (official rates, thresholds, guidance)"
+    - "PwC Tax Summaries — taxsummaries.pwc.com/ireland"
+    - "KPMG Ireland — Budget 2026 tables and analysis"
+    - "Grant Thornton Ireland — Budget 2026 payroll summary"
+    - "EY Ireland — KDB rate increase alert"
+    - "Arthur Cox — Participation exemption analysis"
+    - "Warren & Partners — Foreign dividends participation exemption"
+    - "Maples Group — Section 110 SPV guide"
+    - "Irish Revenue — PRSI Contribution Rates and User Guide 2026"
+    - "Citizens Information — CAT thresholds, tax residency"
+    - "Central Bank of Ireland — passporting for credit institutions"
+    - "Coinledger / Koinly / Kryptos — Ireland crypto tax guides 2026"
+    - "OECD — Ireland Transfer Pricing Country Profile (Jul 2025)"
+    - "Global Legal Insights — Banking Laws Ireland 2026"
+  confidence: "medium"
+  research_status: "partial"

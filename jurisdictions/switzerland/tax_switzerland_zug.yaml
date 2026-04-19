@@ -1,0 +1,418 @@
+# =============================================================================
+# Tax Reference — Switzerland, Canton of Zug
+# =============================================================================
+# Zug is the lowest-tax canton in Switzerland and home to "Crypto Valley."
+# Cantonal tax rate reduced from 82% to 78% for 2026-2029 (voter-approved
+# Nov 30 2025, effective Jan 1 2026).
+#
+# Federal-level items: see switzerland_federal
+# =============================================================================
+
+jurisdiction:
+  name: "Switzerland — Canton of Zug"
+  iso: "CH-ZG"
+  type: canton
+  parent: "switzerland"
+  currency: "CHF"
+  fiscal_year: "calendar"
+  residency_rule: "Cantonal tax residency follows domicile (Wohnsitz) or habitual abode (gewoehnlicher Aufenthalt) in a Zug commune. Assessed by commune of residence at Dec 31."
+  residency_days_threshold: null  # see switzerland_federal — 30 days gainful / 90 days non-gainful
+  territorial_vs_worldwide: "worldwide"  # see switzerland_federal
+  notes: >
+    Zug has 11 communes. Tax = federal + cantonal + communal. The cantonal
+    rate (Kantonssteuerfuss) is 78% of the simple cantonal tax (2026-2029,
+    down from 82% in 2025). Each commune adds its own multiplier
+    (Gemeindesteuerfuss) on top. Church tax may also apply.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 22.8  # approximate max combined (federal 11.5% + cantonal/communal ~11.3%) for Zug city
+    brackets:
+      # Cantonal "simple tax" brackets (before applying cantonal 78% and communal multiplier).
+      # These are the progressive base rates on taxable income (Grundtarif, single filer).
+      # 14 brackets; top simple cantonal rate is 6.89% on income above CHF 145,300.
+      # Married tariff: thresholds roughly doubled.
+      - { from: 0, to: 200000, rate: 0.0, note: "cantonal exempt threshold (single); CHF 400,000 for married (since 2024)" }
+      - { from: 0, to: 13700, rate: 0.00, note: "first bracket after exempt amount (simple cantonal rate)" }
+      - { from: 13701, to: 21200, rate: 2.0 }
+      - { from: 21201, to: 29300, rate: 3.0 }
+      - { from: 29301, to: 38100, rate: 4.0 }
+      - { from: 38101, to: 47400, rate: 4.5 }
+      - { from: 47401, to: 57400, rate: 5.0 }
+      - { from: 57401, to: 68100, rate: 5.25 }
+      - { from: 68101, to: 79400, rate: 5.5 }
+      - { from: 79401, to: 91500, rate: 5.75 }
+      - { from: 91501, to: 104300, rate: 6.0 }
+      - { from: 104301, to: 117900, rate: 6.25 }
+      - { from: 117901, to: 131200, rate: 6.5 }
+      - { from: 131201, to: 145300, rate: 6.75 }
+      - { from: 145301, to: null, rate: 6.89, note: "top simple cantonal rate" }
+    exempt_threshold: 200000  # CHF (single); CHF 400,000 married — cantonal only, doubled in 2024
+    special_regimes:
+      - name: "Lump-sum taxation (Pauschalbesteuerung)"
+        description: >
+          Expenditure-based taxation for qualifying foreign nationals not gainfully
+          employed in Switzerland. Federal minimum CHF 434,700 (2025). Zug cantonal
+          minimum reportedly CHF 1,000,000 — one of the highest in the country.
+          Available in Zug (unlike Zurich, Basel-Stadt, Schaffhausen which abolished it).
+    notes: >
+      Effective rate calculation: simple cantonal rate x cantonal multiplier (78% for
+      2026-2029) x communal multiplier + federal income tax. Combined top marginal
+      rate in Zug city approx. 22-23% including federal. Zug is the lowest personal
+      income tax canton in Switzerland.
+
+  capital_gains_tax:
+    short_term_rate: null  # see note — private CGT generally exempt
+    long_term_rate: null
+    holding_period_months: null
+    crypto_treatment: "exempt for private investors; income if professional trader"
+    real_estate: "cantonal real estate gains tax (Grundstueckgewinnsteuer) applies on property sales; progressive rates, reduced with holding period"
+    exemptions:
+      - "Private movable capital gains (stocks, crypto, etc.) exempt from income tax for private investors"
+      - "Professional securities dealer (gewerbsmaessiger Wertschriftenhaendler) classification triggers income tax — Zug follows federal safe-harbor criteria"
+    loss_offset: "Private capital losses on movable assets are not deductible (since gains are exempt). Real estate losses offset within same category."
+    notes: >
+      Switzerland has no general capital gains tax on private movable assets.
+      This is one of the key attractions for crypto holders. The distinction between
+      private investor (tax-free gains) and professional trader (taxed as income)
+      follows the five-criteria test from federal tax practice (frequency, leverage,
+      short holding period, volume relative to total income, debt financing).
+      See switzerland_federal for the full test.
+
+  wealth_tax:
+    applies: true
+    rate: "0.0425% to 0.17% (cantonal simple rates, before multipliers)"
+    threshold: 200000  # CHF exempt for single; CHF 400,000 for married
+    brackets:
+      - { from: 0, to: 200000, rate: 0.0, note: "exempt (single); CHF 400k married" }
+      - { from: 200001, to: 450000, rate: 0.0425, note: "first CHF 250k of taxable wealth" }
+      - { from: 450001, to: 700000, rate: 0.085, note: "next CHF 250k" }
+      - { from: 700001, to: 950000, rate: 0.1275, note: "next CHF 250k" }
+      - { from: 950001, to: null, rate: 0.17, note: "above CHF 750k taxable wealth" }
+    notes: >
+      These are cantonal simple rates. Effective wealth tax = simple rate x cantonal
+      multiplier (78% for 2026-2029) x communal multiplier. Crypto assets must be
+      declared at market value (FTA publishes year-end crypto valuations). Effective
+      wealth tax in Zug is among the lowest in Switzerland, typically 0.14-0.21% of
+      net wealth for larger portfolios. Zug doubled the exempt threshold in 2024.
+
+  inheritance_tax:
+    applies: true  # but exempt for direct heirs
+    top_rate: 20  # unrelated persons, on amounts over CHF 600,000
+    exempt_threshold: null  # depends on relationship
+    spouse_exempt: true
+    lineal_rates:
+      - { relation: "spouse / registered partner", rate: 0.0, note: "fully exempt" }
+      - { relation: "children / stepchildren", rate: 0.0, note: "fully exempt" }
+      - { relation: "grandchildren", rate: 0.0, note: "fully exempt" }
+      - { relation: "parents", rate: 0.0, note: "fully exempt" }
+    non_lineal_rates:
+      # Progressive schedule for unrelated persons (full rate).
+      # Siblings pay 40% of these rates. Other relatives may have intermediate multipliers.
+      - { from: 0, to: 40000, rate: 10 }
+      - { from: 40001, to: 80000, rate: 12 }
+      - { from: 80001, to: 160000, rate: 14 }
+      - { from: 160001, to: 320000, rate: 16 }
+      - { from: 320001, to: 600000, rate: 18 }
+      - { from: 600001, to: null, rate: 20 }
+    notes: >
+      Zug levies cantonal inheritance & gift tax. Direct descendants, ancestors,
+      and spouses/registered partners are fully exempt — making Zug extremely
+      attractive for family wealth transfers. Siblings pay 40% of the unrelated-person
+      rate. Same rates apply to gifts. Levied by the canton, not communes.
+
+  gift_tax:
+    applies: true  # same regime as inheritance tax
+    top_rate: 20
+    annual_exemption: null  # no annual exemption — same schedule as inheritance
+    lifetime_exemption: null
+    notes: >
+      Gift tax in Zug mirrors the inheritance tax schedule exactly. Same exemptions
+      for spouses, direct descendants, and parents. Same progressive rates for
+      non-exempt recipients. Siblings at 40% of the full rate.
+
+  social_security:
+    employee_rate: 6.4  # AHV/IV/EO 5.30% + ALV 1.1% = 6.4% (federal, uniform across cantons)
+    self_employed_rate: 10.0  # AHV/IV/EO (sliding scale 5.371% to 10.0%)
+    cap: 148200  # CHF — ALV cap; AHV/IV/EO uncapped
+    notes: >
+      Social security rates are federal, not cantonal — see switzerland_federal.
+      AHV/IV/EO: 5.30% employee, 5.30% employer. ALV: 1.1% each up to CHF 148,200.
+      Additional ALV solidarity contribution of 0.5% each on salary above CHF 148,200.
+      Zug-specific: family allowance (Familienzulage) employer contribution rate
+      set by cantonal compensation office (Familienausgleichskasse).
+
+  exit_tax:
+    applies: false
+    trigger: "see switzerland_federal"
+    rate: null
+    deferral_available: false
+    notes: "Switzerland has no exit tax. Moving abroad ends Swiss tax residency. Departure taxation on pillar 2/3a lump sums at reduced rate (federal)."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 11.85  # combined effective rate (federal + cantonal + communal) in Zug city
+    effective_rate_range: "11.8% – 12.2%"  # varies by commune within Zug
+    small_business_rate: null  # no separate small business rate — flat cantonal rate
+    brackets: []  # proportional (flat) cantonal tax, not progressive for legal entities
+    notes: >
+      Federal CIT is 8.5% of profit (effective ~7.83% of pre-tax profit). Cantonal/
+      communal tax in Zug adds ~4% for a combined rate of ~11.85% in Zug city.
+      This is the lowest combined corporate tax rate of any Swiss canton. The 2026
+      cantonal multiplier reduction (82% -> 78%) lowers this slightly further.
+      Capital tax: 0.07% in Zug city and Baar (only 2% of equity related to
+      participations, group loans, and patents is taxable for capital tax purposes).
+
+  ip_box:
+    applies: true
+    rate: null  # effective rate depends on qualifying income and relief cap
+    qualifying_ip:
+      - "Patents (Swiss and foreign)"
+      - "Comparable rights (plant variety rights, topographies)"
+      - "Software (to extent protectable)"
+      - "Marketing-related IP (trademarks, etc.) — broader than OECD nexus"
+    notes: >
+      Zug implements the federal patent box with 90% relief on qualifying net patent
+      income. Combined with 50% R&D super-deduction on qualifying domestic R&D spend.
+      Total relief cap: 70% — at least 30% of relevant profit must remain taxable at
+      ordinary rates. Effective combined rate with patent box can be as low as ~3.5-4%
+      in Zug. Follows modified nexus approach per BEPS Action 5.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 10  # or CHF 1M fair market value
+    min_holding_period: "1 year (for capital gains on participations)"
+    notes: >
+      Participation deduction reduces CIT proportionally for qualifying dividend income
+      and capital gains on participations (>= 10% or FMV >= CHF 1M). Zug is a premier
+      holding company jurisdiction — ~25% of Swiss holding companies are in Zug.
+      Since TRAF 2020, the old pure holding company privilege was abolished and replaced
+      with the participation deduction available to all companies. Capital tax applies
+      at reduced base (only 2% of equity related to participations is taxable).
+
+  vat_gst:
+    standard_rate: null  # see switzerland_federal — 8.1%
+    reduced_rates: []    # see switzerland_federal
+    registration_threshold: null  # see switzerland_federal — CHF 100,000
+    digital_services: "see switzerland_federal"
+    notes: "VAT is a federal tax, not cantonal. See switzerland_federal."
+
+  payroll_taxes:
+    employer_rate: 6.4  # AHV/IV/EO 5.30% + ALV 1.1% (federal rates, apply uniformly)
+    notes: >
+      Federal social security rates — see switzerland_federal. Additionally, Zug
+      employers pay cantonal family allowance contributions (Familienzulage) to the
+      cantonal compensation office. BVG (occupational pension) contributions vary by
+      plan. Total employer burden typically 12-18% including all pillars and insurances.
+
+  withholding_taxes:
+    dividends: null  # see switzerland_federal — 35% anticipatory tax (Verrechnungssteuer)
+    interest: null   # see switzerland_federal — 35%
+    royalties: null  # see switzerland_federal — 0% (no domestic WHT on royalties)
+    treaty_rates: "see switzerland_federal"
+    notes: "Withholding taxes are federal. See switzerland_federal. Switzerland has 100+ DTAs."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Switzerland does not levy a digital services tax."
+
+  transfer_pricing:
+    rules_exist: true  # federal rules apply
+    documentation_required: true  # arm's length principle enforced
+    safe_harbors: []
+    notes: "See switzerland_federal. Federal arm's-length principle applies. No specific cantonal TP rules."
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false
+    taxation: "transparent"
+    notes: >
+      Switzerland does not have trust legislation but recognizes foreign trusts
+      under the Hague Trust Convention (ratified 2007). Taxation depends on
+      structure — typically transparent for revocable trusts, potentially opaque
+      for irrevocable discretionary trusts. See switzerland_federal.
+
+  foundations:
+    recognized: true
+    taxation: "opaque — taxed as separate legal entity"
+    notes: >
+      Swiss foundations (Stiftungen) are taxed as legal entities at corporate rates.
+      Zug is popular for family foundations and charitable foundations. Tax-exempt
+      status available for charitable/public-benefit foundations with cantonal tax
+      authority approval. Supervisory authority: federal (for national/international)
+      or cantonal.
+
+  llc_equivalents:
+    name: "GmbH (Gesellschaft mit beschraenkter Haftung)"
+    pass_through_available: false
+    notes: >
+      GmbH is the Swiss LLC equivalent. Taxed as a corporation (opaque). Minimum
+      capital CHF 20,000 (fully paid up). Also: AG (Aktiengesellschaft, CHF 100,000
+      minimum, CHF 50,000 paid up). No pass-through taxation in Switzerland.
+      Zug is extremely popular for GmbH/AG formation — streamlined registration
+      through cantonal commercial register (Handelsregisteramt Zug).
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: null  # see switzerland_federal — 100+ DTAs
+  crs_participating: true   # see switzerland_federal
+  fatca_iga: "Model 2"      # see switzerland_federal
+  cfc_rules:
+    applies: false  # see switzerland_federal — Switzerland has no CFC rules
+    threshold: ""
+    notes: "Switzerland does not have CFC legislation. See switzerland_federal."
+  permanent_establishment:
+    definition: "see switzerland_federal"
+    digital_pe: false
+    notes: "PE definition follows DTAs and domestic law. No digital PE concept. See switzerland_federal."
+  substance_requirements: >
+    Zug tax authority expects genuine substance for companies claiming cantonal benefits:
+    office space, employees, board meetings in Zug, real decision-making. In the context
+    of OECD Pillar Two (global minimum tax 15%), Zug adopted a Location Development Act
+    (Standortentwicklungsgesetz) to provide qualifying R&D grants and incentives while
+    maintaining compliance with GloBE rules.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "legal property / asset (Vermoegenswert)"
+  mining_taxation: >
+    Case-by-case in Zug. Hobby mining: generally not taxed as income (but mined coins
+    are wealth). Self-employment mining: income tax on fair market value at receipt.
+    Corporate mining: ordinary business income.
+  staking_taxation: >
+    Staking rewards for private individuals: generally treated as tax-free capital gain
+    if part of passive holding. If classified as self-employment or business income:
+    taxed at receipt at FMV. Guidance still evolving — Zug tax authority assesses
+    case-by-case. Declared as wealth regardless.
+  defi_taxation: >
+    Swaps: treated as disposals for professional traders (income), but generally tax-free
+    for private investors. LP provision / yield farming: may constitute self-employment
+    income depending on scale and frequency. No specific DeFi guidance from Zug — follows
+    federal practice circulars.
+  nft_taxation: >
+    No specific NFT guidance. Treated analogously to other digital assets: private gains
+    exempt, professional trading taxed as income. NFTs with utility rights may have
+    different characterization. Must be declared at fair market value for wealth tax.
+  reporting_requirements: >
+    All crypto holdings must be declared in annual tax return (Steuererklaerung) at
+    year-end market value. FTA publishes official year-end valuations for major coins.
+    For unlisted tokens, taxpayer must self-assess FMV. From Jan 2026, Swiss financial
+    institutions collect crypto data under AEOI (Automatic Exchange of Crypto Asset
+    Information) with 74 countries — first exchange in 2027.
+  travel_rule_implemented: true  # FINMA enforced since 2023 for Swiss VASPs
+  notes: >
+    ZUG-SPECIFIC: Zug is the global epicenter of "Crypto Valley." The Canton has been
+    accepting BTC and ETH for tax payments since 2021 — limit raised from CHF 100,000
+    to CHF 1.5M in March 2023. Crypto Valley ecosystem includes Ethereum Foundation,
+    Cardano (IOHK), Bitcoin Suisse, Tezos Foundation, and 1,000+ blockchain companies.
+    Zug tax authority is among the most experienced in Switzerland for crypto assessment.
+    The combination of zero private capital gains tax + low wealth tax + experienced
+    crypto-friendly administration makes Zug the premier jurisdiction globally for
+    crypto-native individuals and companies.
+
+# ---------------------------------------------------------------------------
+# COMMUNES — ZUG CANTON (Steuerfuss / Tax Multipliers)
+# ---------------------------------------------------------------------------
+communes:
+  cantonal_multiplier: 78  # % of simple cantonal tax (2026-2029; was 82% in 2025)
+  municipal_multipliers_2026:
+    - { name: "Zug (city)", multiplier: 52, corporate_effective: 11.8, capital_tax: 0.07, note: "cantonal capital" }
+    - { name: "Baar", multiplier: 49, corporate_effective: 11.8, capital_tax: 0.07, note: "second largest commune, major corporate hub" }
+    - { name: "Cham", multiplier: 54, corporate_effective: null, capital_tax: null, note: "third largest commune" }
+    - { name: "Steinhausen", multiplier: 54, corporate_effective: null, capital_tax: null, note: "estimate, verify" }
+    - { name: "Huenenberg", multiplier: 54, corporate_effective: null, capital_tax: null, note: "estimate, verify" }
+    - { name: "Risch (Rotkreuz)", multiplier: 55, corporate_effective: null, capital_tax: null, note: "home to many tech companies; estimate" }
+    - { name: "Oberaegeri", multiplier: null, corporate_effective: null, capital_tax: null, note: "tbd" }
+    - { name: "Unteraegeri", multiplier: null, corporate_effective: null, capital_tax: null, note: "tbd" }
+    - { name: "Menzingen", multiplier: null, corporate_effective: null, capital_tax: null, note: "tbd" }
+    - { name: "Walchwil", multiplier: null, corporate_effective: null, capital_tax: null, note: "tbd" }
+    - { name: "Neuheim", multiplier: 59, corporate_effective: null, capital_tax: null, note: "highest Steuerfuss in canton" }
+  notes: >
+    Effective tax = simple cantonal tax x (cantonal multiplier / 100) x (communal
+    multiplier / 100) + federal tax. Church tax (Kirchensteuer) adds ~10-15% of
+    cantonal tax for church members. Baar proposed further cut to 47.53% for 2026
+    but final vote result needs verification. Commune multipliers can change annually
+    via communal assembly (Gemeindeversammlung) or referendum.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Crypto Valley — Zug accepts BTC/ETH for tax payments up to CHF 1.5M"
+    impact: positive
+    relevance: "Signals deep institutional comfort with crypto — excellent for the entity's stablecoin/card infrastructure positioning"
+  - description: "2026-2029 temporary cantonal tax cut (82% to 78%) approved by voters Nov 2025"
+    impact: positive
+    relevance: "Further lowers already-lowest cantonal rates. May become permanent if fiscal surplus continues."
+  - description: "CHF 200k cantonal income tax exemption for singles (CHF 400k married) — doubled in 2024"
+    impact: positive
+    relevance: "Founder-friendly: substantial income earned effectively tax-free at cantonal level"
+  - description: "OECD Pillar Two / GloBE: Zug adopted Location Development Act for qualifying incentives"
+    impact: neutral
+    relevance: "Large MNEs (>EUR 750M revenue) face 15% minimum. Zug's response preserves competitiveness via grants/incentives rather than tax rates. Not relevant for the entity's current scale."
+  - description: "No CFC rules, no exit tax, no general CGT on movable assets"
+    impact: positive
+    relevance: "Clean exit optionality. Holding structures in Zug can distribute/sell without CGT traps."
+  - description: "Baar commune considering further Steuerfuss cuts — ongoing tax competition within canton"
+    impact: positive
+    relevance: "Inter-commune competition keeps rates falling. Monitor Baar vs Zug city for optimal registration."
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "switzerland_federal"
+    type: "parent jurisdiction"
+    details: "All federal taxes (CIT 8.5%, WHT 35%, VAT 8.1%, social security) apply in addition to cantonal/communal taxes. Zug-specific rates layer on top."
+  - with: "liechtenstein"
+    type: "treaty / cross-border"
+    details: "Short drive from Zug. Some structures combine Zug holding with Liechtenstein foundation. DTA in force."
+  - with: "european_union"
+    type: "info-exchange"
+    details: "CRS automatic exchange active. AEOI for crypto from 2026. Switzerland not EU member but has bilateral agreements."
+  - with: "united_states"
+    type: "FATCA / info-exchange"
+    details: "FATCA Model 2 IGA. US persons in Zug still file US returns. Swiss banks report US accounts."
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "Reichlin Hess — Corporate Tax Rates for 2025 in Zug, Lucerne, Zurich, Schwyz (reichlinhess.ch)"
+    - "MME — Amendment to the Zug Tax Act as of January 1, 2026 (mme.ch)"
+    - "Lexology — Amendment to the Zug Tax Act as of January 1, 2026"
+    - "EY Switzerland — Zug approves Location Development Act and Tax Act Revision"
+    - "Nomad Capitalist — Switzerland's Canton of Zug Tax Rates (nomadcapitalist.com)"
+    - "TaxRep — Zug Inheritance Tax Guide 2025; Zug Wealth Tax Rates"
+    - "Zug4You — How much gift or inheritance tax you will have to pay"
+    - "Koinly — Crypto Tax Switzerland 2026 Guide"
+    - "PwC Tax Summaries — Switzerland Individual / Corporate"
+    - "Zug cantonal tax administration — Steuerfuesse 2025 (zg.ch)"
+    - "Stadt Zug — Budget 2026, Steuerfuss 52% (stadtzug.ch)"
+    - "Fiduciaire Genevoise — Cantonal Tax Rates in Switzerland 2025"
+    - "EY — Overview of Swiss Social Security Contribution Rates 2026"
+    - "Blockpit / CoinTracking — Crypto Taxes Switzerland 2026"
+    - "economy.zg.ch — Taxation overview"
+  confidence: "medium"
+  research_status: "partial"

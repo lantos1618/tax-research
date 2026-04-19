@@ -1,0 +1,539 @@
+# =============================================================================
+# Tax Reference — USA: Nevada (State Level)
+# =============================================================================
+# Nevada-specific state taxes only. Federal-level taxes marked "see usa_federal".
+# Rates are percentages unless noted. Thresholds in USD.
+# Nevada ranks 20th overall on the 2026 State Tax Competitiveness Index
+# (Tax Foundation) but 1st on individual income tax (tied) due to zero rate.
+# Constitutional prohibition on personal income tax (Article 10, Section 1).
+# =============================================================================
+
+jurisdiction:
+  name: "United States — Nevada"
+  iso: "US-NV"
+  type: state
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: "Domicile-based; physical presence with intent to remain. No statutory day-count test at state level. NRS 10.155 defines resident as domiciled in NV or maintaining a place of abode and present for an aggregate of more than 180 days during the tax year."
+  residency_days_threshold: 180  # for abode + presence definition under NRS 10.155
+  territorial_vs_worldwide: "n/a — no state income tax, so the question is moot"
+  notes: >
+    Nevada is one of nine US states with no individual income tax and no corporate
+    income tax. The Nevada Constitution (Article 10, Section 1) explicitly prohibits
+    a tax on personal income — this cannot be changed by the legislature alone,
+    requiring a constitutional amendment (two consecutive legislative sessions + voter
+    approval). State revenue depends heavily on gaming taxes, sales taxes, and the
+    Commerce Tax (gross receipts on businesses with >$4M revenue). Nevada is a leading
+    jurisdiction for LLCs, Series LLCs, asset protection trusts, and privacy-focused
+    entity formation. The state banned local governments from taxing blockchain use
+    (SB 398, 2017) and implemented a regulatory sandbox for fintech (SB 161, 2019).
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []  # no state income tax — constitutionally prohibited
+    exempt_threshold: null
+    special_regimes: []
+    notes: >
+      Nevada imposes no state income tax on any form of income — wages, investment,
+      retirement, capital gains, Social Security, pensions, 401(k), IRA withdrawals.
+      All zero. This is constitutionally enshrined (Article 10, Section 1) and cannot
+      be enacted by the legislature alone. No state income tax return required.
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null  # no state-level distinction
+    crypto_treatment: "no state tax — see usa_federal for federal treatment (property)"
+    real_estate: "no state capital gains tax; federal taxes still apply; real property transfer tax applies (see oddities)"
+    exemptions: []
+    loss_offset: "n/a — no state income tax"
+    notes: "Zero state-level capital gains tax on all asset classes. Federal capital gains taxes still apply."
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No state wealth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: 0
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Nevada repealed its estate/inheritance tax effective October 1, 2003 (NRS 375A
+      was tied to the federal state death tax credit, which was phased out by EGTRRA 2001).
+      No state inheritance or estate tax. Federal estate tax still applies — see usa_federal.
+
+  gift_tax:
+    applies: false
+    top_rate: 0
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No state gift tax. Federal gift tax applies — see usa_federal."
+
+  social_security:
+    employee_rate: "see usa_federal"
+    self_employed_rate: "see usa_federal"
+    cap: "see usa_federal"
+    notes: "No state-level social security equivalent. Federal FICA/SE tax applies — see usa_federal."
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No state exit tax. Federal expatriation tax rules are separate — see usa_federal."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0
+    effective_rate_range: "0%"
+    small_business_rate: 0
+    brackets: []
+    notes: >
+      Nevada imposes no corporate income tax and no franchise tax. The primary business
+      taxes are the Commerce Tax (gross receipts >$4M) and the Modified Business Tax
+      (payroll-based). LLC formation fee is $75 (Articles of Organization) + $150 (Initial
+      List) + $200 (State Business License) = $425 total. Annual renewal is $350/yr
+      ($150 Annual List + $200 Business License renewal). Due on the anniversary month
+      of formation.
+
+  commerce_tax:
+    # Not in template but critical for Nevada — primary business tax
+    applies: true
+    threshold: 4000000  # $4M Nevada gross revenue threshold
+    rate_range: "0.051% to 0.331%"
+    categories:
+      - { naics: "11", category: "Agriculture, forestry, fishing, hunting", rate: 0.063 }
+      - { naics: "21", category: "Mining, quarrying, oil and gas extraction", rate: 0.051 }
+      - { naics: "22", category: "Utilities", rate: 0.136 }
+      - { naics: "23", category: "Construction", rate: 0.083 }
+      - { naics: "31-33", category: "Manufacturing", rate: 0.091 }
+      - { naics: "42", category: "Wholesale trade", rate: 0.101 }
+      - { naics: "44-45", category: "Retail trade", rate: 0.111 }
+      - { naics: "481", category: "Air transportation", rate: 0.058 }
+      - { naics: "482", category: "Rail transportation", rate: 0.331 }
+      - { naics: "484", category: "Truck transportation", rate: 0.202 }
+      - { naics: "483,485-488,491-492", category: "Other transportation", rate: 0.129 }
+      - { naics: "493", category: "Warehousing and storage", rate: 0.128 }
+      - { naics: "511-512,515,518", category: "Publishing, software, data processing", rate: 0.253 }
+      - { naics: "517", category: "Telecommunications", rate: 0.136 }
+      - { naics: "52", category: "Finance and insurance", rate: 0.111 }
+      - { naics: "53", category: "Real estate, rental, leasing", rate: 0.136 }
+      - { naics: "54", category: "Professional, scientific, technical services", rate: 0.181 }
+      - { naics: "55", category: "Management of companies", rate: 0.137 }
+      - { naics: "56", category: "Administrative, support, waste management", rate: 0.154 }
+      - { naics: "61", category: "Educational services", rate: 0.281 }
+      - { naics: "62", category: "Health care and social assistance", rate: 0.190 }
+      - { naics: "71", category: "Arts, entertainment, recreation", rate: 0.240 }
+      - { naics: "72", category: "Accommodation and food services", rate: 0.200 }
+      - { naics: "81", category: "Other services (except public admin)", rate: 0.111 }
+      - { naics: "92", category: "Public administration", rate: 0.128 }
+      - { naics: "unclassified", category: "Unclassified business", rate: 0.128 }
+    fiscal_year: "July 1 – June 30"
+    due_date: "45 days after June 30 (August 14)"
+    notes: >
+      Commerce Tax applies to Nevada gross revenue exceeding $4M per fiscal year
+      (July 1 – June 30). Tax is calculated as: (NV gross revenue - $4M) x applicable
+      rate. 26 NAICS-based categories. SB 497 eliminated the filing requirement for
+      entities with $4M or less in NV gross revenue. Commerce Tax paid is credited
+      against Modified Business Tax liability. The Commerce Tax is NRS Chapter 363C.
+      NOTE: The $4M threshold is now CPI-indexed from July 2025, meaning it will
+      adjust annually for inflation. Check the current threshold before filing.
+
+  modified_business_tax:
+    # Not in template but critical for Nevada — payroll-based tax
+    applies: true
+    general_business_rate: 1.17  # % on wages after $50K exemption
+    financial_institutions_rate: 1.554  # % on wages after health benefit deductions
+    mining_rate: 1.554  # same as financial institutions
+    quarterly_exemption: 50000  # first $50K of taxable wages per quarter exempt (general business only)
+    notes: >
+      Modified Business Tax (MBT) is Nevada's payroll-based tax on employer-paid wages.
+      General businesses: 1.17% on wages exceeding $50,000 per quarter (after deducting
+      allowable health care expenses). Financial institutions and mining: 1.554% with no
+      quarterly exemption (but health benefit deduction still applies). Commerce Tax paid
+      can be credited against MBT liability. Filed quarterly. NRS Chapter 363A/363B.
+      Wage comparison program with ESD resumes January 1, 2026.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "No IP box regime. Moot given zero corporate income tax."
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No specific holding company regime. Zero corporate income tax makes Nevada
+      attractive for holding structures regardless. No tax on intangible income,
+      royalties, or dividends at state level.
+
+  vat_gst:
+    standard_rate: 6.85
+    reduced_rates:
+      - category: "Groceries (unprepared food)"
+        rate: 0
+      - category: "Prescription drugs"
+        rate: 0
+      - category: "Medical devices / durable medical equipment"
+        rate: 0
+    registration_threshold: 100000  # USD gross sales or 200 transactions (economic nexus)
+    digital_services: >
+      SaaS is NOT taxable in Nevada — classified as a service, not tangible personal
+      property. Electronically delivered software, digital magazines, clipart, program code,
+      and other downloaded material are NOT taxed. Only software delivered on tangible media
+      (disk, CD) is taxable. This makes NV favorable for SaaS/digital service businesses.
+    notes: >
+      State sales tax is 6.85% (composed of: 2.00% state sales tax + 2.60% Local School
+      Support Tax + 0.50% Basic City-County Relief Tax + 1.75% Supplemental City-County
+      Relief Tax). Counties may add additional surtaxes, bringing combined rates up to
+      8.375% (Clark County / Las Vegas). Economic nexus: $100,000 gross sales OR 200+
+      transactions in NV in current or prior calendar year. Registration required by the
+      first day of the calendar month beginning 30+ days after threshold is exceeded.
+      Use tax applies to out-of-state purchases brought into NV.
+
+  payroll_taxes:
+    employer_rate: null  # see Modified Business Tax above; no separate state income tax withholding
+    notes: >
+      No state income tax withholding. Employers must pay:
+      (1) Modified Business Tax (MBT): 1.17% on wages >$50K/quarter (general business),
+          1.554% for financial institutions and mining.
+      (2) Unemployment Insurance (UI): New employer rate 2.95% on first $43,700/employee
+          (2026 wage base). Experience-rated employers: 0.25% to 5.40%. Additional 0.05%
+          Career Enhancement Program (CEP) surcharge on all employers.
+      (3) Workers' compensation: Required; may use private insurance or self-insure.
+          Rates vary by industry classification code.
+      Federal payroll taxes (FICA) apply separately — see usa_federal.
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: "see usa_federal"
+    notes: "No state-level withholding taxes on dividends, interest, or royalties. Federal withholding rules apply — see usa_federal."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No state digital services tax."
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: "No state transfer pricing rules. Moot given zero corporate income tax. Federal TP rules apply — see usa_federal."
+
+# ---------------------------------------------------------------------------
+# PROPERTY TAX
+# ---------------------------------------------------------------------------
+property_tax:
+  applies: true
+  assessment_ratio: 35  # % of taxable value
+  combined_rate_cap: 3.64  # per $100 of assessed value (NRS 361.453)
+  effective_rate_owner_occupied: 0.49  # % of market value (Tax Foundation estimate)
+  abatement:
+    primary_residence: 3  # max % increase per year
+    other_property: 8  # max % increase per year
+  notes: >
+    Property tax is assessed at 35% of taxable value. Combined tax rate capped at
+    $3.64 per $100 of assessed value (NRS 361.453). Actual rates vary by county and
+    taxing district. Tax abatement limits annual increases: 3% for owner-occupied
+    primary residences, 8% for all other property (NRS 361.4722-4724). Nevada has
+    no state-level property tax — all property taxes are levied by local governments
+    (counties, cities, school districts, special districts). Effective rate
+    approximately 0.49% of market value for owner-occupied homes.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent — no state income tax on trust income regardless of structure"
+    notes: >
+      Nevada is a premier trust jurisdiction. Key features:
+      - No state income tax on trust income
+      - Dynasty trusts: 365-year rule against perpetuities period (NRS 111.1031)
+      - Domestic Asset Protection Trusts (NV DAPTs/SPATs): Self-settled asset protection
+        with only a 2-year creditor challenge window (shortest in the US alongside SD)
+      - No exception creditors — unlike most DAPT states, NV eliminates all exception
+        creditor categories after the statute of limitations expires
+      - Settlor can be a beneficiary of the trust
+      - Directed trusts recognized (trust protector/distribution advisor statutes)
+      - Silent trusts permitted — no mandatory disclosure to beneficiaries
+      - Privacy: no public trust registry; record sealing, redaction, arbitration,
+        and blocker entities available
+      - Community property trust option (NRS 166.060)
+      - Decanting statute allows modification of irrevocable trusts (NRS 163.556)
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: "Nevada does not have a private foundation-specific statute. Use LLC or trust structures instead. Federal rules apply — see usa_federal."
+
+  llc_equivalents:
+    name: "LLC"
+    pass_through_available: true
+    notes: >
+      Nevada LLC is one of the strongest US entity structures. Key advantages:
+      - No state income tax, no franchise tax, no corporate income tax
+      - Strong charging order protection (sole and exclusive remedy, NRS 86.401)
+      - $75 formation fee (Articles of Organization) + $150 Initial List + $200 Business License = $425 total
+      - Annual renewal: $150 (Annual List) + $200 (Business License) = $350/yr
+      - No requirement to disclose members/managers in Articles of Organization
+      - Nominee officers/managers permitted for additional privacy
+      - No default fiduciary duties — maximum contractual freedom in operating agreement
+      - Operating agreement not filed publicly
+      - Perpetual duration by default
+      - Series LLC available (NRS 86.296)
+      - Annual List and Business License due on anniversary month of formation
+      - 60-day revocation period if delinquent; reinstatement available
+
+  series_llc:
+    recognized: true
+    notes: >
+      Nevada Series LLC authorized under NRS 86.161 and NRS 86.296. Each series within
+      a single LLC can have its own assets, liabilities, members, managers, and purposes
+      with statutory liability shields between series. Requirements:
+      - Articles of Organization must state the LLC will have one or more series
+      - Separate and distinct records must be maintained for each series
+      - Assets of each series must be held and accounted for separately
+      - Individual series may be created without additional Secretary of State filings
+        (by adopting an operating agreement for the series)
+      - Debts of one series enforceable only against assets of that series, not the
+        master LLC or other series (if proper separation maintained)
+      - Single set of annual fees ($350/yr) covers the master LLC and all series
+      - Useful for: real estate portfolios, multi-brand operations, investment funds,
+        segregating risk across business lines
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: "see usa_federal"
+  crs_participating: "see usa_federal"
+  fatca_iga: "see usa_federal"
+  cfc_rules:
+    applies: "see usa_federal"
+    threshold: "see usa_federal"
+    notes: "CFC rules are federal. No state-level CFC regime. See usa_federal."
+  permanent_establishment:
+    definition: "see usa_federal"
+    digital_pe: false
+    notes: >
+      PE concept operates at federal level. Nevada has economic nexus for sales tax
+      ($100K or 200 transactions) but no income tax PE (no income tax to trigger).
+      Commerce Tax nexus is based on Nevada-sourced gross revenue.
+  substance_requirements: >
+    No formal substance requirements at state level (no income tax to protect against).
+    Nevada LLC requires a registered agent with a Nevada address. No requirement for
+    in-state employees, office, or directors. Federal substance requirements may apply
+    for treaty benefits — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "Legal; recognized under state blockchain legislation (SB 398, SB 161, SB 162)"
+  mining_taxation: "No state income tax on mining revenue. Federal rules apply — see usa_federal."
+  staking_taxation: "No state income tax on staking rewards. Federal rules apply — see usa_federal."
+  defi_taxation: "No state income tax. Federal treatment applies — see usa_federal."
+  nft_taxation: "No state income tax. NFTs delivered electronically are not subject to NV sales tax."
+  reporting_requirements: "No state-level crypto reporting. Federal Form 8949 and broker reporting rules apply — see usa_federal."
+  travel_rule_implemented: "see usa_federal"
+  notes: >
+    Nevada is blockchain-friendly with several key pieces of legislation:
+    - SB 398 (2017): First US state to ban local governments from taxing blockchain use.
+      Also banned imposing licensing or permitting requirements on blockchain use.
+    - SB 161 (2019): Regulatory sandbox for fintech and emerging technology.
+    - SB 162 (2019): Defined "public blockchain" and encouraged government agencies to
+      accept blockchain-certified documents.
+    - NV Gaming Commission (Feb 2025): Framework allowing licensed casinos to accept
+      cryptocurrency.
+    - Money transmitter licensing may be required for certain crypto businesses under
+      NRS Chapter 671A (Nevada Financial Institutions Division).
+    - No state income tax on any crypto gains, income, or transactions.
+    - SaaS/digital products delivered electronically are not subject to sales tax.
+
+# ---------------------------------------------------------------------------
+# GAMING TAX (NEVADA-SPECIFIC)
+# ---------------------------------------------------------------------------
+gaming_tax:
+  applies: true
+  notes: >
+    Nevada's gaming tax is the state's largest single revenue source (not relevant to
+    the entity but included for completeness). Graduated gross revenue tax on gaming
+    win: 3.5% on first $50K/month, 4.5% on $50K-$134K, 6.75% on revenue over $134K/month.
+    Additional fees: quarterly slot tax, annual license fees. Gaming is regulated by the
+    Nevada Gaming Control Board and Nevada Gaming Commission.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "Constitutional prohibition on personal income tax (Article 10, Section 1)"
+    impact: positive
+    relevance: >
+      Cannot be overturned by legislature alone — requires constitutional amendment
+      (two consecutive sessions + voter approval). Strongest income tax protection
+      of any US state. Pass-through LLC/trust income bears zero state tax.
+
+  - description: "No corporate income tax and no franchise tax"
+    impact: positive
+    relevance: >
+      Unlike Delaware ($300/yr LLC franchise tax, 8.7% CIT) or Wyoming (no franchise
+      tax but minimal fees), Nevada has zero corporate income tax and zero franchise tax.
+      Only the Commerce Tax applies if NV gross revenue exceeds $4M.
+
+  - description: "Commerce Tax is a gross receipts tax, not a net income tax"
+    impact: neutral
+    relevance: >
+      Commerce Tax applies to gross revenue regardless of profitability. A business
+      losing money but generating >$4M NV gross revenue still owes Commerce Tax.
+      Rates are low (0.051%-0.331%) but the gross revenue base means it bites
+      differently than an income tax. the entity relevance depends on NV-sourced
+      revenue volume.
+
+  - description: "Series LLC — single $350/yr covers master LLC and all series"
+    impact: positive
+    relevance: >
+      Could structure multiple the entity product lines, client entities, or risk-
+      segregated operations as series under one NV LLC. Each series has its own
+      liability shield. No additional state filing fees per series.
+
+  - description: "Strong privacy — no public disclosure of LLC members/managers in Articles"
+    impact: positive
+    relevance: >
+      Nevada does not require members or managers to be listed in Articles of
+      Organization (only the registered agent). Nominee officers/managers permitted.
+      Operating agreement not filed publicly. Combined with no state income tax
+      return, NV offers strong financial and ownership privacy. Federal CTA/BOI
+      reporting still applies.
+
+  - description: "Strongest charging order protection in the US (NRS 86.401)"
+    impact: positive
+    relevance: >
+      Charging order is the sole and exclusive remedy for creditors of an LLC member.
+      Creditors cannot force dissolution, access LLC records, or become substitute
+      members. Applies to both single-member and multi-member LLCs (unlike some states
+      that weaken protection for single-member LLCs).
+
+  - description: "SaaS and electronically delivered software NOT subject to NV sales tax"
+    impact: positive
+    relevance: >
+      the entity platform fees delivered as SaaS would not trigger Nevada sales tax.
+      Only software on tangible media (CD/disk) is taxable.
+
+  - description: "Blockchain anti-taxation law (SB 398, 2017)"
+    impact: positive
+    relevance: >
+      Nevada banned local governments from taxing or requiring licenses for blockchain
+      use. Provides regulatory certainty for blockchain-based infrastructure.
+
+  - description: "Higher-than-average sales tax (6.85% base, up to 8.375% with local)"
+    impact: negative
+    relevance: >
+      Nevada offsets its zero income tax with higher consumption taxes. Relevant for
+      any physical goods or tangible product sales. Not relevant for SaaS/digital.
+
+  - description: "Real property transfer tax on real estate sales"
+    impact: neutral
+    relevance: >
+      $1.95 per $500 of value in counties with pop <700K; $2.55 per $500 in Clark
+      County (Las Vegas). Only relevant if the entity acquires NV real estate.
+
+  - description: "Modified Business Tax is effectively a payroll tax"
+    impact: negative
+    relevance: >
+      1.17% on wages over $50K/quarter. If the entity has NV-based employees, MBT
+      adds to labor costs. Can be partially offset by Commerce Tax credits.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "usa_federal"
+    type: "tax-credit"
+    details: >
+      All federal taxes apply in full — income tax, capital gains, estate tax, gift tax,
+      FICA, FATCA, CFC rules, etc. Nevada's zero state tax means federal is the only
+      income tax layer. No state-federal tax interaction (no state income tax to deduct
+      on federal return, so SALT deduction is limited to property + sales tax).
+
+  - with: "usa_federal"
+    type: "info-exchange"
+    details: >
+      Nevada complies with federal beneficial ownership reporting (CTA/BOI) and IRS
+      information sharing. No additional state-level income reporting beyond Commerce
+      Tax, MBT, and sales tax filings.
+
+  - with: "usa_wyoming"
+    type: "regulatory"
+    details: >
+      Both NV and WY are zero-income-tax states with strong LLC protections and privacy.
+      Key differences: WY has DAO LLC recognition and SPDI bank charter; NV has stronger
+      charging order protection and constitutional income tax prohibition. NV has
+      Commerce Tax; WY does not. NV annual LLC costs ($350) are higher than WY ($60).
+
+  - with: "usa_delaware"
+    type: "regulatory"
+    details: >
+      DE is the premier incorporation state for C-corps (Court of Chancery, case law).
+      NV competes for LLC formations with stronger privacy and no franchise tax ($0 vs
+      DE's $300/yr). DE has 8.7% CIT; NV has 0%. For the entity holding structures,
+      NV may be preferable if no need for DE Court of Chancery.
+
+  - with: "GENIUS Act (federal)"
+    type: "regulatory"
+    details: >
+      GENIUS Act (signed July 18, 2025) creates framework for state-regulated stablecoin
+      issuers. Nevada's blockchain-friendly legislation and no-income-tax environment
+      could attract stablecoin operations to NV. Regulatory sandbox (SB 161) could
+      facilitate testing of stablecoin-related services.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "Nevada Department of Taxation — Commerce Tax (tax.nv.gov/tax-types/commerce-tax/)"
+    - "Nevada Department of Taxation — Modified Business Tax (tax.nv.gov/tax-types/modified-business-tax/)"
+    - "Nevada Constitution, Article 10, Section 1 — prohibition on personal income tax"
+    - "NRS Chapter 86 — Limited-Liability Companies (leg.state.nv.us/nrs/nrs-086.html)"
+    - "NRS Chapter 363C — Commerce Tax (leg.state.nv.us/nrs/NRS-363C.html)"
+    - "Tax Foundation — Nevada State Tax Profile (taxfoundation.org/location/nevada)"
+    - "Tax Foundation — 2026 State Tax Competitiveness Index: Nevada ranks 20th overall"
+    - "Nevada DETR — Unemployment Insurance Employer Information (detr.nv.gov)"
+    - "Nevada Secretary of State — LLC Forms and Fees (nvsos.gov)"
+    - "Nevada SB 398 (2017) — Blockchain anti-taxation and anti-licensing law"
+    - "Nevada SB 161 (2019) — Regulatory sandbox for fintech/emerging technology"
+    - "Nevada SB 162 (2019) — Public blockchain definition and government acceptance"
+    - "Anrok, Numeral, Avalara — SaaS/sales tax guides for Nevada (2025-2026)"
+    - "Dimov Tax — Nevada Asset Protection Trust Guide (2025)"
+    - "Chambers & Partners — Private Wealth 2025: USA Nevada"
+    - "SmartAsset — Nevada Property Tax Calculator"
+  confidence: "medium"
+  research_status: "partial"
+  corrections: >
+    2026-03-26: Added note that Commerce Tax $4M threshold is now CPI-indexed
+    from July 2025.

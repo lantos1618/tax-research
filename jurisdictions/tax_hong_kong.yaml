@@ -1,0 +1,557 @@
+# =============================================================================
+# Tax Reference — Hong Kong SAR
+# =============================================================================
+# Comprehensive tax profile for Hong Kong Special Administrative Region.
+# Rates are percentages unless noted. Thresholds in HKD + USD equiv where useful.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Hong Kong SAR"
+  iso: "HK"
+  type: territory                       # Special Administrative Region of China
+  parent: "CN"
+  currency: "HKD"
+  fiscal_year: "Apr 1 – Mar 31"        # Year of Assessment runs 1 Apr to 31 Mar
+  residency_rule: >
+    Hong Kong operates a territorial tax system — residency is largely irrelevant for
+    domestic tax purposes because only Hong Kong-sourced income is taxable. For treaty
+    purposes, an individual is HK tax resident if they ordinarily reside in HK or stay
+    in HK for more than 180 days in a year of assessment, or more than 300 days in two
+    consecutive years of assessment. The 60-day rule exempts employment income from
+    salaries tax if services are rendered in HK for fewer than 60 days in the basis period.
+    Corporate residence is determined by place of central management and control.
+  residency_days_threshold: 180         # For treaty purposes; 60-day exemption for short visits
+  territorial_vs_worldwide: "territorial"
+  notes: >
+    Hong Kong's territorial basis of taxation is its defining feature. Only income arising
+    in or derived from Hong Kong is subject to tax. Foreign-source income is generally
+    exempt regardless of whether it is remitted. This is not a remittance-based system —
+    it is a pure source-based system. No capital gains tax, no VAT/GST, no estate duty
+    (abolished 2006), no withholding tax on dividends or interest. Combined with low
+    headline rates and a simple tax code, HK is one of the world's most tax-friendly
+    jurisdictions for business.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 17                        # Progressive top rate (salaries tax)
+    brackets:
+      - { from: 0, to: 50000, rate: 2, label: "First HKD 50,000 of net chargeable income" }
+      - { from: 50001, to: 100000, rate: 6, label: "Next HKD 50,000" }
+      - { from: 100001, to: 150000, rate: 10, label: "Next HKD 50,000" }
+      - { from: 150001, to: 200000, rate: 14, label: "Next HKD 50,000" }
+      - { from: 200001, to: null, rate: 17, label: "Remainder" }
+      # Alternative: two-tiered standard rate on net income (before allowances):
+      #   15% on first HKD 5,000,000
+      #   16% on remainder
+      # Tax payable is the LOWER of progressive calculation or standard rate calculation.
+    exempt_threshold: null              # No zero-rate band; basic allowance HKD 132,000 (2025/26)
+    special_regimes:
+      - name: "Two-tiered standard rate"
+        description: >
+          Tax is capped at standard rate on net income (total income less deductions and
+          donations, but before personal allowances). Two-tiered: 15% on first HKD 5M of
+          net income, 16% on the remainder. Taxpayer pays the lower of progressive tax
+          or standard rate tax. For most employees earning under ~HKD 2M, the progressive
+          calculation is lower.
+      - name: "Personal assessment election"
+        description: >
+          Individuals may elect for personal assessment, which aggregates all income
+          (salaries, profits, rental) and allows full offset of losses and deductions
+          across income types. Available to HK permanent residents and those who have
+          resided in HK for the full year. Can result in lower overall tax.
+    notes: >
+      Salaries tax applies to income arising in or derived from HK from any office,
+      employment, or pension. Key allowances for 2025/26: basic HKD 132,000, married
+      person HKD 264,000, child HKD 130,000 each (1st-9th). Tax reduction for 2025/26:
+      100% of final tax capped at HKD 3,000. HK has no payroll tax, no municipal tax,
+      and no surcharges. The effective rate for most employees is well below 15%.
+
+  capital_gains_tax:
+    short_term_rate: null               # NO capital gains tax
+    long_term_rate: null                # NO capital gains tax
+    holding_period_months: null
+    crypto_treatment: "exempt"          # No CGT; but profits tax if trading constitutes a business
+    real_estate: >
+      No capital gains tax on property disposals. However, stamp duty applies on
+      transfer (see oddities). Gains from property dealing as a business are subject
+      to profits tax (8.25%/16.5%).
+    exemptions:
+      - "No capital gains tax exists — all capital gains are exempt"
+    loss_offset: "n/a"
+    notes: >
+      The absence of capital gains tax is one of HK's most powerful features. The
+      critical distinction is between capital gains (exempt) and trading profits (taxable).
+      The IRD applies a multi-factor test (the "badges of trade") to determine whether
+      a gain is capital or revenue in nature: intention at acquisition, holding period,
+      frequency of transactions, financing, supplementary work, and circumstances of
+      disposal. Documented long-term investment intent is key to maintaining CGT exemption.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "Hong Kong does not levy a wealth tax or net worth tax."
+
+  inheritance_tax:
+    applies: false
+    top_rate: null
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Estate duty was abolished with effect from 11 February 2006 by the Revenue
+      (Abolition of Estate Duty) Ordinance 2005. No inheritance tax, no estate tax,
+      no death duties of any kind apply in Hong Kong.
+
+  gift_tax:
+    applies: false
+    top_rate: null
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "Hong Kong does not levy any gift tax."
+
+  social_security:
+    employee_rate: 5                    # MPF mandatory contribution
+    self_employed_rate: 5               # MPF mandatory contribution for self-employed
+    cap: 1500                           # HKD per month (based on max relevant income HKD 30,000/month)
+    notes: >
+      Mandatory Provident Fund (MPF): both employer and employee contribute 5% of
+      relevant income, each capped at HKD 1,500/month (based on maximum relevant
+      income of HKD 30,000/month). Minimum income threshold: employees earning less
+      than HKD 7,100/month are exempt from employee contributions (employer still pays).
+      MPF offsetting mechanism for severance/long service payments was abolished on
+      1 May 2025. No other social security contributions. MPF contributions are
+      tax-deductible up to HKD 18,000 per year. Voluntary tax-deductible contributions
+      (TVC) to MPF deductible up to HKD 60,000 per year.
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: >
+      Hong Kong has no exit tax. There is no deemed disposal on ceasing HK tax
+      residence or emigrating. Combined with no capital gains tax, departing
+      individuals face zero tax friction.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 16.5                 # Standard profits tax rate for corporations
+    effective_rate_range: "8.25–16.5%"  # Two-tier regime
+    small_business_rate: 8.25           # First HKD 2M of assessable profits
+    brackets:
+      - { from: 0, to: 2000000, rate: 8.25, label: "First HKD 2M assessable profits (corporations)" }
+      - { from: 2000001, to: null, rate: 16.5, label: "Remainder (corporations)" }
+      # Unincorporated businesses: 7.5% on first HKD 2M, 15% on remainder
+    notes: >
+      Two-tiered profits tax regime effective from YA 2018/19. Only ONE entity per
+      connected group may elect for the reduced rate on the first HKD 2M. Connected
+      entities must nominate which entity claims the concession. Unincorporated
+      businesses (partnerships, sole traders) pay 7.5% / 15%. Only HK-sourced
+      profits are taxable — offshore profits claims are a core feature of HK tax
+      planning. The IRD requires demonstrating that the profit-generating activities
+      (operations, contracts, decisions) occur outside HK.
+
+      Pillar Two / BEPS 2.0: The Inland Revenue (Amendment) (Minimum Tax for MNE
+      Groups) Ordinance 2025 enacted 6 June 2025. Hong Kong Minimum Top-up Tax
+      (HKMTT) and Income Inclusion Rule (IIR) effective retroactively from fiscal
+      years beginning on or after 1 January 2025. Applies to MNE groups with
+      consolidated revenue >= EUR 750M in 2+ of 4 prior years. UTPR postponed.
+      HKMTT ensures 15% effective rate for in-scope entities in HK.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: >
+      Hong Kong does not have a formal IP box or patent box regime. However, the
+      territorial system means that IP income sourced outside HK is not taxable.
+      R&D tax deduction: enhanced deduction of 300% for the first HKD 2M of
+      qualifying R&D expenditure and 200% for the remainder (Type B — in-house R&D).
+      Type A (outsourced R&D to designated local institutions): 100% deduction.
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: false      # No formal participation exemption
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No formal participation exemption or holding company regime. However, the
+      territorial system achieves a similar result: dividends from foreign subsidiaries
+      are generally not taxable (foreign-source). Capital gains on disposal of
+      subsidiaries are exempt (no CGT). No thin capitalisation rules (though transfer
+      pricing applies). No CFC rules. This makes HK an effective holding jurisdiction
+      by default — the territorial system provides de facto exemption for foreign
+      income without needing a specific regime.
+
+  vat_gst:
+    standard_rate: null                 # NO VAT/GST
+    reduced_rates: []
+    registration_threshold: null
+    digital_services: "n/a — Hong Kong does not levy VAT or GST."
+    notes: >
+      Hong Kong is one of the few major financial centres with no VAT, GST, or
+      equivalent consumption tax. Various governments have proposed introducing
+      GST (notably in 2006), but all proposals have been shelved due to strong
+      public and business opposition. No current plans to introduce one.
+
+  payroll_taxes:
+    employer_rate: 5                    # MPF employer contribution only; no separate payroll tax
+    notes: >
+      No payroll tax beyond the employer's MPF contribution of 5% (capped at
+      HKD 1,500/month per employee). No employer social security, no healthcare
+      levy, no training levy. Total employer cost of employment is among the
+      lowest in developed economies.
+
+  withholding_taxes:
+    dividends: 0                        # NO withholding tax on dividends
+    interest: 0                         # NO withholding tax on interest
+    royalties: 4.95                     # Deemed profits basis — see notes
+    treaty_rates: >
+      57 CDTAs signed (as of early 2026). Treaty partners include major economies:
+      UK, France, Japan, Korea, Canada, India, mainland China (CDTA arrangement),
+      ASEAN nations, and many others. Treaty rates typically reduce royalty WHT
+      to 3-5% (sometimes 0%). No WHT on dividends or interest under domestic law,
+      so treaties primarily address royalties and provide certainty on PE thresholds.
+    notes: >
+      Dividends: no WHT regardless of recipient's residence. Interest: no WHT
+      regardless of recipient's residence. Royalties payable to non-residents:
+      deemed assessable at 30% of gross (i.e. 70% deduction for deemed expenses),
+      then taxed at profits tax rate. Two-tiered: 8.25% on first HKD 6.67M of
+      gross royalties (effective ~2.475% of gross), 16.5% on remainder (effective
+      ~4.95% of gross). For CONNECTED persons: no deemed deduction — full 16.5%
+      on gross royalties. Most CDTAs reduce the effective rate further.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      Hong Kong has not implemented a digital services tax and has no plans to.
+      The government favours the multilateral OECD Pillar One/Two approach.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors:
+      - "Exempt if entity meets any 2 of: revenue <= HKD 400M, assets <= HKD 300M, employees <= 100"
+    notes: >
+      Comprehensive TP rules introduced by the Inland Revenue (Amendment) (No. 6)
+      Ordinance 2018, effective for YA 2018/19 onwards. Arm's length principle
+      aligned with OECD Transfer Pricing Guidelines (updated to 2022 OECD guidelines
+      in 2025). Three-tiered documentation: Master File, Local File, and CbCR
+      (for groups with consolidated revenue >= HKD 6.8B). Documentation must be
+      prepared within 9 months of accounting year-end. Advance Pricing Arrangements
+      (APAs) available — unilateral, bilateral, and multilateral. Penalties for
+      non-compliance. 2025 updates expanded mandatory documentation scope and
+      require annual updates to Local File.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent"             # Generally look-through for HK tax
+    notes: >
+      HK recognises trusts under the Trustee Ordinance (Cap. 29). For tax purposes,
+      income of a trust is generally assessed on the trustee. Key trust-related vehicles:
+      Unit trusts widely used for investment funds. The unified fund exemption (UFE)
+      provides profits tax exemption for qualifying funds (including unit trusts) managed
+      by licensed managers. HK does not have a comprehensive trust income tax code
+      comparable to the UK or US — the territorial principle means foreign-source trust
+      income is not taxable in HK regardless.
+
+  foundations:
+    recognized: false
+    taxation: ""
+    notes: >
+      Hong Kong does not have a private foundations regime comparable to Liechtenstein
+      Stiftung or Dutch STAK. Charitable purposes can be served through charitable
+      trusts or companies limited by guarantee (approved charities exempt from profits tax).
+
+  llc_equivalents:
+    name: "Private Company Limited by Shares (Ltd) / Limited Partnership Fund (LPF) / Open-ended Fund Company (OFC)"
+    pass_through_available: false        # No pass-through taxation for companies
+    notes: >
+      Private Company Limited by Shares: most common vehicle. Subject to profits tax
+      on HK-source profits. No pass-through/transparent taxation option for companies.
+
+      Limited Partnership Fund (LPF): introduced 2020, designed for PE/VC funds.
+      Provides Cayman/Delaware-style LP economics under HK law. Requires GP,
+      investment manager, and responsible person. Eligible for unified fund exemption
+      (0% profits tax on qualifying transactions). Over 1,100 LPFs registered by 2025.
+
+      Open-ended Fund Company (OFC): corporate fund vehicle introduced 2018. Available
+      as public or private fund. Can be umbrella structure with sub-funds. Eligible for
+      UFE. SFC-regulated.
+
+      Section 88 charities: approved charitable institutions exempt from profits tax.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 57                # CDTAs signed as of early 2026; 18 under negotiation
+  crs_participating: true               # AEOI effective 1 January 2017
+  fatca_iga: "Model 2"                  # HK FIs report directly to US IRS
+  cfc_rules:
+    applies: false
+    threshold: ""
+    notes: >
+      Hong Kong has NO controlled foreign corporation (CFC) rules. The territorial
+      system means foreign income is simply not taxable, eliminating the rationale
+      for CFC rules. This is a major advantage for holding structures — HK parent
+      companies are not taxed on undistributed profits of foreign subsidiaries.
+      No deemed dividend rules, no Subpart F equivalent, no GILTI equivalent.
+  permanent_establishment:
+    definition: >
+      Under domestic law: "branch, management or other place of business."
+      Under CDTAs: follows OECD Model Treaty definition — fixed place of business
+      through which business is wholly or partly carried on. Includes office,
+      branch, factory, workshop, construction site (12-month threshold in most
+      treaties). Agent PE where dependent agent habitually concludes contracts.
+      Service PE: typically 183 days in 12-month period under relevant CDTAs.
+    digital_pe: false
+    notes: >
+      Hong Kong follows the traditional PE definition. No unilateral digital PE
+      concept. The territorial system means PE analysis is less critical for
+      inbound taxation — profits are only taxable if HK-sourced regardless of PE
+      status. PE is more relevant for outbound treaty claims.
+  substance_requirements: >
+    No codified substance requirements per se (unlike EU jurisdictions). However,
+    for offshore profits claims, the IRD requires demonstrating that profit-generating
+    activities occur outside HK: contracts negotiated and concluded offshore, key
+    decisions made offshore, operations conducted offshore. Practically, HK entities
+    claiming offshore profits need to maintain documentation showing the source of
+    profits is genuinely non-HK. For the unified fund exemption, qualifying funds
+    must be managed by an SFC-licensed or registered manager in HK — this actually
+    requires HK substance. For family office tax concession: minimum HKD 2M annual
+    operating expenditure in HK and at least 2 qualified employees in HK. The FSDC
+    and government increasingly emphasise genuine economic activity, particularly
+    post-BEPS.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"              # Treated as virtual assets / property; regulated under AMLO
+  mining_taxation: "business"           # If conducted as a business in HK, profits taxable
+  staking_taxation: "income at receipt" # Taxable as income if HK-sourced business activity
+  defi_taxation: >
+    No specific IRD guidance on DeFi. General principles apply: if DeFi activity
+    (yield farming, LP provision, swaps) constitutes a trade or business in HK,
+    profits are subject to profits tax. If held as investment and gains are capital
+    in nature, exempt (no CGT). Each case assessed on its facts.
+  nft_taxation: >
+    No specific NFT guidance. Same capital vs revenue distinction applies. NFT
+    trading as a business: profits taxable. NFT held as investment and sold at
+    gain: likely capital and exempt.
+  reporting_requirements: >
+    Currently no specific crypto reporting form (unlike US Form 8949). Crypto
+    profits from trading must be included in profits tax returns. OECD CARF
+    (Crypto-Asset Reporting Framework) expected to be implemented around 2028 —
+    VASPs will be required to report customer transaction data to HK tax
+    authorities. IRD issued guidance in 2020 (DIPN 39 supplement) on crypto taxation.
+  travel_rule_implemented: true         # Under AMLO for licensed VASPs
+  notes: >
+    The SFC regulates virtual asset trading platforms (VATPs) under the Anti-Money
+    Laundering and Counter-Terrorist Financing Ordinance (AMLO). All VATPs serving
+    HK investors must hold an SFC VATP license (mandatory from 1 June 2023). Travel
+    rule applies to transfers >= HKD 8,000. The Stablecoins Ordinance took effect
+    1 August 2025 — fiat-referenced stablecoin issuance requires HKMA licence.
+    First stablecoin licences expected early 2026.
+
+    The 2025-26 Budget proposed enhancing tax concessions for funds to explicitly
+    include virtual assets as qualifying investments, and expanding the list of
+    qualifying transactions under the UFE. The family office tax concession also
+    covers virtual assets. HK is actively positioning itself as Asia's regulated
+    crypto hub — zero capital gains tax on long-term holdings combined with a
+    robust regulatory framework is a powerful value proposition.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      Territorial taxation with NO capital gains tax creates a uniquely powerful
+      combination. Investment gains are simply not taxed — no CGT, no exit tax,
+      no deemed disposal. Trading profits are taxed only if HK-sourced.
+    impact: positive
+    relevance: >
+      Founders and investors holding equity in the entity through HK entities or
+      as HK-resident individuals face zero tax on capital gains from share disposals,
+      token appreciation, or investment returns. Critical advantage for structuring.
+
+  - description: >
+      NO VAT/GST. One of the only major financial centres worldwide with no
+      consumption tax. Simplifies B2C pricing and removes compliance burden.
+    impact: positive
+    relevance: >
+      the entity's card onramp at 2.9% flat is not complicated by VAT on fees.
+      No VAT registration, no input/output accounting. Clean pricing.
+
+  - description: >
+      NO withholding tax on dividends or interest, regardless of recipient's
+      residence. No need for treaty shopping or holding structures to extract
+      profits — just pay dividends directly.
+    impact: positive
+    relevance: >
+      Dividends from a HK subsidiary to any parent jurisdiction face zero WHT at
+      source. Combined with territorial taxation, this makes HK an extremely
+      efficient conduit and holding location for Asian operations.
+
+  - description: >
+      Stamp duty on stock transfers: 0.2% of consideration per transaction.
+      Property stamp duty: up to 4.25% (6.5% for residential > HKD 100M from
+      Feb 2026). Buyer Stamp Duty (BSD) for non-residents suspended since Feb 2024.
+    impact: negative
+    relevance: >
+      Stock stamp duty is a friction cost on share transfers and fundraising rounds.
+      0.2% on each transaction. For large funding rounds or secondary sales, this
+      adds up. Can be mitigated by using offshore holding companies (Cayman/BVI)
+      for the equity layer.
+
+  - description: >
+      Unified Fund Exemption (UFE) provides 0% profits tax for qualifying funds
+      (including PE, VC, hedge funds, family offices) on qualifying transactions.
+      Carried interest tax concession: 0% on qualified carried interest. Family
+      office concession: 0% with HKD 2M opex and 2 employees substance test.
+    impact: positive
+    relevance: >
+      the entity's treasury or investment vehicles structured as HK funds could
+      benefit from full profits tax exemption. The family office concession and
+      fund exemption explicitly include virtual assets following 2025-26 Budget
+      proposals.
+
+  - description: >
+      Pillar Two HKMTT brings effective rate to 15% for in-scope MNE groups
+      (consolidated revenue >= EUR 750M). Enacted June 2025, retroactive to
+      1 January 2025. UTPR postponed.
+    impact: neutral
+    relevance: >
+      the entity is far below the EUR 750M threshold. The 8.25%/16.5% two-tier
+      rate is unaffected. Only relevant if acquired by or partnered with a large
+      MNE group.
+
+  - description: >
+      No CFC rules, no thin capitalisation rules (pre-TP era), no general
+      anti-avoidance rule (GAAR) — though section 61A IRO provides a specific
+      anti-avoidance provision. Overall, HK's tax code is remarkably simple and
+      non-punitive compared to Western jurisdictions.
+    impact: positive
+    relevance: >
+      Structuring flexibility. HK parent can hold foreign subsidiaries without
+      CFC attribution, can receive foreign dividends tax-free, and can sell
+      investments without CGT. Fewer compliance risks from aggressive anti-avoidance
+      legislation.
+
+  - description: >
+      SFC VATP licensing and HKMA stablecoin licensing create a regulated crypto
+      ecosystem. HK is deliberately positioning as the regulated alternative to
+      Singapore and Dubai for institutional crypto.
+    impact: positive
+    relevance: >
+      the entity's stablecoin infrastructure could leverage HK's regulatory
+      framework. An HKMA stablecoin licence would provide credibility and access
+      to Asian institutional capital. The GENIUS Act in the US creates a
+      complementary regulatory moat — HK licence for Asia, US compliance for
+      the West.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Mainland China"
+    type: "treaty"
+    details: >
+      HK-China CDTA (Comprehensive Double Taxation Arrangement). Dividends WHT
+      reduced to 5% (10%+ holding) or 10% (portfolio) from China to HK. Interest
+      7%. Royalties 7%. CEPA (Closer Economic Partnership Arrangement) provides
+      preferential market access. Greater Bay Area initiatives include individual
+      income tax subsidies for HK residents working in GBA cities (capped at 15%
+      effective rate). HK is the primary gateway for foreign investment into China
+      and Chinese capital going global.
+
+  - with: "United States"
+    type: "info-exchange"
+    details: >
+      No CDTA between HK and US. FATCA Model 2 IGA — HK FIs report directly to
+      IRS. No treaty-based WHT reduction (moot for dividends/interest as HK has
+      0% WHT domestically). GENIUS Act intersection: HK-licensed stablecoin
+      issuers may need to comply with US requirements for USD-denominated stablecoins.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      HK-UK CDTA in force. Key rates: dividends 0% (HK domestic) / 15% (UK
+      domestic, reducible); interest 0% (both); royalties 3%. Common law legal
+      system inherited from UK provides familiar corporate and trust law framework.
+
+  - with: "Singapore"
+    type: "treaty"
+    details: >
+      HK-Singapore CDTA in force. Both compete as Asia's premier financial and
+      crypto hubs. Key difference: Singapore has territorial system but taxes
+      foreign income if remitted; HK does not. Singapore has GST (9%); HK has
+      none. Singapore has no stamp duty on shares; HK has 0.2%.
+
+  - with: "Cayman Islands / BVI"
+    type: "PE-risk"
+    details: >
+      No CDTAs with Cayman or BVI. Common structuring: Cayman/BVI holding company
+      with HK operating subsidiary. Avoids HK stock stamp duty on share transfers
+      at the holding level. HK-Cayman/BVI structures are standard for Asia-focused
+      PE/VC and tech companies listing in HK or US.
+
+  - with: "Ireland"
+    type: "treaty"
+    details: >
+      HK-Ireland CDTA in force. Complementary jurisdictions: Ireland for EU
+      banking licence and passporting, HK for Asian operations and zero CGT.
+      Dividends 0% (HK source, no WHT). Relevant for the entity's dual
+      EU/Asia strategy.
+
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      HK-Switzerland CDTA in force. Both are major wealth management centres.
+      Dividends 0% (HK) / 10% (CH). Interest 0% (both). Relevant for
+      the entity's Swiss connections and potential wealth structuring.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "Hong Kong Inland Revenue Department — ird.gov.hk (official rates, thresholds, DIPN guidance)"
+    - "GovHK — gov.hk/en/residents/taxes (salaries tax, profits tax, stamp duty rates)"
+    - "PwC Tax Summaries — taxsummaries.pwc.com/hong-kong-sar (corporate, individual, WHT)"
+    - "PwC Hong Kong — 2025/26 and 2026/27 Tax Facts and Figures"
+    - "KPMG — Hong Kong Tax Proposals 2025-2026 Budget"
+    - "DLA Piper — BEPS Pillar Two legislation in Hong Kong (July 2025)"
+    - "EY — Hong Kong enacts law on BEPS 2.0 Pillar Two (June 2025)"
+    - "China Briefing — Hong Kong DTA Network 2026, Pillar Two guide"
+    - "Hong Kong SFC — VATP licensing circulars (November 2025)"
+    - "HKMA — Stablecoins Ordinance (August 2025)"
+    - "IRD — FAQ on Two-tiered Profits Tax Rates Regime"
+    - "IRD — Transfer Pricing Documentation (Master File and Local File)"
+    - "Hong Kong FSTB — FATCA FAQ, CDTA list"
+    - "Statrys / Sleek / Fastlane — Hong Kong corporate tax guides 2026"
+    - "SCMP / CNBC — Family office tax concession expansion (2025-2026)"
+    - "MPFA — MPF contribution rates and offsetting abolition (May 2025)"
+    - "Notabene / 21 Analytics — Hong Kong travel rule for VASPs"
+  confidence: "medium"
+  research_status: "partial"

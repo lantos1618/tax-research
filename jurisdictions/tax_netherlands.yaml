@@ -1,0 +1,640 @@
+# =============================================================================
+# Tax Reference — Netherlands
+# =============================================================================
+# Comprehensive tax profile for the Kingdom of the Netherlands.
+# Rates are percentages unless noted. Thresholds in EUR + USD equiv where useful.
+# Last researched: 2026-03-26
+# =============================================================================
+
+jurisdiction:
+  name: "Netherlands"
+  iso: "NL"
+  type: country
+  parent: ""
+  currency: "EUR"
+  fiscal_year: "calendar"                # Jan 1 – Dec 31
+  residency_rule: >
+    Determined by facts and circumstances — no single bright-line test. Key factors:
+    permanent home, family ties, place of registration (BRP), employment location,
+    bank accounts, intended length of stay. 183-day presence in a 12-month period
+    creates a strong presumption of residency, but fewer days can still trigger
+    residency if a permanent home or centre of vital interests is maintained in NL.
+    Companies are resident if incorporated under Dutch law (always) or if place of
+    effective management is in the Netherlands.
+  residency_days_threshold: 183          # Strong presumption, not absolute
+  territorial_vs_worldwide: "worldwide"  # Residents taxed on worldwide income
+  notes: >
+    The Netherlands uses a unique three-box system for personal income tax. Box 1
+    covers employment/business income (progressive rates). Box 2 covers substantial
+    interest income (≥5% shareholding). Box 3 covers savings and investments via a
+    deemed-return system (no actual gains/losses — wealth is taxed on a fictitious
+    yield). Major Box 3 overhaul moving to actual returns passes in 2026, effective
+    1 Jan 2028. The 30% ruling for expats remains available in 2026 but drops to
+    27% from 2027.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 49.50
+    brackets:
+      - { from: 0, to: 38883, rate: 35.75, label: "Bracket 1 (combined income tax + social insurance)" }
+      - { from: 38884, to: 78426, rate: 37.56, label: "Bracket 2" }
+      - { from: 78427, to: null, rate: 49.50, label: "Bracket 3 (top rate)" }
+      # For state pension recipients (born ≥1946): bracket 1 rate is 17.85% (no social insurance premiums)
+    exempt_threshold: null               # No general exemption; personal tax credits apply instead
+    special_regimes:
+      - name: "30% ruling (expatriate regime)"
+        description: >
+          Qualifying inbound employees may receive up to 30% of their gross salary
+          tax-free as a deemed reimbursement for extraterritorial costs. Duration:
+          max 5 years (60 months). Salary threshold: €48,013/year gross (2026), or
+          €36,497 for employees under 30 with a qualifying Master's degree. Capped
+          at the WNT norm (Balkenende norm) of €262,000 in 2026 — the 30% exemption
+          applies only to salary up to that cap. From 1 Jan 2027 the percentage drops
+          to 27%. Partial non-resident taxpayer status (exemption from Box 2/3 on
+          foreign assets) expired end 2025 for most; full phase-out by end 2026.
+      - name: "Box 2 — substantial interest"
+        description: >
+          Shareholders holding ≥5% of shares in a company (directly or indirectly)
+          are taxed in Box 2 on dividends and capital gains from that interest.
+          Rate: 24.5% on first €68,843 (2026), 31% on excess. Separate from Box 1.
+      - name: "Box 3 — savings and investments (deemed return)"
+        description: >
+          Net assets above €59,357 (2026 tax-free threshold per person) are taxed
+          on a deemed return at a flat 36% rate. The deemed return varies by asset
+          class: bank deposits ~1.28%, debts ~2.70%, other assets (investments,
+          crypto, real estate) ~6.04%. Effective tax on wealth above threshold is
+          approximately 2.17% (deposits) to 2.17% (investments vary). Major reform
+          to actual-return basis approved Feb 2026, effective 1 Jan 2028.
+    notes: >
+      Bracket 1 rate of 35.75% includes national insurance contributions (AOW, ANW,
+      Wlz) of ~17.90%. For those past AOW age, bracket 1 rate drops to ~17.85% as
+      AOW premiums no longer apply. General tax credit (algemene heffingskorting)
+      max €3,412 in 2026, phasing out above ~€25,070. Labour tax credit
+      (arbeidskorting) max ~€5,599. No municipal/local income taxes.
+
+  capital_gains_tax:
+    short_term_rate: null                # No separate CGT — see notes
+    long_term_rate: null
+    holding_period_months: null
+    crypto_treatment: "property"         # Taxed as asset in Box 3 (deemed return on value)
+    real_estate: >
+      Owner-occupied home: imputed rental income (eigenwoningforfait) taxed in Box 1,
+      mortgage interest deductible (max 37.56% rate in 2026). Investment real estate:
+      Box 3 deemed return. No separate real estate capital gains tax for individuals —
+      gains are captured via Box 3 deemed return on asset value.
+    exemptions:
+      - "Box 3 tax-free threshold: €59,357 per person (€118,714 for fiscal partners) in 2026"
+      - "Owner-occupied home excluded from Box 3 (taxed in Box 1 instead)"
+      - "Business succession facility (BOR): substantial exemption for qualifying business assets"
+    loss_offset: >
+      Under the current Box 3 deemed-return system, actual losses are irrelevant —
+      tax is based on asset value, not realised gains. From 2028 under the new regime,
+      realised and unrealised gains/losses will be relevant. Box 2 losses can be
+      carried back 1 year or forward 6 years. Box 1 business losses can be carried
+      back 1 year, forward indefinitely (limited to €1M + 50% of profit above €1M).
+    notes: >
+      The Netherlands does NOT have a traditional capital gains tax for individuals.
+      Instead: Box 1 business gains are taxed as income. Box 2 substantial interest
+      gains at 24.5%/31%. All other investment assets (including crypto, stocks,
+      bonds, investment property) fall in Box 3 and are taxed on deemed return, not
+      actual gains. This is both a feature and a bug — no tax on realised gains
+      within Box 3, but you pay tax even when losing money. Changing in 2028.
+
+  wealth_tax:
+    applies: true                        # Box 3 is effectively a wealth tax
+    rate: 36                             # Nominal rate on deemed return; effective ~0.46% to ~2.17% of assets
+    threshold: 59357                     # EUR per person (2026); €118,714 for fiscal partners
+    notes: >
+      Box 3 is the Dutch wealth tax in disguise. Assets above the threshold are taxed
+      on a fictitious yield (category-dependent: ~1.28% bank deposits, ~6.04% other
+      assets in 2026) at a flat 36% rate. The effective wealth tax rate ranges from
+      ~0.46% (pure bank deposits) to ~2.17% (investments/other assets). Debts reduce
+      the taxable base. The Dutch Supreme Court (Hoge Raad) ruled in Dec 2021 that
+      the old Box 3 system violated human rights (ECHR); the transitional "bridging"
+      system applies 2023-2027, with actual-return system from 2028.
+
+  inheritance_tax:
+    applies: true
+    top_rate: 40
+    exempt_threshold: null               # Depends on relationship — see below
+    spouse_exempt: false                 # Not fully exempt, but high threshold (€828,035 in 2026)
+    lineal_rates:
+      - { group: "Partner/spouse", threshold_eur: 828035, rate_low: 10, rate_high: 20, bracket_eur: 158669 }
+      - { group: "Children", threshold_eur: 25187, rate_low: 10, rate_high: 20, bracket_eur: 158669 }
+      - { group: "Grandchildren", threshold_eur: 25187, rate_low: 18, rate_high: 36, bracket_eur: 158669 }
+      - { group: "Parents", threshold_eur: 59643, rate_low: 10, rate_high: 20, bracket_eur: 158669 }
+    non_lineal_rates:
+      - { group: "Other recipients (siblings, unrelated)", threshold_eur: 2658, rate_low: 30, rate_high: 40, bracket_eur: 158669 }
+    notes: >
+      Erfbelasting (inheritance tax). Rates: partners/children 10% up to €158,669
+      taxable, 20% above. Grandchildren 18%/36%. Others 30%/40%. Exemptions vary
+      by relationship. Business succession facility (BOR) provides significant
+      relief: 100% exemption on first ~€1.3M of qualifying business assets, 83%
+      on excess (under review — proposed tightening from 2026). Decedent must be
+      Dutch resident or have Dutch-situs assets.
+
+  gift_tax:
+    applies: true
+    top_rate: 40
+    annual_exemption: 6908               # EUR, parent to child (2026)
+    lifetime_exemption: null             # One-time enhanced exemptions for children aged 18-40
+    notes: >
+      Schenkbelasting. Same rate structure as inheritance tax. Annual exemptions
+      (2026): €6,908 parent-to-child, €2,769 to others. One-time enhanced
+      exemptions for children aged 18-40: €33,129 general, €69,009 for education.
+      The former one-time €28,947 exemption for home purchase (jubelton) was
+      abolished 1 Jan 2024. Gifts from Dutch residents are taxable regardless of
+      recipient's residence.
+
+  social_security:
+    employee_rate: 27.65                 # National insurance (volksverzekeringen): AOW, ANW, Wlz — integrated in Box 1 bracket 1
+    self_employed_rate: 27.65            # Same national insurance rates; plus ZVW contribution
+    cap: 38883                           # EUR — national insurance premiums only on income in bracket 1
+    notes: >
+      National insurance contributions (AOW 17.90%, ANW 0.10%, Wlz 9.65%) are
+      integrated into the Box 1 bracket 1 rate (35.75% = 17.85% income tax + 17.90%
+      social insurance). Capped at bracket 1 ceiling (€38,883 in 2026). Above that,
+      only income tax applies. Additionally: ZVW (health insurance) employer
+      contribution ~6.57% on wages up to €75,864. Employee ZVW: income-dependent
+      contribution of ~5.32% on wages, capped. Self-employed pay ZVW via tax return.
+      Employer-side: WW (unemployment) 2.74% (permanent) / 7.74% (flex), WAO/WIA
+      (disability) ~7.54%, sectoral premiums vary. Total employer cost ~18-25% of
+      gross salary depending on sector.
+
+  exit_tax:
+    applies: true
+    trigger: >
+      For individuals: deemed disposal of substantial interest (Box 2, ≥5% shares)
+      upon emigration — conserverende aanslag (preserving assessment). For companies:
+      ATAD exit tax on transfer of assets/residence outside NL tax jurisdiction.
+    rate: 26.9                           # Blended Box 2 rate (24.5%/31%); corporate: 25.8%
+    deferral_available: true             # Within EU/EEA: instalments over 5 years (ATAD Art. 5)
+    notes: >
+      Individual exit tax: Box 2 substantial interest holders face a conserverende
+      aanslag (preserving tax assessment) on unrealised gains when emigrating.
+      Payment deferred for 10 years (EU/EEA: indefinite deferral available under
+      certain conditions, with interest). Tax becomes due if shares are sold,
+      dividends distributed, or deferral conditions breached. Proposals under
+      discussion to extend exit tax to Box 3 assets and extend claim period to
+      5+ years after departure. Corporate exit tax: deemed disposal at market value,
+      taxed at CIT rates (19%/25.8%). EU/EEA deferral in 5 annual instalments.
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 25.8
+    effective_rate_range: "19–25.8%"     # 19% on first €200k, 25.8% above; 15% Pillar Two floor
+    small_business_rate: 19              # On taxable profits up to €200,000
+    brackets:
+      - { from: 0, to: 200000, rate: 19, label: "First bracket" }
+      - { from: 200001, to: null, rate: 25.8, label: "Second bracket" }
+    notes: >
+      Rates unchanged since 2023. The €200k threshold for the lower 19% rate has
+      been in place since 2023 (previously €395k at 15%). Fiscal unity (fiscale
+      eenheid) allows Dutch group companies to file consolidated returns, offsetting
+      profits and losses. Losses: carry-back 1 year, carry-forward indefinitely
+      (limited to €1M + 50% of taxable profit above €1M). Earnings stripping:
+      net interest expense limited to higher of 24.5% of fiscal EBITDA or €1M
+      (ATAD1 implementation; real estate entities: €1M threshold removed from 2025).
+      Pillar Two: QDMTT/IIR/UTPR enacted, effective for FY starting ≥31 Dec 2023.
+      2026 Tax Plan incorporates latest OECD administrative guidance and DAC9.
+
+  ip_box:
+    applies: true
+    rate: 9
+    qualifying_ip:
+      - "Patents (including foreign patents)"
+      - "WBSO-certified R&D (for small taxpayers: WBSO statement alone suffices)"
+      - "Copyrighted software (novel, non-obvious, useful)"
+      - "Plant breeders' rights"
+      - "Supplementary protection certificates"
+      - "Exclusive licenses on qualifying IP (if developed in-house)"
+      # Marketing IP (trademarks, brand names) does NOT qualify
+    notes: >
+      Innovation Box (innovatiebox): effective 9% rate on qualifying IP profits
+      (vs standard 25.8%). Applies the OECD modified nexus approach — must have
+      qualifying R&D expenditure in NL. Entry ticket: (1) small taxpayers (group
+      revenue <€250M and gross IP income <€37.5M over 5 years): WBSO R&D statement
+      sufficient; (2) large taxpayers: WBSO + patent or equivalent "legal ticket."
+      Profits allocated via the residual method or economic ownership approach.
+      Can be combined with WBSO tax credit (reduction in wage tax for R&D employees).
+      Rate has been 9% since 2018. Still competitive vs EU average but higher than
+      LU (5.2%), CY (2.5%), and LI (effective ~2.5%).
+
+  holding_company_regime:
+    applies: true
+    participation_exemption: true
+    min_holding_pct: 5                   # 5% of nominal paid-up share capital (or voting rights)
+    min_holding_period: "none"           # No minimum holding period required
+    notes: >
+      Deelnemingsvrijstelling: one of the world's broadest participation exemptions.
+      Dividends and capital gains from qualifying participations (≥5%) are fully
+      exempt from CIT. No minimum holding period. Applies to both Dutch and foreign
+      subsidiaries. Three tests (must pass at least one): (1) Motive test — shares
+      not held as portfolio investment; (2) Subject-to-tax test — subsidiary subject
+      to a profits tax of at least 10% (by Dutch standards); (3) Asset test —
+      subsidiary's assets do not consist >50% of low-taxed portfolio investments.
+      Capital gains on disposal equally exempt. Losses on participations are
+      generally not deductible (liquidation loss exception available under strict
+      conditions — being further restricted from 2025 for >€5M losses). The
+      participation exemption is a cornerstone of the Dutch BV holding structure
+      and makes NL one of the premier holding jurisdictions globally.
+
+  vat_gst:
+    standard_rate: 21
+    reduced_rates:
+      - { rate: 9, applies_to: "Food, water, medicines, books, newspapers, culture/sports (retained), public transport, agriculture" }
+      - { rate: 0, applies_to: "Intra-EU supplies, exports, international transport" }
+      # From 1 Jan 2026: accommodation moves from 9% to 21%; cultural performances (museums, theaters, concerts) move to 21%
+      # Culture, media, sport categories retained at 9% after government reversal of earlier 21% plan for some subcategories
+    registration_threshold: null         # No VAT registration threshold for domestic businesses — all businesses must register
+    digital_services: >
+      Digital services (SaaS, streaming, e-books, electronically supplied services)
+      subject to 21% VAT. B2C: Dutch VAT if customer is in NL; EU-wide €10,000
+      threshold for cross-border B2C digital services, above which destination
+      country VAT applies (OSS scheme available). B2B: reverse charge mechanism.
+      Non-EU businesses: must register for Dutch VAT or use non-Union OSS.
+    notes: >
+      2026 changes: accommodation/hotel VAT increased from 9% to 21% (effective
+      1 Jan 2026). Cultural performances (museums, theaters, concerts) moved to
+      21%. Government reversed plans to increase VAT on media, sport, and broader
+      culture — those remain at 9%. No VAT registration threshold for Dutch-
+      established businesses (unlike some EU countries). Small Businesses Scheme
+      (KOR): businesses with <€20,000 annual turnover can opt for VAT exemption
+      (no VAT charged, no input VAT recovery).
+
+  payroll_taxes:
+    employer_rate: 18                    # Approximate total; varies by sector (range 18-25%)
+    notes: >
+      Employer social security contributions include: WW (unemployment fund) 2.74%
+      permanent / 7.74% flexible contracts; WAO/WIA (disability) ~7.54%; ZVW
+      (health insurance) ~6.57%; sector-specific premiums vary. No separate payroll
+      tax — wage tax (loonbelasting) is a withholding mechanism for income tax.
+      Total employer cost typically 18-25% on top of gross salary. Werkkostenregeling
+      (WKR): tax-free allowance of 1.92% of total wage bill (first €400k) + 1.18%
+      above for employee benefits/expenses.
+
+  withholding_taxes:
+    dividends: 15                        # Domestic dividend WHT rate
+    interest: 0                          # No domestic WHT on interest (but conditional WHT at 25.8% — see notes)
+    royalties: 0                         # No domestic WHT on royalties (but conditional WHT at 25.8% — see notes)
+    treaty_rates: >
+      Extensive treaty network (~100 treaties). Treaty rates typically: dividends
+      0-15% (often 0-5% for substantial holdings, 15% portfolio), interest 0%
+      (most treaties), royalties 0% (most treaties). EU Parent-Subsidiary Directive:
+      0% on dividends to ≥10% EU parent. EU Interest & Royalties Directive: 0%
+      between 25%+ associated EU companies. Participation exemption: 0% WHT on
+      dividends where recipient's holding qualifies.
+    notes: >
+      Domestic dividend WHT: 15% (can be reduced/eliminated by treaties, EU
+      directives, or participation exemption). Conditional WHT (voorwaardelijke
+      bronbelasting): 25.8% on interest, royalties, AND dividends paid to related
+      entities in low-tax jurisdictions (statutory CIT rate <9%) or EU-blacklisted
+      non-cooperative jurisdictions, or in abusive situations. Introduced: interest/
+      royalties from 1 Jan 2021, dividends from 1 Jan 2024. This is a key anti-
+      avoidance measure — effectively prevents using NL as a conduit to low-tax
+      jurisdictions. Treaty override possible in some cases. Anti-dividend-stripping
+      rules also apply.
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      The Netherlands has not implemented a unilateral Digital Services Tax,
+      preferring the multilateral OECD Pillar One/Two approach. No DST proposals
+      currently pending.
+
+  transfer_pricing:
+    rules_exist: true
+    documentation_required: true
+    safe_harbors:
+      - "Pillar Two transitional safe harbours (CBCR-based, simplified ETR, routine profits)"
+      - "Simplified TP for low-value-adding intra-group services (mark-up 5%)"
+    notes: >
+      Article 8b CITA: arm's length principle for all related-party transactions.
+      OECD Transfer Pricing Guidelines incorporated by reference. Documentation:
+      master file + local file required for groups with consolidated revenue ≥€50M.
+      CbCR required for groups ≥€750M revenue. Public CbCR (EU directive) effective
+      for FY starting ≥22 Jun 2024 — first reports due by 31 Dec 2026. APAs
+      (Advance Pricing Agreements) available — bilateral preferred. Penalties for
+      non-compliance: up to €25,750 for CbCR failures; reversal of burden of proof
+      if documentation inadequate. Corresponding adjustments and MAP available
+      under treaties.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: false                    # Dutch law does not recognise trusts; foreign trusts treated as transparent or opaque depending on facts
+    taxation: "hybrid"
+    notes: >
+      The Netherlands is not a party to the Hague Trust Convention. Foreign trusts
+      are recognised for tax purposes but classified based on substance: revocable
+      trusts are generally transparent (income taxed to settlor); irrevocable
+      discretionary trusts may be treated as separate taxpayers. Trust distributions
+      to Dutch-resident beneficiaries taxed as gifts (schenkbelasting). Complex
+      anti-avoidance rules for foreign trusts held by Dutch residents.
+
+  foundations:
+    recognized: true
+    taxation: "varies"                   # Depends on type
+    notes: >
+      Stichting (foundation): a legal entity without members or shareholders. No
+      equity, only assets. Can be used for charitable, social, or private purposes.
+      STAK (Stichting Administratiekantoor): tax-transparent vehicle that holds
+      shares and issues depositary receipts (certificaten). Widely used to separate
+      voting rights from economic ownership. Tax-transparent — income flows through
+      to certificate holders. Not subject to CIT as it has no beneficial
+      entitlement. ANBI (Algemeen Nut Beogende Instelling): public benefit
+      foundation with full CIT exemption and gift/inheritance tax exemptions.
+      Private foundations (not ANBI/SBBI) may be subject to CIT if conducting
+      an enterprise.
+
+  llc_equivalents:
+    name: "BV (Besloten Vennootschap — private limited company)"
+    pass_through_available: false        # All BVs are opaque for Dutch CIT
+    notes: >
+      BV is the standard vehicle: minimum share capital €0.01, single-shareholder
+      allowed, notarial deed required. NV (Naamloze Vennootschap) for public
+      companies — min capital €45,000. CV (Commanditaire Vennootschap): limited
+      partnership, can be tax-transparent if structured correctly (but "open CV"
+      with freely transferable interests is opaque). VOF (Vennootschap onder Firma):
+      general partnership, transparent. Cooperatie (cooperative): flexible vehicle
+      sometimes used in fund structures; subject to CIT but can distribute profits
+      without dividend WHT in some cases (anti-abuse rules tightened). Dutch BV
+      is the vehicle of choice for holding structures due to participation
+      exemption, no WHT on interest/royalties (absent conditional WHT), and
+      EU treaty access.
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: 100                # Approximately 100 treaties in force (one of the world's largest networks)
+  crs_participating: true
+  fatca_iga: "Model 1"
+  cfc_rules:
+    applies: true
+    threshold: >
+      CFC rules apply where a Dutch taxpayer (directly or indirectly) holds ≥50%
+      interest in a low-taxed entity. Low-taxed: statutory CIT rate <9% or
+      jurisdiction on the Dutch/EU non-cooperative list. The CFC income (passive
+      income: interest, royalties, dividends, financial leasing, insurance,
+      certain IP income) is attributed to the Dutch parent and taxed at Dutch
+      CIT rates (19%/25.8%).
+    notes: >
+      Implements EU ATAD1 CFC rules (effective 1 Jan 2019). The Netherlands uses
+      Model A (entity approach) with a modified transaction approach. Exemptions:
+      economic substance test (if the CFC has genuine economic activity —
+      qualified staff, premises, real decision-making). Active income is not
+      attributed. CFC rules interact with the participation exemption — income
+      already exempt under deelnemingsvrijstelling is carved out. The low-tax
+      threshold of 9% matches the conditional WHT threshold, creating a coherent
+      anti-avoidance framework.
+  permanent_establishment:
+    definition: >
+      Follows OECD Model Treaty Art. 5 definition as updated by MLI. Fixed place
+      of business through which business is wholly or partly carried on (office,
+      branch, factory, construction site >12 months). Dependent agent PE where
+      agent habitually concludes contracts or plays principal role leading to
+      conclusion. Anti-fragmentation rules (MLI Art. 13) applicable under
+      covered treaties.
+    digital_pe: false                    # No unilateral digital PE concept
+    notes: >
+      The Netherlands codified the PE definition in the CITA in 2020, aligned
+      with the OECD Model Convention 2017 and MLI amendments. No unilateral
+      digital PE — follows treaty definitions. Server PE possible if a fixed
+      server is at the disposal of the enterprise (rare in cloud/SaaS models).
+      Service PE: some treaties include a 183-day service PE threshold.
+  substance_requirements: >
+    Critical for Dutch holding, financing, and IP structures to access treaty
+    benefits and avoid conditional WHT. Minimum requirements: (1) ≥50% of
+    board members with decision-making authority resident in NL; (2) Board
+    meetings physically held in NL with substantive decision-making; (3)
+    Qualified board members with sufficient knowledge; (4) Registered office
+    in NL, not tax-resident elsewhere; (5) Minimum €100,000 annual salary
+    expenditure; (6) Dedicated office space available for ≥24 months. For
+    financing companies: equity ≥1% of loan amount (max €2M). Failure to
+    meet substance requirements triggers: (a) conditional WHT at 25.8% on
+    outbound payments; (b) exchange of information with foreign tax authorities
+    under DAC6/treaties; (c) potential loss of treaty benefits. Revenue
+    increasingly scrutinises substance — letterbox companies are high-risk.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "property"               # Treated as asset for tax purposes
+  mining_taxation: "income"              # If professional/business activity: Box 1 income; casual: Box 3
+  staking_taxation: >
+    Generally Box 3 (deemed return on asset value). However, if staking constitutes
+    active participation (quasi-business), rewards may be Box 1 income at receipt.
+    Belastingdienst guidance: normal asset management → Box 3.
+  defi_taxation: >
+    No specific DeFi guidance from Belastingdienst. DeFi assets (LP tokens, yield
+    farming positions) fall under Box 3 as investment assets — taxed on deemed
+    return. If DeFi activity constitutes a business (professional trading, market
+    making), income may be Box 1. Swaps within DeFi: currently no disposal event
+    for Box 3 purposes (only year-end value matters), but may trigger Box 1 if
+    business income.
+  nft_taxation: >
+    NFTs treated as Box 3 assets (taxed on year-end value via deemed return).
+    Creation and sale by artists may be Box 1 business income. No specific NFT
+    guidance.
+  reporting_requirements: >
+    DAC8 (EU crypto reporting) effective 1 Jan 2026 — CASPs must report to
+    Belastingdienst. OECD CARF also effective 2026. Individuals must declare
+    crypto holdings as Box 3 assets in annual tax return (year-end value on
+    31 Dec). No specific crypto form — reported as "other assets" in Box 3.
+    MiCA fully applicable — CASPs must be authorised by DNB/AFM.
+  travel_rule_implemented: true          # EU Transfer of Funds Regulation (TFR) applies
+  notes: >
+    The current Box 3 system is paradoxically favourable for crypto holders in
+    bull markets (no tax on actual gains — only deemed return ~6% taxed at 36%)
+    and unfavourable in bear markets (tax on phantom income even when losing money).
+    From 2028, the new actual-return regime will tax realised and unrealised crypto
+    gains annually at 36%. This is a significant change — unrealised appreciation
+    will be taxed. The Netherlands was one of the first EU countries to register
+    crypto service providers (2020) and now requires full MiCA licensing.
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: >
+      Participation exemption is one of the broadest globally — no minimum holding
+      period, no requirement that subsidiary be in a treaty country, capital gains
+      equally exempt. Combined with no WHT on interest/royalties (absent conditional
+      WHT), this makes the Dutch BV a premier holding vehicle.
+    impact: positive
+    relevance: >
+      Core to the entity structuring. A Dutch BV holding company can receive
+      dividends and capital gains from subsidiaries tax-free, and pay interest/
+      royalties outbound without WHT (to non-low-tax jurisdictions). Ideal for
+      multi-jurisdictional group structures.
+
+  - description: >
+      Conditional WHT (25.8%) on dividends, interest, and royalties to low-tax
+      jurisdictions creates a hard anti-avoidance wall. Cannot use NL as a conduit
+      to tax havens. Threshold aligned with CFC rules at 9% statutory rate.
+    impact: negative
+    relevance: >
+      Any the entity entity in a low-tax jurisdiction (Cayman, IOM at 0%) receiving
+      payments from a Dutch entity would trigger 25.8% conditional WHT. Structure
+      must route through treaty/EU jurisdictions meeting the 9% threshold.
+
+  - description: >
+      Box 3 deemed return system — taxes wealth on fictitious yield regardless of
+      actual returns. Supreme Court ruled it violates ECHR (2021). Transitional
+      system through 2027; actual-return system from 2028 will tax unrealised gains.
+    impact: negative
+    relevance: >
+      Dutch-resident founders/employees holding personal investment portfolios face
+      ongoing wealth tax friction. The 2028 change to unrealised gains taxation is
+      even more aggressive. Consider structuring personal wealth in Box 2 (BV) or
+      using 30% ruling while available.
+
+  - description: >
+      30% ruling drops from 30% to 27% in 2027. WNT cap (€262k in 2026) limits
+      applicability for high earners. Partial non-resident taxpayer status phasing
+      out — expats now subject to Box 3 on worldwide wealth.
+    impact: negative
+    relevance: >
+      Diminishing attractiveness for recruiting senior talent to NL. the entity
+      should consider timing of hires — employees starting before 2027 lock in
+      30% for their 5-year window. Irish SARP or Swiss lump-sum may be more
+      attractive for very senior hires.
+
+  - description: >
+      Innovation Box at 9% on qualifying IP profits — combined with WBSO R&D
+      wage tax credit, effective rate on IP income can be very low. Software
+      qualifies if novel, non-obvious, useful.
+    impact: positive
+    relevance: >
+      the entity's technology platform (AI agent infrastructure, payment processing
+      software) could qualify for Innovation Box. WBSO application straightforward
+      for genuine R&D. Effective rate: 9% on IP profits vs 25.8% standard — massive
+      saving if structured correctly.
+
+  - description: >
+      Pillar Two QDMTT/IIR/UTPR fully implemented. 15% minimum tax applies to
+      MNE groups with ≥€750M consolidated revenue. Below threshold: no impact.
+    impact: neutral
+    relevance: >
+      the entity well below Pillar Two threshold. 19%/25.8% rates (or 9%
+      Innovation Box) unaffected. Only relevant if acquired by large MNE.
+
+  - description: >
+      Earnings stripping: net interest deduction limited to 24.5% of fiscal EBITDA
+      or €1M (whichever is higher). Real estate entities lose the €1M safe harbour.
+      This limits leveraged acquisition structures.
+    impact: negative
+    relevance: >
+      Limits tax efficiency of debt-heavy structures through Dutch entities. For
+      the entity's holding structure, ensure interest expenses stay within the
+      24.5% EBITDA corridor or rely on the €1M de minimis.
+
+  - description: >
+      EU passporting from NL: banking (CRD), payments (PSD2), e-money (EMD2),
+      investment services (MiFID II), crypto (MiCA), fund management (AIFMD/UCITS).
+      DNB and AFM are respected regulators.
+    impact: positive
+    relevance: >
+      Like Ireland, NL provides single-authorisation EU-wide access. DNB licensing
+      may be slower but carries weight. MiCA licensing from NL enables EU-wide
+      crypto services. Relevant for the entity's stablecoin/payments infrastructure.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "Ireland"
+    type: "treaty"
+    details: >
+      NL-IE DTA. Both major holding jurisdictions. Dutch BV holding + Irish trading
+      OpCo is classic structure. Competitive tension on IP box (NL 9% vs IE 10%).
+      Participation exemption covers Irish subsidiary dividends/gains.
+
+  - with: "United States"
+    type: "treaty"
+    details: >
+      NL-US DTA (1992, amended). Dividends: 0%/5%/15% depending on holding and
+      entity type. Interest: 0%. Royalties: 0%. FATCA Model 1 IGA. Dutch BV
+      widely used by US MNEs (historical role as holding jurisdiction). GENIUS
+      Act intersection: NL-licensed entities could serve US stablecoin ecosystem.
+
+  - with: "United Kingdom"
+    type: "treaty"
+    details: >
+      NL-UK DTA (2008). Post-Brexit, NL (alongside IE and LU) captured significant
+      financial services relocations from London. Strong treaty rates. Amsterdam
+      emerged as major EU trading hub.
+
+  - with: "Luxembourg"
+    type: "treaty"
+    details: >
+      NL-LU DTA. Competitive/complementary holding jurisdictions. NL for operating
+      holdings (broader participation exemption, Innovation Box). LU for fund
+      structures (RAIF, SCSp, SOPARFI). NL-LU combo common in PE/VC structures.
+
+  - with: "Switzerland"
+    type: "treaty"
+    details: >
+      NL-CH DTA. Dividends 0%/15%, interest 0%, royalties 0%. Swiss holding +
+      Dutch OpCo or vice versa. Relevant for the entity's Swiss connections.
+
+  - with: "Cayman Islands / IOM / low-tax jurisdictions"
+    type: "CFC-risk"
+    details: >
+      Conditional WHT (25.8%) applies to payments to entities in jurisdictions
+      with CIT <9%. CFC rules attribute passive income from these entities to
+      Dutch parent. Must ensure substance in intermediate jurisdictions and avoid
+      conduit structures.
+
+  - with: "EU/EEA (general)"
+    type: "info-exchange"
+    details: >
+      CRS, DAC6 (mandatory disclosure), DAC7 (platform reporting), DAC8 (crypto
+      reporting from 2026), DAC9 (Pillar Two). Full EU regulatory harmonisation.
+      EU Parent-Subsidiary and Interest & Royalties Directives eliminate WHT within
+      qualifying EU structures.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "PwC Tax Summaries — taxsummaries.pwc.com/netherlands (CIT, personal tax, WHT, TP)"
+    - "Deloitte NL — Dutch Tax Budget 2026 rates and tax credits"
+    - "Norton Rose Fulbright — 2026 Dutch Tax Plan impact on businesses"
+    - "Grant Thornton NL — 30% ruling updates ahead of 2026; Tax Plan 2026 international measures"
+    - "KPMG — Netherlands 2026 Tax Plan (Pillar Two changes, DAC9, Box 3 reform)"
+    - "Baker Tilly NL — Earnings stripping budget day changes; expat salary thresholds 2026"
+    - "Business.gov.nl — Income tax brackets 2026, VAT rates, Innovation Box, STAK"
+    - "KVK.nl — Dutch tax rates 2026, holding company guide"
+    - "Belastingdienst.nl — Box 3 provisional assessment 2026, dividend tax, protective assessments"
+    - "ING Private Banking — Box 3 wealth 2026 fictitious returns; gift/inheritance tax stability"
+    - "Netherbridge.nl — CIT rates 2026, dividend WHT rates and exemptions"
+    - "Tax Consultants International — Dutch holding company, Innovation Box, transfer pricing"
+    - "Vistra — Participation exemption for Dutch holding companies"
+    - "OECD — Netherlands Transfer Pricing Country Profile"
+    - "Koinly/Divly/Kryptos — Netherlands crypto tax guides 2026"
+    - "Leiden International Centre — 2026 tax changes, STAK and Box 3"
+    - "Government.nl — 30% facility, corporate income tax, treaties"
+    - "PwC NL — Earnings stripping EBITDA adjustment; Pillar Two Tax Plan 2026; reduced VAT rate changes"
+  confidence: "medium"
+  research_status: "partial"
+  corrections: >
+    2026-03-26: Updated Box 3 tax-free threshold from EUR 57,684 to EUR 59,357
+    for 2026 (EUR 118,714 for fiscal partners).

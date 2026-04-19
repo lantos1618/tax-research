@@ -1,0 +1,501 @@
+# =============================================================================
+# Tax Reference — Texas (State Level)
+# =============================================================================
+# Federal taxes (income, estate, gift, FATCA, CFC, etc.) are separate.
+# See tax_usa_federal.yaml for federal-level obligations.
+# Texas is one of nine US states with no individual income tax.
+# Constitutionally prohibited from imposing income tax (2019) and capital
+# gains tax (2025). Revenue depends on sales tax, property tax, and
+# franchise (margin) tax.
+# =============================================================================
+
+jurisdiction:
+  name: "United States — Texas"
+  iso: "US-TX"
+  type: state
+  parent: "usa"
+  currency: "USD"
+  fiscal_year: "calendar"
+  residency_rule: "Domicile-based; physical presence in state with intent to remain. No statutory day-count test at state level."
+  residency_days_threshold: null  # no state-level day-count threshold
+  territorial_vs_worldwide: "n/a — no state income tax, so the question is moot"
+  notes: >
+    Texas is one of nine US states with no individual income tax and has no corporate
+    income tax. State revenue depends heavily on sales tax (~60% of tax revenue),
+    property tax, and the franchise (margin) tax on businesses. The Texas Constitution
+    was amended in 2019 (Proposition 4) to explicitly prohibit a state income tax on
+    individuals, and in 2025 (Proposition 2) to permanently ban any tax on realized or
+    unrealized capital gains for individuals, estates, or trusts. A 2023 amendment
+    (Proposition 3) also prohibits any wealth or net worth tax. Second-largest US state
+    by population and GDP.
+
+# ---------------------------------------------------------------------------
+# PERSONAL / INDIVIDUAL
+# ---------------------------------------------------------------------------
+personal:
+  income_tax:
+    top_rate: 0
+    brackets: []  # no state income tax
+    exempt_threshold: null
+    special_regimes: []
+    notes: >
+      Texas imposes no state income tax on any form of income — wages, investment,
+      retirement, capital gains. Constitutionally prohibited since Nov 2019 (Art. VIII,
+      Sec. 24-a). All zero at state level. Federal income tax still applies.
+
+  capital_gains_tax:
+    short_term_rate: 0
+    long_term_rate: 0
+    holding_period_months: null  # no state-level distinction
+    crypto_treatment: "no state tax — see usa_federal for federal treatment (property)"
+    real_estate: "no state capital gains tax; federal taxes still apply"
+    exemptions: []
+    loss_offset: "n/a — no state income tax"
+    notes: >
+      Zero state-level capital gains tax. Constitutional amendment (Proposition 2, Nov 2025)
+      permanently prohibits any tax on realized or unrealized capital gains for individuals,
+      estates, or trusts. Federal capital gains taxes still apply — see usa_federal.
+
+  wealth_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: >
+      No state wealth tax. Constitutional amendment (Proposition 3, Nov 2023) permanently
+      prohibits any tax on an individual's or family's wealth or net worth.
+
+  inheritance_tax:
+    applies: false
+    top_rate: 0
+    exempt_threshold: null
+    spouse_exempt: null
+    lineal_rates: []
+    non_lineal_rates: []
+    notes: >
+      Texas has no state inheritance tax and no state estate tax. The state's pick-up
+      estate tax was tied to the now-repealed federal state death tax credit, so the
+      effective rate is 0%. Federal estate tax still applies — see usa_federal.
+
+  gift_tax:
+    applies: false
+    top_rate: 0
+    annual_exemption: null
+    lifetime_exemption: null
+    notes: "No state gift tax. Federal gift tax applies — see usa_federal."
+
+  social_security:
+    employee_rate: null  # see usa_federal
+    self_employed_rate: null  # see usa_federal
+    cap: null
+    notes: "see usa_federal — Social Security and Medicare are federal obligations, not state."
+
+  exit_tax:
+    applies: false
+    trigger: ""
+    rate: null
+    deferral_available: false
+    notes: "No state exit tax. Federal expatriation tax rules are separate — see usa_federal."
+
+# ---------------------------------------------------------------------------
+# CORPORATE / BUSINESS
+# ---------------------------------------------------------------------------
+corporate:
+  corporate_income_tax:
+    headline_rate: 0  # no corporate income tax; franchise/margin tax instead
+    effective_rate_range: "0-0.75%"
+    small_business_rate: 0  # entities under $2.65M total revenue owe no franchise tax
+    brackets: []
+    notes: >
+      Texas has no corporate income tax. Instead, it levies a franchise (margin) tax on
+      taxable entities doing business in the state. This is NOT an income tax — it is
+      calculated on taxable margin (a function of total revenue, not net income).
+
+      Franchise (Margin) Tax — 2026 Report Year:
+      - Standard rate: 0.75% on taxable margin
+      - Retail/wholesale rate: 0.375% on taxable margin
+      - EZ computation rate: 0.331% (entities with ≤$20M annualized total revenue)
+      - No-tax-due threshold: $2,650,000 total revenue (2026-2027; up from $2,470,000)
+      - Entities at or below the no-tax-due threshold owe no tax and need not file a
+        tax report (but must still file the Public Information Report annually)
+
+      Taxable margin is the lowest of four calculations:
+      (1) Total revenue minus cost of goods sold (COGS)
+      (2) Total revenue minus compensation
+      (3) Total revenue × 70%
+      (4) Total revenue minus $1M
+
+      Per-employee compensation deduction capped (was $450K for 2024-2025; 2026-2027
+      figure pending Comptroller biennial inflation notice).
+
+      2026 change: Texas now conforms to federal IRC in effect for the current tax year.
+      Key benefit: 100% bonus depreciation for qualifying assets placed in service on or
+      after Jan 19, 2025.
+
+      Annual report/PIR due May 15. $50 late-filing penalty; 5% penalty if tax paid
+      1-30 days late, 10% if over 30 days late.
+
+  ip_box:
+    applies: false
+    rate: null
+    qualifying_ip: []
+    notes: "No IP box regime at state level."
+
+  holding_company_regime:
+    applies: false
+    participation_exemption: false
+    min_holding_pct: null
+    min_holding_period: ""
+    notes: >
+      No specific holding company regime. However, passive entities (entities whose
+      income is at least 90% from passive sources) with limited active operations may
+      qualify for an exclusion from the franchise tax if they meet the passive entity
+      criteria under Tax Code §171.0003.
+
+  vat_gst:
+    standard_rate: 6.25
+    reduced_rates:
+      - category: "Groceries (unprepared food)"
+        rate: 0
+      - category: "Prescription drugs and OTC medicines"
+        rate: 0
+      - category: "Data processing services (incl. SaaS)"
+        rate: "6.25% on 80% of charge (20% statutory exemption)"
+      - category: "Internet access"
+        rate: 0
+        notes: "Exempt under federal Internet Tax Freedom Act"
+    registration_threshold: 500000  # USD gross revenue (economic nexus)
+    digital_services: >
+      SaaS is TAXABLE in Texas — classified as a "data processing service" under Tax
+      Code §151.0035. However, Texas provides a 20% statutory exemption on data processing
+      charges, so sales tax applies to only 80% of the total charge. Effective rate on
+      SaaS: ~5.0% state (6.25% × 80%) plus local taxes.
+
+      Custom-built software (developed for a single client, not available for distribution)
+      is treated as a non-taxable professional service.
+
+      The Comptroller is updating Admin Rule §3.330 to clarify that SEO, lead generation,
+      and web design services may be taxable if they involve computerized data manipulation.
+    notes: >
+      State sales tax is 6.25%. Local jurisdictions (cities, counties, transit authorities,
+      special-purpose districts) may add up to 2%, for a maximum combined rate of 8.25%.
+
+      Economic nexus threshold: $500,000 in total Texas revenue during the preceding
+      12 calendar months (rolling period, not calendar year). Includes taxable and
+      non-taxable sales, and sales to exempt organizations. Registration required no
+      later than the first day of the fourth month after exceeding the threshold.
+
+      Key exemptions: unprepared food, prescription drugs, manufacturing equipment,
+      agricultural supplies. Prepared food, candy, soft drinks are taxable.
+
+  payroll_taxes:
+    employer_rate: null  # no state income tax withholding
+    notes: >
+      No state income tax withholding. Employers must pay:
+
+      (1) State Unemployment Insurance (UI/SUTA):
+      - Taxable wage base: $9,000 per employee per year
+      - New employer rate: 2.70% (all industries)
+      - Experienced employer rate range: 0.32% to 6.32% (experience-rated)
+      - Components: General Tax Rate (GTR, experience-based) + Replenishment Tax (0.21%
+        for 2026) + Deficit Tax (0.00% for 2026) + ETIA assessment (0.10%)
+      - Minimum combined rate: 0.32% for 2026
+
+      (2) Workers' compensation: OPTIONAL for private employers. Texas is the only US
+      state where private employers are not legally required to carry workers' comp
+      insurance. Employers who contract with government entities must have coverage.
+      Non-subscriber employers must file annual notice with DWC and notify employees.
+
+      Federal payroll taxes (FICA) apply separately — see usa_federal.
+
+  withholding_taxes:
+    dividends: null
+    interest: null
+    royalties: null
+    treaty_rates: "see usa_federal"
+    notes: "No state-level withholding taxes on dividends, interest, or royalties. Federal withholding rules apply — see usa_federal."
+
+  digital_services_tax:
+    applies: false
+    rate: null
+    threshold: null
+    notes: "No state digital services tax. SaaS is taxed under the general sales tax as a data processing service (see vat_gst section)."
+
+  transfer_pricing:
+    rules_exist: false
+    documentation_required: false
+    safe_harbors: []
+    notes: >
+      No state transfer pricing rules. The franchise tax is based on total revenue
+      (not net income), reducing the relevance of transfer pricing manipulation.
+      Federal TP rules apply — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# PROPERTY TAX
+# ---------------------------------------------------------------------------
+# Texas has no corporate or individual income tax; property tax is the primary
+# funding mechanism for local government, schools, and special districts.
+property_tax:
+  applies: true
+  assessment_basis: "Market value (100% of appraised value)"
+  average_effective_rate: 1.63  # % of market value; among highest in US (national avg ~0.90%)
+  rate_range: "1.5% to 2.3% effective, depending on county and taxing districts"
+  city_examples:
+    - city: "Houston"
+      effective_rate: 2.1
+    - city: "Dallas"
+      effective_rate: 2.0
+    - city: "Austin"
+      effective_rate: 1.9
+    - city: "San Antonio"
+      effective_rate: 1.8
+  homestead_exemptions:
+    - type: "General homestead (school district)"
+      amount: 140000  # increased from $100,000 per 2023/2025 reforms
+      notes: "Tax Code §11.13(b) — mandatory $140,000 exemption from school district taxes"
+    - type: "Local option homestead"
+      amount: "up to 20% of appraised value"
+      notes: "Tax Code §11.13(n) — optional, adopted by individual taxing units"
+    - type: "Senior/disabled homestead (school district)"
+      amount: 60000  # additional; up from $10,000
+      notes: "Additional $60,000 on top of general homestead — total $200,000 for qualifying seniors/disabled"
+    - type: "Senior/disabled tax ceiling"
+      amount: null
+      notes: "School district taxes frozen at the amount in the year homeowner turns 65 or becomes disabled"
+  notes: >
+    Property tax is the largest tax burden for Texas residents and businesses. No state
+    property tax — all property taxes are levied by local taxing units (counties, cities,
+    school districts, special districts). Rates vary significantly by location.
+
+    Appraisal: county appraisal districts determine market value annually. Owners may
+    protest valuations. Appraisal cap: 10% annual increase for homesteads (5% for
+    non-homestead residential, effective 2024 for 3 years).
+
+    2023-2025 reforms (HB 2, SB 2, Proposition 4) delivered significant property tax
+    relief: increased homestead exemptions, compression of school district tax rates,
+    and franchise tax threshold increases. Average homeowner saves ~$1,762/yr.
+
+# ---------------------------------------------------------------------------
+# TRUSTS / FOUNDATIONS / SPECIAL VEHICLES
+# ---------------------------------------------------------------------------
+structures:
+  trusts:
+    recognized: true
+    taxation: "transparent — no state income tax on trust income regardless of structure"
+    notes: >
+      Texas recognizes trusts under the Texas Trust Code (Property Code Title 9).
+      No state income tax on trust income. Texas does not have a state-level trust
+      income tax, making it attractive for trust situs. However, Texas does not offer
+      the same dynasty trust or DAPT (Domestic Asset Protection Trust) advantages as
+      states like Wyoming, South Dakota, or Nevada. Texas trusts are subject to the
+      Rule Against Perpetuities (generally 360 years under the Uniform Statutory Rule).
+
+  foundations:
+    recognized: true
+    taxation: "exempt if qualifying under state nonprofit provisions"
+    notes: "Texas recognizes nonprofit corporations and foundations. No state income tax applies. Federal 501(c)(3) rules govern tax-exempt status."
+
+  llc_equivalents:
+    name: "LLC"
+    pass_through_available: true
+    notes: >
+      Texas LLC formed via Certificate of Formation filed with the Secretary of State.
+      Key features:
+      - Formation fee: $300 (online)
+      - No separate annual report filed with SOS; instead, annual franchise tax
+        report/PIR filed with the Comptroller (due May 15)
+      - Entities under $2.65M revenue: no franchise tax due (still must file PIR)
+      - Single-member and multi-member LLCs recognized
+      - Series LLC available under Texas BOC §101.601+
+      - Strong charging order protection (sole remedy for multi-member LLCs)
+      - Members/managers disclosed in Public Information Report (less privacy than WY)
+      - Professional LLCs (PLLCs) available for licensed professionals
+      - No state income tax on pass-through income
+      - Perpetual duration by default
+
+# ---------------------------------------------------------------------------
+# CROSS-BORDER / INTERNATIONAL
+# ---------------------------------------------------------------------------
+international:
+  tax_treaties_count: "see usa_federal"
+  crs_participating: "see usa_federal"
+  fatca_iga: "see usa_federal"
+  cfc_rules:
+    applies: "see usa_federal"
+    threshold: "see usa_federal"
+    notes: "CFC rules are federal. No state-level CFC regime. See usa_federal."
+  permanent_establishment:
+    definition: "see usa_federal"
+    digital_pe: false
+    notes: >
+      PE concept operates at federal level. Texas has economic nexus for sales tax
+      ($500K) and franchise tax (doing business in TX or organized in TX), but no
+      income tax PE concept.
+  substance_requirements: >
+    No formal substance requirements for income tax purposes (no income tax).
+    For franchise tax nexus: any entity organized in Texas or doing business in Texas
+    is subject to the franchise tax. "Doing business" includes maintaining a place of
+    business, having employees/agents in TX, or having gross receipts from TX sources.
+    Texas LLC requires a registered agent with a Texas address. Federal substance
+    requirements may apply for treaty benefits — see usa_federal.
+
+# ---------------------------------------------------------------------------
+# CRYPTO / DIGITAL ASSETS — SPECIFIC
+# ---------------------------------------------------------------------------
+crypto:
+  legal_status: "No specific state-level classification; follows federal treatment (property)"
+  mining_taxation: "No state income tax on mining revenue. Federal rules apply — see usa_federal."
+  staking_taxation: "No state income tax on staking rewards. Federal rules apply — see usa_federal."
+  defi_taxation: "No state income tax. Federal treatment applies — see usa_federal."
+  nft_taxation: >
+    No state income tax. Potential sales tax implications if classified as a data
+    processing service or specified digital product. Treatment unclear under current
+    Texas Comptroller guidance.
+  reporting_requirements: "No state-level crypto reporting. Federal Form 8949 and broker reporting rules apply — see usa_federal."
+  travel_rule_implemented: "see usa_federal"
+  notes: >
+    Texas is generally crypto-friendly. Key points:
+    - No state income or capital gains tax on crypto transactions
+    - Texas Virtual Currency Act (HB 4474, 2021): legal framework recognizing virtual
+      currencies; individuals have the right to own, hold, and use virtual currencies
+    - Texas Blockchain Working Group provides ongoing legislative recommendations
+    - ERCOT grid attracts significant Bitcoin mining operations (Texas is one of the
+      largest crypto mining states by hashrate)
+    - No state money transmitter license required for certain crypto activities
+      (depends on specific business model; TX DFPI guidance)
+    - SaaS platforms handling crypto may trigger sales tax as data processing services
+
+# ---------------------------------------------------------------------------
+# ODDITIES / RED FLAGS / STRATEGIC NOTES
+# ---------------------------------------------------------------------------
+oddities:
+  - description: "No state income tax — constitutionally prohibited since 2019"
+    impact: positive
+    relevance: "Pass-through LLC income bears zero state tax. Only federal taxes apply."
+
+  - description: "Capital gains tax permanently banned by constitutional amendment (2025)"
+    impact: positive
+    relevance: >
+      Strongest possible protection — requires another constitutional amendment to
+      reverse. Covers both realized and unrealized gains for individuals, estates,
+      and trusts. Ideal for founders and investors.
+
+  - description: "Wealth/net worth tax constitutionally prohibited (2023)"
+    impact: positive
+    relevance: "Triple constitutional lock: no income tax, no CGT, no wealth tax."
+
+  - description: "Franchise (margin) tax is NOT an income tax — it's a revenue-based tax"
+    impact: negative
+    relevance: >
+      Unprofitable businesses with revenue above $2.65M still owe franchise tax.
+      The tax applies to total revenue minus the best deduction method, not to net
+      profit. Can be punitive for high-revenue, low-margin businesses. the entity
+      should model franchise tax exposure based on Texas-sourced revenue.
+
+  - description: "SaaS is taxable in Texas as a data processing service"
+    impact: negative
+    relevance: >
+      Unlike Wyoming (where SaaS is exempt), Texas taxes SaaS at 80% of the charge
+      (20% statutory exemption). the entity platform fees delivered as SaaS to Texas
+      customers would trigger sales tax obligations. Effective rate ~5-6.6% (state +
+      local on 80% of charges).
+
+  - description: "Property taxes among the highest in the US"
+    impact: negative
+    relevance: >
+      Average effective rate ~1.63% (vs. national average ~0.90%). Texas funds
+      schools and local government through property tax in lieu of income tax. High
+      property taxes offset the income tax advantage for businesses with significant
+      real property in Texas.
+
+  - description: "Workers' compensation insurance is optional for private employers"
+    impact: positive
+    relevance: "Reduces mandatory employer costs. Only state in the US with this flexibility."
+
+  - description: "Economic nexus for sales tax is $500K — higher than most states"
+    impact: positive
+    relevance: >
+      Many states set economic nexus at $100K (post-Wayfair). Texas's $500K threshold
+      means the entity would need significant Texas sales volume before triggering
+      collection obligations.
+
+  - description: "No state-level annual report to SOS — only franchise tax PIR to Comptroller"
+    impact: neutral
+    relevance: >
+      Simpler compliance than states requiring separate annual reports. But PIR
+      discloses officers/directors/managers publicly — less privacy than Wyoming.
+
+  - description: "Bitcoin mining hub — ERCOT grid and favorable regulatory climate"
+    impact: positive
+    relevance: >
+      Texas is a leading state for crypto mining infrastructure. Favorable for
+      the entity's crypto ecosystem positioning. No state tax on mining revenue.
+
+# ---------------------------------------------------------------------------
+# INTERDEPENDENCIES
+# ---------------------------------------------------------------------------
+interdependencies:
+  - with: "usa_federal"
+    type: "tax-credit"
+    details: >
+      All federal taxes apply in full — income tax, capital gains, estate tax, gift tax,
+      FICA, FATCA, CFC rules, etc. Texas's zero state tax means federal is the only
+      income tax layer. No state-federal tax interaction (no state income tax to deduct
+      on federal Schedule A, though SALT deduction cap of $40,000 under OBBBA applies
+      to property and sales taxes).
+
+  - with: "usa_federal"
+    type: "info-exchange"
+    details: >
+      Texas complies with federal beneficial ownership reporting (CTA/BOI) and IRS
+      information sharing. Franchise tax reporting includes federal-return-derived
+      figures. Texas now conforms to current-year IRC for franchise tax purposes
+      (effective 2026 report year).
+
+  - with: "usa_wyoming"
+    type: "comparison"
+    details: >
+      Both states have zero individual income tax and zero capital gains tax. Wyoming
+      has no franchise/margin tax equivalent (only $60/yr LLC fee). Wyoming offers
+      better privacy (no member/manager disclosure), longer dynasty trusts (1,000 years),
+      DAPT/WQST asset protection, DAO LLC/DUNA legislation, and SPDI bank charter.
+      Texas has a larger economy, more talent, and proximity to major financial centers.
+      Texas franchise tax can be material for entities with >$2.65M TX revenue.
+
+  - with: "usa_delaware"
+    type: "comparison"
+    details: >
+      Delaware has corporate income tax (8.7%) but no sales tax. Texas has no corporate
+      income tax but has franchise tax and sales tax. Delaware is preferred for
+      incorporation (Court of Chancery, well-developed corporate law); Texas is
+      preferred for operational presence (no income tax on employees, large market).
+      Many companies incorporate in Delaware and operate in Texas.
+
+# ---------------------------------------------------------------------------
+# META
+# ---------------------------------------------------------------------------
+meta:
+  applicable_tax_year: 2026
+  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
+  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_updated: "2026-03-26"
+  sources:
+    - "Texas Comptroller — Franchise Tax: https://comptroller.texas.gov/taxes/franchise/"
+    - "Texas Comptroller — Sales and Use Tax: https://comptroller.texas.gov/taxes/sales/"
+    - "Texas Comptroller — Remote Sellers: https://comptroller.texas.gov/taxes/sales/remote-sellers.php"
+    - "Texas Comptroller — Property Tax Exemptions: https://comptroller.texas.gov/taxes/property-tax/exemptions/"
+    - "Texas Comptroller — Data Processing Services Taxability: https://comptroller.texas.gov/taxes/publications/94-127.php"
+    - "Texas Comptroller — 2026 Franchise Tax Instructions (Form 05-915): https://comptroller.texas.gov/forms/05-915.pdf"
+    - "Texas Workforce Commission — UI Tax Rates: https://www.twc.texas.gov/programs/unemployment-tax/tax-rates"
+    - "Texas Department of Insurance — Workers' Comp Employer Resources: https://www.tdi.texas.gov/wc/employer/index.html"
+    - "Orbitax — Texas Franchise Tax Rates 2026-2027: https://orbitax.com/news/country/article/Texas-Publishes-Franchise-Tax--60265"
+    - "Ballotpedia — Texas Proposition 4 (2019, income tax ban): https://ballotpedia.org/Texas_Proposition_4_(2019)"
+    - "Ballotpedia — Texas Proposition 2 (2025, capital gains tax ban): https://ballotpedia.org/Texas_Proposition_2_(2025)"
+    - "Ballotpedia — Texas Proposition 3 (2023, wealth tax ban): https://ballotpedia.org/Texas_Proposition_3_(2023)"
+    - "Tax Foundation — Texas State Tax Profile: https://taxfoundation.org/location/texas"
+    - "TaxCloud — SaaS Sales Tax Texas: https://taxcloud.com/blog/texas-saas-sales-tax/"
+    - "Anrok — SaaS Taxability Texas: https://www.anrok.com/saas-sales-tax-by-state/texas"
+    - "SmartAsset — Texas Property Tax Calculator: https://smartasset.com/taxes/texas-property-tax-calculator"
+    - "Kiplinger — States with No Capital Gains Tax 2026: https://www.kiplinger.com/taxes/states-with-low-and-no-capital-gains-tax"
+    - "AARP — Texas State Taxes 2026: https://www.aarp.org/states/texas/state-taxes-guide/"
+  confidence: "medium"
+  research_status: "partial"
