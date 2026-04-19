@@ -617,8 +617,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Portugal: https://taxsummaries.pwc.com/portugal"
+    - "PwC Tax Summaries — Portugal individual significant developments: https://taxsummaries.pwc.com/portugal/individual/significant-developments"
+    - "PwC Portugal — IFICI (NHR 2.0) Tax Incentive for Scientific Research and Innovation: https://www.pwc.pt/en/services/tax/individuals-taxation/tax-incentive-for-scientific-research-and-innovation-nhr-2-0.html"
+    - "PwC Tax Summaries — Portugal other tax credits and incentives: https://taxsummaries.pwc.com/portugal/individual/other-tax-credits-and-incentives"
+    - "International Bar Association — Overview of Portugal's new IFICI regime: https://www.ibanet.org/overview-Portugal-new-IFICI-regime"
+    - "Portuguese Tax Authority (Autoridade Tributária): https://info.portaldasfinancas.gov.pt"
+    - "Global Citizen Solutions — Portugal NHR 2.0 IFICI guide 2026: https://www.globalcitizensolutions.com/new-nhr/"
+    - "Immigrant Invest — Portugal IFICI regime expert guide: https://immigrantinvest.com/blog/portugal-ifici-regime/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — taxsummaries.pwc.com/portugal (individual, corporate, WHT, other taxes)"

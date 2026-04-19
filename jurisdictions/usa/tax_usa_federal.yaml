@@ -505,7 +505,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "IRS — Federal income tax rates and brackets: https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
+    - "IRS — Tax inflation adjustments for tax year 2026 (OBBBA): https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    - "IRS — One, Big, Beautiful Bill provisions (Public Law 119-21, signed July 4, 2025): https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions"
+    - "IRS — Notice 2025-78, Application of Section 250(b)(3)(A)(i)(VII) (NCTI/FDDEI guidance): https://www.irs.gov/pub/irs-drop/n-25-78.pdf"
+    - "SSA — 2026 Social Security Changes / COLA Fact Sheet (wage base): https://www.ssa.gov/news/en/cola/factsheets/2026.html"
+    - "IRS — Digital assets (crypto tax guidance): https://www.irs.gov/filing/digital-assets"
+    - "IRS — US income tax treaties A-Z: https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z"
+    - "PwC Tax Summaries — United States Corporate Income Tax: https://taxsummaries.pwc.com/united-states/corporate/taxes-on-corporate-income"
   last_updated: "2026-03-26"
   sources:
     - "IRS — Federal income tax rates and brackets: https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"

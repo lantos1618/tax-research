@@ -526,7 +526,16 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "PwC Tax Summaries — Switzerland Individual: https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Switzerland Corporate: https://taxsummaries.pwc.com/switzerland/corporate/taxes-on-corporate-income"
+    - "Swiss Federal Tax Administration (ESTV): https://www.estv.admin.ch/en"
+    - "ESTV — Swiss tax system overview: https://www.estv.admin.ch/estv/en/home/fta/swiss-tax-system.html"
+    - "ESTV — Top-up Tax (Pillar Two): https://www.estv.admin.ch/estv/en/home/top-up-tax.html"
+    - "KPMG Switzerland — Pillar Two / BEPS 2.0: https://kpmg.com/ch/en/insights/taxes/beps-2.html"
+    - "KPMG Switzerland — Clarity on Swiss Taxes 2025: https://kpmg.com/ch/en/insights/taxes/market-outlook-recap-swiss-taxes.html"
+    - "AHV/IV — Salary contributions to AHV (2.01.e): https://www.ahv-iv.ch/p/2.01.e"
+    - "Federal Social Insurance Office (BSV) — Contributions overview: https://www.bsv.admin.ch/en/contributions-overview"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — Switzerland (Individual, Corporate, WHT) — taxsummaries.pwc.com"

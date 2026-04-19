@@ -418,7 +418,14 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "https://taxsummaries.pwc.com/british-virgin-islands"
+    - "https://www.bvifsc.vg/library/legislation/economic-substance-companies-and-limited-partnerships-act-revised-2020"
+    - "https://www.bvifsc.vg/faq/what-tax-structure-bvi"
+    - "https://www.bvifsc.vg/sites/default/files/economic_substance_companies_and_ltd_partnerships_act.pdf"
+    - "https://bvi.gov.vg/content/payroll-tax"
+    - "https://www.bviita.vg/fatca-crs"
+    - "https://kpmg.com/vg/en/home/services/tax1/tax-tools-and-resources/tax-rates-online/corporate-tax-rates-table.html"
   last_updated: "2026-03-26"
   sources:
     - "BVI Government — Payroll Tax Guide (bvi.gov.vg)"

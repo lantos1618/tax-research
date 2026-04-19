@@ -509,7 +509,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "https://taxsummaries.pwc.com/united-arab-emirates"
+    - "https://taxsummaries.pwc.com/united-arab-emirates/corporate/taxes-on-corporate-income"
+    - "https://mof.gov.ae/en/public-finance/tax/corporate-tax/"
+    - "https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf"
+    - "https://mof.gov.ae/wp-content/uploads/2025/09/EN-Ministerial-Decision-No.-229-of-2025-Regarding-Qualifying-Activities-and-Excluded-Activities.pdf"
+    - "https://tax.gov.ae/en/taxes/corporate.tax.aspx"
+    - "https://www.vara.ae/en/"
+    - "https://www.dfsa.ae/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — UAE Corporate (taxsummaries.pwc.com/united-arab-emirates)"

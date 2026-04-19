@@ -775,7 +775,14 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "https://taxsummaries.pwc.com/panama"
+    - "https://taxsummaries.pwc.com/panama/corporate/taxes-on-corporate-income"
+    - "https://dgi.mef.gob.pa/DInforme/D-IsRenta"
+    - "https://dgi.mef.gob.pa/DInforme/Tarifa"
+    - "https://www.mef.gob.pa/direccion-general-de-ingresos/"
+    - "https://dgi.mef.gob.pa/Preguntas/Rent"
+    - "https://www.supervalores.gob.pa/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — taxsummaries.pwc.com/panama (corporate, individual, WHT, other taxes)"

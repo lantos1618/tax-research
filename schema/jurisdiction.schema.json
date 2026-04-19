@@ -51,8 +51,12 @@
         },
         "verified_against_sources": {
           "type": "array",
-          "items": { "type": "string" },
-          "description": "Authoritative URLs/citations consulted at last_verified date. Empty array allowed for older files but PRs should populate."
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 10
+          },
+          "description": "Authoritative sources consulted at last_verified date. At least 3 required. Each entry should be a URL, a 'Publisher — Title' citation, or a primary-law reference (statute, regulation, case)."
         },
         "last_updated": {
           "oneOf": [

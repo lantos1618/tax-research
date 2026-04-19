@@ -519,7 +519,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "South Dakota Department of Revenue — Sales & Use Tax, Bank Franchise Tax: https://dor.sd.gov/"
+    - "South Dakota Division of Banking — Trust Companies: https://dlr.sd.gov/banking/trusts/default.aspx"
+    - "South Dakota Division of Banking — State Chartered Trust Companies (PDF): https://dlr.sd.gov/banking/licensed_providers/state_chartered_trust_companies.pdf"
+    - "South Dakota Secretary of State — Business Services: https://sosenterprise.sd.gov/"
+    - "South Dakota Codified Laws Title 55 — Fiduciaries and Trusts (dynasty trust statutes): https://sdlegislature.gov/Statutes/Codified_Laws/2057881"
+    - "South Dakota Codified Laws Title 10 — Taxation: https://sdlegislature.gov/Statutes/Codified_Laws/2056700"
+    - "Tax Foundation — South Dakota State Tax Profile: https://taxfoundation.org/location/south-dakota/"
+    - "PwC Tax Summaries — United States (state tax overview): https://taxsummaries.pwc.com/united-states/corporate/other-taxes"
   last_updated: "2026-03-26"
   sources:
     - "Tax Foundation — South Dakota State Tax Profile and 2026 State Tax Competitiveness Index (taxfoundation.org/location/south-dakota)"

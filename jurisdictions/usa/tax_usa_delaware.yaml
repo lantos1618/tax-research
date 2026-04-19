@@ -371,7 +371,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Delaware Division of Revenue — Personal & Business Tax: https://revenue.delaware.gov/"
+    - "Delaware Division of Corporations — Annual Report & Franchise Tax: https://corp.delaware.gov/"
+    - "Delaware Division of Corporations — Franchise Tax Calculation: https://corp.delaware.gov/frtaxcalc/"
+    - "Delaware Court of Chancery: https://courts.delaware.gov/chancery/"
+    - "Delaware General Corporation Law (Title 8): https://delcode.delaware.gov/title8/"
+    - "Delaware General Assembly — Title 30 (State Taxes): https://delcode.delaware.gov/title30/"
+    - "Tax Foundation — Delaware State Tax Profile: https://taxfoundation.org/location/delaware/"
+    - "PwC Tax Summaries — United States Corporate Taxes: https://taxsummaries.pwc.com/united-states/corporate/taxes-on-corporate-income"
   last_updated: "2026-03-26"
   sources:
     - "https://revenue.delaware.gov/ — Delaware Division of Revenue"

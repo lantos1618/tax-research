@@ -513,7 +513,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Nevada Department of Taxation — Commerce Tax: https://tax.nv.gov/commerce-tax/"
+    - "Nevada Department of Taxation — Modified Business Tax: https://tax.nv.gov/modified-business-tax/"
+    - "Nevada Revised Statutes Chapter 363C — Commerce Tax: https://www.leg.state.nv.us/NRS/NRS-363C.html"
+    - "Nevada Revised Statutes Chapter 86 — Limited-Liability Companies: https://www.leg.state.nv.us/NRS/NRS-086.html"
+    - "Nevada Secretary of State — Business Forms & Fees: https://www.nvsos.gov/sos/businesses"
+    - "Nevada DETR — Unemployment Insurance Employer Information: https://detr.nv.gov/Page/Employers"
+    - "Tax Foundation — Nevada State Tax Profile: https://taxfoundation.org/location/nevada/"
+    - "PwC Tax Summaries — United States State Taxes: https://taxsummaries.pwc.com/united-states/corporate/other-taxes"
   last_updated: "2026-03-26"
   sources:
     - "Nevada Department of Taxation — Commerce Tax (tax.nv.gov/tax-types/commerce-tax/)"

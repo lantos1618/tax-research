@@ -442,8 +442,15 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "Canton Schwyz — Steuerverwaltung (cantonal tax administration): https://www.sz.ch/behoerden/verwaltung/finanzdepartement/steuerverwaltung.html/8756-8758-8802-10332-10354"
+    - "Canton Schwyz — Taxation of local authorities (EN PDF): https://www.sz.ch/public/upload/assets/21204/Taxation_of_local_authorities_in_the_Canton_Schwyz.pdf"
+    - "Reichlin Hess — Corporate & Individual Tax Rates 2025 (ZG, LU, ZH, SZ): https://www.reichlinhess.ch/en/2025/03/05/corporate-tax-rates-and-tax-rates-for-individuals-for-2025-in-the-cantons-zug-lucerne-zurich-and-schwyz/"
+    - "PwC Tax Summaries — Switzerland Individual: https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Switzerland Corporate: https://taxsummaries.pwc.com/switzerland/corporate/taxes-on-corporate-income"
+    - "Swiss Tax Map 2026 — cantonal comparison: https://www.swisstaxmap.ch/"
+    - "ESTV — Tax calculator (cantonal/federal): https://www.estv.admin.ch/en/tax-calculator-calculate-taxes"
   last_updated: "2026-03-26"
   sources:
     - "Reichlin Hess — Corporate Tax Rates and Tax Rates for Individuals for 2025 in Zug, Lucerne, Zurich and Schwyz (reichlinhess.ch)"

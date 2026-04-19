@@ -499,7 +499,15 @@ notable_communes:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Canton Zurich — Taxes overview (official): https://www.zh.ch/en/finanzdirektion/steuern.html"
+    - "Canton Zurich — Kantonales Steueramt (cantonal tax office): https://www.zh.ch/de/finanzdirektion/steueramt.html"
+    - "Canton Zurich — Taxes in the Canton of Zurich (EN PDF): https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/steuern-finanzen/steuern/taxes_ch_short_en_20231130.pdf"
+    - "PwC Tax Summaries — Switzerland Individual: https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Switzerland Corporate: https://taxsummaries.pwc.com/switzerland/corporate/taxes-on-corporate-income"
+    - "Reichlin Hess — Corporate & Individual Tax Rates 2025 (ZG, LU, ZH, SZ): https://www.reichlinhess.ch/en/2025/03/05/corporate-tax-rates-and-tax-rates-for-individuals-for-2025-in-the-cantons-zug-lucerne-zurich-and-schwyz/"
+    - "ESTV — Tax calculator (cantonal/federal): https://www.estv.admin.ch/en/tax-calculator-calculate-taxes"
+    - "Swiss Tax Map 2026 — cantonal comparison: https://www.swisstaxmap.ch/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — Switzerland Individual (2026)"

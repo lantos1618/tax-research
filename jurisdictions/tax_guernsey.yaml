@@ -443,8 +443,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Guernsey Overview: https://taxsummaries.pwc.com/guernsey"
+    - "PwC Tax Summaries — Guernsey Individual Taxes on Personal Income: https://taxsummaries.pwc.com/guernsey/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Guernsey Corporate Taxes on Corporate Income: https://taxsummaries.pwc.com/guernsey/corporate/taxes-on-corporate-income"
+    - "States of Guernsey — Income Tax Rates and Allowances: https://gov.gg/RStax-rates-and-allowances"
+    - "States of Guernsey — 2026 Budget Published: https://www.gov.gg/Budget-2026-published"
+    - "States of Guernsey — Budget 2026 (PDF): https://www.gov.gg/CHttpHandler.ashx?id=194596&amp=&p=0"
+    - "States of Guernsey — Pillar Two: https://www.gov.gg/pillar-two"
+    - "PwC — Guernsey Enacts Pillar Two Rules: https://www.pwc.com/us/en/services/tax/library/guernsey-enacts-pillar-two-rules.html"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — Guernsey Corporate (taxsummaries.pwc.com/guernsey)"

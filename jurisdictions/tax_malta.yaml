@@ -675,8 +675,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Malta corporate income: https://taxsummaries.pwc.com/malta/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Malta individual income: https://taxsummaries.pwc.com/malta/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Malta withholding taxes: https://taxsummaries.pwc.com/malta/corporate/withholding-taxes"
+    - "Malta Tax and Customs Administration: https://www.mtca.gov.mt"
+    - "Acumum — Malta 5% Corporate Tax Explained (Feb 2026): https://acumum.com/2026/02/14/maltas-5-corporate-tax-rate-explained-inside-the-tax-refund-system/"
+    - "Contact Advisory — Malta Corporate Tax 5% Effective Rate: https://www.contact.com.mt/malta-corporate-tax-rate-guide-to-the-5-effective-rate/"
+    - "Contact Advisory — Malta Fiscal Unit and Tax Consolidation 2026: https://www.contact.com.mt/guide-to-the-malta-fiscal-unit-and-tax-consolidation-2026/"
+    - "MFSA — Virtual Financial Assets Framework: https://www.mfsa.mt"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — Malta (taxsummaries.pwc.com/malta)"

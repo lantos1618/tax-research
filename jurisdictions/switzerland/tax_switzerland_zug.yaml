@@ -395,8 +395,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "Canton Zug — Tax Administration (official): https://zg.ch/en/finanzdirektion/steuerverwaltung"
+    - "Canton Zug — eTax.zug portal: https://zg.ch/de/steuern-finanzen/steuern/etax"
+    - "MME — Amendment to the Zug Tax Act as of January 1, 2026: https://www.mme.ch/en/magazine/articles/amendment-to-the-zug-tax-act-as-of-january-1-2026"
+    - "Reichlin Hess — Taxation of individuals in the canton of Zug: https://www.reichlinhess.ch/en/2024/09/06/taxation-of-individuals-in-the-canton-of-zug/"
+    - "Reichlin Hess — Corporate & Individual Tax Rates 2025 (ZG, LU, ZH, SZ): https://www.reichlinhess.ch/en/2025/03/05/corporate-tax-rates-and-tax-rates-for-individuals-for-2025-in-the-cantons-zug-lucerne-zurich-and-schwyz/"
+    - "PwC Tax Summaries — Switzerland Corporate: https://taxsummaries.pwc.com/switzerland/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Switzerland Individual: https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income"
+    - "ESTV — Tax calculator (cantonal/federal): https://www.estv.admin.ch/en/tax-calculator-calculate-taxes"
   last_updated: "2026-03-26"
   sources:
     - "Reichlin Hess — Corporate Tax Rates for 2025 in Zug, Lucerne, Zurich, Schwyz (reichlinhess.ch)"

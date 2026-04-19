@@ -516,7 +516,16 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Estonian Tax and Customs Board (EMTA) — official: https://www.emta.ee/en"
+    - "EMTA — Income and social taxes (business): https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes"
+    - "EMTA — Tax liabilities of companies established by e-residents: https://www.emta.ee/en/business-client/registration-business/non-residents-e-residents/tax-liabilities-companies"
+    - "PwC Tax Summaries — Estonia Corporate: https://taxsummaries.pwc.com/estonia/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Estonia Overview: https://taxsummaries.pwc.com/estonia"
+    - "PwC Tax Summaries — Estonia Significant developments: https://taxsummaries.pwc.com/estonia/corporate/significant-developments"
+    - "EY Global — Estonia: Significant tax changes apply in 2025-2026: https://www.ey.com/en_gl/technical/tax-alerts/estonia-significant-tax-changes-apply-in-2025-2026"
+    - "e-Residency — Corporate taxes in Estonia: https://www.e-resident.gov.ee/taxes-in-estonia/"
+    - "e-Residency — Cross-border taxation: https://www.e-resident.gov.ee/understanding-cross-border-taxes/"
   last_updated: "2026-03-26"
   sources:
     - "Estonian Tax and Customs Board (EMTA) — emta.ee (official rates, thresholds, guidance)"

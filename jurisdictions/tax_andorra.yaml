@@ -638,8 +638,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "Govern d'Andorra — Impostos, taxes i duana (Taxes, fees and customs): https://www.govern.ad/ca/tematiques/impostos-taxes-i-duana"
+    - "Govern d'Andorra — Impost sobre la renda dels no-residents fiscals: https://www.govern.ad/ca/tematiques/impostos-taxes-i-duana/impostos-en-andorra/impost-sobre-la-renda-dels-no-residents-fiscals-a-andorra"
+    - "Seu Electrònica Govern d'Andorra — IRPF declaration: https://www.e-tramits.ad/tramits/ca/declaracio-de-limpost-sobre-la-renda-de-les-persones-fisiques-irpf/p/tr-irpf"
+    - "Immigrantinvest — Andorra Tax Rates 2026 Guide: https://immigrantinvest.com/blog/andorra-taxes/"
+    - "ICLG — Private Client Laws and Regulations 2026 Andorra: https://iclg.com/practice-areas/private-client-laws-and-regulations/andorra"
+    - "Orbitax — Andorra Publishes Law 24/2022 on Digital Assets and Blockchain Technology: https://orbitax.com/news/archive.php/Andorra-Publishes-Law-Regulati-50627"
+    - "AndorraInc — Full Guide to Andorran Taxes 2026: https://andorrainc.com/en/andorra-taxes"
+    - "OECD — Andorra Tax Residency Information: https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-residency/Andorra-Tax-Residency.pdf"
   last_updated: "2026-03-26"
   sources:
     - "Immigrantinvest — Andorra Tax Rates 2026 Guide (immigrantinvest.com/blog/andorra-taxes)"

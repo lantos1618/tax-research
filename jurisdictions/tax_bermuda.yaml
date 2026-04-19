@@ -431,7 +431,14 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "https://taxsummaries.pwc.com/bermuda"
+    - "https://taxsummaries.pwc.com/bermuda/corporate/taxes-on-corporate-income"
+    - "https://www.gov.bm/CIT"
+    - "https://www.gov.bm/articles/frequently-asked-questions-technical-guidance-published-bermuda-corporate-income-tax"
+    - "https://www.gov.bm/corporate-services-tax"
+    - "https://www.gov.bm/ministry/finance"
+    - "https://www.bma.bm/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — Bermuda Corporate (taxsummaries.pwc.com/bermuda/corporate)"

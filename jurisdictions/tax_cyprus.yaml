@@ -650,8 +650,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Cyprus: https://taxsummaries.pwc.com/cyprus"
+    - "PwC — Cyprus Tax Reform Project Update (12.5% to 15% CIT): https://www.pwc.com/us/en/services/tax/library/cyprus-tax-reform-project-update.html"
+    - "KPMG Cyprus — The Cyprus Tax Reform (Feb 2026 PDF): https://assets.kpmg.com/content/dam/kpmg/cy/pdf/2026/cyprus-tax-reform.pdf"
+    - "EY — Cypriot government announces tax reform measures: https://www.ey.com/en_gl/technical/tax-alerts/cypriot-government-announces-tax-reform-measures"
+    - "BDO — Cyprus Tax Reform Includes Corporate Tax Rate Increase: https://www.bdo.global/en-gb/insights/tax/world-wide-tax/cyprus-tax-reform-includes-corporate-tax-rate-increase"
+    - "Harneys Fiduciary — Cyprus Tax Reform 2026 Key Changes: https://www.harneysfiduciary.com/insights/cyprus-tax-reform-2026-key-changes-for-businesses-and-individuals/"
+    - "Cyprus Ministry of Finance — Tax Department: https://www.mof.gov.cy/mof/tax/taxdep.nsf"
+    - "ITR World Tax — Cyprus Tax Reform updates effective from 2026: https://www.itrworldtax.com/NewsAndAnalysis/cyprus-tax-reform-updates-effective-from-2026/Index/2225"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — taxsummaries.pwc.com/cyprus (corporate, individual, WHT, other taxes)"

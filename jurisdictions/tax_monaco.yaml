@@ -653,8 +653,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "Government of Monaco — Corporate Income Tax (MonEntreprise): https://monentreprise.gouv.mc/en/themes/accounting-obligations-and-tax/tax/other-taxes-and-duties/corporate-income-tax"
+    - "Government of Monaco — VAT (MonEntreprise): https://monentreprise.gouv.mc/en/themes/accounting-obligations-and-tax/tax/vat/vat"
+    - "Government of Monaco — Inheritance Tax (MonServicePublic): https://monservicepublic.gouv.mc/en/themes/tax/information/general-information/inheritance-tax"
+    - "Government of Monaco — Department of Tax Services: https://en.gouv.mc/Government-Institutions/The-Government/Ministry-of-Finance-and-Economy/Department-of-Tax-Services"
+    - "Government of Monaco — Tax Agreements Signed by Monaco: https://en.gouv.mc/Policy-Practice/Monaco-Worldwide/International-Tax-Compliance/Tax-agreements-signed-by-Monaco"
+    - "Government of Monaco — Corporate Law and Taxation: https://www.gouv.mc/en/policy-practice/ensuring-economic-policy-is-fit-for-the-challenges-ahead/a-renewed-financial-and-economic-strategy-for-monaco/corporate-law-and-taxation"
+    - "ICAEW — Tax in Monaco: https://www.icaew.com/technical/by-country/europe/monaco/tax-in-monaco"
+    - "OECD — BEPS MLI Position: Monaco (PDF): https://www.oecd.org/tax/treaties/beps-mli-position-monaco.pdf"
   last_updated: "2026-03-26"
   sources:
     - "Government of Monaco — Tax Agreements (en.gouv.mc/Policy-Practice/Monaco-Worldwide/International-Tax-Compliance/Tax-agreements-signed-by-Monaco)"

@@ -797,8 +797,17 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: "2025/26"
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Australia corporate: https://taxsummaries.pwc.com/australia/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Australia tax administration: https://taxsummaries.pwc.com/australia/corporate/tax-administration"
+    - "ATO — Tax rates 2025-26: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates/tax-rates-2025-26"
+    - "ATO — Company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates"
+    - "ATO — Company tax rate changes: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rate-changes"
+    - "PwC Australia — Pillar Two lodgment obligations and exemptions: https://www.pwc.com.au/tax/tax-alerts/australias-pillar-two-lodgement-obligations-and-exemptions.html"
+    - "KPMG Australia — Pillar Two tax rules updates and guidance: https://kpmg.com/au/en/insights/tax/australia-pillar-two-tax-rules-updates-guidance-ti.html"
+    - "Australian Treasury: https://treasury.gov.au"
+    - "Payroll Tax Australia (state/territory rates): https://www.payrolltax.gov.au"
   last_updated: "2026-03-26"
   sources:
     - "ATO — ato.gov.au (official rates, thresholds, CGT, franking, CFC, MAAL, DPT, Pillar Two, crypto)"

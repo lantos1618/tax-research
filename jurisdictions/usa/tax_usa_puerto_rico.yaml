@@ -530,7 +530,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Puerto Rico Departamento de Hacienda (Treasury): https://hacienda.pr.gov/"
+    - "Puerto Rico DDEC — Department of Economic Development and Commerce (Act 60 Incentives): https://www.ddec.pr.gov/"
+    - "DDEC — Puerto Rico's Incentives Code Brochure (Act 60): https://docs.pr.gov/files/DDEC/Leyes%2020,%2022,%2060/Puerto%20Rico's%20Incentives%20Code%20Brochure%20-%20Act%2060%20(2).pdf"
+    - "IRS — Publication 570, Tax Guide for Individuals With Income From US Territories: https://www.irs.gov/publications/p570"
+    - "Procopio — Puerto Rico Extends Act 60 Resident Investor Program to 2055: https://www.procopio.com/resource/puerto-rico-extends-act-60-resident-investor-program"
+    - "GAO-26-107225 — Puerto Rico: IRS Should Improve Oversight of Act 60 Beneficiaries: https://www.gao.gov/products/gao-26-107225"
+    - "PwC Tax Summaries — Puerto Rico Corporate Taxes: https://taxsummaries.pwc.com/puerto-rico/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Puerto Rico Individual Taxes: https://taxsummaries.pwc.com/puerto-rico/individual/taxes-on-personal-income"
   last_updated: "2026-03-26"
   sources:
     - "IRS Publication 570 (2025) — Tax Guide for Individuals With Income From US Territories"

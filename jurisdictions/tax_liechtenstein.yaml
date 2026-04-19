@@ -427,8 +427,17 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Liechtenstein Overview: https://taxsummaries.pwc.com/liechtenstein"
+    - "PwC Tax Summaries — Liechtenstein Individual Taxes on Personal Income: https://taxsummaries.pwc.com/liechtenstein/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Liechtenstein Corporate Taxes on Corporate Income: https://taxsummaries.pwc.com/liechtenstein/corporate/taxes-on-corporate-income"
+    - "Liechtenstein National Administration — Fiscal Authority: https://www.llv.li/en/national-administration/fiscal-authority"
+    - "Liechtenstein National Administration — Direct Taxes Natural Persons: https://www.llv.li/en/national-administration/fiscal-authority/direct-taxes-natural-persons"
+    - "Liechtenstein National Administration — Direct Taxes Legal Entities: https://www.llv.li/en/national-administration/fiscal-authority/direct-taxes-legal-persons"
+    - "Liechtenstein FMA — TVTG (Token and TT Service Provider Act): https://www.fma-li.li/en/supervision-regulation/fintech/tvtg"
+    - "Liechtenstein Government — Parliament approves Blockchain Act: https://www.regierung.li/en/press-releases/222958"
+    - "Library of Congress — Liechtenstein Parliament Adopts Blockchain Act: https://www.loc.gov/item/global-legal-monitor/2019-10-30/liechtenstein-parliament-adopts-blockchain-act/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Worldwide Tax Summaries — Liechtenstein (taxsummaries.pwc.com)"

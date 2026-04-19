@@ -476,7 +476,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Texas Comptroller of Public Accounts — Franchise Tax: https://comptroller.texas.gov/taxes/franchise/"
+    - "Texas Comptroller — Sales and Use Tax: https://comptroller.texas.gov/taxes/sales/"
+    - "Texas Comptroller — Property Tax: https://comptroller.texas.gov/taxes/property-tax/"
+    - "Texas Comptroller — Data Processing Services Taxability (Pub 94-127): https://comptroller.texas.gov/taxes/publications/94-127.php"
+    - "Texas Workforce Commission — Unemployment Tax Rates: https://www.twc.texas.gov/programs/unemployment-tax/tax-rates"
+    - "Texas Constitution Article 8 (Taxation and Revenue): https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm"
+    - "Tax Foundation — Texas State Tax Profile: https://taxfoundation.org/location/texas/"
+    - "PwC Tax Summaries — United States (state-level tax summary): https://taxsummaries.pwc.com/united-states/corporate/other-taxes"
   last_updated: "2026-03-26"
   sources:
     - "Texas Comptroller — Franchise Tax: https://comptroller.texas.gov/taxes/franchise/"

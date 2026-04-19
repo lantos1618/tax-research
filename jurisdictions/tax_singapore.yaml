@@ -615,7 +615,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "https://www.iras.gov.sg/quick-links/tax-rates/corporate-income-tax-rates"
+    - "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes"
+    - "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+    - "https://taxsummaries.pwc.com/singapore"
+    - "https://www.mas.gov.sg/regulation/acts/payment-services-act"
+    - "https://www.mas.gov.sg/regulation/guidelines/guidelines-on-licensing-for-dtsps"
+    - "https://www.mas.gov.sg/regulation/payments/licensing-for-payment-service-providers"
+    - "https://www.iras.gov.sg/news-events/singapore-budget/budget-2026--tax-changes-and-enterprise-disbursements"
   last_updated: "2026-03-26"
   sources:
     - "IRAS — iras.gov.sg (official rates, thresholds, guidance, CIT exemption schemes)"

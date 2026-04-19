@@ -532,8 +532,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Hong Kong SAR income determination: https://taxsummaries.pwc.com/hong-kong-sar/corporate/income-determination"
+    - "Hong Kong Inland Revenue Department — Foreign-sourced Income Exemption: https://www.ird.gov.hk/eng/tax/bus_fsie.htm"
+    - "IRD — FAQ on FSIE Regime: https://www.ird.gov.hk/eng/faq/fsie.htm"
+    - "IRD — FSIE Illustrative Examples: https://www.ird.gov.hk/eng/tax/fsie_example.htm"
+    - "PwC China — Hong Kong FSIE regime: https://www.pwccn.com/en/services/tax/fsie.html"
+    - "EY — Hong Kong IRD additional guidance on FSIE regime: https://www.ey.com/en_cn/technical/hong-kong-tax-alerts/ird-issues-additional-guidance-on-how-the-foreign-sourced-income-exemption-regime-operates"
+    - "GovHK — Taxes: https://www.gov.hk/en/residents/taxes/"
+    - "Hong Kong Inland Revenue Department (main): https://www.ird.gov.hk"
   last_updated: "2026-03-26"
   sources:
     - "Hong Kong Inland Revenue Department — ird.gov.hk (official rates, thresholds, DIPN guidance)"

@@ -369,7 +369,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "https://taxsummaries.pwc.com/cayman-islands"
+    - "https://taxsummaries.pwc.com/cayman-islands/individual/taxes-on-personal-income"
+    - "https://www.cima.ky/upimages/lawsregulations/PrivateFundsAct2025Revision_1739307005.pdf"
+    - "https://www.cima.ky/investment-funds"
+    - "https://www.cima.ky/acts-and-regulations"
+    - "https://www.cima.ky/upimages/lawsregulations/MutualFundsAct2021Revision_1613486288.PDF"
+    - "https://www.tia.gov.ky/"
+    - "https://www.consilium.europa.eu/en/policies/eu-list-of-non-cooperative-jurisdictions/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — Cayman Islands (taxsummaries.pwc.com)"

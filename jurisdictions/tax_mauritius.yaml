@@ -691,7 +691,14 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "https://taxsummaries.pwc.com/mauritius"
+    - "https://taxsummaries.pwc.com/mauritius/corporate/taxes-on-corporate-income"
+    - "https://www.mra.mu/taxes-duties/corporate-taxation"
+    - "https://www.mra.mu/taxes-duties/overview-of-taxes"
+    - "https://www.fscmauritius.org/en/regulation/legislation/financial-services-act-2007"
+    - "https://www.fscmauritius.org/en"
+    - "https://www.bom.mu/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — taxsummaries.pwc.com/mauritius (corporate, individual, WHT, other taxes)"

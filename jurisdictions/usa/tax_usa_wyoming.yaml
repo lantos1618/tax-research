@@ -376,7 +376,15 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Wyoming Division of Banking — Special Purpose Depository Institutions (SPDI): https://wyomingbankingdivision.wyo.gov/banks-and-trust-companies/special-purpose-depository-institutions"
+    - "Wyoming Department of Revenue — Excise (Sales & Use) Tax Division: https://revenue.wyo.gov/"
+    - "Wyoming Secretary of State — Business Division (DAO LLC filings): https://sos.wyo.gov/Business/Default.aspx"
+    - "Wyoming Statutes Title 17 Chapter 31 — Decentralized Autonomous Organizations: https://www.wyoleg.gov/statutes/compress/title17.pdf"
+    - "Wyoming Legislature — 2021 SF0038 (DAO Supplement, Act): https://www.wyoleg.gov/Legislation/2021/SF0038"
+    - "Wyoming Stable Token Commission: https://stabletoken.wyo.gov/"
+    - "Tax Foundation — Wyoming State Tax Profile: https://taxfoundation.org/location/wyoming/"
+    - "PwC Tax Summaries — United States (state tax overview): https://taxsummaries.pwc.com/united-states/corporate/other-taxes"
   last_updated: "2026-03-26"
   sources:
     - "Tax Foundation — Wyoming State Tax Profile (taxfoundation.org/location/wyoming)"

@@ -527,8 +527,16 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Ireland: https://taxsummaries.pwc.com/ireland"
+    - "PwC Tax Summaries — Ireland tax credits and incentives (KDB): https://taxsummaries.pwc.com/ireland/corporate/tax-credits-and-incentives"
+    - "Irish Revenue Commissioners: https://www.revenue.ie"
+    - "KPMG Ireland — Budget 2026 international business: https://kpmg.com/ie/en/insights/tax/budget-2026/international-business.html"
+    - "KPMG Ireland — Budget 2026 headlines: https://kpmg.com/ie/en/insights/tax/budget-2026/headlines.html"
+    - "Walkers — Ireland Budget 2026 Tax highlights: https://www.walkersglobal.com/en/Insights/2025/10/Ireland-Budget-2026-Tax-highlights"
+    - "William Fry — Budget 2026: https://www.williamfry.com/knowledge/budget-2026/"
+    - "Squire Patton Boggs — Key Tax Measures from Ireland Budget 2026: https://www.squirepattonboggs.com/insights/publications/briefing-note-ireland-keytax-measures-from-budget-2026/"
   last_updated: "2026-03-26"
   sources:
     - "Irish Revenue Commissioners — revenue.ie (official rates, thresholds, guidance)"

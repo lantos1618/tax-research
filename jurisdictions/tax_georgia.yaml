@@ -454,8 +454,17 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "PwC Tax Summaries — Georgia overview: https://taxsummaries.pwc.com/georgia"
+    - "PwC Tax Summaries — Georgia other taxes: https://taxsummaries.pwc.com/georgia/corporate/other-taxes"
+    - "PwC Tax Summaries — Georgia tax credits and incentives: https://taxsummaries.pwc.com/georgia/corporate/tax-credits-and-incentives"
+    - "PwC Tax Summaries — Georgia withholding taxes: https://taxsummaries.pwc.com/georgia/corporate/withholding-taxes"
+    - "Revenue Service of Georgia: https://rs.ge"
+    - "Georgia Ministry of Finance: https://mof.ge"
+    - "Andersen in Georgia — Virtual Zone Person Status (0% CIT): https://ge.andersen.com/virtual-zone-person-georgia/"
+    - "Gegidze — Georgia Virtual Zone Status for IT Companies 2026: https://www.gegidze.com/post/georgia-s-virtual-zone-status-for-it-companies-the-complete-2025-guide-to-tax-benefits"
+    - "ExpatHub.GE — Virtual Zone Georgia Tax Benefits: https://expathub.ge/virtual-zone-georgia-tax/"
   last_updated: "2026-03-26"
   sources:
     - "PWC Tax Summaries — Georgia (taxsummaries.pwc.com/georgia)"

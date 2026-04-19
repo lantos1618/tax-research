@@ -515,7 +515,15 @@ interdependencies:
 meta:
   applicable_tax_year: "2026/27"
   last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "PwC Tax Summaries — United Kingdom Overview: https://taxsummaries.pwc.com/united-kingdom"
+    - "PwC Tax Summaries — UK Individual Taxes on Personal Income: https://taxsummaries.pwc.com/united-kingdom/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — UK Corporate Taxes on Corporate Income: https://taxsummaries.pwc.com/united-kingdom/corporate/taxes-on-corporate-income"
+    - "House of Commons Library — Direct taxes: Rates and allowances for 2026/27 (CBP-10618): https://commonslibrary.parliament.uk/research-briefings/cbp-10618/"
+    - "House of Commons Library — Autumn Budget 2025: A summary (CBP-10405): https://researchbriefings.files.parliament.uk/documents/CBP-10405/CBP-10405.pdf"
+    - "Deloitte TaxScape — Autumn Budget 2025: https://taxscape.deloitte.com/article/autumn-budget-2025.aspx"
+    - "GOV.UK — HMRC Cryptoassets Manual: https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual"
+    - "Macfarlanes — Autumn Budget 2025: Private Client perspective: https://www.macfarlanes.com/what-we-think/102eli5/the-autumn-budget-2025-private-client-perspective-102lw9t/"
   last_updated: "2026-03-26"
   sources:
     - "GOV.UK — Income Tax rates and Personal Allowances (2025/26)"

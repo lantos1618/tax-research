@@ -621,8 +621,19 @@ interdependencies:
 # ---------------------------------------------------------------------------
 meta:
   applicable_tax_year: 2026
-  last_verified: "2026-03-26"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
+  verified_against_sources:
+    - "Administration des Contributions Directes (ACD) — official: https://www.impotsdirects.public.lu/"
+    - "Guichet.lu — Corporate income tax (business): https://guichet.public.lu/en/entreprises/fiscalite/impots-benefices/benefices-patrimoine/benefices-societes-capitaux/impot-revenu-collectivites.html"
+    - "Guichet.lu — Personal income tax return: https://guichet.public.lu/en/citoyens/fiscalite/declaration-impot-decompte/activite-professionnelle/declaration-revenus/declaration-impot.html"
+    - "PwC Tax Summaries — Luxembourg Corporate: https://taxsummaries.pwc.com/luxembourg/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Luxembourg Individual: https://taxsummaries.pwc.com/luxembourg/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Luxembourg Tax credits and incentives: https://taxsummaries.pwc.com/luxembourg/corporate/tax-credits-and-incentives"
+    - "KPMG Luxembourg — Tax Alert 2025-08 (everything you need to know 2026): https://kpmg.com/lu/en/insights/regulatory-updates/everything-you-need-to-know-2026.html"
+    - "KPMG — Luxembourg: Overview of key tax measures for 2026: https://kpmg.com/us/en/taxnewsflash/news/2025/12/luxembourg-overview-tax-measures-2026.html"
+    - "Deloitte Luxembourg — 2026 tax package (startup credits, social security): https://www.deloitte.com/lu/en/services/tax/perspectives/2026-tax-package-introduces-startup-credits-social-security-increase.html"
+    - "Luxembourg Government — New in 2026: https://gouvernement.lu/en/actualites/toutes_actualites/articles/2025/12-decembre/nouveautes-2026.html"
+    - "Ogier — Luxembourg tax update: what's new in 2026: https://www.ogier.com/news-and-insights/insights/luxembourg-tax-update-whats-new-in-2026/"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries - Luxembourg (2025/2026)"

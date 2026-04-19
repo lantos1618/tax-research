@@ -612,7 +612,16 @@ interdependencies:
 meta:
   applicable_tax_year: 2026
   last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "Belastingdienst — Most important rates, amounts and percentages for 2026: https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/most-important-rates-amounts-percentages-2026"
+    - "Belastingdienst — Box 3 provisional assessment 2026: https://www.belastingdienst.nl/wps/wcm/connect/en/income-in-box-3/content/box-3-provisional-assessment-2026"
+    - "PwC Tax Summaries — Netherlands Corporate: https://taxsummaries.pwc.com/netherlands/corporate/taxes-on-corporate-income"
+    - "PwC Tax Summaries — Netherlands Withholding taxes: https://taxsummaries.pwc.com/netherlands/corporate/withholding-taxes"
+    - "PwC Tax Summaries — Netherlands Significant developments: https://taxsummaries.pwc.com/netherlands/corporate/significant-developments"
+    - "Government.nl — 2026 Tax Plan news item: https://www.government.nl/latest/news/2025/09/16/2026-tax-plan-steps-towards-a-better-tax-system"
+    - "Government.nl — Corporation tax overview: https://www.government.nl/topics/taxation-and-businesses/corporation-tax"
+    - "Norton Rose Fulbright — 2026 Dutch Tax Plan: Impact on businesses: https://www.nortonrosefulbright.com/en/knowledge/publications/b96914c1/the-2026-dutch-tax-plan"
+    - "Deloitte NL — Dutch Tax Budget 2026 rates and tax credits: https://www.deloitte.com/nl/en/services/tax/blogs/pakket-belastingplan-2026-tarieven-heffingskortingen.html"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — taxsummaries.pwc.com/netherlands (CIT, personal tax, WHT, TP)"

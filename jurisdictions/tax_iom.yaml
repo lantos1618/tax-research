@@ -387,7 +387,16 @@ interdependencies:
 meta:
   applicable_tax_year: "2026/27"
   last_verified: "2026-04-19"     # ISO date — last cross-check against primary sources
-  verified_against_sources: []    # See `sources:` below for the broader reference list
+  verified_against_sources:
+    - "PwC Tax Summaries — Isle of Man Overview: https://taxsummaries.pwc.com/isle-of-man"
+    - "PwC Tax Summaries — Isle of Man Individual Taxes on Personal Income: https://taxsummaries.pwc.com/isle-of-man/individual/taxes-on-personal-income"
+    - "PwC Tax Summaries — Isle of Man Corporate Taxes on Corporate Income: https://taxsummaries.pwc.com/isle-of-man/corporate/taxes-on-corporate-income"
+    - "Isle of Man Government — Budget 2026: Stability, Security and Confidence: https://www.gov.im/news/2026/feb/17/budget-2026-stability-security-and-confidence/"
+    - "Isle of Man Government — Treasury Minister's Budget 2026 Speech (PDF): https://www.gov.im/media/1391772/treasury-ministers-budget-speech-2026-media.pdf"
+    - "Isle of Man Government — 2026-27 Budget category page: https://www.gov.im/categories/tax-vat-and-your-money/budget/"
+    - "KPMG — Isle of Man Budget 2026 Key Takeaways: https://kpmg.com/dp/en/insights/2026/01/isle-of-man-budget-2026-key-takeaways.html"
+    - "KPMG US — Isle of Man 2026 Budget Increased Individual Allowances: https://kpmg.com/us/en/taxnewsflash/news/2026/02/isle-of-man-2026-budget-increased-individual-allowances.html"
+    - "PwC Isle of Man — Budget 2026 Commentary: https://www.pwc.com/im/en/media-room/insights/isle-of-man-budget-2026---pwc-isle-of-man.html"
   last_updated: "2026-03-26"
   sources:
     - "PwC Tax Summaries — Isle of Man (taxsummaries.pwc.com)"
