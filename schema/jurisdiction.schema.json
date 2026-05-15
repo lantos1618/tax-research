@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/lantos1618/tax-research/schema/jurisdiction.schema.json",
+  "$id": "tax-research/schema/jurisdiction.schema.json",
   "title": "Tax research jurisdiction file",
   "description": "Schema for tax_<country>.yaml files. Enforces required temporal metadata and the top-level structure of a jurisdiction document.",
   "type": "object",
