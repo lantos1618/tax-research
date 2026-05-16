@@ -92,11 +92,11 @@ Full normalised structure is in [`jurisdictions/_template.yaml`](jurisdictions/_
 
 ---
 
-## Schema and CI
+## Schema
 
-Every file is validated against [`schema/jurisdiction.schema.json`](schema/jurisdiction.schema.json) by GitHub Actions on every PR ([`.github/workflows/validate.yml`](.github/workflows/validate.yml)).
+Every file should conform to [`schema/jurisdiction.schema.json`](schema/jurisdiction.schema.json). Validate ad-hoc — see [`schema/README.md`](schema/README.md).
 
-Required `meta:` fields enforced by the schema:
+Required `meta:` fields:
 
 | Field | Purpose |
 |---|---|
@@ -104,7 +104,7 @@ Required `meta:` fields enforced by the schema:
 | `last_verified` | ISO date when figures were cross-checked against primary sources |
 | `verified_against_sources` | List of authoritative citations (government, Big-4, primary legislation) |
 
-Files missing these fields **fail CI.** Tax law rots — temporal tagging is non-negotiable.
+Tax law rots — temporal tagging is non-negotiable.
 
 ---
 
@@ -123,11 +123,8 @@ analyses/
 validation/
   validation_*.yaml                  # Spot-check validation reports
 schema/
-  jurisdiction.schema.json           # JSON Schema enforced by CI
-scripts/
-  validate_jurisdictions.py          # Local validator (run before pushing)
-.github/workflows/
-  validate.yml                       # CI pipeline
+  jurisdiction.schema.json           # JSON Schema for all jurisdiction files
+  README.md                          # How to validate ad-hoc
 ```
 
 ---
@@ -149,13 +146,7 @@ print(uae["personal"]["capital_gains_tax"]["crypto_treatment"])  # "exempt"
 print(uae["meta"]["last_verified"])              # "2026-04-19"
 ```
 
-**Validate locally before pushing:**
-
-```bash
-pip install pyyaml jsonschema
-python scripts/validate_jurisdictions.py
-# OK — 56 jurisdiction files all validate against schema.
-```
+**Validate locally:** see [`schema/README.md`](schema/README.md) for a one-liner.
 
 ---
 
@@ -186,7 +177,7 @@ Corrections welcome. The most useful PRs, in priority order:
 
 1. **Error fixes** — cite the primary source (legislation, official tax authority publication, or court decision). Add a `corrections:` entry under `meta:` documenting what changed and why.
 2. **Rate updates** — give the effective date and source. Update `meta.applicable_tax_year` and `meta.last_verified`.
-3. **New jurisdictions** — follow [`jurisdictions/_template.yaml`](jurisdictions/_template.yaml). Run `python scripts/validate_jurisdictions.py` before pushing. Start with countries on the [`PLAN.md`](PLAN.md) roadmap.
+3. **New jurisdictions** — follow [`jurisdictions/_template.yaml`](jurisdictions/_template.yaml); validate against the schema before pushing ([`schema/README.md`](schema/README.md)). Start with countries on the [`PLAN.md`](PLAN.md) roadmap.
 
 Please don't add speculation, marketing material, or "structuring strategies." This is a reference, not a tax-planning service.
 
